@@ -14,8 +14,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = join(ROOT, 'site');
 // Served by Firebase Hosting (site/firebase.json). Placeholders until Offgrid has a contact address and store listings.
 const ORIGIN = 'https://offgrid-58547.web.app';
-const EMAIL = '[CONTACT EMAIL]';
-const OPERATOR = '[OPERATOR NAME]';
+const EMAIL = 'support@deenod.com';
+const OPERATOR = 'Deenod';
 // Flip to the store URLs once the listings are public: the "coming soon" badges become links.
 const APP_STORE = null;
 const GOOGLE_PLAY = null;
