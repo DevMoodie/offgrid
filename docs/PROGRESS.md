@@ -453,7 +453,7 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   buttons. `CornerTicks`/`ChamferFill` (Precisión's shapes) are gone. Home: "offgrid." wordmark, ink emergency card
   with a 72 pt number and a blaze Call pill. Chat: ink user bubble, blaze send. Map: light basemap on the Trail ground.
 - New icon and splash (contour rings around a blaze summit), `scripts/brand/make-icons.py` now Pillow only.
-- Privacy URL in Settings points at `https://devmoodie.github.io/offgrid/privacy.html` until the site's home is final.
+- Privacy URL in Settings points at `https://offgrid-58547.web.app/privacy.html` (Firebase Hosting). README and README.es rewritten for Offgrid (coming-soon store placeholders, no screenshots or donations, $3.99 one-time); `.github/FUNDING.yml` deleted.
 
 ### 2026-12-07 — Country packages: Geofabrik's new folder layout, extracts with no ISO code
 

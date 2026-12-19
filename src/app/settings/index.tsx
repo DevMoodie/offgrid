@@ -19,7 +19,7 @@ import { freeBytes, totalBytes } from '@/lib/storage';
 import { useSettings } from '@/stores/settings';
 import { space, useTheme } from '@/theme';
 
-const PRIVACY_URL = 'https://devmoodie.github.io/offgrid/privacy.html';
+const PRIVACY_URL = 'https://offgrid-58547.web.app/privacy.html';
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation('settings');

@@ -28,7 +28,7 @@ apply for production (seen on another app's dashboard, 2026-10-29). Plan for it:
 | Tags | Offline maps, Emergency, Encyclopedia, Survival, Navigation (pick the closest Play offers) |
 | Contact email | fran.linde.blazquez@gmail.com |
 | Website | https://github.com/DevMoodie/offgrid (until the site's home is final) |
-| Privacy policy | https://devmoodie.github.io/offgrid/privacy.html (until the site's home is final) |
+| Privacy policy | https://offgrid-58547.web.app/privacy.html |
 
 ## Short description (80)
 
