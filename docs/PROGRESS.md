@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — README in DeenOD Studio's web style
+
+The READMEs (en, es) open with art in deenod.com's style instead of the icon and shields: a dark hero with
+the studio lockup and Offgrid's framed card, our own retro "coming soon" store buttons (no Apple or Google
+badges), and a strip of five screenshots of the new UI. Emoji left the headings; a studio sign-off closes
+them. `scripts/brand/make-readme.py` draws it all with the repo's fonts from `docs/readme/src` (rerun after
+new screenshots); the buttons point to the site until the store listings exist.
+
 ### 2026-12-19 — Offgrid: country packages built and hosted on DevMoodie/offgrid
 
 The app reads the routing and maps catalogs from DevMoodie/offgrid's releases (`REPO` in `routing-packs.ts`,

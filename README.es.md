@@ -1,32 +1,24 @@
 <p align="center">
-  <img src="assets/images/icon.png" width="104" alt="Icono de Offgrid">
+  <img src="docs/readme/hero-es.png" alt="Offgrid de DeenOD Studio. Funciona cuando nada más funciona. El kit de supervivencia sin conexión.">
 </p>
 
-<h1 align="center">Offgrid</h1>
+<p align="center">
+  <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-app-store-es.png" width="260" alt="Próximamente en el App Store"></a>
+  &nbsp;&nbsp;
+  <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-google-play-es.png" width="260" alt="Próximamente en Google Play"></a>
+</p>
 
 <p align="center">
-  <b>Offgrid: Offline Survival Kit</b><br>
-  Navegador GPS y guías de supervivencia en tu móvil, aunque haya un apagón.<br>
-  Prepáralo hoy mientras tienes conexión; mañana funciona sin internet, sin cobertura y sin luz.<br>
-  Hospitales cercanos, avisos oficiales, una guía de emergencias, Wikipedia, cursos y una IA que vive en tu teléfono. De código abierto.<br>
+  <b>3,99 $, una vez.</b> Sin anuncios. Sin suscripciones. Sin rastreo.<br>
+  <a href="https://offgrid-58547.web.app">offgrid-58547.web.app</a> · <a href="README.md">Read in English</a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/screens-es.png" alt="Offgrid en iPhone: preparación, Inicio, Mapas, Biblioteca y el asistente sin conexión">
+</p>
+
+<p align="center">
   <sub>Una bifurcación de <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a> de Fran Linde Blázquez, inspirada en <a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a> de Crosstalk Solutions.</sub>
-</p>
-
-<p align="center">
-  <b>App Store: muy pronto</b> · <b>Google Play: muy pronto</b><br>
-  <sub>3,99 $, compra única. Sin anuncios, sin suscripciones, sin rastreo.</sub>
-</p>
-
-<p align="center">
-  <img alt="iOS 16.4+" src="https://img.shields.io/badge/iOS-16.4%2B-1D2B22?logo=apple">
-  <img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-1D2B22?logo=android&logoColor=3DDC84">
-  <img alt="Licencia: GPL-3.0 o posterior" src="https://img.shields.io/badge/licencia-GPL--3.0--or--later-1D2B22">
-  <img alt="Funciona sin conexión" src="https://img.shields.io/badge/funciona-100%25%20sin%20conexi%C3%B3n-C2410C">
-  <img alt="Sin rastreo" src="https://img.shields.io/badge/rastreo-ninguno-C2410C">
-</p>
-
-<p align="center">
-  <a href="https://offgrid-58547.web.app">offgrid-58547.web.app</a> · <a href="README.md">🇬🇧 Read in English</a>
 </p>
 
 ---
@@ -71,7 +63,7 @@ que la nueva está lista.
 
 **200+** fichas de emergencia · **90** archivos de conocimiento · **14** cursos · **3,99 $** en compra única, sin anuncios ni suscripciones
 
-### 🆘 Emergencias
+### Emergencias
 
 - **El número de emergencias del país en el que estás** en un botón grande en Inicio, y un botón
   SOS en el mapa. La app sabe en qué país estás por tu posición, sin conexión (235 países y
@@ -96,7 +88,7 @@ que la nueva está lista.
 
 <sub>Primeros auxilios e información médica: en iPhone y iPad. En Android, la guía conserva sus otras más de 100 fichas (incendios, inundaciones, terremotos, fugas de gas…).</sub>
 
-### 🔔 Avisos oficiales
+### Avisos oficiales
 
 - **Los avisos de donde estás**: cuando un servicio oficial emite un aviso naranja o rojo para tu
   zona, o hay un terremoto fuerte cerca, el móvil te avisa, para que te prepares mientras aún hay
@@ -120,7 +112,7 @@ que la nueva está lista.
   llegar. En una emergencia, sigue las alertas de tus autoridades en el móvil y llama al número de
   emergencias.
 
-### 🗺️ Mapas y navegación
+### Mapas y navegación
 
 **Tu país entero en el móvil**: cada calle, camino y edificio, en una sola descarga que
 trae también sus rutas, sus puntos de emergencia y cada calle y lugar para el buscador, con los
@@ -141,7 +133,7 @@ Brújula, coordenadas y UTM, lugares guardados y unidades que siguen a tu país 
 Mapas de 241 países y territorios, rutas en 233, y un mapa básico del mundo incluido desde el
 primer segundo. Estados Unidos, Canadá y Rusia van por regiones.
 
-### 🚗 CarPlay
+### CarPlay
 
 - **Tu ruta, en la pantalla del coche**: conecta el iPhone y Offgrid aparece en CarPlay con
   el mapa sin conexión y la navegación giro a giro, con indicaciones por voz. También sin
@@ -155,7 +147,7 @@ primer segundo. Estados Unidos, Canadá y Rusia van por regiones.
 - **Móvil y coche a la par**: empieza el viaje en cualquiera de los dos; al terminarlo en uno,
   termina en los dos.
 
-### 📚 Biblioteca
+### Biblioteca
 
 - **Wikipedia** en español o en inglés, a la medida de tu espacio: sus 50.000 mejores artículos
   resumidos (~250 MB) o completos (1,2 GB en español, 2,7 GB en inglés), hasta la enciclopedia
@@ -172,7 +164,7 @@ primer segundo. Estados Unidos, Canadá y Rusia van por regiones.
 - **Pásalo sin internet**: envía un archivo descargado a otro móvil (AirDrop, Quick Share,
   Archivos) y añádelo allí con «Importar un archivo ZIM», también desde una tarjeta SD.
 
-### ✨ Asistente sin conexión
+### Asistente sin conexión
 
 - **Una IA que no necesita internet**: pregúntale «¿cómo potabilizo agua?» en mitad de la nada y
   responde con tu biblioteca, con fuentes que puedes abrir. Busca en tus archivos (también en sus
@@ -194,7 +186,7 @@ primer segundo. Estados Unidos, Canadá y Rusia van por regiones.
   dispositivo (en Android, desde Android 13). Las conversaciones se guardan en el móvil, y nada de
   lo que preguntas sale de él.
 
-### 🎒 Plan y mochila
+### Plan y mochila
 
 **Tu familia sabe qué hacer**: un punto de encuentro principal y otro de reserva en el
 mapa, contactos con botón de llamada, números importantes, la medicación, las alergias y el
@@ -421,3 +413,7 @@ OpenStreetMap (ODbL); los archivos de `e2e/fixtures` son datos de prueba de terc
 Apple, el logotipo de Apple, iPhone, iPad y CarPlay son marcas comerciales de Apple Inc., registradas en
 EE. UU. y en otros países. App Store es una marca de servicio de Apple Inc. Google Play es una
 marca comercial de Google LLC.
+
+---
+
+<p align="center"><sub>OFFGRID · UNA APP DE <a href="https://deenod.com">DEENOD STUDIO</a> · HECHA CON CARIÑO EN TORONTO.</sub></p>
