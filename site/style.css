@@ -79,3 +79,4 @@ code { font: 500 0.88em var(--mono); background: var(--tile); padding: 1px 6px; 
 nav.lang a[aria-current="page"] { background: var(--ink); color: var(--on-ink); }
 html:lang(ur) { --sans: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, sans-serif; }
 html:lang(ur) body { line-height: 2; }
+main:not(.landing) > footer .doc-langs { margin: 12px 0 0; font-size: 13px; line-height: 1.8; }

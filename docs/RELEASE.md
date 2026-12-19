@@ -223,14 +223,15 @@ External Displays menu can reach the wrong one.
 `site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page in 13 languages (`index.html` in English at the root, `<lang>/index.html` for es, fr, de, ar,
 ru, ja, zh-Hans, hi, ur, ko, tr, id; ar and ur right to left),
 `privacy.html` (both languages, English first, also the support/privacy URL of both stores), `help.html`, `terms.html` and
-`copyright.html` (English, modelled on deenod.com's), `404.html`, `sitemap.xml`,
+`copyright.html` (modelled on deenod.com's; text in `scripts/site/copy/docs/<lang>.mjs`, translations at
+`<lang>/help.html` etc., where Terms says the English text prevails), `404.html`, `sitemap.xml`,
 `robots.txt` and `site.webmanifest`. "Trail" look (paper, ink green, blaze orange, contour lines): `style.css` (tokens,
 self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages) and `landing.css`. No analytics and no third-party requests.
 
 - **The landing page is generated:** edit the copy in `scripts/site/copy/<lang>.mjs` (en.mjs is the source; every file
   has its keys), the template in `scripts/site/build.mjs`, then
   `node scripts/site/build.mjs` (`--check` fails if `site/` is stale). Don't hand-edit `site/index.html`,
-  `site/<lang>/index.html`, `site/{help,terms,copyright}.html` or `site/sitemap.xml`. Old `/en/` URLs redirect to `/`
+  `site/<lang>/index.html`, `site/[<lang>/]{help,terms,copyright}.html` or `site/sitemap.xml`. Old `/en/` URLs redirect to `/`
   (`site/firebase.json`).
 - **Images:** `python3 scripts/site/images.py [--extra DIR]` turns the raw store captures
   (`docs/store/screenshots/<lang>/iphone/NN-name.png`, matched by name: home, navigation|route, emergency,

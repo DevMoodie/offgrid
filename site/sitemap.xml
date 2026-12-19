@@ -213,11 +213,626 @@
   </url>
   <url>
     <loc>https://offgrid-58547.web.app/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/es/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/fr/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/de/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ar/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ru/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ja/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/zh-Hans/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/hi/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ur/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ko/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/tr/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/id/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/help"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/help"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/help"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/help"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
   </url>
   <url>
     <loc>https://offgrid-58547.web.app/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/fr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/de/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ru/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ja/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/zh-Hans/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/hi/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ur/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ko/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/tr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/id/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/terms"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/terms"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/terms"/>
   </url>
   <url>
     <loc>https://offgrid-58547.web.app/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/es/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/fr/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/de/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ar/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ru/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ja/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/zh-Hans/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/hi/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ur/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ko/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/tr/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/id/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/copyright"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/copyright"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/copyright"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/copyright"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/copyright"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/copyright"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/copyright"/>
   </url>
 </urlset>
