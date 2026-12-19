@@ -454,6 +454,14 @@ the headings. `scripts/brand/make-readme.py` draws it all with the repo's fonts 
 after new screenshots); the buttons point to the site until the store listings exist. The GitHub repo left
 Nomad Pocket's fork network (credits and GPL notices stay).
 
+### 2026-12-19 — Country packages: first full build published
+
+Every country is on DevMoodie/offgrid's releases: 237 routing packs and 258 maps (249 GB), each catalog file checked
+against its release. 34 of the 261 country jobs failed at first because Geofabrik refused connections from some GitHub
+runners for longer than the scripts' 12 minutes of retries; three reruns with only the failed ids (`countries=`) filled
+them in. Expect the same on the monthly run: rerun the failed ids. Missing official points until their sources answer:
+Australia's NHSD, Nova Scotia's hospitals, Castilla-La Mancha, Czechia's NRPZS.
+
 ### 2026-12-19 — Offgrid: country packages built and hosted on DevMoodie/offgrid
 
 The app reads the routing and maps catalogs from DevMoodie/offgrid's releases (`REPO` in `routing-packs.ts`,

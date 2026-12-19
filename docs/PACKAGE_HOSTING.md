@@ -17,10 +17,10 @@ Where the country packages (maps, routing packs, their side files) live, and whe
 
 | | Entries | One month | Largest entry | Largest file |
 |---|---|---|---|---|
-| Routing packs | 237 | 197 GB | us-south 11.6 GB | 1.99 GB (parts) |
-| Country maps | 258 | 289 GB | us-south 11.4 GB | 1.99 GB (parts) |
+| Routing packs | 237 | 105 GB | us-south 6.2 GB | 1.99 GB (parts) |
+| Country maps | 258 | 144 GB | us-south 5.7 GB | 1.99 GB (parts) |
 
-The prune keeps the current and the previous catalog's releases, so ~1 TB sits in releases at any time.
+The prune keeps the current and the previous catalog's releases, so ~500 GB sits in releases at any time.
 
 ## GitHub's limits
 
@@ -37,9 +37,9 @@ The prune keeps the current and the previous catalog's releases, so ~1 TB sits i
 ## When to add a mirror
 
 Not needed to launch. Add one when any of these happens: GitHub support asks about the bandwidth, downloads see
-repeated 429s, or monthly egress passes a few TB (roughly a few hundred full-country downloads a day).
+repeated 429s, or monthly egress passes a few TB (a country averages ~1 GB, so roughly a hundred country downloads a day).
 
-Cheapest fit: **Cloudflare R2** (no egress fees; ~1 TB stored ≈ $15/month, plus per-request fees that stay small at
+Cheapest fit: **Cloudflare R2** (no egress fees; ~500 GB stored ≈ $7.50/month, plus per-request fees that stay small at
 this size). The publish job would also upload each run's files to `r2://<bucket>/<release>/<name>` (rclone or the S3
 API, with R2 keys as repo secrets) before writing the catalogs.
 
