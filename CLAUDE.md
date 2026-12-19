@@ -6,7 +6,7 @@ Offgrid is an offline-first iOS + Android app (Expo / React Native), a fork of
 download knowledge (Kiwix ZIM archives: Wikipedia, medicine, survival, DIY, books,
 courses), offline maps and a local AI model while online, then use it all with no
 connection. GPL-3.0-or-later, repo `github.com/DevMoodie/offgrid`, bundle id and Android package
-`com.devmoodie.offgrid`. Docs below still describe Nomad Pocket's store history where they mention releases.
+`com.deenod.offgrid`. Docs below still describe Nomad Pocket's store history where they mention releases.
 
 The owner writes in Spanish: answer in Spanish. Code, comments, commits and docs are in
 English. User-facing strings are Spanish + English (i18n).
