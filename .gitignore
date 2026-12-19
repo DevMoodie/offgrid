@@ -80,3 +80,6 @@ __pycache__/
 
 # Playwright MCP browser snapshots and downloads
 .playwright-mcp/
+
+# Firebase CLI deploy cache (cd site && firebase deploy)
+.firebase/
