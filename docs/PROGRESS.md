@@ -466,8 +466,11 @@ source's backwards "1-1-9" becomes the local number. `guide.json` grew from 1.5 
 
 The cards ship without waiting for a native speaker's review (owner's decision); none has read them yet.
 
-**Pending:** the screens haven't been looked at on a simulator (Arabic and Urdu right to left above all). Found on the way: eight sentences of the English `winter-storm`,
-`shelter-in-place` and `wildfire-smoke-ash` cards (and a few in other es/en cards) no longer match their source pages.
+**Pending:** the screens haven't been looked at on a simulator (Arabic and Urdu right to left above all). The ten
+es/en cards `check-sources.mjs` lists as missing sentences were compared with fresh copies of their sources: eight are
+extraction artefacts (page breaks, ligatures, our checker dropping the source's own brackets, a dose table),
+`winter-storm.en` now has Ready.gov's current wording, and `shelter-in-place.en` keeps the five lines on sealing a
+room that Ready.gov dropped from its English page (its Spanish page still has them).
 
 ### 2026-12-19 — Languages: "Complete" button, launch in the wrong direction
 

@@ -28,8 +28,8 @@ Be prepared for winter weather at home, at work and in your car. Create an emerg
 
 ## Stay Safe During Winter Weather
 
-Avoid carbon monoxide poisoning. Only use generators and grills outdoors and away from windows and never heat your home with a gas stovetop or oven. Using an oven or stovetop can also increase the risk of fires, burns and could damage the appliance.
+Avoid carbon monoxide poisoning. Only use generators and grills outdoors and away from windows and never heat your home with a gas stovetop or oven. Using an oven or stovetop for heat can also increase the risk of fires, burns and could damage the appliance.
 
 - Stay off roads if at all possible. If trapped in your car, then stay inside.
-- Limit your time outside. If you need to go outside, then wear layers of warm clothing. Watch for signs of frostbite and hypothermia.
+- Limit your time outside. If you need to go outside, wear layers of warm clothing. Watch for signs of frostbite and hypothermia.
 - Reduce the risk of a heart attack by avoiding overexertion when shoveling snow and walking in the snow.
