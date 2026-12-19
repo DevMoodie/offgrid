@@ -33,6 +33,8 @@
   "deleteHint": "Lo elimina del móvil",
   "about": "Acerca de",
   "aboutBody": "Offgrid es una app de código abierto (GPL‑3.0 o posterior), una bifurcación de Nomad Pocket de Fran Linde Blázquez, inspirada en Project N.O.M.A.D. de Crosstalk Solutions. Contenido de Kiwix, Wikipedia, OpenStreetMap y Protomaps.",
+  "aboutName": "Offgrid: Offline Survival Kit",
+  "aboutPrice": "Compra única. Sin anuncios, sin suscripciones, sin rastreo.",
   "version": "Versión {{version}}",
   "credits": "Créditos y licencias",
   "creditsIntro": "Offgrid es software libre: puedes redistribuirlo y/o modificarlo según los términos de la Licencia Pública General de GNU, versión 3 o (a tu elección) cualquier versión posterior.",

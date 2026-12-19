@@ -200,8 +200,12 @@ export default function SettingsScreen() {
           onPress={() => router.push('/settings/credits')}
         />
         <View style={{ padding: space.lg, gap: space.sm }}>
+          <Text variant="headline">{t('aboutName')}</Text>
           <Text variant="footnote" color="textSecondary">
             {t('aboutBody')}
+          </Text>
+          <Text variant="footnote" color="textSecondary">
+            {t('aboutPrice')}
           </Text>
           <Text variant="caption" color="textTertiary">
             {t('version', { version: Constants.expoConfig?.version ?? '0.0.0' })}

@@ -33,6 +33,8 @@
   "deleteHint": "Deletes it from this phone",
   "about": "About",
   "aboutBody": "Offgrid is open source (GPL‑3.0-or-later), a fork of Nomad Pocket by Fran Linde Blázquez, inspired by Project N.O.M.A.D. by Crosstalk Solutions. Content from Kiwix, Wikipedia, OpenStreetMap and Protomaps.",
+  "aboutName": "Offgrid: Offline Survival Kit",
+  "aboutPrice": "One-time purchase. No ads, no subscriptions, no tracking.",
   "version": "Version {{version}}",
   "credits": "Credits & licenses",
   "creditsIntro": "Offgrid is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 or (at your option) any later version.",

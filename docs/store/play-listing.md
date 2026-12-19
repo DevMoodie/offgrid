@@ -20,15 +20,15 @@ apply for production (seen on another app's dashboard, 2026-10-29). Plan for it:
 
 | Field | Value |
 |---|---|
-| App name | Nomad Pocket: Kit Offline (es-ES) / Nomad Pocket: Offline Kit (en-US) |
+| App name | Offgrid: Offline Survival Kit (es-ES and en-US; 29 of 30) |
 | Default language | Español (España) – es-ES; translation en-US (en-GB optional, same texts) |
 | App or game | App |
-| Free or paid | Free (can't be changed to paid later) |
+| Free or paid | Paid, $3.99 one-time (Offgrid, 2026-12-19). Play can't turn a free app paid later, so set it when creating the app |
 | Category | Books & Reference (Libros y obras de consulta) |
 | Tags | Offline maps, Emergency, Encyclopedia, Survival, Navigation (pick the closest Play offers) |
 | Contact email | fran.linde.blazquez@gmail.com |
-| Website | https://nomad-pocket.app/ |
-| Privacy policy | https://nomad-pocket.app/privacy.html |
+| Website | https://github.com/DevMoodie/offgrid (until the site's home is final) |
+| Privacy policy | https://devmoodie.github.io/offgrid/privacy.html (until the site's home is final) |
 
 ## Short description (80)
 
