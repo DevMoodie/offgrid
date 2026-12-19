@@ -37,6 +37,34 @@ export type GuideCard = {
 
 /** Languages a card may also have: official texts published in them (docs/GUIDE_SOURCES.md); else English. */
 export type GuideExtraLang = 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko';
+export type GuideLang = Lang | GuideExtraLang;
+
+/** The language a card shows in for someone using the app in `lang`: theirs when the card has it, else English. */
+export function cardLang(card: GuideCard, lang: GuideLang): GuideLang {
+  return card[lang] ? lang : 'en';
+}
+
+/** The card's text in `lang`, or its English one. */
+export function cardText(card: GuideCard, lang: GuideLang): GuideText {
+  return card[lang] ?? card.en;
+}
+
+/**
+ * Cards containing every word of `query`, those that say it in their title or keywords first. For the languages the
+ * index below doesn't know (its stems and stop words are Spanish and English, and Japanese has no word spaces).
+ */
+export function findCards(cards: GuideCard[], query: string, lang: GuideLang): GuideCard[] {
+  const fold = (s: string) => s.normalize('NFKC').toLocaleLowerCase(lang);
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const has = (text: string) => words.every((w) => text.includes(w));
+  const found = cards.map((card) => {
+    const t = cardText(card, lang);
+    const head = fold([t.title, ...t.keywords].join('\n'));
+    return { card, rank: has(head) ? 2 : has(`${head}\n${fold(t.body)}`) ? 1 : 0 };
+  });
+  return [...found.filter((f) => f.rank === 2), ...found.filter((f) => f.rank === 1)].map((f) => f.card);
+}
 
 /** Source id of a guide card in the assistant's sources (the path is the card id). */
 export const GUIDE_SOURCE = 'guide';
@@ -216,15 +244,32 @@ const PROVENANCE: Record<Lang, Record<Exclude<GuideKind, 'own'>, string>> = {
   en: { copy: 'Text from', excerpt: 'Excerpt from', translation: 'Faithful translation of' },
 };
 
+/** Our few words around a card in the other languages ({n}: the person's emergency number); its text is the source's. */
+const EXTRA: Record<GuideExtraLang, { source: string; number: string; us911: string }> = {
+  fr: { source: 'Extrait de :', number: 'Numéro d’urgence : {n}.', us911: 'Le texte original vient des États-Unis et indique le 911 ; votre numéro d’urgence, le {n}, est affiché à sa place.' },
+  de: { source: 'Auszug aus:', number: 'Notrufnummer: {n}.', us911: 'Der Originaltext stammt aus den USA und nennt 911; hier steht stattdessen Ihre Notrufnummer {n}.' },
+  tr: { source: 'Alıntı:', number: 'Acil durum numarası: {n}.', us911: 'Özgün metin ABD kaynaklıdır ve 911 der; burada sizin acil durum numaranız {n} gösterilir.' },
+  ru: { source: 'Фрагмент из:', number: 'Номер экстренной помощи: {n}.', us911: 'Исходный текст — из США, в нём указан номер 911; здесь вместо него показан ваш номер экстренной помощи: {n}.' },
+  ar: { source: 'مقتطف من:', number: 'رقم الطوارئ: {n}.', us911: 'النص الأصلي من الولايات المتحدة ويذكر الرقم 911؛ يظهر هنا رقم الطوارئ لديك: {n}.' },
+  ur: { source: 'اقتباس از:', number: 'ہنگامی نمبر: {n}۔', us911: 'اصل متن امریکہ کا ہے اور اس میں 911 لکھا ہے؛ یہاں اس کی جگہ آپ کا ہنگامی نمبر {n} دکھایا گیا ہے۔' },
+  hi: { source: 'अंश, स्रोत:', number: 'आपातकालीन नंबर: {n}।', us911: 'मूल पाठ अमेरिका का है और उसमें 911 लिखा है; यहाँ उसकी जगह आपका आपातकालीन नंबर {n} दिखाया गया है।' },
+  ja: { source: '抜粋元：', number: '緊急通報番号：{n}', us911: '原文は米国のもので「911」と書かれています。ここではお使いの地域の緊急通報番号 {n} を表示しています。' },
+  ko: { source: '발췌 출처:', number: '긴급 전화번호: {n}', us911: '원문은 미국 자료로 911이라고 되어 있으며, 여기에는 사용자의 긴급 전화번호 {n}을(를) 표시합니다.' },
+};
+
+const isExtra = (lang: GuideLang): lang is GuideExtraLang => lang !== 'es' && lang !== 'en';
+
 /** Where the text comes from, e.g. "Fragmento de MedlinePlus, «Reanimación cardiopulmonar» (28/07/2026)." */
-export function provenance(text: GuideText, lang: Lang): string {
+export function provenance(text: GuideText, lang: GuideLang): string {
   if (text.kind === 'own') return lang === 'es' ? `Redactado por Nomad Pocket según ${text.basis}.` : `Written by Nomad Pocket following ${text.basis}.`;
   const [open, close] = lang === 'es' ? ['«', '»'] : ['“', '”'];
   const list = text.sources.map((s) => `${s.agency}, ${open}${s.title}${close} (${s.date})`).join('; ');
-  return `${PROVENANCE[lang][text.kind]} ${list}.`;
+  return isExtra(lang) ? `${EXTRA[lang].source} ${list}` : `${PROVENANCE[lang][text.kind]} ${list}.`;
 }
 
-const US_EMERGENCY_RE = /\b9-?1-?1\b/;
+const US_EMERGENCY_RE = /\b(?:9-?1-?1|1-1-9)\b/;
+/** Ready.gov's Arabic pages store 9-1-1 backwards, so that right-to-left text shows it the right way round. */
+const REVERSED_911_RE = /\b1-1-9\b/g;
 
 /** Whether the text is a US source's that tells the reader to call 911 while their number is another one. */
 function swapsNumber(text: GuideText, emergencyNumber: string): boolean {
@@ -236,9 +281,10 @@ function swapsNumber(text: GuideText, emergencyNumber: string): boolean {
  * when it isn't 911 (a vital card read in a hurry must not send someone in Spain to dial 911). A note outside the
  * text says the original says 911. Our own cards never tell anyone to call 911, so they stay as written.
  */
-export function cardBody(card: GuideCard, lang: Lang, emergencyNumber: string): string {
-  const t = card[lang];
-  return swapsNumber(t, emergencyNumber) ? t.body.replace(/\b9-?1-?1\b/g, emergencyNumber) : t.body;
+export function cardBody(card: GuideCard, lang: GuideLang, emergencyNumber: string): string {
+  const t = cardText(card, lang);
+  const body = t.kind === 'own' ? t.body : t.body.replace(REVERSED_911_RE, '911');
+  return swapsNumber(t, emergencyNumber) ? body.replace(/\b9-?1-?1\b/g, emergencyNumber) : body;
 }
 
 /** A US source that sends the reader to US Poison Control (its number, or just "poison control center"). */
@@ -278,9 +324,16 @@ function spainNumbersNote(text: GuideText, lang: Lang, emergencyNumber: string, 
  * Notes shown outside the card's text: the local emergency number (or that it stands for the source's 911), a poison
  * line that works where the person is, and the card's own note. `country` is the one the number is for (null: unknown).
  */
-export function cardNotes(card: GuideCard, lang: Lang, emergencyNumber: string, country: string | null = null): string[] {
-  const t = card[lang];
+export function cardNotes(card: GuideCard, appLang: GuideLang, emergencyNumber: string, country: string | null = null): string[] {
+  const lang = cardLang(card, appLang);
+  const t = cardText(card, lang);
   const out: string[] = [];
+  if (isExtra(lang)) {
+    const swapped = swapsNumber(t, emergencyNumber);
+    if (swapped || card.health || card.vital) out.push(EXTRA[lang][swapped ? 'us911' : 'number'].replace('{n}', emergencyNumber));
+    if (t.note) out.push(t.note);
+    return out;
+  }
   if (swapsNumber(t, emergencyNumber)) {
     out.push(
       lang === 'es'

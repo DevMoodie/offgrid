@@ -12,7 +12,7 @@
   "ownNotice": "이 카드는 공식 문서가 아니에요. 복제할 수 있는 공식 문서가 없어서, Nomad Pocket이 인용한 지침에 따라 작성했어요.",
   "translationNotice": "Nomad Pocket의 충실한 번역이에요. 원문은 영어예요.",
   "translationNoticeEs": "Nomad Pocket의 충실한 번역이에요. 원문은 스페인어예요.",
-  "untranslated": "가이드가 아직 사용자의 언어로 번역되지 않아 카드가 영어로 표시돼요.",
+  "untranslated": "아직 사용자의 언어로 된 공식 문서가 없는 카드는 영어로 표시돼요.",
   "noteBy": "Nomad Pocket 메모",
   "sections": {
     "1": "응급처치",

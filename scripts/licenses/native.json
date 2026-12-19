@@ -746,14 +746,21 @@
     {
       "id": "emergency-guide",
       "name": "Emergency guide",
-      "license": "Public domain, Ley 37/2007 reuse and GPL-3.0-or-later",
+      "license": "Public domain, Ley 37/2007 reuse, open government licences, CC BY 4.0, CC0 and GPL-3.0-or-later",
       "copyright": [
         "US federal government works (public domain)",
         "© Spanish public bodies (Protección Civil, Ministerio de Sanidad, INSST, La Moncloa), reused under Ley 37/2007",
+        "Contains public sector information licensed under the Open Government Licence v3.0 (UK Health Security Agency)",
+        "© Government of Japan: Cabinet Secretariat, Government Public Relations Office, FDMA, MHLW, JMA and MOE (Public Data License 1.0 and Government of Japan Standard Terms of Use 2.0), excerpted",
+        "© Ministry of the Interior and Safety, Korea Disease Control and Prevention Agency and Incheon Metropolitan City (KOGL Type 1)",
+        "© Ministère chargé de la Santé, Ministère de la Transition écologique, Géorisques, France Diplomatie and Service-Public (Licence Ouverte / Etalab 2.0)",
+        "© oesterreich.gv.at, Deutscher Wetterdienst, Bundesinstitut für Risikobewertung, InfoFinland, NSW Health and NEMA New Zealand (CC BY 4.0), excerpted",
+        "Denk vooruit, NCTV, Netherlands (CC0 1.0)",
+        "Health Information Translations emergency series (available for use as a public service without copyright restrictions)",
         "© 2026 Fran Linde Blázquez and contributors (own wording)"
       ],
       "url": "https://github.com/franlindebl/nomad-pocket/tree/main/docs/emergency-guide",
-      "note": "The cards bundled with the app: 202 on iPhone and iPad, 103 on Android (no health content). Of the 202, 114 are official texts, excerpted, copied or translated: 105 from US agencies (CDC, FEMA/Ready.gov, NIH/MedlinePlus, FDA, NIOSH…) and 9 from Spanish public bodies. The other 88 are written by Nomad Pocket following official guidelines (ERC 2025, NHS, Protección Civil…) and say so. Each card names its sources and licence.",
+      "note": "The cards bundled with the app: 202 on iPhone and iPad, 103 on Android (no health content). Of the 202, 114 are official texts, excerpted, copied or translated: 105 from US agencies (CDC, FEMA/Ready.gov, NIH/MedlinePlus, FDA, NIOSH…) and 9 from Spanish public bodies. The other 88 are written by Nomad Pocket following official guidelines (ERC 2025, NHS, Protección Civil…) and say so. In Arabic, French, German, Hindi, Japanese, Korean, Russian, Turkish and Urdu, 4 to 44 cards are excerpts of texts that public bodies published in that language, never our own translation; the rest show in English. Each card names its sources and licence.",
       "text": null
     },
     {

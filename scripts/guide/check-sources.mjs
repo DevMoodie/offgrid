@@ -19,7 +19,7 @@ const cache = process.env.GUIDE_CACHE || path.join(os.tmpdir(), 'nomad-guide-sou
 fs.mkdirSync(cache, { recursive: true });
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', deg: '°', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü', iquest: '¿', iexcl: '¡', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ', frac12: '½', frac14: '¼', frac34: '¾', ordm: 'º', ordf: 'ª', middot: '·', shy: '', reg: '®', copy: '©', trade: '™' };
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', deg: '°', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü', auml: 'ä', ouml: 'ö', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', iquest: '¿', iexcl: '¡', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ', frac12: '½', frac14: '¼', frac34: '¾', ordm: 'º', ordf: 'ª', middot: '·', shy: '', reg: '®', copy: '©', trade: '™' };
 
 function htmlToText(html) {
   return html

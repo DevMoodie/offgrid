@@ -19,7 +19,7 @@ excerpts with credit. **ask** = reuse is plausible but needs permission or the t
 | FDA translated pages and leaflets | FDA (US) | fr (HTML), ar fr ja ko ru (PDF), ur (PDF) | fda.gov | public domain | **usable** | 4.1 4.5 3.x; ur 1.28 |
 | CDC CO and generator flyers; radiation infographics | CDC (US) | ar fr ko (CO); ja ko (radiation) | cdc.gov | public domain, no substantive changes | **usable** (PDF) | 1.24 5.2 10.1 10.2 10.12 2.5 |
 | GOV.UK UKHSA leaflets (heat, cold, flood, respiratory isolation) | UKHSA (UK) | ar hi ur | gov.uk | Open Government Licence v3.0 | **usable** (PDF; Hindi text layer broken) | 6.2 6.51 1.18 6.3 6.1 11.8 9.11 11.14 |
-| NZ "What would you do?" booklet and factsheets | NEMA (New Zealand) | hi (ar ja ko ru factsheets) | getready.govt.nz | CC BY 4.0 (copyright page seen via search; re-check in a browser) | **usable** | hi ~15: plan, shelter, evacuation, outage, water, earthquake, flood, tsunami, landslide, kit |
+| NZ "What would you do?" booklet and factsheets | NEMA (New Zealand) | hi (ar ja ko ru factsheets) | getready.govt.nz | CC BY 4.0 (copyright page read in a browser 19/12/2026; curl gets a 403). It also sends enquiries about reproduction beyond personal use to the Director | **usable** | hi ~15: plan, shelter, evacuation, outage, water, earthquake, flood, tsunami, landslide, kit |
 | InfoFinland | City of Helsinki / KEHA (Finland) | ru tr | https://infofinland.fi/<lang>/ | CC BY 4.0, all languages, images excluded | **usable** | 9.4 9.12 8.5 13.1 |
 | Denk vooruit booklet | NCTV (Netherlands) | tr | denkvooruit.nl | CC0 1.0 | **usable** (PDF 9 MB, chapters to confirm) | 7.1 8.1 3.1 4.2 |
 | vic.gov.au translated pages | Victoria (Australia) | tr | vic.gov.au | CC BY 4.0 | **usable** | 8.3 9.11 |
@@ -44,6 +44,7 @@ excerpts with credit. **ask** = reuse is plausible but needs permission or the t
 | info.gouv.fr "Risques" | SIG (France) | fr | info.gouv.fr/risques | Etalab 2.0 (seen via search only) | **usable, check by hand** | 7.1 8.1 6.1 6.2 |
 | Intérieur "Gestes qui sauvent" / PSC references, SGDSN guide | France | fr | — | no commercial use | **ask** (best French first-aid source) | 1.x |
 | Santé publique France, ameli, Santé.fr, ARS, Croix-Rouge, Belgium NCCN, Alertswiss, Canada.ca | fr-speaking | fr | — | NC / all rights reserved | **no** | — |
+| "Fire safety in the home" leaflet (FS069), translated | Home Office (UK) | ar fr hi ru tr ur | copies on fire service sites | Crown copyright; GOV.UK has the English one under OGL v3.0, the translated files state no licence | **ask** (probably OGL; would unlock house-fire) | 8.1 |
 | МЧС России | MChS (Russia) | ru | mchs.gov.ru | CC BY 4.0 footer seen only in search; regional pages say non-commercial | **ask** (verify) | hazards, sirens, first aid |
 | Минздрав, Роспотребнадзор, Российский Красный Крест, MChS Belarus, kriis.ee | ru | ru | — | unclear / no terms | **ask** | — |
 | AFAD, Türk Kızılay, Sağlık Bakanlığı, MGM, Kandilli | Turkey | tr | — | copying forbidden / all rights reserved | **no** (ask AFAD, Kızılay) | — |
@@ -56,11 +57,16 @@ excerpts with credit. **ask** = reuse is plausible but needs permission or the t
 | NSW SES, getready.gov.au, BBK translations, IFRC guidelines | AU / DE / IFRC | ar ko hi ur tr ru fr | — | contradictory / none / commercial needs request | **ask** | — |
 | WHO, UNICEF, ICRC, Health Translations Victoria, Australian Red Cross | international | all | — | NC / permission | **no** | — |
 
-## Expected coverage from usable sources (cards with a real excerpt / 202)
+## Coverage (cards imported / 202, 2026-12-19)
 
-| ja | fr | ru | ar | ko | de | hi | tr | ur |
-|---|---|---|---|---|---|---|---|---|
-| ~70 (up to ~110 partial) | ~60 | ~60 | ~50 | ~35–45 | ~45 | ~30 | ~12 | ~10 |
+| | ko | ar | ru | fr | ja | hi | de | ur | tr |
+|---|---|---|---|---|---|---|---|---|---|
+| Cards | 44 | 38 | 38 | 37 | 36 | 24 | 20 | 7 | 4 |
+| Vital (of 76) | 14 | 9 | 7 | 5 | 10 | 4 | 2 | 1 | 1 |
+| On Android (no health, of 103) | 36 | 33 | 35 | 29 | 31 | 18 | 15 | 3 | 3 |
+
+Every other card shows in English. **No native speaker has read any of these cards.** What a medic should look at, the
+sentences left out, the conflicts with the English cards and the near misses are in `docs/guide-review/<lang>.md`.
 
 First aid is the gap everywhere except Japanese (gov-online, FDMA) and basic German (oesterreich.gv.at). The best
 permission requests to unlock it: France DGSCGC (PSC references), KDCA (Korea), BBK / gesundheit.gv.at (German), AFAD and
@@ -82,8 +88,29 @@ Kızılay (Turkish), NDMA / NIDM India (Hindi, Urdu), МЧС (Russian), Saudi Ci
 | UAE | 999 police, 998 ambulance, 997 civil defence |
 | Saudi Arabia | 911 (unified, main regions); 997 ambulance, 998 civil defence, 999 police (press reports only) |
 
+## high-rise-fire: English in all nine languages
+
+Owner's rule (2026-12-19): this card has to tell people to leave by the stairs when they are clear of fire and smoke. A
+language whose usable sources don't say it gets no card. None of them does:
+
+| Lang | Closest text |
+|---|---|
+| ru | Ready.gov: keep to the right going down the stairs, no condition. МЧС regional pages seem to say it, but they don't load from our network: text and licence unverified (best lead) |
+| tr | InfoFinland and a Stockholm leaflet: only never to enter a smoky stairwell |
+| fr | Ready.gov: the stairs line, no condition |
+| ja | FDMA leaflet for lodging guests: leave by the escape stairs, no smoke condition |
+| ko | MOIS press release: prefer the stairs to the lift. 20 releases read |
+| hi, ur | Home Office leaflet: avoid lifts and balconies; no licence stated |
+| de | Innenministerium Baden-Württemberg and Stadt Köln **do say it**, but forbid reuse: worth asking |
+| ar | InfoFinland: don't use the lift. The New York Fire Department notice has it, but needs permission |
+
 ## Status
 
-Phase 1 (this file) is done. Phase 2, importing the usable sources as cards, has not started. The build already
-accepts the nine languages as optional (`scripts/guide/cards.mjs` `EXTRA_LANGS`; copy/excerpt only), and
-`check-sources.mjs` handles Japanese text and 。！？।۔ sentence ends. Per-language counts today: 0 / 202 in each.
+Phase 1 (sources) and phase 2 (import) are done. Cards are `copy` or `excerpt` only, never our translation; section
+headings of a word or two may be ours (FORMAT.md, rule 3), and so are the interface labels around a card.
+
+- `check-sources.mjs` finds every sentence except in cards taken from some Arabic, Hindi and Urdu PDFs, whose text layer
+  is scrambled (those were compared with the rendered pages), and one German sentence with a hidden tooltip in it. It
+  doesn't check headings of up to three words, which in Japanese means no heading at all.
+- Ready.gov's Arabic stores 911 as "1-1-9"; the app turns it into the reader's own number like any other 911.
+- Next: a native-speaking medic per language, vital cards first, and the permission requests above.

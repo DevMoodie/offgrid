@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { Badge, Card, ListGroup, ListRow, Row, Screen, SectionHeader, Text } from '@/components/ui';
 import { Markdown } from '@/features/assistant/ui/Markdown';
 import { getGuideCard } from '@/features/guide/guide';
-import { cardBody, cardNotes, provenance } from '@/features/guide/guide-core';
+import { cardBody, cardLang, cardNotes, cardText, provenance, type GuideLang } from '@/features/guide/guide-core';
 import { useEmergencyNumber } from '@/features/maps/emergency';
 import { space, useTheme } from '@/theme';
 
@@ -16,10 +16,11 @@ export default function GuideCardScreen() {
   const { t, i18n } = useTranslation('guide');
   const { colors } = useTheme();
   const { number, country } = useEmergencyNumber();
-  const lang = i18n.language === 'es' ? 'es' : 'en';
+  const appLang = i18n.language as GuideLang;
   const card = getGuideCard(id);
   if (!card) return <Stack.Screen options={{ title: '' }} />;
-  const text = card[lang];
+  const lang = cardLang(card, appLang);
+  const text = cardText(card, lang);
   const notes = cardNotes(card, lang, number, country);
   const notice =
     text.kind === 'own' ? t('ownNotice') : text.kind === 'translation' ? t(text.translatedFrom === 'es' ? 'translationNoticeEs' : 'translationNotice') : null;
@@ -27,7 +28,7 @@ export default function GuideCardScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: text.title }} />
-      {i18n.language !== lang ? (
+      {appLang !== lang ? (
         <Text variant="footnote" color="warning" style={{ marginBottom: space.md }}>
           {t('untranslated')}
         </Text>
@@ -87,7 +88,7 @@ export default function GuideCardScreen() {
             {card.see.flatMap((sid) => {
               const other = getGuideCard(sid);
               return other
-                ? [<ListRow key={sid} title={other[lang].title} chevron onPress={() => router.push({ pathname: '/guide/[id]', params: { id: sid } })} />]
+                ? [<ListRow key={sid} title={cardText(other, appLang).title} chevron onPress={() => router.push({ pathname: '/guide/[id]', params: { id: sid } })} />]
                 : [];
             })}
           </ListGroup>

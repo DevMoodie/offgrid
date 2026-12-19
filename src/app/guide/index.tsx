@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { Badge, EmptyState, IconBadge, ListGroup, ListRow, Screen, SearchField, SectionHeader, Text } from '@/components/ui';
 import { guideCards, guideIndex } from '@/features/guide/guide';
-import { GUIDE_SECTIONS, type GuideCard } from '@/features/guide/guide-core';
+import { GUIDE_SECTIONS, cardLang, cardText, findCards, type GuideCard, type GuideLang } from '@/features/guide/guide-core';
 import { space } from '@/theme';
 
 /**
@@ -15,16 +15,19 @@ import { space } from '@/theme';
  */
 export default function GuideScreen() {
   const { t, i18n } = useTranslation('guide');
-  const lang = i18n.language === 'es' ? 'es' : 'en';
+  const lang = i18n.language as GuideLang;
   const [query, setQuery] = useState('');
   const cards = guideCards();
-  const results = useMemo(() => (query.trim() ? guideIndex(lang).match(query, 30).map((m) => m.card) : null), [query, lang]);
+  const results = useMemo(() => {
+    if (!query.trim()) return null;
+    return lang === 'es' || lang === 'en' ? guideIndex(lang).match(query, 30).map((m) => m.card) : findCards(cards, query, lang).slice(0, 30);
+  }, [query, lang, cards]);
 
   const row = (c: GuideCard) => (
     <ListRow
       key={c.id}
       testID={`guide-card-${c.id}`}
-      title={c[lang].title}
+      title={cardText(c, lang).title}
       titleLines={2}
       trailing={c.vital ? <Badge label={t('vital')} tone="danger" /> : undefined}
       chevron
@@ -43,7 +46,7 @@ export default function GuideScreen() {
         )
       ) : (
         <View>
-          {i18n.language !== lang ? (
+          {cards.some((c) => cardLang(c, lang) !== lang) ? (
             <Text variant="footnote" color="warning" style={{ marginTop: space.md }}>
               {t('untranslated')}
             </Text>

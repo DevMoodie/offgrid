@@ -1469,6 +1469,10 @@ started on the phone shows in the car and the other way round.
   `src/data/guide.json` (`--check` fails when stale; the pre-commit hook runs it);
   `node scripts/guide/check-sources.mjs [id…]` fetches each source and lists every sentence of a copied card it
   can't find there.
+- **Other languages.** Spanish and English are complete; ar, de, fr, hi, ja, ko, ru, tr and ur hold only the cards an
+  official source published in that language with a licence that allows it (`docs/GUIDE_SOURCES.md`, `docs/guide-review/`).
+  `cardText` gives the reader's language or falls back to English, and the guide screens say so. The assistant still
+  answers in es/en only.
 - **Search** (`guide-core.ts`, pure): BM25 per language over title ×3, keywords ×2, text; a match also
   reports `coverage` (share of the question's terms in title + keywords) and `reach` (share anywhere in the
   card, people words such as "mi padre" left out). Those people and asking words score only from the keywords, which

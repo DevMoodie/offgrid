@@ -439,6 +439,20 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — Emergency guide in nine more languages, from official sources only
+
+248 cards in ko 44, ar 38, ru 38, fr 37, ja 36, hi 24, de 20, ur 7 and tr 4 (of 202; 53 of them vital), copied or
+excerpted from texts that public bodies published in that language under a licence that allows a paid app; nothing
+translated by us. The rest of the guide shows in English. Sources and verdicts: `docs/GUIDE_SOURCES.md`; per language,
+what was left out and what a medic should check: `docs/guide-review/`. `high-rise-fire` stays in English everywhere: no
+usable source says to leave by clear stairs (owner's rule). The guide screens show the app's language, and the Arabic
+source's backwards "1-1-9" becomes the local number. `guide.json` grew from 1.5 to 2.4 MB.
+
+**Pending:** no native speaker has read any card, and the screens haven't been looked at on a simulator (Arabic and Urdu
+right to left above all). The assistant answers from the es/en cards only. Found on the way: eight sentences of the
+English `winter-storm`, `shelter-in-place` and `wildfire-smoke-ash` cards (and a few in other es/en cards) no longer match
+their source pages.
+
 ### 2026-12-19 — README in Offgrid's own style
 
 The READMEs (en, es) open with art in the app's Trail look instead of the icon and shields: a paper hero with

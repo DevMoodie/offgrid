@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
-import { cardBody, cardNotes, GuideIndex, provenance, sourceCards, visibleCards, cardAnswer, vitalCard, type GuideCard, type GuideText } from './guide-core.ts';
+import { cardBody, cardLang, cardNotes, cardText, findCards, GuideIndex, provenance, sourceCards, visibleCards, cardAnswer, vitalCard, type GuideCard, type GuideText } from './guide-core.ts';
 
 const text = (title: string, keywords: string[], body: string, extra: Partial<GuideText> = {}): GuideText => ({
   title,
@@ -220,4 +220,45 @@ test('a card with Spain-only numbers gets a note outside Spain only', () => {
   // 112 and years are not Spain-only numbers.
   const plain: GuideCard = { ...base, en: text('Call 112. Since 2024, also by text.') };
   assert.deepEqual(cardNotes(plain, 'en', '911', 'us'), []);
+});
+
+describe('cards in the other app languages', () => {
+  const official: GuideText = {
+    title: '地震',
+    kind: 'excerpt',
+    sources: [{ agency: 'FEMA', title: '地震', url: 'https://example.com/ja', date: '2026' }],
+    licence: 'x',
+    keywords: ['揺れ'],
+    body: '9-1-1に電話してください。',
+  };
+  const base: GuideText = { ...official, title: 'Earthquake', keywords: ['tremor'], body: 'Drop, cover and hold on.' };
+  const make = (id: string, extra: object): GuideCard => ({ id, number: '9.1', section: 9, vital: true, health: false, see: [], es: base, en: base, ...extra });
+  const quake = make('earthquake', { ja: official });
+  const flood = make('flood', { en: { ...base, title: 'Flood', body: 'Move to higher ground.' } });
+
+  test('a card without the language shows in English', () => {
+    assert.equal(cardLang(quake, 'ja'), 'ja');
+    assert.equal(cardLang(flood, 'ja'), 'en');
+    assert.equal(cardText(flood, 'ja').title, 'Flood');
+    assert.ok(cardNotes(flood, 'ja', '119')[0].startsWith('Emergency number'));
+  });
+
+  test('911 becomes the local number, with the note in the card’s language', () => {
+    assert.equal(cardBody(quake, 'ja', '119'), '119に電話してください。');
+    assert.ok(cardNotes(quake, 'ja', '119')[0].includes('119'));
+    assert.ok(provenance(official, 'ja').startsWith('抜粋元'));
+  });
+
+  test('the backwards 9-1-1 of the Arabic source never shows as 1-1-9', () => {
+    const fire = make('house-fire', { ar: { ...official, body: 'اتصل بالرقم 1-1-9 أو إدارة الحرائق.' } });
+    assert.equal(cardBody(fire, 'ar', '997'), 'اتصل بالرقم 997 أو إدارة الحرائق.');
+    assert.equal(cardBody(fire, 'ar', '911'), 'اتصل بالرقم 911 أو إدارة الحرائق.');
+    assert.ok(cardNotes(fire, 'ar', '997')[0].includes('997'));
+  });
+
+  test('search finds words inside Japanese text, and the English of a missing card', () => {
+    assert.deepEqual(findCards([flood, quake], '揺れ', 'ja').map((c) => c.id), ['earthquake']);
+    assert.deepEqual(findCards([flood, quake], 'HIGHER ground', 'ja').map((c) => c.id), ['flood']);
+    assert.deepEqual(findCards([flood, quake], '  ', 'ja'), []);
+  });
 });
