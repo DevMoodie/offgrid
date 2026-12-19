@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Offgrid는 오프라인 지도에 내 위치를 표시하고, 거리를 측정하고, 장소와 긴급 지점까지 안내하기 위해 위치를 사용해요. 내비게이션 중에는 화면이 잠겨 있어도 사용해요.",
+    "NSMicrophoneUsageDescription": "Offgrid는 어시스턴트에서 받아쓰기 버튼을 탭해 질문을 음성으로 입력할 때만 마이크를 사용해요. 오디오는 기기에서 처리되며 저장하거나 전송하지 않아요.",
+    "NSSpeechRecognitionUsageDescription": "어시스턴트에 질문을 받아쓰게 할 때 Offgrid는 기기에서 오프라인으로 음성을 텍스트로 변환해요.",
+    "NSPhotoLibraryUsageDescription": "Offgrid는 사진에 접근하지 않아요. 앱에 포함된 일부 라이브러리가 사진 보관함의 이미지를 읽을 수 있지만, 앱은 이를 요청하지 않아요."
+  }
+}

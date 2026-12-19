@@ -1,0 +1,504 @@
+{
+  "title": "Haritalar",
+  "controls": {
+    "regions": "Haritalarınız",
+    "markers": "Kayıtlı yerler",
+    "north": "Kuzeye sıfırla",
+    "locate": "Konumumu göster",
+    "search": "Ara",
+    "emergency": "Acil durum",
+    "recenter": "Yeniden ortala",
+    "overview": "Rotaya genel bakış",
+    "northUp": "Kuzey yukarıda",
+    "points": "Haritadaki noktalar"
+  },
+  "empty": {
+    "title": "Ülkenizin haritasını indirin",
+    "body": "Sokakları olmayan basit bir dünya haritası görüyorsunuz. Sokakları, rotaları ve acil durum noktalarını çevrimdışı kullanmak için ülkenizi indirin.",
+    "country": "İndir: {{name}}",
+    "pickCountry": "Ülke seçin",
+    "downloadingTitle": "İndiriliyor: {{name}}",
+    "downloadingBody": "Bittiğinde sokakları, rotaları ve acil durum noktaları burada çevrimdışı olacak. Bu sırada uygulamayı kullanmaya devam edebilirsiniz.",
+    "stoppedTitle": "{{name}} indirmesi durdu",
+    "stoppedBody": "İndirilen kısım korunur: tekrar denediğinizde kaldığı yerden devam eder.",
+    "percent": "%{{pct}}",
+    "seeDownloads": "İndirmeleri gör"
+  },
+  "loadingAssets": "Çevrimdışı harita hazırlanıyor…",
+  "credit": "© OpenStreetMap katkıda bulunanlar",
+  "location": {
+    "deniedTitle": "Konum kapalı",
+    "deniedBody": "Haritada nerede olduğunuzu görmek için Ayarlar'da konum erişimine izin verin. GPS sayesinde çevrimdışı çalışır.",
+    "openSettings": "Ayarlar'ı aç",
+    "unavailable": "Konumunuz alınamadı. Açık havada tekrar deneyin."
+  },
+  "regions": {
+    "title": "Haritalarınız",
+    "intro": "Her ülke; tam ayrıntılı haritası, çevrimdışı navigasyonu ve acil durum noktalarıyla gelir.",
+    "world": "Basit dünya haritası",
+    "worldBody": "Yalnızca ülkeler, büyük şehirler ve ana yollar; sokak yok. Uygulamayla birlikte gelir.",
+    "included": "Dahil",
+    "addCountry": "Ülke ekle",
+    "addFirstCountry": "Ülkenizi indirin",
+    "addCountryBody": "Harita, navigasyon ve acil durum noktaları",
+    "other": "Diğer haritalar",
+    "withRouting": "Harita ve navigasyon",
+    "mapOnly": "Harita",
+    "routingOnly": "Yalnızca navigasyon",
+    "downloadingPct": "İndiriliyor… %{{pct}}",
+    "preparingPct": "Arama ve noktalar hazırlanıyor… %{{pct}}",
+    "failed": "İndirme durdu",
+    "retry": "Tekrar dene",
+    "deleteTitle": "{{name}} silinsin mi?",
+    "deleteBody": "Bu işlem {{size}} yer açar. İstediğiniz zaman yeniden indirebilirsiniz.",
+    "update": "Güncelle",
+    "updateAvailable": "Daha yeni bir harita mevcut",
+    "updateBody": "Haritanın daha yeni bir sürümü mevcut ({{size}}). Çevrimiçiyken indirin."
+  },
+  "picker": {
+    "title": "Ülke seçin",
+    "search": "Ülke ara",
+    "suggested": "Ülkeniz",
+    "noResults": "“{{query}}” ile eşleşen ülke yok"
+  },
+  "continent": {
+    "europe": "Avrupa",
+    "africa": "Afrika",
+    "asia": "Asya",
+    "north-america": "Kuzey Amerika",
+    "south-america": "Güney Amerika",
+    "oceania": "Okyanusya",
+    "antarctica": "Antarktika"
+  },
+  "download": {
+    "group": "{{name}} haritası",
+    "titleWorld": "Basit dünya haritası",
+    "estimating": "Boyut hesaplanıyor…",
+    "size": "İndirme boyutu",
+    "free": "Bu cihazda {{size}} boş",
+    "notEnough": "Yeterli alan yok: {{needed}} gerekiyor, {{free}} boş alanınız var.",
+    "offline": "Harita indirmek için internet bağlantısı gerekiyor. Sonrasında çevrimdışı çalışırlar.",
+    "estimateFailed": "Boyut hesaplanamadı: {{error}}",
+    "action": "İndir · {{size}}"
+  },
+  "points": {
+    "title": "Haritadaki noktalar",
+    "show": "Haritada göster",
+    "showBody": "İndirdiğiniz haritalardan hastaneler, su, barınaklar ve daha fazlası. Yakınlaştırdıkça görünürler.",
+    "legend": "Her rengin anlamı",
+    "kinds": {
+      "health": "Hastaneler, sağlık merkezleri, eczaneler, defibrilatörler (OED) ve ambulanslar",
+      "security": "Polis, itfaiye ve askerî alanlar",
+      "water": "İçme suyu, pınarlar, barınaklar ve toplanma alanları",
+      "supplies": "Süpermarketler, nalburlar ve akaryakıt istasyonları",
+      "official": "Belediyeler, büyükelçilikler ve konsolosluklar"
+    },
+    "footer": "Ne olduğunu görmek, aramak veya oraya gitmek için bir noktaya dokunun. Uzaklığa göre sıralanmış tam liste SOS bölümünde."
+  },
+  "markers": {
+    "title": "Kayıtlı yerler",
+    "emptyTitle": "Kayıtlı yer yok",
+    "emptyBody": "Raptiye bırakmak için haritada herhangi bir yere uzun basın.",
+    "new": "Yeni yer",
+    "edit": "Yer",
+    "name": "Ad",
+    "namePlaceholder": "Ör. Kamp, su kaynağı…",
+    "note": "Not",
+    "notePlaceholder": "İsteğe bağlı",
+    "defaultName": "Raptiye {{n}}",
+    "showOnMap": "Haritada göster",
+    "deleteTitle": "“{{name}}” silinsin mi?",
+    "coordinates": "Koordinatlar",
+    "takeMeThere": "Beni oraya götür"
+  },
+  "search": {
+    "placeholder": "Yer, sokak veya koordinat ara",
+    "hint": "İndirdiğiniz haritalardaki şehirler, sokaklar ve yerler. Koordinat da yazabilirsiniz: ondalık, derece veya UTM.",
+    "noMaps": "Çevrimdışı aramak için bir harita indirin. Bu arada koordinat yapıştırabilirsiniz.",
+    "indexing": "Arama hazırlanıyor: {{name}}… %{{percent}}",
+    "noResults": "Haritalarınızda “{{query}}” ile eşleşen bir şey yok",
+    "coordinates": "Bu koordinatlara git",
+    "recent": {
+      "title": "Son aramalar",
+      "clear": "Temizle",
+      "clearTitle": "Son aramalar temizlensin mi?",
+      "clearBody": "Aramada seçtiğiniz yerler temizlenir. Kayıtlı yerleriniz kalır."
+    }
+  },
+  "place": {
+    "takeMeThere": "Beni oraya götür",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "callNumber": "Ara: {{number}}",
+    "close": "Kapat",
+    "emergencyYes": "Acil servis var",
+    "emergencyNo": "Acil servis yok",
+    "hours": "Çalışma saatleri: {{hours}}",
+    "openNow": "Şu an açık",
+    "closedNow": "Şu an kapalı"
+  },
+  "call": {
+    "failedTitle": "Arama başlatılamadı",
+    "failedBody": "Bu cihaz arama yapamıyorsa {{number}} numarasını başka bir telefondan arayın.",
+    "invalid": "“{{number}}” bir telefon numarasına benzemiyor.",
+    "chooseTitle": "Numara seçin"
+  },
+  "guidance": {
+    "start": "Başlat",
+    "toward": "Hedef: {{name}}",
+    "straightLine": "Kuş uçuşu: yolları veya patikaları izlemez",
+    "arrived": "Vardınız",
+    "arrivedEnds": "Yönlendirme bir dakika içinde kendiliğinden sona erecek.",
+    "stop": "Bitir",
+    "waiting": "GPS bekleniyor…",
+    "accuracy": "Doğruluk ± {{distance}}",
+    "noCompass": "Pusula yok: ok, haritanın kuzeyine göre yön gösterir",
+    "deniedTitle": "Konum kapalı",
+    "deniedBody": "Yönlendirme için konumunuz gerekir. GPS sayesinde çevrimdışı çalışır.",
+    "time": {
+      "auto": "Arabayla {{time}}",
+      "pedestrian": "Yürüyerek {{time}}",
+      "bicycle": "Bisikletle {{time}}"
+    },
+    "notice": "Navigasyon devam ediyor"
+  },
+  "emergency": {
+    "title": "Acil durum",
+    "call": "Ara: {{number}}",
+    "callAmbulance": "Ara: {{number}} (ambulans)",
+    "callPolice": "Ara: {{number}} (polis)",
+    "numberIn": "{{country}} için acil durum numarası.",
+    "numberInAmbulance": "{{country}} için tek bir acil durum numarası yok: bu, ambulans numarasıdır.",
+    "numberInPolice": "{{country}} için tek bir acil durum numarası yok: bu, polis numarasıdır.",
+    "share": "Konumumu paylaş",
+    "shareMessage": "Konumum: {{coords}} (UTM {{utm}}), doğruluk ± {{accuracy}}, saat {{time}}. {{url}}",
+    "myPosition": "Konumunuz",
+    "fromMapCenter": "Konum yok: uzaklıklar harita merkezine göre",
+    "locating": "Konumunuz alınıyor…",
+    "category": {
+      "health": "Sağlık",
+      "security": "Güvenlik",
+      "water": "Su ve barınak",
+      "supplies": "Malzeme",
+      "official": "Kurumlar"
+    },
+    "empty": "İndirdiğiniz bölgelerde bu türde yer yok.",
+    "noDataTitle": "Acil durum noktaları",
+    "noDataBody": "Haritalarınızın acil durum noktaları, çevrimiçi olduğunuz anda kendiliğinden indirilecek.",
+    "noRegions": "Ülkenizin haritasını indirin: hastaneleri, eczaneleri, içme suyu noktaları ve barınaklarıyla birlikte gelir.",
+    "pickRegion": "Ülke seçin",
+    "fetch": "İndir · {{name}}",
+    "fetching": "İndiriliyor: {{name}}… {{done}}/{{total}}",
+    "failed": "{{name}} indirilemedi: {{error}}",
+    "offline": "Acil durum noktalarını indirmek için internet bağlantısı gerekiyor.",
+    "regionInfo_one": "{{count}} yer · {{date}}",
+    "regionInfo_other": "{{count}} yer · {{date}}",
+    "regions": "Haritaya göre noktalar",
+    "refresh": "Güncelle",
+    "source": "OpenStreetMap verileri ve bazı ülkelerde resmi sağlık kayıtları. Eksik veya güncel olmayabilir: acil durumda {{number}} numarasını arayın.",
+    "preparingTitle": "Acil durum noktaları hazırlanıyor",
+    "preparingBody": "Haritalarınızdaki hastaneler, eczaneler, içme suyu noktaları ve barınaklar indiriliyor…",
+    "bundled": "Haritayla birlikte gelir",
+    "regionFromTiles_one": "Haritadan {{count}} nokta",
+    "regionFromTiles_other": "Haritadan {{count}} nokta"
+  },
+  "police": {
+    "guardiaCivil": "Guardia Civil",
+    "nacional": "Ulusal Polis",
+    "local": "Yerel Polis",
+    "autonomica": "Bölgesel Polis"
+  },
+  "dir": {
+    "0": "K",
+    "1": "KD",
+    "2": "D",
+    "3": "GD",
+    "4": "G",
+    "5": "GB",
+    "6": "B",
+    "7": "KB"
+  },
+  "kind": {
+    "hospital": "Hastane",
+    "clinic": "Sağlık merkezi",
+    "pharmacy": "Eczane",
+    "defibrillator": "Defibrilatör (OED)",
+    "ambulance_station": "Ambulans istasyonu",
+    "police": "Polis",
+    "fire_station": "İtfaiye",
+    "military": "Askerî alan",
+    "drinking_water": "İçme suyu",
+    "spring": "Pınar",
+    "shelter": "Barınak",
+    "assembly_point": "Toplanma alanı",
+    "fuel": "Akaryakıt istasyonu",
+    "supermarket": "Süpermarket",
+    "hardware": "Nalbur",
+    "townhall": "Belediye",
+    "embassy": "Büyükelçilik veya konsolosluk",
+    "country": "Ülke",
+    "region": "Bölge",
+    "city": "Şehir",
+    "town": "Kasaba",
+    "village": "Köy",
+    "hamlet": "Mezra",
+    "locality": "Yerleşim yeri",
+    "suburb": "Mahalle",
+    "neighbourhood": "Mahalle",
+    "quarter": "Mahalle",
+    "macrohood": "Semt",
+    "isolated_dwelling": "Tek başına ev",
+    "street": "Sokak",
+    "path": "Patika",
+    "place": "Yer",
+    "doctors": "Doktor",
+    "dentist": "Diş hekimi",
+    "veterinary": "Veteriner",
+    "water_point": "Su noktası",
+    "toilets": "Tuvalet",
+    "restaurant": "Restoran",
+    "cafe": "Kafe",
+    "bar": "Bar",
+    "pub": "Pub",
+    "fast_food": "Fast food",
+    "hotel": "Otel",
+    "hostel": "Hostel",
+    "guest_house": "Pansiyon",
+    "camp_site": "Kamp alanı",
+    "alpine_hut": "Dağ kulübesi",
+    "school": "Okul",
+    "university": "Üniversite",
+    "college": "Yüksekokul",
+    "kindergarten": "Anaokulu",
+    "library": "Kütüphane",
+    "station": "İstasyon",
+    "bus_stop": "Otobüs durağı",
+    "bus_station": "Otogar",
+    "aerodrome": "Havalimanı",
+    "ferry_terminal": "Feribot iskelesi",
+    "parking": "Otopark",
+    "charging_station": "Şarj istasyonu",
+    "bank": "Banka",
+    "atm": "ATM",
+    "post_office": "Postane",
+    "park": "Park",
+    "garden": "Bahçe",
+    "playground": "Oyun parkı",
+    "peak": "Zirve",
+    "viewpoint": "Seyir noktası",
+    "beach": "Plaj",
+    "forest": "Orman",
+    "nature_reserve": "Doğa koruma alanı",
+    "national_park": "Millî park",
+    "protected_area": "Korunan alan",
+    "museum": "Müze",
+    "attraction": "Turistik yer",
+    "artwork": "Sanat eseri",
+    "monument": "Anıt",
+    "memorial": "Hatıra anıtı",
+    "castle": "Kale",
+    "ruins": "Harabe",
+    "archaeological_site": "Arkeolojik alan",
+    "place_of_worship": "İbadet yeri",
+    "cemetery": "Mezarlık",
+    "theatre": "Tiyatro",
+    "cinema": "Sinema",
+    "stadium": "Stadyum",
+    "sports_centre": "Spor merkezi",
+    "marina": "Marina",
+    "convenience": "Market",
+    "bakery": "Fırın",
+    "marketplace": "Pazar yeri",
+    "courthouse": "Adliye",
+    "community_centre": "Toplum merkezi",
+    "social_facility": "Sosyal tesis",
+    "nursing_home": "Huzurevi",
+    "administrative": "İdari bölge",
+    "residential": "Yerleşim alanı",
+    "industrial": "Sanayi bölgesi",
+    "address": "Adres",
+    "address_approx": "Yaklaşık adres",
+    "marker": "Kayıtlı yer"
+  },
+  "route": {
+    "costing": {
+      "auto": "Araba",
+      "pedestrian": "Yürüyerek",
+      "bicycle": "Bisiklet"
+    },
+    "remaining": "{{distance}} · {{time}} · varış {{eta}}",
+    "left": "{{distance}} · varış {{eta}}",
+    "steps": "Yol tarifi",
+    "stepsTitle": "Yol tarifi",
+    "computing": "Rota bulunuyor…",
+    "noPack": "Yolları ve patikaları izlemek için bu bölgenin navigasyonunu indirin.",
+    "summary": "{{distance}} · {{time}}",
+    "toll": "Ücretli yol",
+    "ferry": "Feribot",
+    "noRoute": "Devam eden rota yok.",
+    "error": {
+      "noRoad": "Başlangıç veya varış noktasının yakınında yol ya da patika yok.",
+      "noPath": "Bu ulaşım şekliyle iki nokta arasında yol yok.",
+      "tooFar": "Bu ulaşım şekli için çok uzak.",
+      "other": "Rota bulunamadı.",
+      "unavailable": "Bu sürümde rota hesaplama kullanılamıyor."
+    },
+    "lastStretch": "Rota burada bitiyor: hedefe ulaşmak için oku izleyin."
+  },
+  "packs": {
+    "download": "Bu ülkenin navigasyonunu indir"
+  },
+  "country": {
+    "map": "Tam ayrıntılı harita",
+    "mapFull": "Her sokak, patika ve bina.",
+    "mapReduced": "Sokaklar ve yollar. Çok büyük bir ülke: telefona sığması için biraz daha az ayrıntılı.",
+    "routing": "Çevrimdışı navigasyon",
+    "routingBody": "Adım adım yol tarifiyle araba, yaya ve bisiklet rotaları.",
+    "routingMissing": "Bu ülkede henüz mevcut değil: hedefinize kuş uçuşu yönlendirilirsiniz.",
+    "points": "Acil durum noktaları ve sokaklar",
+    "pointsBody": "Hastaneler, eczaneler, polis, içme suyu ve barınaklar; ayrıca aramada her sokak.",
+    "wifiHint": "En iyisi, telefon şarjdayken Wi‑Fi üzerinden indirmek. Bu sırada uygulamayı kullanmaya devam edebilirsiniz.",
+    "routingUnknown": "Çevrimdışıyken kontrol edilemedi. Çevrimiçi olduğunuzda tekrar deneyin.",
+    "regionsTitle": "Bölgeler",
+    "regionsBody": "Her bölge kendi haritası, navigasyonu ve acil durum noktalarıyla gelir. Kendi bölgenizi indirin, diğerlerini istediğiniz zaman ekleyin.",
+    "regionsBodyShared": "Her bölge tam ayrıntılı haritasıyla gelir. {{name}} genelinin navigasyonu, araması ve acil durum noktaları ({{size}}) ilk bölgeyle birlikte gelir; böylece bölgeler arası rotalar çalışır.",
+    "regionsBodySharedIn": "Her bölge tam ayrıntılı haritasıyla gelir. {{name}} genelinin navigasyonu, araması ve acil durum noktaları zaten telefonda.",
+    "allRegions": "Tüm {{name}}",
+    "onPhone": "Bu telefonda",
+    "chooseRegion": "En az bir bölge seçin",
+    "removeRegion": "{{name}} bölgesini sil",
+    "crossRegions": "İndirilmiş iki bölge arasındaki rota tek bir yolculuktur; telefonunuzda olmayan bir bölgeye ise kuş uçuşu gider."
+  },
+  "parts": {
+    "us-west": {
+      "name": "Batı",
+      "states": "Kaliforniya, Washington, Oregon, Nevada, Arizona, Utah, Colorado, New Mexico, Idaho, Montana ve Wyoming"
+    },
+    "us-midwest": {
+      "name": "Ortabatı",
+      "states": "Illinois, Ohio, Michigan, Indiana, Wisconsin, Minnesota, Iowa, Missouri, Kansas, Nebraska ile Kuzey ve Güney Dakota"
+    },
+    "us-northeast": {
+      "name": "Kuzeydoğu",
+      "states": "New York, Pennsylvania, New Jersey, Massachusetts, Connecticut, Rhode Island, Vermont, New Hampshire ve Maine"
+    },
+    "us-south": {
+      "name": "Güney",
+      "states": "Teksas, Florida, Georgia, Kuzey ve Güney Carolina, Virginia, Tennessee, Alabama, Louisiana, Kentucky, Maryland, Washington, D.C. ve diğerleri"
+    },
+    "us-alaska": {
+      "name": "Alaska",
+      "states": ""
+    },
+    "us-hawaii": {
+      "name": "Hawaii",
+      "states": ""
+    },
+    "ca-bc-yukon": {
+      "name": "Britanya Kolumbiyası ve Yukon",
+      "states": "Vancouver, Victoria, Kelowna ve Whitehorse"
+    },
+    "ca-prairies": {
+      "name": "Preriler",
+      "states": "Alberta, Saskatchewan ve Manitoba"
+    },
+    "ca-ontario": {
+      "name": "Ontario",
+      "states": ""
+    },
+    "ca-quebec": {
+      "name": "Quebec",
+      "states": ""
+    },
+    "ca-atlantic": {
+      "name": "Atlantik",
+      "states": "New Brunswick, Nova Scotia, Prens Edward Adası ile Newfoundland ve Labrador"
+    },
+    "ca-nwt": {
+      "name": "Kuzeybatı Toprakları",
+      "states": ""
+    },
+    "ca-nunavut": {
+      "name": "Nunavut",
+      "states": ""
+    },
+    "ru-central": {
+      "name": "Merkez",
+      "states": "Moskova, Voronej, Yaroslavl, Tula, Ryazan ve Smolensk"
+    },
+    "ru-northwest": {
+      "name": "Kuzeybatı",
+      "states": "Sankt-Peterburg, Kaliningrad, Murmansk, Arhangelsk ve Karelya"
+    },
+    "ru-south": {
+      "name": "Güney",
+      "states": "Rostov-na-Donu, Krasnodar, Soçi, Volgograd, Astrahan ve Kuzey Kafkasya"
+    },
+    "ru-volga": {
+      "name": "Volga",
+      "states": "Nijniy Novgorod, Kazan, Samara, Ufa, Perm ve Saratov"
+    },
+    "ru-ural": {
+      "name": "Urallar",
+      "states": "Yekaterinburg, Çelyabinsk, Tümen ve Surgut"
+    },
+    "ru-siberia": {
+      "name": "Sibirya",
+      "states": "Novosibirsk, Omsk, Krasnoyarsk, İrkutsk ve Barnaul"
+    },
+    "ru-far-east": {
+      "name": "Uzak Doğu",
+      "states": "Vladivostok, Habarovsk, Yakutsk, Kamçatka ve Sahalin"
+    }
+  },
+  "voice": {
+    "in": "{{distance}} sonra {{instruction}}",
+    "unit": {
+      "m_one": "{{value}} metre",
+      "m_other": "{{value}} metre",
+      "km_one": "{{value}} kilometre",
+      "km_other": "{{value}} kilometre",
+      "ft_one": "{{value}} fit",
+      "ft_other": "{{value}} fit",
+      "yd_one": "{{value}} yarda",
+      "yd_other": "{{value}} yarda",
+      "mi_one": "{{value}} mil",
+      "mi_other": "{{value}} mil"
+    },
+    "mute": "Sesli yönlendirmeyi kapat",
+    "unmute": "Sesli yönlendirmeyi aç"
+  },
+  "carplay": {
+    "destinations": "Varış noktaları",
+    "search": "Ara",
+    "saved": "Kayıtlı",
+    "savedEmpty": "Burada görmek için telefonun haritasında yer kaydedin.",
+    "emergency": "Yakındaki acil durum noktaları",
+    "searchEmpty": "İndirdiğiniz haritalarda sonuç yok.",
+    "go": "Git",
+    "rerouting": "Rota yeniden hesaplanıyor…",
+    "noLocation": "GPS bekleniyor…",
+    "straightLine": "Kuş uçuşu: yolları izlemez",
+    "lineTo": "Kuş uçuşu {{dir}} yönüne gidin",
+    "noPermission": "Navigasyon için telefonda konum erişimine izin verin.",
+    "via": "{{street}} üzerinden",
+    "exit": "Çıkış {{n}}",
+    "alongAt": "Rota üzerinde {{distance}}"
+  },
+  "speed": {
+    "now": "Hız {{value}} {{unit}}",
+    "limit": "sınır {{value}} {{unit}}"
+  },
+  "preview": {
+    "title": "{{from}} → {{to}}",
+    "straight": "Kuş uçuşu {{distance}}: bu yolculuğu kapsayan rota paketi yok.",
+    "fromHereOnly": "Navigasyon her zaman bulunduğunuz yerden başlar.",
+    "mode": {
+      "auto": "Arabayla",
+      "pedestrian": "Yürüyerek",
+      "bicycle": "Bisikletle"
+    },
+    "avoiding": "Uyarı alanından kaçınılıyor.",
+    "avoidFailed": "Tek bir rota paketi içinde uyarı alanının etrafından dolaşan bir rota bulamıyorum."
+  }
+}

@@ -54,6 +54,7 @@
   "collectionSearch": "Buscar en {{count}} documentos",
   "collectionFiles_one": "{{count}} archivo",
   "collectionFiles_other": "{{count}} archivos",
+  "collectionFiles_many": "{{count}} archivos",
   "noViewer": "Ninguna app puede abrir este PDF",
   "noViewerBody": "Instala un lector de PDF en este dispositivo para leerlo.",
   "textSizeLabel": "Tamaño del texto",

@@ -26,7 +26,7 @@ export function isHiddenHealthBook(name: string): boolean {
 export function loc(value: Localized | string | undefined): string {
   if (!value) return '';
   if (typeof value === 'string') return value;
-  return i18n.language === 'es' ? value.es : value.en;
+  return value[i18n.language] || value.en;
 }
 
 export function getResource(id: string): CatalogResource | undefined {

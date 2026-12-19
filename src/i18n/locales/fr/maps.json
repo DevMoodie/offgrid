@@ -1,0 +1,511 @@
+{
+  "title": "Cartes",
+  "controls": {
+    "regions": "Vos cartes",
+    "markers": "Lieux enregistrés",
+    "north": "Réorienter vers le nord",
+    "locate": "Afficher ma position",
+    "search": "Rechercher",
+    "emergency": "Urgence",
+    "recenter": "Recentrer",
+    "overview": "Vue d’ensemble de l’itinéraire",
+    "northUp": "Nord en haut",
+    "points": "Points sur la carte"
+  },
+  "empty": {
+    "title": "Téléchargez la carte de votre pays",
+    "body": "Vous voyez une carte du monde basique, sans rues. Téléchargez votre pays pour avoir les rues, les itinéraires et les points d’urgence hors ligne.",
+    "country": "Télécharger {{name}}",
+    "pickCountry": "Choisir un pays",
+    "downloadingTitle": "Téléchargement de {{name}}",
+    "downloadingBody": "Une fois terminé, vous aurez ici ses rues, ses itinéraires et ses points d’urgence, hors ligne. Vous pouvez continuer à utiliser l’app en attendant.",
+    "stoppedTitle": "Le téléchargement de {{name}} s’est arrêté",
+    "stoppedBody": "Ce qui est déjà téléchargé est conservé : en réessayant, le téléchargement reprend là où il s’était arrêté.",
+    "percent": "{{pct}} %",
+    "seeDownloads": "Voir les téléchargements"
+  },
+  "loadingAssets": "Préparation de la carte hors ligne…",
+  "credit": "© les contributeurs d’OpenStreetMap",
+  "location": {
+    "deniedTitle": "La localisation est désactivée",
+    "deniedBody": "Autorisez l’accès à la position dans Réglages pour voir où vous êtes sur la carte. Elle fonctionne hors ligne grâce au GPS.",
+    "openSettings": "Ouvrir Réglages",
+    "unavailable": "Impossible d’obtenir votre position. Réessayez à l’extérieur."
+  },
+  "regions": {
+    "title": "Vos cartes",
+    "intro": "Chaque pays inclut sa carte détaillée, la navigation hors ligne et ses points d’urgence.",
+    "world": "Carte du monde basique",
+    "worldBody": "Seulement les pays, les grandes villes et les routes principales, sans rues. Incluse avec l’app.",
+    "included": "Incluse",
+    "addCountry": "Ajouter un pays",
+    "addFirstCountry": "Télécharger votre pays",
+    "addCountryBody": "Carte, navigation et points d’urgence",
+    "other": "Autres cartes",
+    "withRouting": "Carte et navigation",
+    "mapOnly": "Carte",
+    "routingOnly": "Navigation seule",
+    "downloadingPct": "Téléchargement… {{pct}} %",
+    "preparingPct": "Préparation de la recherche et des points… {{pct}} %",
+    "failed": "Le téléchargement s’est arrêté",
+    "retry": "Réessayer",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "deleteBody": "Cela libère {{size}}. Vous pourrez la télécharger à nouveau à tout moment.",
+    "update": "Mettre à jour",
+    "updateAvailable": "Une carte plus récente est disponible",
+    "updateBody": "Une version plus récente de la carte est disponible ({{size}}). Téléchargez-la pendant que vous êtes en ligne."
+  },
+  "picker": {
+    "title": "Choisir un pays",
+    "search": "Rechercher un pays",
+    "suggested": "Votre pays",
+    "noResults": "Aucun pays ne correspond à « {{query}} »"
+  },
+  "continent": {
+    "europe": "Europe",
+    "africa": "Afrique",
+    "asia": "Asie",
+    "north-america": "Amérique du Nord",
+    "south-america": "Amérique du Sud",
+    "oceania": "Océanie",
+    "antarctica": "Antarctique"
+  },
+  "download": {
+    "group": "Carte : {{name}}",
+    "titleWorld": "Carte du monde basique",
+    "estimating": "Calcul de la taille…",
+    "size": "Taille du téléchargement",
+    "free": "{{size}} libres sur cet appareil",
+    "notEnough": "Espace insuffisant : il vous faut {{needed}} et vous avez {{free}} d’espace libre.",
+    "offline": "Une connexion Internet est nécessaire pour télécharger les cartes. Elles fonctionnent ensuite hors ligne.",
+    "estimateFailed": "Impossible de calculer la taille : {{error}}",
+    "action": "Télécharger · {{size}}"
+  },
+  "points": {
+    "title": "Points sur la carte",
+    "show": "Afficher sur la carte",
+    "showBody": "Hôpitaux, eau, abris et plus encore, issus de vos cartes téléchargées. Ils apparaissent quand vous zoomez.",
+    "legend": "Signification des couleurs",
+    "kinds": {
+      "health": "Hôpitaux, centres de santé, pharmacies, défibrillateurs et ambulances",
+      "security": "Police, casernes de pompiers et sites militaires",
+      "water": "Eau potable, sources, abris et points de rassemblement",
+      "supplies": "Supermarchés, quincailleries et stations-service",
+      "official": "Mairies, ambassades et consulats"
+    },
+    "footer": "Touchez un point pour voir ce que c’est, l’appeler ou vous y rendre. La liste complète, triée par distance, se trouve sous SOS."
+  },
+  "markers": {
+    "title": "Lieux enregistrés",
+    "emptyTitle": "Aucun lieu enregistré",
+    "emptyBody": "Appuyez longuement n’importe où sur la carte pour poser un repère.",
+    "new": "Nouveau lieu",
+    "edit": "Lieu",
+    "name": "Nom",
+    "namePlaceholder": "Ex. : Campement, point d’eau…",
+    "note": "Note",
+    "notePlaceholder": "Facultatif",
+    "defaultName": "Repère {{n}}",
+    "showOnMap": "Voir sur la carte",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "coordinates": "Coordonnées",
+    "takeMeThere": "M’y emmener"
+  },
+  "search": {
+    "placeholder": "Rechercher des lieux, rues ou coordonnées",
+    "hint": "Localités, rues et lieux de vos cartes téléchargées. Les coordonnées aussi : décimales, degrés ou UTM.",
+    "noMaps": "Téléchargez une carte pour rechercher hors ligne. En attendant, vous pouvez coller des coordonnées.",
+    "indexing": "Préparation de la recherche dans {{name}}… {{percent}} %",
+    "noResults": "Aucun résultat pour « {{query}} » dans vos cartes",
+    "coordinates": "Aller à ces coordonnées",
+    "recent": {
+      "title": "Récents",
+      "clear": "Effacer",
+      "clearTitle": "Effacer les recherches récentes ?",
+      "clearBody": "Les lieux choisis dans la recherche seront effacés. Vos lieux enregistrés sont conservés."
+    }
+  },
+  "place": {
+    "takeMeThere": "M’y emmener",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "callNumber": "Appeler le {{number}}",
+    "close": "Fermer",
+    "emergencyYes": "Service d’urgences",
+    "emergencyNo": "Pas de service d’urgences",
+    "hours": "Horaires : {{hours}}",
+    "openNow": "Ouvert maintenant",
+    "closedNow": "Fermé maintenant"
+  },
+  "call": {
+    "failedTitle": "Impossible de lancer l’appel",
+    "failedBody": "Si cet appareil ne peut pas passer d’appels, composez le {{number}} depuis un autre téléphone.",
+    "invalid": "« {{number}} » ne ressemble pas à un numéro de téléphone.",
+    "chooseTitle": "Choisir un numéro"
+  },
+  "guidance": {
+    "start": "Démarrer",
+    "toward": "Vers {{name}}",
+    "straightLine": "À vol d’oiseau : ne suit ni les routes ni les chemins",
+    "arrived": "Vous êtes arrivé",
+    "arrivedEnds": "Le guidage s’arrêtera tout seul dans une minute.",
+    "stop": "Terminer",
+    "waiting": "En attente du GPS…",
+    "accuracy": "Précision ± {{distance}}",
+    "noCompass": "Pas de boussole : la flèche s’oriente par rapport au nord de la carte",
+    "deniedTitle": "La localisation est désactivée",
+    "deniedBody": "Le guidage a besoin de votre position. Il fonctionne hors ligne grâce au GPS.",
+    "time": {
+      "auto": "{{time}} en voiture",
+      "pedestrian": "{{time}} à pied",
+      "bicycle": "{{time}} à vélo"
+    },
+    "notice": "Navigation en cours"
+  },
+  "emergency": {
+    "title": "Urgence",
+    "call": "Appeler le {{number}}",
+    "callAmbulance": "Appeler le {{number}} (ambulance)",
+    "callPolice": "Appeler le {{number}} (police)",
+    "numberIn": "Numéro d’urgence : {{country}}.",
+    "numberInAmbulance": "Pas de numéro d’urgence unique ({{country}}) : voici celui des ambulances.",
+    "numberInPolice": "Pas de numéro d’urgence unique ({{country}}) : voici celui de la police.",
+    "share": "Partager ma position",
+    "shareMessage": "Ma position : {{coords}} (UTM {{utm}}), précision ± {{accuracy}}, à {{time}}. {{url}}",
+    "myPosition": "Votre position",
+    "fromMapCenter": "Position inconnue : distances depuis le centre de la carte",
+    "locating": "Localisation en cours…",
+    "category": {
+      "health": "Santé",
+      "security": "Sécurité",
+      "water": "Eau et abris",
+      "supplies": "Ravitaillement",
+      "official": "Institutions"
+    },
+    "empty": "Aucun lieu de ce type dans vos régions téléchargées.",
+    "noDataTitle": "Points d’urgence",
+    "noDataBody": "Les points d’urgence de vos cartes se téléchargeront automatiquement dès que vous serez en ligne.",
+    "noRegions": "Téléchargez la carte de votre pays : elle inclut ses hôpitaux, pharmacies, points d’eau potable et abris.",
+    "pickRegion": "Choisir un pays",
+    "fetch": "Télécharger · {{name}}",
+    "fetching": "Téléchargement de {{name}}… {{done}} sur {{total}}",
+    "failed": "Impossible de télécharger {{name}} : {{error}}",
+    "offline": "Une connexion Internet est nécessaire pour télécharger les lieux d’urgence.",
+    "regionInfo_one": "{{count}} lieu · {{date}}",
+    "regionInfo_many": "{{count}} de lieux · {{date}}",
+    "regionInfo_other": "{{count}} lieux · {{date}}",
+    "regions": "Points par carte",
+    "refresh": "Mettre à jour",
+    "source": "Données OpenStreetMap et, dans certains pays, registres de santé officiels. Elles peuvent être incomplètes ou obsolètes : en cas d’urgence, appelez le {{number}}.",
+    "preparingTitle": "Préparation des points d’urgence",
+    "preparingBody": "Téléchargement des hôpitaux, pharmacies, points d’eau potable et abris de vos cartes…",
+    "bundled": "Inclus avec la carte",
+    "regionFromTiles_one": "{{count}} point issu de la carte",
+    "regionFromTiles_many": "{{count}} de points issus de la carte",
+    "regionFromTiles_other": "{{count}} points issus de la carte"
+  },
+  "police": {
+    "guardiaCivil": "Guardia Civil",
+    "nacional": "Police nationale",
+    "local": "Police municipale",
+    "autonomica": "Police régionale"
+  },
+  "dir": {
+    "0": "N",
+    "1": "NE",
+    "2": "E",
+    "3": "SE",
+    "4": "S",
+    "5": "SO",
+    "6": "O",
+    "7": "NO"
+  },
+  "kind": {
+    "hospital": "Hôpital",
+    "clinic": "Centre de santé",
+    "pharmacy": "Pharmacie",
+    "defibrillator": "Défibrillateur",
+    "ambulance_station": "Poste d’ambulances",
+    "police": "Police",
+    "fire_station": "Caserne de pompiers",
+    "military": "Site militaire",
+    "drinking_water": "Eau potable",
+    "spring": "Source",
+    "shelter": "Abri",
+    "assembly_point": "Point de rassemblement",
+    "fuel": "Station-service",
+    "supermarket": "Supermarché",
+    "hardware": "Quincaillerie",
+    "townhall": "Mairie",
+    "embassy": "Ambassade ou consulat",
+    "country": "Pays",
+    "region": "Région",
+    "city": "Ville",
+    "town": "Ville",
+    "village": "Village",
+    "hamlet": "Hameau",
+    "locality": "Lieu-dit",
+    "suburb": "Quartier",
+    "neighbourhood": "Quartier",
+    "quarter": "Quartier",
+    "macrohood": "Arrondissement",
+    "isolated_dwelling": "Maison isolée",
+    "street": "Rue",
+    "path": "Chemin",
+    "place": "Lieu",
+    "doctors": "Médecin",
+    "dentist": "Dentiste",
+    "veterinary": "Vétérinaire",
+    "water_point": "Point d’eau",
+    "toilets": "Toilettes",
+    "restaurant": "Restaurant",
+    "cafe": "Café",
+    "bar": "Bar",
+    "pub": "Pub",
+    "fast_food": "Restauration rapide",
+    "hotel": "Hôtel",
+    "hostel": "Auberge de jeunesse",
+    "guest_house": "Chambre d’hôtes",
+    "camp_site": "Camping",
+    "alpine_hut": "Refuge de montagne",
+    "school": "École",
+    "university": "Université",
+    "college": "Établissement d’enseignement supérieur",
+    "kindergarten": "École maternelle",
+    "library": "Bibliothèque",
+    "station": "Gare",
+    "bus_stop": "Arrêt de bus",
+    "bus_station": "Gare routière",
+    "aerodrome": "Aéroport",
+    "ferry_terminal": "Terminal de ferry",
+    "parking": "Parking",
+    "charging_station": "Borne de recharge",
+    "bank": "Banque",
+    "atm": "Distributeur de billets",
+    "post_office": "Bureau de poste",
+    "park": "Parc",
+    "garden": "Jardin",
+    "playground": "Aire de jeux",
+    "peak": "Sommet",
+    "viewpoint": "Point de vue",
+    "beach": "Plage",
+    "forest": "Forêt",
+    "nature_reserve": "Réserve naturelle",
+    "national_park": "Parc national",
+    "protected_area": "Zone protégée",
+    "museum": "Musée",
+    "attraction": "Site touristique",
+    "artwork": "Œuvre d’art",
+    "monument": "Monument",
+    "memorial": "Mémorial",
+    "castle": "Château",
+    "ruins": "Ruines",
+    "archaeological_site": "Site archéologique",
+    "place_of_worship": "Lieu de culte",
+    "cemetery": "Cimetière",
+    "theatre": "Théâtre",
+    "cinema": "Cinéma",
+    "stadium": "Stade",
+    "sports_centre": "Centre sportif",
+    "marina": "Port de plaisance",
+    "convenience": "Commerce",
+    "bakery": "Boulangerie",
+    "marketplace": "Marché",
+    "courthouse": "Tribunal",
+    "community_centre": "Centre socioculturel",
+    "social_facility": "Établissement social",
+    "nursing_home": "Maison de retraite",
+    "administrative": "Zone administrative",
+    "residential": "Zone résidentielle",
+    "industrial": "Zone industrielle",
+    "address": "Adresse",
+    "address_approx": "Adresse approximative",
+    "marker": "Lieu enregistré"
+  },
+  "route": {
+    "costing": {
+      "auto": "Voiture",
+      "pedestrian": "À pied",
+      "bicycle": "Vélo"
+    },
+    "remaining": "{{distance}} · {{time}} · arrivée {{eta}}",
+    "left": "{{distance}} · arrivée {{eta}}",
+    "steps": "Instructions",
+    "stepsTitle": "Instructions",
+    "computing": "Recherche d’un itinéraire…",
+    "noPack": "Téléchargez la navigation de cette zone pour suivre les routes et les chemins.",
+    "summary": "{{distance}} · {{time}}",
+    "toll": "Péages",
+    "ferry": "Ferry",
+    "noRoute": "Aucun itinéraire en cours.",
+    "error": {
+      "noRoad": "Il n’y a ni route ni chemin près du départ ou de la destination.",
+      "noPath": "Aucun trajet possible entre les deux points avec ce mode.",
+      "tooFar": "Trop loin pour ce moyen de transport.",
+      "other": "Impossible de trouver un itinéraire.",
+      "unavailable": "Le calcul d’itinéraire n’est pas disponible dans cette version."
+    },
+    "lastStretch": "L’itinéraire s’arrête ici : suivez la flèche jusqu’à la destination."
+  },
+  "packs": {
+    "download": "Télécharger la navigation de ce pays"
+  },
+  "country": {
+    "map": "Carte détaillée",
+    "mapFull": "Chaque rue, chemin et bâtiment.",
+    "mapReduced": "Rues et routes. C’est un très grand pays : un peu moins de détail pour que la carte tienne sur un téléphone.",
+    "routing": "Navigation hors ligne",
+    "routingBody": "Itinéraires en voiture, à pied et à vélo, avec instructions pas à pas.",
+    "routingMissing": "Pas encore disponible dans ce pays : vous serez guidé à vol d’oiseau jusqu’à votre destination.",
+    "points": "Points d’urgence et rues",
+    "pointsBody": "Hôpitaux, pharmacies, police, eau potable et abris, et toutes les rues dans la recherche.",
+    "wifiHint": "De préférence en Wi‑Fi, téléphone en charge. Vous pouvez continuer à utiliser l’app en attendant.",
+    "routingUnknown": "Impossible de vérifier hors ligne. Réessayez une fois en ligne.",
+    "regionsTitle": "Régions",
+    "regionsBody": "Chaque région inclut sa carte, sa navigation et ses points d’urgence. Téléchargez la vôtre et ajoutez-en d’autres à tout moment.",
+    "regionsBodyShared": "Chaque région inclut sa carte détaillée. La navigation, la recherche et les points d’urgence pour tout le territoire ({{name}}, {{size}}) sont inclus avec la première région, pour que les itinéraires d’une région à l’autre fonctionnent.",
+    "regionsBodySharedIn": "Chaque région inclut sa carte détaillée. La navigation, la recherche et les points d’urgence pour tout le territoire ({{name}}) sont déjà sur le téléphone.",
+    "allRegions": "Tout le territoire : {{name}}",
+    "onPhone": "Sur ce téléphone",
+    "chooseRegion": "Choisissez au moins une région",
+    "removeRegion": "Supprimer {{name}}",
+    "crossRegions": "Entre deux régions téléchargées, l’itinéraire forme un seul trajet ; vers une région que vous n’avez pas, il se fait à vol d’oiseau."
+  },
+  "parts": {
+    "us-west": {
+      "name": "Ouest",
+      "states": "Californie, Washington, Oregon, Nevada, Arizona, Utah, Colorado, Nouveau-Mexique, Idaho, Montana et Wyoming"
+    },
+    "us-midwest": {
+      "name": "Midwest",
+      "states": "Illinois, Ohio, Michigan, Indiana, Wisconsin, Minnesota, Iowa, Missouri, Kansas, Nebraska et les Dakota"
+    },
+    "us-northeast": {
+      "name": "Nord-Est",
+      "states": "New York, Pennsylvanie, New Jersey, Massachusetts, Connecticut, Rhode Island, Vermont, New Hampshire et Maine"
+    },
+    "us-south": {
+      "name": "Sud",
+      "states": "Texas, Floride, Géorgie, les Carolines, Virginie, Tennessee, Alabama, Louisiane, Kentucky, Maryland, Washington D.C. et plus"
+    },
+    "us-alaska": {
+      "name": "Alaska",
+      "states": ""
+    },
+    "us-hawaii": {
+      "name": "Hawaï",
+      "states": ""
+    },
+    "ca-bc-yukon": {
+      "name": "Colombie-Britannique et Yukon",
+      "states": "Vancouver, Victoria, Kelowna et Whitehorse"
+    },
+    "ca-prairies": {
+      "name": "Prairies",
+      "states": "Alberta, Saskatchewan et Manitoba"
+    },
+    "ca-ontario": {
+      "name": "Ontario",
+      "states": ""
+    },
+    "ca-quebec": {
+      "name": "Québec",
+      "states": ""
+    },
+    "ca-atlantic": {
+      "name": "Atlantique",
+      "states": "Nouveau-Brunswick, Nouvelle-Écosse, Île-du-Prince-Édouard et Terre-Neuve-et-Labrador"
+    },
+    "ca-nwt": {
+      "name": "Territoires du Nord-Ouest",
+      "states": ""
+    },
+    "ca-nunavut": {
+      "name": "Nunavut",
+      "states": ""
+    },
+    "ru-central": {
+      "name": "Centre",
+      "states": "Moscou, Voronej, Iaroslavl, Toula, Riazan et Smolensk"
+    },
+    "ru-northwest": {
+      "name": "Nord-Ouest",
+      "states": "Saint-Pétersbourg, Kaliningrad, Mourmansk, Arkhangelsk et Carélie"
+    },
+    "ru-south": {
+      "name": "Sud",
+      "states": "Rostov-sur-le-Don, Krasnodar, Sotchi, Volgograd, Astrakhan et le Caucase du Nord"
+    },
+    "ru-volga": {
+      "name": "Volga",
+      "states": "Nijni Novgorod, Kazan, Samara, Oufa, Perm et Saratov"
+    },
+    "ru-ural": {
+      "name": "Oural",
+      "states": "Iekaterinbourg, Tcheliabinsk, Tioumen et Sourgout"
+    },
+    "ru-siberia": {
+      "name": "Sibérie",
+      "states": "Novossibirsk, Omsk, Krasnoïarsk, Irkoutsk et Barnaoul"
+    },
+    "ru-far-east": {
+      "name": "Extrême-Orient",
+      "states": "Vladivostok, Khabarovsk, Iakoutsk, Kamtchatka et Sakhaline"
+    }
+  },
+  "voice": {
+    "in": "Dans {{distance}}, {{instruction}}",
+    "unit": {
+      "m_one": "{{value}} mètre",
+      "m_many": "{{value}} de mètres",
+      "m_other": "{{value}} mètres",
+      "km_one": "{{value}} kilomètre",
+      "km_many": "{{value}} de kilomètres",
+      "km_other": "{{value}} kilomètres",
+      "ft_one": "{{value}} pied",
+      "ft_many": "{{value}} de pieds",
+      "ft_other": "{{value}} pieds",
+      "yd_one": "{{value}} yard",
+      "yd_many": "{{value}} de yards",
+      "yd_other": "{{value}} yards",
+      "mi_one": "{{value}} mile",
+      "mi_many": "{{value}} de miles",
+      "mi_other": "{{value}} miles"
+    },
+    "mute": "Couper le guidage vocal",
+    "unmute": "Activer le guidage vocal"
+  },
+  "carplay": {
+    "destinations": "Destinations",
+    "search": "Rechercher",
+    "saved": "Enregistrés",
+    "savedEmpty": "Enregistrez des lieux sur la carte du téléphone pour les retrouver ici.",
+    "emergency": "Urgences à proximité",
+    "searchEmpty": "Aucun résultat dans vos cartes téléchargées.",
+    "go": "Y aller",
+    "rerouting": "Recalcul de l’itinéraire…",
+    "noLocation": "En attente du GPS…",
+    "straightLine": "À vol d’oiseau : ne suit pas les routes",
+    "lineTo": "Direction {{dir}}, à vol d’oiseau",
+    "noPermission": "Autorisez l’accès à la position sur le téléphone pour naviguer.",
+    "via": "Par {{street}}",
+    "exit": "Sortie {{n}}",
+    "alongAt": "À {{distance}} sur l’itinéraire"
+  },
+  "speed": {
+    "now": "Vitesse {{value}} {{unit}}",
+    "limit": "limite {{value}} {{unit}}"
+  },
+  "preview": {
+    "title": "De {{from}} à {{to}}",
+    "straight": "{{distance}} à vol d’oiseau : aucun pack d’itinéraires ne couvre ce trajet.",
+    "fromHereOnly": "La navigation part toujours de votre position.",
+    "mode": {
+      "auto": "En voiture",
+      "pedestrian": "À pied",
+      "bicycle": "À vélo"
+    },
+    "avoiding": "En évitant la zone d’alerte.",
+    "avoidFailed": "Je ne trouve pas d’itinéraire contournant la zone d’alerte dans un même pack d’itinéraires."
+  }
+}

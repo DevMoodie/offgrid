@@ -19,11 +19,28 @@ export function valhallaConfig(defaults: Json, tileExtract: string): string {
   return JSON.stringify(config);
 }
 
+/** Valhalla's narrative locale per app language; Urdu (no Valhalla locale) gets English. */
+const VALHALLA_LOCALES: Record<string, string> = {
+  en: 'en-US',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  tr: 'tr-TR',
+  ru: 'ru-RU',
+  ar: 'ar-SA',
+  hi: 'hi-IN',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+};
+
+/** The locale route directions (and the voice that speaks them) use for an app language. */
+export const valhallaLanguage = (lang: string) => VALHALLA_LOCALES[lang] ?? 'en-US';
+
 export type RouteRequestInput = {
   from: LatLon;
   to: LatLon;
   costing: Costing;
-  /** App language: 'es' or 'en'. */
+  /** App language (i18n code): the directions come in it when Valhalla has it (valhallaLanguage). */
   language: string;
   /** Compass heading at the start (degrees), so the route starts the way the user faces. */
   heading?: number | null;
@@ -81,7 +98,7 @@ export function routeRequest(input: RouteRequestInput): string {
   const req: Json = {
     locations: [origin, target],
     costing: input.costing,
-    language: input.language === 'es' ? 'es-ES' : 'en-US',
+    language: valhallaLanguage(input.language),
     directions_options: { units: 'kilometers' },
   };
   if (input.costing === 'pedestrian') req.costing_options = { pedestrian: { max_hiking_difficulty: MAX_HIKING_DIFFICULTY } };

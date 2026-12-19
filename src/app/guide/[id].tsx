@@ -27,6 +27,11 @@ export default function GuideCardScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: text.title }} />
+      {i18n.language !== lang ? (
+        <Text variant="footnote" color="warning" style={{ marginBottom: space.md }}>
+          {t('untranslated')}
+        </Text>
+      ) : null}
       {card.vital ? (
         <View style={{ alignSelf: 'flex-start', marginBottom: space.md }}>
           <Badge label={t('vital')} tone="danger" />

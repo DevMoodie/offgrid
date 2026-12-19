@@ -1,0 +1,281 @@
+{
+  "title": "재난 대비",
+  "hub": {
+    "intro": "언젠가 인터넷이나 신호가 끊겨도 정말 중요한 것을 가까이 두세요. 서로 만나는 방법, 연락할 사람, 집에 갖춰 둘 물품이요.",
+    "planTitle": "가족 비상 계획",
+    "planEmpty": "만날 장소, 연락처, 중요한 번호, 건강 정보",
+    "planEmptyNoHealth": "만날 장소, 연락처, 중요한 번호",
+    "kitTitle": "비상용품",
+    "kitEmpty": "가족에게 필요한 물과 식량을 계산하고 갖춘 물품을 체크하세요",
+    "export": "인쇄용 PDF 내보내기",
+    "exportBody": "종이로 두면 휴대폰 배터리가 꺼져도 볼 수 있어요.",
+    "exportFailed": "PDF를 만들 수 없어요",
+    "guides": "오프라인 가이드",
+    "guidesBody": "지금 다운로드하세요. 인터넷이 없으면 다운로드할 수 없어요.",
+    "privacy": "여기에 적은 내용은 모두 이 기기에만 저장돼요.",
+    "reset": "계획과 비상용품 삭제",
+    "resetTitle": "모두 삭제할까요?",
+    "resetBody": "연락처, 만날 장소, 메모, 비상용품 목록과 알림이 삭제돼요. 되돌릴 수 없어요."
+  },
+  "home": {
+    "attention_other": "{{count}}개 유효기간 임박",
+    "expired_other": "{{count}}개 유효기간 지남",
+    "contacts_other": "연락처 {{count}}개"
+  },
+  "plan": {
+    "title": "가족 비상 계획",
+    "intro": "가족이 함께 정하고 모두에게 종이 사본을 나눠 주세요.",
+    "meeting": "만날 장소",
+    "contacts": "연락처",
+    "numbers": "중요한 번호",
+    "numbersFooter": "은행, 카드, 보험, 관리사무소… 비밀번호나 PIN은 절대 저장하지 마세요.",
+    "people": "건강",
+    "peopleFooter": "가족 모두의 복용약, 알레르기, 혈액형.",
+    "homeNotes": "집 관련 메모",
+    "homeNotesEmpty": "차고나 잠금장치를 수동으로 여는 법, 수도·가스 차단 밸브 위치, 건물 규칙…",
+    "addContact": "연락처 추가",
+    "addNumber": "번호 추가",
+    "addPerson": "사람 추가",
+    "call": "{{name}}에게 전화"
+  },
+  "meeting": {
+    "primary": "1차",
+    "secondary": "2차",
+    "primaryHint": "집에 돌아갈 수 없거나 서로 연락이 안 될 때 만날 집 근처 장소",
+    "secondaryHint": "1차 장소에 갈 수 없을 때 만날 동네 밖 장소",
+    "notSet": "미설정",
+    "place": "장소",
+    "placePlaceholder": "예: 학교 정문",
+    "details": "언제, 무엇을 할지",
+    "detailsPlaceholder": "예: 서로 연락이 안 되면 오후 6시에 그곳에서 만나요. 1시간 기다려요.",
+    "pin": "지도 핀",
+    "noPin": "없음",
+    "noMarkers": "지도에 표시하려면 지도 탭에서 지도를 길게 눌러 핀을 꽂은 다음 여기서 선택하세요.",
+    "showOnMap": "지도에서 보기",
+    "remove": "만날 장소 삭제"
+  },
+  "entry": {
+    "newContact": "새 연락처",
+    "editContact": "연락처 편집",
+    "newNumber": "새 번호",
+    "editNumber": "번호 편집",
+    "newPerson": "새 사람",
+    "editPerson": "사람 편집",
+    "required": "저장하려면 첫 번째 항목을 입력하세요."
+  },
+  "fields": {
+    "contact": {
+      "name": "이름",
+      "namePlaceholder": "예: 김지은",
+      "relation": "관계",
+      "relationPlaceholder": "예: 언니, 이웃, 소아과 의사",
+      "phone": "전화번호",
+      "phonePlaceholder": "예: 600 123 456",
+      "note": "메모",
+      "notePlaceholder": "주소, 운영 시간…"
+    },
+    "number": {
+      "label": "항목",
+      "labelPlaceholder": "예: 주택 보험",
+      "value": "번호 또는 참조 번호",
+      "valuePlaceholder": "예: 증권 번호 1234567 · 900 123 456",
+      "note": "메모",
+      "notePlaceholder": "예: 누수 피해 보장"
+    },
+    "person": {
+      "name": "이름",
+      "namePlaceholder": "예: 민준",
+      "medications": "복용약",
+      "medicationsPlaceholder": "예: 벤토린, 발작 시 2회 흡입",
+      "allergies": "알레르기",
+      "allergiesPlaceholder": "예: 페니실린",
+      "bloodType": "혈액형",
+      "bloodTypePlaceholder": "예: A+",
+      "note": "메모",
+      "notePlaceholder": "예: 제1형 당뇨병"
+    }
+  },
+  "kit": {
+    "title": "비상용품",
+    "intro": "전기, 수돗물, 상점 없이 최소 72시간을 버티기 위한 기본 물품이에요.",
+    "household": "우리 가족",
+    "adults": "성인",
+    "children": "어린이",
+    "pets": "반려동물",
+    "days": {
+      "3": "72시간",
+      "7": "1주",
+      "14": "2주"
+    },
+    "water": "물",
+    "food": "식량",
+    "medication": "복용약",
+    "progress": "{{total}}개 중 {{done}}개 준비됨",
+    "sources": "대략적인 양: Ready.gov와 스페인 시민보호청 권고에 따라 1인당 하루 물 4L(약 1갤런).",
+    "addItem": "물품 추가",
+    "details": "{{item}} 세부 정보",
+    "expires": "유효기간 {{month}}",
+    "soon": "유효기간 임박 · {{month}}",
+    "expired": "유효기간 지남 · {{month}}",
+    "quantity": {
+      "food": "{{days}}일 · {{kcal}}kcal",
+      "medication": "{{days}}일분"
+    },
+    "categories": {
+      "water": "물",
+      "food": "식량",
+      "light": "조명과 전원",
+      "comms": "통신",
+      "health": "건강과 위생",
+      "documents": "현금과 서류",
+      "tools": "도구와 보온",
+      "family": "어린이와 반려동물",
+      "custom": "내 물품"
+    },
+    "items": {
+      "water": {
+        "title": "식수",
+        "hint": "병에 담아 서늘하고 어두운 곳에"
+      },
+      "waterPurification": {
+        "title": "정수 알약 또는 정수 필터",
+        "hint": "병에 든 물이 떨어질 때를 대비해"
+      },
+      "food": {
+        "title": "조리가 필요 없는 식품",
+        "hint": "통조림, 콩 통조림, 견과류, 크래커"
+      },
+      "canOpener": {
+        "title": "수동 캔 따개",
+        "hint": "없으면 통조림을 열 수 없어요"
+      },
+      "stove": {
+        "title": "캠핑 버너와 연료",
+        "hint": "실외나 환기가 잘 되는 곳에서만 사용"
+      },
+      "flashlight": {
+        "title": "손전등 또는 헤드랜턴",
+        "hint": "1인당 하나"
+      },
+      "batteries": {
+        "title": "여분 건전지",
+        "hint": "손전등과 라디오에 맞는 크기로"
+      },
+      "powerBank": {
+        "title": "충전된 보조배터리",
+        "hint": "몇 달마다 다시 충전하세요"
+      },
+      "candles": {
+        "title": "양초 또는 야광봉",
+        "hint": "켜 둔 양초를 절대 혼자 두지 마세요"
+      },
+      "radio": {
+        "title": "건전지식 또는 수동 충전식 라디오",
+        "hint": "인터넷이 없을 때의 뉴스 수단"
+      },
+      "whistle": {
+        "title": "호루라기",
+        "hint": "목이 쉬지 않고 도움을 요청하기 위해"
+      },
+      "printedPlan": {
+        "title": "인쇄한 이 계획",
+        "hint": "재난 대비 화면에서 PDF로 내보내세요"
+      },
+      "firstAid": {
+        "title": "구급상자",
+        "hint": "붕대, 거즈, 소독약, 가위"
+      },
+      "medication": {
+        "title": "평소 복용하는 약",
+        "hint": "처방전 사본과 함께"
+      },
+      "painRelief": {
+        "title": "진통제와 해열제",
+        "hint": "아이가 있다면 어린이용도"
+      },
+      "hygiene": {
+        "title": "비누, 물티슈, 화장지",
+        "hint": "생리용품도 함께"
+      },
+      "masks": {
+        "title": "마스크",
+        "hint": "먼지, 연기, 감염 예방용"
+      },
+      "cash": {
+        "title": "현금",
+        "hint": "소액권으로: 카드 단말기가 작동하지 않아요"
+      },
+      "documentCopies": {
+        "title": "서류 사본",
+        "hint": "신분증, 여권, 보험, 처방전을 방수 봉투에"
+      },
+      "spareKeys": {
+        "title": "여분 열쇠",
+        "hint": "집과 자동차"
+      },
+      "multitool": {
+        "title": "멀티툴",
+        "hint": "가위와 드라이버가 달린 것"
+      },
+      "lighter": {
+        "title": "라이터와 성냥",
+        "hint": "방수 봉투에"
+      },
+      "blanket": {
+        "title": "담요 또는 비상용 담요",
+        "hint": "1인당 하나"
+      },
+      "clothes": {
+        "title": "따뜻한 옷과 튼튼한 신발",
+        "hint": "우비도 함께"
+      },
+      "tape": {
+        "title": "덕트 테이프와 쓰레기봉투",
+        "hint": "덮고, 고정하고, 보관하기 위해"
+      },
+      "kidsFood": {
+        "title": "아이들이 실제로 먹는 음식",
+        "hint": "필요하면 분유도"
+      },
+      "kidsEntertainment": {
+        "title": "놀이, 책, 연필",
+        "hint": "라이브러리에서 동화도 다운로드하세요"
+      },
+      "babySupplies": {
+        "title": "기저귀와 물티슈",
+        "hint": "집에 아기가 있다면"
+      },
+      "petSupplies": {
+        "title": "반려동물 사료와 물",
+        "hint": "목줄, 이동장, 반려동물 약도 함께"
+      }
+    }
+  },
+  "item": {
+    "new": "새 물품",
+    "name": "이름",
+    "namePlaceholder": "예: 여분 안경",
+    "have": "있음",
+    "expiry": "유효기간",
+    "addExpiry": "유효기간 추가",
+    "removeExpiry": "날짜 삭제",
+    "prevMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "reminder": "교체할 수 있도록 {{month}} 초에 알려드릴게요.",
+    "notificationsOff": "알림이 꺼져 있어요. 알림을 받으려면 설정에서 Offgrid 알림을 켜세요.",
+    "note": "메모",
+    "notePlaceholder": "수량, 보관 위치…"
+  },
+  "reminders": {
+    "channel": "비상용품 알림",
+    "title": "비상용품을 점검하세요",
+    "body": "{{item}}의 유효기간이 {{month}}에 끝나요. 교체하기 좋은 때예요."
+  },
+  "doc": {
+    "title": "비상 계획",
+    "fileName": "비상 계획",
+    "intro": "비상용품과 함께 보관하고 가족 모두에게 사본을 나눠 주세요.",
+    "generated": "업데이트: {{date}}",
+    "footer": "Offgrid로 만들었어요. 6개월마다 검토하세요."
+  }
+}

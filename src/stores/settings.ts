@@ -1,16 +1,21 @@
 // User preferences, persisted in SQLite's key-value store (sync reads at startup). The app is dark
 // only (2026-11-02): an old stored `theme` key is ignored.
+import { reloadAppAsync } from 'expo';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import { deviceLanguage, setLanguage, type AppLanguage } from '@/i18n';
+import Storage from '@/db/kv';
 import { kvStorage } from '@/lib/kv';
 import type { UnitsPreference } from '@/lib/units';
+
+/** Languages the content catalog has archives in (src/data/catalog.json); the other app languages read English. */
+export type CatalogLanguage = 'es' | 'en';
 
 type SettingsState = {
   language: AppLanguage;
   /** Languages to show in the content catalog. */
-  contentLanguages: AppLanguage[];
+  contentLanguages: CatalogLanguage[];
   wifiOnly: boolean;
   readerTextScale: number;
   /** The reader shows pages on warm paper (dark text on cream) instead of the app's dark mode. */
@@ -30,7 +35,7 @@ type SettingsState = {
   /** Navigation speaks its prompts (the speaker button in the navigation view). */
   navVoice: boolean;
   setLanguage: (l: AppLanguage) => void;
-  setContentLanguages: (l: AppLanguage[]) => void;
+  setContentLanguages: (l: CatalogLanguage[]) => void;
   setWifiOnly: (v: boolean) => void;
   setReaderTextScale: (v: number) => void;
   setReaderPaper: (v: boolean) => void;
@@ -61,8 +66,11 @@ export const useSettings = create<SettingsState>()(
       navNorthUp: false,
       navVoice: true,
       setLanguage: (language) => {
-        setLanguage(language);
+        const reload = setLanguage(language);
         set({ language });
+        // Another script or direction applies on a reload (i18n/index.ts). The write above is queued on the kv
+        // connection: a read behind it resolves once it has landed, so the app comes back in the new language.
+        if (reload) void Storage.getItem('settings').then(() => reloadAppAsync('Language changed'));
       },
       setContentLanguages: (contentLanguages) => set({ contentLanguages }),
       setWifiOnly: (wifiOnly) => set({ wifiOnly }),

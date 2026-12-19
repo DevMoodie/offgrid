@@ -1,0 +1,33 @@
+{
+  "title": "Acil durum rehberi",
+  "intro": "Resmi kaynaklardan alınmış veya onlara dayanılarak yazılmış, her zaman çevrimdışı erişilebilen kısa acil durum metinleri. Acil durum numarasını aramanın yerini tutmazlar.",
+  "search": "Rehberde ara",
+  "empty": "Bununla ilgili kart yok.",
+  "moreLibrary": "Kitaplık'ta daha fazla rehber",
+  "moreLibraryBody": "İndirip çevrimdışı okuyabileceğiniz hayatta kalma arşivleri.",
+  "vital": "Hayati",
+  "source": "Kaynak",
+  "licence": "Lisans",
+  "related": "İlgili kartlar",
+  "ownNotice": "Bu kart resmi bir metin değildir: çoğaltılmasına izin verilen resmi bir metin bulunmadığından, Nomad Pocket bu kartı kaynak gösterdiği yönergelere uyarak yazmıştır.",
+  "translationNotice": "Nomad Pocket tarafından aslına sadık çeviri. Orijinal metin İngilizcedir.",
+  "translationNoticeEs": "Nomad Pocket tarafından aslına sadık çeviri. Orijinal metin İspanyolcadır.",
+  "untranslated": "Rehber henüz dilinize çevrilmedi, bu nedenle kartlar İngilizce.",
+  "noteBy": "Nomad Pocket notu",
+  "sections": {
+    "1": "İlk yardım",
+    "2": "İlaçlar ve ilk yardım çantası",
+    "3": "Su",
+    "4": "Gıda",
+    "5": "Elektrik kesintileri ve enerji",
+    "6": "Soğuk ve sıcak",
+    "7": "Barınak, çanta ve tahliye",
+    "8": "İletişim",
+    "9": "Afetler",
+    "10": "Savaş, patlamalar ve tehlikeli maddeler",
+    "11": "Hijyen ve salgınlar",
+    "12": "Doğada hayatta kalma",
+    "13": "Stresle başa çıkma",
+    "14": "Ev ve kişisel güvenlik"
+  }
+}

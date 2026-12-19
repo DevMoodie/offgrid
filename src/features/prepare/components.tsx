@@ -1,11 +1,11 @@
 // Form controls for the plan and kit sheets: labelled text field, number stepper and
 // expiry month picker. Same look as the map marker sheet.
-import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react-native';
+import { Minus, Plus } from 'lucide-react-native';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
-import { IconButton, Row, Text } from '@/components/ui';
+import { ChevronBack, ChevronForward, IconButton, Row, Text } from '@/components/ui';
 import { fontFamily, radius, space, typography, useTheme } from '@/theme';
 
 import { addMonths, formatMonth } from './kit';
@@ -132,11 +132,11 @@ export function MonthPicker({ value, onChange }: { value: string; onChange: (mon
   const { t, i18n } = useTranslation('prepare');
   return (
     <Row style={styles.month}>
-      <IconButton icon={ChevronLeft} size={36} accessibilityLabel={t('item.prevMonth')} onPress={() => onChange(addMonths(value, -1))} />
+      <IconButton icon={ChevronBack} size={36} accessibilityLabel={t('item.prevMonth')} onPress={() => onChange(addMonths(value, -1))} />
       <Text variant="headline" align="center" style={{ flex: 1 }} testID="expiry-month" accessibilityLiveRegion="polite">
         {formatMonth(value, i18n.language)}
       </Text>
-      <IconButton icon={ChevronRight} size={36} accessibilityLabel={t('item.nextMonth')} onPress={() => onChange(addMonths(value, 1))} />
+      <IconButton icon={ChevronForward} size={36} accessibilityLabel={t('item.nextMonth')} onPress={() => onChange(addMonths(value, 1))} />
     </Row>
   );
 }

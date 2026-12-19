@@ -1,0 +1,95 @@
+{
+  "appName": "Offgrid",
+  "tabs": {
+    "home": "홈",
+    "library": "라이브러리",
+    "maps": "지도",
+    "courses": "강좌",
+    "assistant": "어시스턴트"
+  },
+  "actions": {
+    "download": "다운로드",
+    "downloadSize": "다운로드 · {{size}}",
+    "open": "열기",
+    "cancel": "취소",
+    "pause": "일시정지",
+    "resume": "재개",
+    "retry": "다시 시도",
+    "delete": "삭제",
+    "done": "완료",
+    "close": "닫기",
+    "continue": "계속",
+    "clear": "지우기",
+    "save": "저장",
+    "back": "뒤로"
+  },
+  "status": {
+    "installed": "설치됨",
+    "queued": "대기 중",
+    "running": "다운로드 중",
+    "paused": "일시정지됨",
+    "processing": "준비 중",
+    "failed": "실패",
+    "done": "완료",
+    "cancelled": "취소됨",
+    "notInstalled": "설치 안 됨"
+  },
+  "storage": {
+    "notEnough": "공간이 부족해요. {{needed}}의 여유 공간이 필요하지만(대기 중인 항목과 시스템 여유분 포함) 남은 공간은 {{free}}예요.",
+    "notEnoughShort": "저장 공간 부족"
+  },
+  "downloads": {
+    "title": "다운로드",
+    "empty": "진행 중인 다운로드 없음",
+    "emptyBody": "다운로드하는 항목과 진행 상황이 여기에 표시돼요.",
+    "eta": "{{time}} 남음",
+    "active_other": "다운로드 {{count}}개 진행 중",
+    "queuedCount_other": "{{count}}개 대기 중",
+    "finished": "{{title}} 오프라인 사용 준비 완료",
+    "preparing": "검색 및 긴급 지점 준비 중",
+    "percent": "{{pct}}%",
+    "preparingTitle": "{{name}} 준비 중",
+    "missing_other": "이 기기에서 다운로드 {{count}}개가 없어졌어요. 온라인일 때 다시 다운로드하세요.",
+    "needsConnection": "다운로드하려면 인터넷에 연결해야 해요.",
+    "keepAwake": "다운로드 중에는 화면이 켜진 상태로 유지돼요. 앱을 나가면 다운로드가 느려지거나 일시정지될 수 있어요.",
+    "waiting": {
+      "wifi": "Wi‑Fi 대기 중",
+      "offline": "연결 대기 중"
+    },
+    "wifi": {
+      "title": "Wi‑Fi에서만 다운로드",
+      "bodyOne": "지금 모바일 데이터를 사용 중이에요. “{{title}}”은(는) Wi‑Fi에 연결되면 다운로드돼요.",
+      "bodyMany_other": "지금 모바일 데이터를 사용 중이에요. 다운로드 {{count}}개는 Wi‑Fi에 연결되면 시작돼요.",
+      "wait": "Wi‑Fi 기다리기",
+      "useMobileData": "모바일 데이터 사용",
+      "useMobileDataAll": "모두 모바일 데이터 사용"
+    },
+    "error": {
+      "secure": "안전하게 연결할 수 없어요. 이 네트워크가 차단하고 있을 수 있어요. 다른 Wi‑Fi나 모바일 데이터를 사용해 보세요.",
+      "offline": "연결이 없어요. 온라인이 되면 다시 시도하세요.",
+      "server": "서버가 응답하지 않아요(오류 {{status}}). 나중에 다시 시도하세요.",
+      "integrity": "파일이 손상된 채로 도착해 삭제했어요. 다시 시도하세요.",
+      "restored": "백업에서 다운로드가 복원되지 않았어요. 다시 시도해 다시 다운로드하세요.",
+      "other": "다운로드가 중단됐어요. 다시 시도하세요."
+    }
+  },
+  "errors": {
+    "generic": "문제가 발생했어요",
+    "screenFailed": "이 화면을 표시할 수 없어요. 다운로드한 콘텐츠는 휴대폰에 그대로 있어요."
+  },
+  "health": {
+    "disclaimer": "참고용 정보이며 의학적 조언이 아니에요. 응급 상황에서는 전문가의 도움을 받으세요."
+  },
+  "language": {
+    "es": "스페인어",
+    "en": "영어",
+    "mul": "여러 언어"
+  },
+  "included": {
+    "label": "포함됨",
+    "in": "이미 “{{name}}”에 포함되어 있어요.",
+    "open": "{{name}}에 포함됨. 열기",
+    "hint": "이 버전만 남기려면 먼저 “{{name}}”을(를) 삭제하세요.",
+    "openIncluding": "“{{name}}” 열기"
+  }
+}

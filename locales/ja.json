@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Offgridは、オフライン地図上で現在地を表示し、距離を測り、場所や緊急地点まで案内するために位置情報を使用します。ナビ中は画面がロックされていても使用します。",
+    "NSMicrophoneUsageDescription": "Offgridは、アシスタントで音声入力ボタンをタップして質問を音声で入力するときにのみ、マイクを使用します。音声はデバイス上で処理され、保存や送信されることはありません。",
+    "NSSpeechRecognitionUsageDescription": "Offgridは、アシスタントに質問を音声入力するとき、デバイス上でオフラインのまま音声を文字に変換します。",
+    "NSPhotoLibraryUsageDescription": "Offgridは写真にアクセスしません。同梱の一部のライブラリは写真ライブラリから画像を読み込む機能を持っていますが、アプリがアクセスを求めることはありません。"
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "title": "지도",
+  "controls": {
+    "regions": "내 지도",
+    "markers": "저장한 장소",
+    "north": "북쪽으로 재설정",
+    "locate": "내 위치 표시",
+    "search": "검색",
+    "emergency": "긴급",
+    "recenter": "다시 중앙으로",
+    "overview": "경로 전체 보기",
+    "northUp": "북쪽 위로",
+    "points": "지도의 지점"
+  },
+  "empty": {
+    "title": "국가 지도를 다운로드하세요",
+    "body": "지금은 거리가 없는 기본 세계 지도를 보고 있어요. 국가 지도를 다운로드하면 거리, 경로, 긴급 지점을 오프라인으로 볼 수 있어요.",
+    "country": "{{name}} 다운로드",
+    "pickCountry": "국가 선택",
+    "downloadingTitle": "{{name}} 다운로드 중",
+    "downloadingBody": "완료되면 이곳에서 거리, 경로, 긴급 지점을 오프라인으로 볼 수 있어요. 그동안 앱을 계속 사용할 수 있어요.",
+    "stoppedTitle": "{{name}} 다운로드가 중단됐어요",
+    "stoppedBody": "이미 다운로드한 부분은 유지돼요. 다시 시도하면 멈춘 곳부터 이어서 받아요.",
+    "percent": "{{pct}}%",
+    "seeDownloads": "다운로드 보기"
+  },
+  "loadingAssets": "오프라인 지도 준비 중…",
+  "credit": "© OpenStreetMap 기여자",
+  "location": {
+    "deniedTitle": "위치가 꺼져 있어요",
+    "deniedBody": "지도에서 내 위치를 보려면 설정에서 위치 접근을 허용하세요. GPS를 이용해 오프라인으로 작동해요.",
+    "openSettings": "설정 열기",
+    "unavailable": "위치를 가져올 수 없어요. 실외에서 다시 시도하세요."
+  },
+  "regions": {
+    "title": "내 지도",
+    "intro": "국가마다 상세 지도, 오프라인 내비게이션, 긴급 지점이 함께 제공돼요.",
+    "world": "기본 세계 지도",
+    "worldBody": "국가, 대도시, 주요 도로만 있고 거리는 없어요. 앱에 포함되어 있어요.",
+    "included": "포함됨",
+    "addCountry": "국가 추가",
+    "addFirstCountry": "국가 지도 다운로드",
+    "addCountryBody": "지도, 내비게이션, 긴급 지점",
+    "other": "기타 지도",
+    "withRouting": "지도 및 내비게이션",
+    "mapOnly": "지도",
+    "routingOnly": "내비게이션만",
+    "downloadingPct": "다운로드 중… {{pct}}%",
+    "preparingPct": "검색 및 지점 준비 중… {{pct}}%",
+    "failed": "다운로드가 중단됐어요",
+    "retry": "다시 시도",
+    "deleteTitle": "{{name}}을(를) 삭제할까요?",
+    "deleteBody": "{{size}}이(가) 확보돼요. 언제든 다시 다운로드할 수 있어요.",
+    "update": "업데이트",
+    "updateAvailable": "새 지도가 있어요",
+    "updateBody": "지도의 새 버전이 있어요({{size}}). 온라인일 때 다운로드하세요."
+  },
+  "picker": {
+    "title": "국가 선택",
+    "search": "국가 검색",
+    "suggested": "내 국가",
+    "noResults": "“{{query}}”와(과) 일치하는 국가가 없어요"
+  },
+  "continent": {
+    "europe": "유럽",
+    "africa": "아프리카",
+    "asia": "아시아",
+    "north-america": "북아메리카",
+    "south-america": "남아메리카",
+    "oceania": "오세아니아",
+    "antarctica": "남극"
+  },
+  "download": {
+    "group": "{{name}} 지도",
+    "titleWorld": "기본 세계 지도",
+    "estimating": "크기 계산 중…",
+    "size": "다운로드 크기",
+    "free": "이 기기의 여유 공간 {{size}}",
+    "notEnough": "공간이 부족해요. {{needed}}이(가) 필요하지만 여유 공간은 {{free}}예요.",
+    "offline": "지도를 다운로드하려면 인터넷에 연결해야 해요. 다운로드한 뒤에는 오프라인으로 작동해요.",
+    "estimateFailed": "크기를 계산할 수 없어요: {{error}}",
+    "action": "다운로드 · {{size}}"
+  },
+  "points": {
+    "title": "지도의 지점",
+    "show": "지도에 표시",
+    "showBody": "다운로드한 지도의 병원, 식수, 대피소 등. 확대하면 나타나요.",
+    "legend": "색상별 의미",
+    "kinds": {
+      "health": "병원, 보건소, 약국, 자동심장충격기(AED), 구급차",
+      "security": "경찰, 소방서, 군사 시설",
+      "water": "식수, 샘, 대피소, 집결지",
+      "supplies": "슈퍼마켓, 철물점, 주유소",
+      "official": "시청·구청, 대사관, 영사관"
+    },
+    "footer": "지점을 탭하면 정보를 보거나, 전화하거나, 길 안내를 받을 수 있어요. 거리순 전체 목록은 SOS에 있어요."
+  },
+  "markers": {
+    "title": "저장한 장소",
+    "emptyTitle": "저장한 장소 없음",
+    "emptyBody": "지도의 아무 곳이나 길게 누르면 핀을 꽂을 수 있어요.",
+    "new": "새 장소",
+    "edit": "장소",
+    "name": "이름",
+    "namePlaceholder": "예: 캠프, 물 공급처…",
+    "note": "메모",
+    "notePlaceholder": "선택 사항",
+    "defaultName": "핀 {{n}}",
+    "showOnMap": "지도에서 보기",
+    "deleteTitle": "“{{name}}”을(를) 삭제할까요?",
+    "coordinates": "좌표",
+    "takeMeThere": "길 안내"
+  },
+  "search": {
+    "placeholder": "장소, 거리, 좌표 검색",
+    "hint": "다운로드한 지도의 도시, 거리, 장소. 좌표도 검색할 수 있어요: 십진수, 도분초, UTM.",
+    "noMaps": "오프라인으로 검색하려면 지도를 다운로드하세요. 그동안 좌표를 붙여 넣을 수 있어요.",
+    "indexing": "{{name}} 검색 준비 중… {{percent}}%",
+    "noResults": "지도에서 “{{query}}”와(과) 일치하는 항목이 없어요",
+    "coordinates": "이 좌표로 이동",
+    "recent": {
+      "title": "최근",
+      "clear": "지우기",
+      "clearTitle": "최근 검색을 지울까요?",
+      "clearBody": "검색에서 선택한 장소가 지워져요. 저장한 장소는 그대로 남아요."
+    }
+  },
+  "place": {
+    "takeMeThere": "길 안내",
+    "save": "저장",
+    "saved": "저장됨",
+    "callNumber": "{{number}}에 전화",
+    "close": "닫기",
+    "emergencyYes": "응급실 있음",
+    "emergencyNo": "응급실 없음",
+    "hours": "영업시간: {{hours}}",
+    "openNow": "영업 중",
+    "closedNow": "영업 종료"
+  },
+  "call": {
+    "failedTitle": "전화를 걸 수 없어요",
+    "failedBody": "이 기기로 전화를 걸 수 없다면 다른 전화로 {{number}}에 거세요.",
+    "invalid": "“{{number}}”은(는) 전화번호가 아닌 것 같아요.",
+    "chooseTitle": "번호 선택"
+  },
+  "guidance": {
+    "start": "시작",
+    "toward": "{{name}}(으)로",
+    "straightLine": "직선 방향: 도로나 길을 따르지 않아요",
+    "arrived": "도착했어요",
+    "arrivedEnds": "1분 후 안내가 자동으로 종료돼요.",
+    "stop": "종료",
+    "waiting": "GPS 대기 중…",
+    "accuracy": "정확도 ± {{distance}}",
+    "noCompass": "나침반 없음: 화살표는 지도의 북쪽 기준이에요",
+    "deniedTitle": "위치가 꺼져 있어요",
+    "deniedBody": "길 안내에는 위치가 필요해요. GPS 덕분에 오프라인으로 작동해요.",
+    "time": {
+      "auto": "자동차로 {{time}}",
+      "pedestrian": "도보로 {{time}}",
+      "bicycle": "자전거로 {{time}}"
+    },
+    "notice": "내비게이션 진행 중"
+  },
+  "emergency": {
+    "title": "긴급",
+    "call": "{{number}}에 전화",
+    "callAmbulance": "{{number}}에 전화(구급차)",
+    "callPolice": "{{number}}에 전화(경찰)",
+    "numberIn": "{{country}}의 긴급 전화번호예요.",
+    "numberInAmbulance": "{{country}}에는 통합 긴급 전화번호가 없어요. 이 번호는 구급차 번호예요.",
+    "numberInPolice": "{{country}}에는 통합 긴급 전화번호가 없어요. 이 번호는 경찰 번호예요.",
+    "share": "내 위치 공유",
+    "shareMessage": "내 위치: {{coords}} (UTM {{utm}}), 정확도 ± {{accuracy}}, {{time}} 기준. {{url}}",
+    "myPosition": "내 위치",
+    "fromMapCenter": "위치 없음: 지도 중심 기준 거리",
+    "locating": "위치 확인 중…",
+    "category": {
+      "health": "의료",
+      "security": "치안·소방",
+      "water": "물·대피소",
+      "supplies": "물자",
+      "official": "공공기관"
+    },
+    "empty": "다운로드한 지역에 이 종류의 장소가 없어요.",
+    "noDataTitle": "긴급 지점",
+    "noDataBody": "온라인이 되는 즉시 지도의 긴급 지점이 자동으로 다운로드돼요.",
+    "noRegions": "국가 지도를 다운로드하세요. 병원, 약국, 식수, 대피소 정보가 함께 제공돼요.",
+    "pickRegion": "국가 선택",
+    "fetch": "다운로드 · {{name}}",
+    "fetching": "{{name}} 다운로드 중… {{total}}개 중 {{done}}개",
+    "failed": "{{name}}을(를) 다운로드할 수 없어요: {{error}}",
+    "offline": "긴급 장소를 다운로드하려면 인터넷에 연결해야 해요.",
+    "regionInfo_other": "장소 {{count}}곳 · {{date}}",
+    "regions": "지도별 지점",
+    "refresh": "업데이트",
+    "source": "OpenStreetMap 데이터와 일부 국가의 공식 보건 등록 정보예요. 불완전하거나 최신이 아닐 수 있어요. 긴급 상황에서는 {{number}}에 전화하세요.",
+    "preparingTitle": "긴급 지점 준비 중",
+    "preparingBody": "지도의 병원, 약국, 식수, 대피소를 다운로드하고 있어요…",
+    "bundled": "지도에 포함됨",
+    "regionFromTiles_other": "지도에서 가져온 지점 {{count}}곳"
+  },
+  "police": {
+    "guardiaCivil": "Guardia Civil(치안경비대)",
+    "nacional": "국가경찰",
+    "local": "지역경찰",
+    "autonomica": "자치주 경찰"
+  },
+  "dir": {
+    "0": "북",
+    "1": "북동",
+    "2": "동",
+    "3": "남동",
+    "4": "남",
+    "5": "남서",
+    "6": "서",
+    "7": "북서"
+  },
+  "kind": {
+    "hospital": "병원",
+    "clinic": "보건소",
+    "pharmacy": "약국",
+    "defibrillator": "자동심장충격기(AED)",
+    "ambulance_station": "구급대",
+    "police": "경찰",
+    "fire_station": "소방서",
+    "military": "군사 시설",
+    "drinking_water": "식수",
+    "spring": "샘",
+    "shelter": "대피소",
+    "assembly_point": "집결지",
+    "fuel": "주유소",
+    "supermarket": "슈퍼마켓",
+    "hardware": "철물점",
+    "townhall": "시청·구청",
+    "embassy": "대사관 또는 영사관",
+    "country": "국가",
+    "region": "지역",
+    "city": "도시",
+    "town": "소도시",
+    "village": "마을",
+    "hamlet": "작은 마을",
+    "locality": "지명",
+    "suburb": "동네",
+    "neighbourhood": "동네",
+    "quarter": "동네",
+    "macrohood": "지구",
+    "isolated_dwelling": "외딴 집",
+    "street": "거리",
+    "path": "길",
+    "place": "장소",
+    "doctors": "의원",
+    "dentist": "치과",
+    "veterinary": "동물병원",
+    "water_point": "급수 지점",
+    "toilets": "화장실",
+    "restaurant": "음식점",
+    "cafe": "카페",
+    "bar": "바",
+    "pub": "펍",
+    "fast_food": "패스트푸드",
+    "hotel": "호텔",
+    "hostel": "호스텔",
+    "guest_house": "게스트하우스",
+    "camp_site": "캠핑장",
+    "alpine_hut": "산장",
+    "school": "학교",
+    "university": "대학교",
+    "college": "전문대학",
+    "kindergarten": "유치원",
+    "library": "도서관",
+    "station": "역",
+    "bus_stop": "버스 정류장",
+    "bus_station": "버스 터미널",
+    "aerodrome": "공항",
+    "ferry_terminal": "여객선 터미널",
+    "parking": "주차장",
+    "charging_station": "충전소",
+    "bank": "은행",
+    "atm": "ATM",
+    "post_office": "우체국",
+    "park": "공원",
+    "garden": "정원",
+    "playground": "놀이터",
+    "peak": "산봉우리",
+    "viewpoint": "전망대",
+    "beach": "해변",
+    "forest": "숲",
+    "nature_reserve": "자연보호구역",
+    "national_park": "국립공원",
+    "protected_area": "보호구역",
+    "museum": "박물관",
+    "attraction": "관광 명소",
+    "artwork": "예술 작품",
+    "monument": "기념물",
+    "memorial": "기념비",
+    "castle": "성",
+    "ruins": "유적",
+    "archaeological_site": "고고학 유적지",
+    "place_of_worship": "종교 시설",
+    "cemetery": "묘지",
+    "theatre": "극장",
+    "cinema": "영화관",
+    "stadium": "경기장",
+    "sports_centre": "체육관",
+    "marina": "마리나",
+    "convenience": "상점",
+    "bakery": "빵집",
+    "marketplace": "시장",
+    "courthouse": "법원",
+    "community_centre": "주민센터",
+    "social_facility": "복지 시설",
+    "nursing_home": "요양원",
+    "administrative": "행정 구역",
+    "residential": "주거 지역",
+    "industrial": "공업 지역",
+    "address": "주소",
+    "address_approx": "대략적 주소",
+    "marker": "저장한 장소"
+  },
+  "route": {
+    "costing": {
+      "auto": "자동차",
+      "pedestrian": "도보",
+      "bicycle": "자전거"
+    },
+    "remaining": "{{distance}} · {{time}} · {{eta}} 도착",
+    "left": "{{distance}} · {{eta}} 도착",
+    "steps": "경로 안내",
+    "stepsTitle": "경로 안내",
+    "computing": "경로 찾는 중…",
+    "noPack": "도로와 길을 따라가려면 이 지역의 경로 데이터를 다운로드하세요.",
+    "summary": "{{distance}} · {{time}}",
+    "toll": "유료 도로",
+    "ferry": "페리",
+    "noRoute": "진행 중인 경로가 없어요.",
+    "error": {
+      "noRoad": "출발지나 목적지 근처에 도로나 길이 없어요.",
+      "noPath": "이 이동 수단으로는 두 지점 사이에 길이 없어요.",
+      "tooFar": "이 이동 수단으로 가기에는 너무 멀어요.",
+      "other": "경로를 찾을 수 없어요.",
+      "unavailable": "이 빌드에서는 경로 탐색을 사용할 수 없어요."
+    },
+    "lastStretch": "경로는 여기서 끝나요. 화살표를 따라 목적지로 가세요."
+  },
+  "packs": {
+    "download": "이 국가의 내비게이션 다운로드"
+  },
+  "country": {
+    "map": "상세 지도",
+    "mapFull": "모든 거리, 길, 건물.",
+    "mapReduced": "거리와 도로. 매우 큰 국가라서 휴대폰에 들어가도록 세부 정보를 조금 줄였어요.",
+    "routing": "오프라인 내비게이션",
+    "routingBody": "자동차, 도보, 자전거 경로와 턴바이턴 길 안내.",
+    "routingMissing": "이 국가에서는 아직 지원되지 않아요. 목적지까지 직선 방향으로 안내해요.",
+    "points": "긴급 지점과 거리",
+    "pointsBody": "병원, 약국, 경찰, 식수, 대피소, 그리고 검색 가능한 모든 거리.",
+    "wifiHint": "Wi‑Fi에 연결하고 충전하면서 받는 것이 좋아요. 그동안 앱을 계속 사용할 수 있어요.",
+    "routingUnknown": "오프라인 상태라 확인할 수 없어요. 온라인일 때 다시 시도하세요.",
+    "regionsTitle": "지역",
+    "regionsBody": "지역마다 지도, 내비게이션, 긴급 지점이 함께 제공돼요. 내 지역을 다운로드하고 언제든 다른 지역을 추가하세요.",
+    "regionsBodyShared": "지역마다 상세 지도가 제공돼요. {{name}} 전체의 내비게이션, 검색, 긴급 지점({{size}})은 첫 번째 지역과 함께 다운로드되므로 지역 간 경로도 작동해요.",
+    "regionsBodySharedIn": "지역마다 상세 지도가 제공돼요. {{name}} 전체의 내비게이션, 검색, 긴급 지점은 이미 휴대폰에 있어요.",
+    "allRegions": "{{name}} 전체",
+    "onPhone": "이 휴대폰에 있음",
+    "chooseRegion": "지역을 하나 이상 선택하세요",
+    "removeRegion": "{{name}} 삭제",
+    "crossRegions": "다운로드한 두 지역 사이의 경로는 하나로 이어져요. 다운로드하지 않은 지역으로는 직선으로 안내해요."
+  },
+  "parts": {
+    "us-west": {
+      "name": "서부",
+      "states": "캘리포니아, 워싱턴, 오리건, 네바다, 애리조나, 유타, 콜로라도, 뉴멕시코, 아이다호, 몬태나, 와이오밍"
+    },
+    "us-midwest": {
+      "name": "중서부",
+      "states": "일리노이, 오하이오, 미시간, 인디애나, 위스콘신, 미네소타, 아이오와, 미주리, 캔자스, 네브래스카, 노스·사우스다코타"
+    },
+    "us-northeast": {
+      "name": "북동부",
+      "states": "뉴욕, 펜실베이니아, 뉴저지, 매사추세츠, 코네티컷, 로드아일랜드, 버몬트, 뉴햄프셔, 메인"
+    },
+    "us-south": {
+      "name": "남부",
+      "states": "텍사스, 플로리다, 조지아, 노스·사우스캐롤라이나, 버지니아, 테네시, 앨라배마, 루이지애나, 켄터키, 메릴랜드, 워싱턴 D.C. 등"
+    },
+    "us-alaska": {
+      "name": "알래스카",
+      "states": ""
+    },
+    "us-hawaii": {
+      "name": "하와이",
+      "states": ""
+    },
+    "ca-bc-yukon": {
+      "name": "브리티시컬럼비아 및 유콘",
+      "states": "밴쿠버, 빅토리아, 켈로나, 화이트호스"
+    },
+    "ca-prairies": {
+      "name": "프레리",
+      "states": "앨버타, 서스캐처원, 매니토바"
+    },
+    "ca-ontario": {
+      "name": "온타리오",
+      "states": ""
+    },
+    "ca-quebec": {
+      "name": "퀘벡",
+      "states": ""
+    },
+    "ca-atlantic": {
+      "name": "대서양 연안",
+      "states": "뉴브런즈윅, 노바스코샤, 프린스에드워드아일랜드, 뉴펀들랜드 래브라도"
+    },
+    "ca-nwt": {
+      "name": "노스웨스트 준주",
+      "states": ""
+    },
+    "ca-nunavut": {
+      "name": "누나부트",
+      "states": ""
+    },
+    "ru-central": {
+      "name": "중앙",
+      "states": "모스크바, 보로네시, 야로슬라블, 툴라, 랴잔, 스몰렌스크"
+    },
+    "ru-northwest": {
+      "name": "북서부",
+      "states": "상트페테르부르크, 칼리닌그라드, 무르만스크, 아르한겔스크, 카렐리야"
+    },
+    "ru-south": {
+      "name": "남부",
+      "states": "로스토프나도누, 크라스노다르, 소치, 볼고그라드, 아스트라한, 북캅카스"
+    },
+    "ru-volga": {
+      "name": "볼가",
+      "states": "니즈니노브고로드, 카잔, 사마라, 우파, 페름, 사라토프"
+    },
+    "ru-ural": {
+      "name": "우랄",
+      "states": "예카테린부르크, 첼랴빈스크, 튜멘, 수르구트"
+    },
+    "ru-siberia": {
+      "name": "시베리아",
+      "states": "노보시비르스크, 옴스크, 크라스노야르스크, 이르쿠츠크, 바르나울"
+    },
+    "ru-far-east": {
+      "name": "극동",
+      "states": "블라디보스토크, 하바롭스크, 야쿠츠크, 캄차카, 사할린"
+    }
+  },
+  "voice": {
+    "in": "{{distance}} 앞에서 {{instruction}}",
+    "unit": {
+      "m_other": "{{value}}미터",
+      "km_other": "{{value}}킬로미터",
+      "ft_other": "{{value}}피트",
+      "yd_other": "{{value}}야드",
+      "mi_other": "{{value}}마일"
+    },
+    "mute": "음성 안내 끄기",
+    "unmute": "음성 안내 켜기"
+  },
+  "carplay": {
+    "destinations": "목적지",
+    "search": "검색",
+    "saved": "저장됨",
+    "savedEmpty": "휴대폰 지도에서 장소를 저장하면 여기에 표시돼요.",
+    "emergency": "주변 긴급 시설",
+    "searchEmpty": "다운로드한 지도에 결과가 없어요.",
+    "go": "출발",
+    "rerouting": "경로 재탐색 중…",
+    "noLocation": "GPS 대기 중…",
+    "straightLine": "직선 방향: 도로를 따르지 않아요",
+    "lineTo": "{{dir}}쪽으로 직선 이동",
+    "noPermission": "내비게이션을 사용하려면 휴대폰에서 위치 접근을 허용하세요.",
+    "via": "{{street}} 경유",
+    "exit": "{{n}}번 출구",
+    "alongAt": "경로상 {{distance}}"
+  },
+  "speed": {
+    "now": "속도 {{value}} {{unit}}",
+    "limit": "제한 {{value}} {{unit}}"
+  },
+  "preview": {
+    "title": "{{from}}에서 {{to}}까지",
+    "straight": "직선거리 {{distance}}: 이 경로를 지원하는 경로 팩이 없어요.",
+    "fromHereOnly": "내비게이션은 항상 현재 위치에서 시작해요.",
+    "mode": {
+      "auto": "자동차",
+      "pedestrian": "도보",
+      "bicycle": "자전거"
+    },
+    "avoiding": "경보 구역을 피해 가요.",
+    "avoidFailed": "경로 팩 하나 안에서 경보 구역을 피해 가는 경로를 찾을 수 없어요."
+  }
+}

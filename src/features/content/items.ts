@@ -10,9 +10,9 @@ import { deleteFile, resolveContentUri, type ContentKind } from '@/lib/storage';
 // Catalog texts are bilingual; the row keeps the language it was registered in, so
 // catalog items get their title/description in the current app language when read.
 // (Raw JSON rather than '@/features/catalog', which imports the download manager.)
-type CatalogText = { es: string; en: string };
+type CatalogText = Partial<Record<string, string>>;
 const catalogResources = (rawCatalog as unknown as { resources: Record<string, { title?: CatalogText; description?: CatalogText }> }).resources;
-const localized = (v: CatalogText | undefined) => (v ? (i18n.language === 'es' ? v.es : v.en) || null : null);
+const localized = (v: CatalogText | undefined) => (v ? v[i18n.language] || v.en || null : null);
 
 export type InstalledItem = {
   id: string;
