@@ -357,8 +357,8 @@ const HEADER: Record<Lang, string> = { es: 'Guía de emergencias', en: 'Emergenc
  * The answer a card gives on its own: its title, its text (the local number aside, unchanged), the notes outside it and where it comes
  * from, cited as source [1] so the chip opens the card.
  */
-export function cardAnswer(card: GuideCard, lang: Lang, emergencyNumber: string, country: string | null = null): string {
-  const t = card[lang];
+export function cardAnswer(card: GuideCard, lang: GuideLang, emergencyNumber: string, country: string | null = null): string {
+  const t = cardText(card, lang);
   const notes = cardNotes(card, lang, emergencyNumber, country).map((n) => `> ${n}`);
-  return [`**${HEADER[lang]}: ${t.title}**`, cardBody(card, lang, emergencyNumber), ...notes, `*${provenance(t, lang)}* [1]`].join('\n\n');
+  return [`**${isExtra(lang) ? '' : `${HEADER[lang]}: `}${t.title}**`, cardBody(card, lang, emergencyNumber), ...notes, `*${provenance(t, lang)}* [1]`].join('\n\n');
 }

@@ -447,6 +447,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   `hitsInTown` read a town at the end of an address, in any country. Query side only: no re-indexing, no new packs.
 - Not read yet: a postcode or a country after the town ("…, Madrid 28014", "…, München, Germany").
 
+### 2026-12-19 — Assistant: vital cards in the app's other languages
+
+A question in the app's language that names an emergency ("地震のときは?", "집에 불이 났어요") is answered with that language's
+official card, word for word and with no model, as in es/en. Strict on purpose (`features/guide/vital-terms.ts`): a symptom
+alone, getting ready, or a baby who isn't breathing goes to the model. With no model installed the empty chat suggests only
+questions a card answers. Tested on the suggested questions of the nine languages plus paraphrases and near misses; the
+patterns are ours and no native speaker has checked them. Where a language lacks the card (CPR in fr, de, ru…), nothing changes.
+
 ### 2026-12-19 — Emergency guide in nine more languages, from official sources only
 
 248 cards in ko 44, ar 38, ru 38, fr 37, ja 36, hi 24, de 20, ur 7 and tr 4 (of 202; 53 of them vital), copied or
@@ -458,8 +466,7 @@ source's backwards "1-1-9" becomes the local number. `guide.json` grew from 1.5 
 
 The cards ship without waiting for a native speaker's review (owner's decision); none has read them yet.
 
-**Pending:** the screens haven't been looked at on a simulator (Arabic and Urdu right to left above all). The
-assistant answers from the es/en cards only. Found on the way: eight sentences of the English `winter-storm`,
+**Pending:** the screens haven't been looked at on a simulator (Arabic and Urdu right to left above all). Found on the way: eight sentences of the English `winter-storm`,
 `shelter-in-place` and `wildfire-smoke-ash` cards (and a few in other es/en cards) no longer match their source pages.
 
 ### 2026-12-19 — Languages: "Complete" button, launch in the wrong direction

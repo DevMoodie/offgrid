@@ -1475,8 +1475,10 @@ started on the phone shows in the car and the other way round.
   can't find there.
 - **Other languages.** Spanish and English are complete; ar, de, fr, hi, ja, ko, ru, tr and ur hold only the cards an
   official source published in that language with a licence that allows it (`docs/GUIDE_SOURCES.md`, `docs/guide-review/`).
-  `cardText` gives the reader's language or falls back to English, and the guide screens say so. The assistant still
-  answers in es/en only.
+  `cardText` gives the reader's language or falls back to English, and the guide screens say so. In those
+  languages the assistant answers with a vital card only when the question names its emergency (`vital-terms.ts`, strict
+  patterns per language: no symptoms alone, no preparing, no baby or child for the adult CPR card); there's no search
+  index for them, so the model gets no card as a source. Such an answer keeps "Search my library" under it.
 - **Search** (`guide-core.ts`, pure): BM25 per language over title ×3, keywords ×2, text; a match also
   reports `coverage` (share of the question's terms in title + keywords) and `reach` (share anywhere in the
   card, people words such as "mi padre" left out). Those people and asking words score only from the keywords, which

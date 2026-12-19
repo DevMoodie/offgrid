@@ -10,7 +10,9 @@ import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, w
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { PressableScale, Text } from '@/components/ui';
-import { getGuideCard } from '@/features/guide/guide';
+import { getGuideCard, guideCards } from '@/features/guide/guide';
+import type { GuideLang } from '@/features/guide/guide-core';
+import { extraVitalCard } from '@/features/guide/vital-terms';
 import { emergencyNumber } from '@/features/maps/emergency';
 import { motion, radius, space, useTheme } from '@/theme';
 
@@ -26,11 +28,16 @@ const SLOT_ORDER = [0, 3, 1, 2];
 
 /** Remount it (a `key`) when `modelReady` changes: its pool is fixed for its life. */
 export function Suggestions({ modelReady, onPick }: { modelReady: boolean; onPick: (question: string) => void }) {
-  const { t } = useTranslation('assistant');
+  const { t, i18n } = useTranslation('assistant');
   const reduceMotion = useReducedMotion();
   const [screenReader, setScreenReader] = useState(false);
   // Shuffled once per mount: a new chat starts with other questions.
-  const [pool] = useState(() => shuffled(availableSuggestions((id) => !!getGuideCard(id), modelReady, emergencyNumber().number)).map((s) => s.key));
+  const [pool] = useState(() => {
+    const lang = i18n.language as GuideLang;
+    // With no model only a card can answer, and the guide's other languages have just some of them.
+    const answers = (id: string, key: string) => modelReady || lang === 'es' || lang === 'en' || extraVitalCard(guideCards(), t(`suggestions.${key}`), lang)?.id === id;
+    return shuffled(availableSuggestions((id, key) => !!getGuideCard(id) && answers(id, key), modelReady, emergencyNumber().number)).map((s) => s.key);
+  });
   const [rotation, setRotation] = useState(() => startRotation(pool, SLOTS));
 
   useEffect(() => {

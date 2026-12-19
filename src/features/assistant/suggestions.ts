@@ -41,8 +41,8 @@ export const SUGGESTIONS: Suggestion[] = [
 ];
 
 /** The suggestions this screen can offer: cards this build shows, only vital ones without a model, none about another number. */
-export function availableSuggestions(hasCard: (id: string) => boolean, modelReady: boolean, emergencyNumber: string): Suggestion[] {
-  return SUGGESTIONS.filter((s) => hasCard(s.card) && (modelReady || s.vital) && (!s.number || s.number === emergencyNumber));
+export function availableSuggestions(hasCard: (id: string, key: string) => boolean, modelReady: boolean, emergencyNumber: string): Suggestion[] {
+  return SUGGESTIONS.filter((s) => hasCard(s.card, s.key) && (modelReady || s.vital) && (!s.number || s.number === emergencyNumber));
 }
 
 /** A shuffled copy (Fisher–Yates), so each visit starts with different questions. */

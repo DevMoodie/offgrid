@@ -5,8 +5,9 @@ import { persist } from 'zustand/middleware';
 
 import { db, parseJson } from '@/db';
 import i18n from '@/i18n';
-import { guideIndex } from '@/features/guide/guide';
-import { GUIDE_SOURCE, cardAnswer, vitalCard } from '@/features/guide/guide-core';
+import { guideCards, guideIndex } from '@/features/guide/guide';
+import { GUIDE_SOURCE, cardAnswer, cardText, vitalCard, type GuideLang } from '@/features/guide/guide-core';
+import { extraVitalCard } from '@/features/guide/vital-terms';
 import { emergencyNumber } from '@/features/maps/emergency';
 import { hasSearchIndex } from '@/features/maps/places';
 import { speak } from '@/features/maps/voice';
@@ -379,7 +380,12 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   }
   // A vital protocol (CPR, choking, bleeding, bleach doses…) is answered with the guide's card, word for word,
   // with or without a model: the 4B model's paraphrases put CPR on the side and halved the bleach.
-  const vital = !mapCard && !noHealth && !noLibrary && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null;
+  const canCard = !mapCard && !noHealth && !noLibrary;
+  // In the app's other languages the guide has some cards too: one answers a question that names its emergency.
+  // `searched` stays false for it, so "Search my library" is offered under it (and then skips it).
+  const appLang = i18n.language as GuideLang;
+  const extra = canCard && !forceSearch ? extraVitalCard(guideCards(), text, appLang) : null;
+  const vital = extra ?? (canCard && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null);
   if (vital) {
     // The card is found at once, but a whole page appearing in an instant reads as a glitch: a short "searching
     // the guide" first, then the card, shown from its top (`reveal`).
@@ -387,9 +393,10 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
     await new Promise((resolve) => setTimeout(resolve, GUIDE_PAUSE_MS));
     if (!cancelled()) {
       const here = emergencyNumber();
-      answerText = cardAnswer(vital, lang, here.number, here.country);
-      sources = [{ n: 1, itemId: GUIDE_SOURCE, path: vital.id, title: vital[lang].title }];
-      searched = true;
+      const cardIn = extra ? appLang : lang;
+      answerText = cardAnswer(vital, cardIn, here.number, here.country);
+      sources = [{ n: 1, itemId: GUIDE_SOURCE, path: vital.id, title: cardText(vital, cardIn).title }];
+      searched = !extra;
       patchStreaming({ phase: 'generating', text: answerText, sources });
     }
   }
