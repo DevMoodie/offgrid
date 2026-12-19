@@ -1,8 +1,7 @@
-# README art for Offgrid in DeenOD Studio's web style (deenod.com): dark ground, cream Space Grotesk
-# headlines, tracked mono eyebrows, framed cards with a hard offset shadow. Offgrid's own card keeps the
-# app's Trail palette (paper, ink green, blaze). Writes docs/readme/{hero,screens}[-es].png and the
-# custom store buttons. Screenshots come from docs/readme/src (Release build on the simulator).
-# Run: python3 scripts/brand/make-readme.py
+# README art in Offgrid's own Trail look (docs/STYLE_GUIDE.md): paper ground, ink green, one blaze accent,
+# rounded tiles, Space Grotesk headlines and tracked IBM Plex Mono labels. Writes docs/readme/{hero,screens}
+# [-es].png and our own store buttons (no Apple or Google badges). Screenshots come from docs/readme/src
+# (Release build on the simulator). Run: python3 scripts/brand/make-readme.py
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -12,14 +11,14 @@ FONTS = ROOT / 'assets/fonts'
 SRC = ROOT / 'docs/readme/src'
 OUT = ROOT / 'docs/readme'
 
-NIGHT = (12, 10, 9)
-CREAM = (243, 234, 216)
-CREAM_DIM = (243, 234, 216, 150)
-LIME = (200, 255, 58)
 PAPER = (238, 239, 232)
+SURFACE = (225, 228, 217)
 INK = (29, 43, 34)
+INK_2 = (63, 77, 67)
+FAINT = (120, 130, 118)
+ON_INK = (238, 239, 232)
 BLAZE = (194, 65, 12)
-RULE = (38, 34, 30)
+BLAZE_SOFT = (244, 217, 194)
 
 
 def font(name, size):
@@ -27,7 +26,7 @@ def font(name, size):
 
 
 def tracked(d, xy, text, f, fill, tracking):
-    """Text with letter spacing (Pillow has none): the mono eyebrows."""
+    """Text with letter spacing (Pillow has none): the mono labels."""
     x, y = xy
     for ch in text:
         d.text((x, y), ch, font=f, fill=fill)
@@ -48,29 +47,28 @@ def phone(shot, width):
     r = round(width * 0.13)
     out = Image.new('RGBA', (width + 2 * bez, h + 2 * bez), (0, 0, 0, 0))
     d = ImageDraw.Draw(out)
-    d.rounded_rectangle((0, 0, out.width - 1, out.height - 1), r + bez, fill=(20, 20, 18))
+    d.rounded_rectangle((0, 0, out.width - 1, out.height - 1), r + bez, fill=(20, 24, 21))
     mask = Image.new('L', im.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, h - 1), r, fill=255)
     out.paste(im, (bez, bez), mask)
     return out
 
 
-def tent(d, cx, top, w):
+def tent(d, cx, top, w, body=INK):
     """The app's tent mark (components/TentMark.tsx), scaled: body, blaze door, ground line."""
     s = w / 336
     def p(x, y):
         return (cx + (x - 256) * s, top + (y - 112) * s)
-    d.polygon([p(256, 112), p(424, 318), p(424, 362), p(88, 362), p(88, 318)], fill=INK)
+    d.polygon([p(256, 112), p(424, 318), p(424, 362), p(88, 362), p(88, 318)], fill=body)
     d.polygon([p(256, 222), p(344, 362), p(168, 362)], fill=BLAZE)
-    d.rectangle((*p(160, 380), *p(352, 396)), fill=INK)
+    d.rectangle((*p(160, 380), *p(352, 396)), fill=body)
 
 
-def studio_lockup(d, x, y):
-    f = font('IBMPlexMono-Medium.ttf', 22)
-    x = tracked(d, (x, y), 'DEENOD', f, CREAM, 5) + 12
-    w = tracked_width(d, 'STUDIO', f, 5)
-    d.rectangle((x - 6, y - 3, x + w + 6, y + 29), fill=LIME)
-    tracked(d, (x, y), 'STUDIO', f, NIGHT, 5)
+def wordmark(d, x, y, size, color=INK):
+    """"offgrid." with the blaze dot, as on Home."""
+    f = font('SpaceGrotesk-Bold.ttf', size)
+    d.text((x, y), 'offgrid', font=f, fill=color)
+    d.text((x + d.textlength('offgrid', font=f), y), '.', font=f, fill=BLAZE)
 
 
 def hero(lang):
@@ -78,49 +76,55 @@ def hero(lang):
         'en': dict(eyebrow='OFFLINE SURVIVAL KIT', head=['Works when', 'nothing else', 'does.'],
                    body=['Maps with turn-by-turn navigation, emergency', 'services nearby, survival guides, Wikipedia and an',
                          'AI that lives on your phone. No signal needed.'],
-                   specs='iOS 16.4+ · ANDROID 8+ · GPL-3.0 · 100% OFFLINE · NO TRACKING',
-                   card='COMING SOON', tag=['The offline survival', 'kit for your phone.']),
+                   chips=['iOS 16.4+', 'ANDROID 8+', 'GPL-3.0', '100% OFFLINE', 'NO TRACKING'], soon='COMING SOON'),
         'es': dict(eyebrow='KIT DE SUPERVIVENCIA SIN CONEXIÓN', head=['Funciona cuando', 'nada más', 'funciona.'],
                    body=['Mapas con navegación giro a giro, servicios de', 'emergencia cercanos, guías, Wikipedia y una IA',
                          'que vive en tu móvil. Sin cobertura.'],
-                   specs='iOS 16.4+ · ANDROID 8+ · GPL-3.0 · SIN CONEXIÓN · SIN RASTREO',
-                   card='PRÓXIMAMENTE', tag=['El kit de supervivencia', 'sin conexión.']),
+                   chips=['iOS 16.4+', 'ANDROID 8+', 'GPL-3.0', 'SIN CONEXIÓN', 'SIN RASTREO'], soon='PRÓXIMAMENTE'),
     }[lang]
     W, H = 2000, 1000
-    im = Image.new('RGB', (W, H), NIGHT)
-    d = ImageDraw.Draw(im, 'RGBA')
-    studio_lockup(d, 110, 90)
-    tracked(d, (110, 230), t['eyebrow'], font('IBMPlexMono-Regular.ttf', 24), CREAM_DIM, 6)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W - 1, H - 1), 44, fill=PAPER)
+    tent(d, 150, 92, 84)
+    wordmark(d, 210, 84, 60)
+    tracked(d, (110, 232), t['eyebrow'], font('IBMPlexMono-Medium.ttf', 24), BLAZE, 6)
     fh = font('SpaceGrotesk-Bold.ttf', 112)
-    y = 278
+    y = 276
     for line in t['head']:
-        d.text((104, y), line, font=fh, fill=CREAM)
+        d.text((104, y), line, font=fh, fill=INK)
         y += 118
     fb = font('SpaceGrotesk-Regular.ttf', 32)
-    y += 34
+    y += 30
     for line in t['body']:
-        d.text((110, y), line, font=fb, fill=(243, 234, 216, 190))
+        d.text((110, y), line, font=fb, fill=INK_2)
         y += 46
-    d.line((110, 880, 1060, 880), fill=RULE, width=2)
-    tracked(d, (110, 906), t['specs'], font('IBMPlexMono-Regular.ttf', 19), CREAM_DIM, 2)
+    # Labels as rounded chips, like the app's Badge.
+    fc = font('IBMPlexMono-Medium.ttf', 19)
+    x = 110
+    for chip in t['chips']:
+        w = tracked_width(d, chip, fc, 2) + 36
+        d.rounded_rectangle((x, 878, x + w, 926), 24, fill=SURFACE)
+        tracked(d, (x + 18, 890), chip, fc, INK, 2)
+        x += w + 12
 
-    # Offgrid's card: paper, a double rule and a blaze offset, like the product cards on deenod.com.
-    cx0, cy0, cx1, cy1 = 1180, 110, 1880, 930
-    d.rectangle((cx0 + 12, cy0 + 12, cx1 + 12, cy1 + 12), fill=BLAZE)
-    d.rectangle((cx0, cy0, cx1, cy1), fill=PAPER)
-    d.rectangle((cx0 + 10, cy0 + 10, cx1 - 10, cy1 - 10), outline=INK, width=3)
-    d.rectangle((cx0 + 18, cy0 + 18, cx1 - 18, cy1 - 18), outline=INK, width=1)
-    tracked(d, (cx0 + 60, cy0 + 64), t['card'], font('IBMPlexMono-Medium.ttf', 20), BLAZE, 5)
-    tent(d, cx0 + 120, cy0 + 112, 120)
-    d.text((cx0 + 200, cy0 + 108), 'Offgrid', font=font('SpaceGrotesk-Bold.ttf', 76), fill=INK)
-    ft = font('SpaceGrotesk-Medium.ttf', 28)
-    for i, line in enumerate(t['tag']):
-        d.text((cx0 + 60, cy0 + 222 + i * 38), line, font=ft, fill=INK)
-    ph = phone('home.png', 380)
+    # The ink hero tile from onboarding, with Home inside.
+    cx0, cy0, cx1, cy1 = 1200, 70, 1900, 930
+    d.rounded_rectangle((cx0, cy0, cx1, cy1), 44, fill=INK)
+    fs = font('IBMPlexMono-Medium.ttf', 20)
+    sw = tracked_width(d, t['soon'], fs, 4) + 40
+    d.rounded_rectangle((cx0 + 50, cy0 + 50, cx0 + 50 + sw, cy0 + 96), 23, fill=BLAZE)
+    tracked(d, (cx0 + 70, cy0 + 61), t['soon'], fs, ON_INK, 4)
+    ph = phone('home.png', 400)
     px = (cx0 + cx1) // 2 - ph.width // 2
-    py = cy0 + 330
-    clip = ph.crop((0, 0, ph.width, cy1 - 26 - py))
-    im.paste(clip, (px, py), clip)
+    py = cy0 + 140
+    clip = ph.crop((0, 0, ph.width, cy1 - py))
+    # Round off the tile's bottom corners over the phone.
+    mask = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((cx0, cy0, cx1, cy1), 44, fill=255)
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    layer.paste(clip, (px, py), clip)
+    im.paste(layer, (0, 0), Image.composite(layer.getchannel('A'), Image.new('L', (W, H), 0), mask))
     return im
 
 
@@ -135,33 +139,30 @@ def screens(lang):
     W = mx * 2 + len(phones) * phones[0].width + (len(phones) - 1) * gap
     H = 150 + phones[0].height + 70
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im, 'RGBA')
-    d.rounded_rectangle((0, 0, W - 1, H - 1), 36, fill=NIGHT)
-    f = font('IBMPlexMono-Regular.ttf', 22)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W - 1, H - 1), 44, fill=SURFACE)
+    f = font('IBMPlexMono-Medium.ttf', 22)
     x = mx
     for i, (p, label) in enumerate(zip(phones, labels)):
-        tracked(d, (x + 6, 70), f'0{i + 1}', f, LIME, 4)
-        tracked(d, (x + 52, 70), label, f, CREAM, 5)
+        tracked(d, (x + 6, 70), f'0{i + 1}', f, BLAZE, 4)
+        tracked(d, (x + 52, 70), label, f, INK, 5)
         im.paste(p, (x, 150), p)
         x += p.width + gap
     return im
 
 
-def button(top, name, w=520, h=128):
-    """A store button in deenod.com's retro style: paper, ink border and inner ring, hard 6px offset shadow.
+def button(top, name, w=520, h=132):
+    """Our store button: an ink tile like the app's ink cards, a blaze mono overline and the store's name.
     No store logos: these are our own buttons, not Apple's or Google's badges."""
-    pad = 10
-    im = Image.new('RGBA', (w + pad, h + pad), (0, 0, 0, 0))
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rectangle((pad, pad, w + pad - 1, h + pad - 1), fill=(21, 21, 21))
-    d.rectangle((0, 0, w - 1, h - 1), fill=PAPER, outline=(21, 21, 21), width=4)
-    d.rectangle((10, 10, w - 11, h - 11), outline=(21, 21, 21), width=2)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 34, fill=INK)
     ft = font('IBMPlexMono-Medium.ttf', 20)
     fn = font('SpaceGrotesk-Bold.ttf', 46)
     tw = tracked_width(d, top, ft, 4)
-    tracked(d, ((w - tw) / 2, 26), top, ft, BLAZE, 4)
+    tracked(d, ((w - tw) / 2, 26), top, ft, BLAZE_SOFT, 4)
     nw = d.textlength(name, font=fn)
-    d.text(((w - nw) / 2, 52), name, font=fn, fill=(21, 21, 21))
+    d.text(((w - nw) / 2, 54), name, font=fn, fill=ON_INK)
     return im
 
 

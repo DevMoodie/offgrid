@@ -439,13 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
-### 2026-12-19 — README in DeenOD Studio's web style
+### 2026-12-19 — README in Offgrid's own style
 
-The READMEs (en, es) open with art in deenod.com's style instead of the icon and shields: a dark hero with
-the studio lockup and Offgrid's framed card, our own retro "coming soon" store buttons (no Apple or Google
-badges), and a strip of five screenshots of the new UI. Emoji left the headings; a studio sign-off closes
-them. `scripts/brand/make-readme.py` draws it all with the repo's fonts from `docs/readme/src` (rerun after
-new screenshots); the buttons point to the site until the store listings exist.
+The READMEs (en, es) open with art in the app's Trail look instead of the icon and shields: a paper hero with
+the tent and wordmark, the headline and rounded label chips beside the ink tile with Home, our own "coming soon"
+store buttons (ink tiles, no Apple or Google badges), and a strip of five screenshots of the new UI. Emoji left
+the headings. `scripts/brand/make-readme.py` draws it all with the repo's fonts from `docs/readme/src` (rerun
+after new screenshots); the buttons point to the site until the store listings exist. The GitHub repo left
+Nomad Pocket's fork network (credits and GPL notices stay).
 
 ### 2026-12-19 — Offgrid: country packages built and hosted on DevMoodie/offgrid
 

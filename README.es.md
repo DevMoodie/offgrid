@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/hero-es.png" alt="Offgrid de DeenOD Studio. Funciona cuando nada más funciona. El kit de supervivencia sin conexión.">
+  <img src="docs/readme/hero-es.png" alt="Offgrid. Funciona cuando nada más funciona. El kit de supervivencia sin conexión.">
 </p>
 
 <p align="center">
@@ -416,4 +416,4 @@ marca comercial de Google LLC.
 
 ---
 
-<p align="center"><sub>OFFGRID · UNA APP DE <a href="https://deenod.com">DEENOD STUDIO</a> · HECHA CON CARIÑO EN TORONTO.</sub></p>
+<p align="center"><sub>OFFGRID · EL KIT DE SUPERVIVENCIA SIN CONEXIÓN · GPL-3.0</sub></p>

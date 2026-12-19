@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/hero.png" alt="Offgrid by DeenOD Studio. Works when nothing else does. The offline survival kit for your phone.">
+  <img src="docs/readme/hero.png" alt="Offgrid. Works when nothing else does. The offline survival kit for your phone.">
 </p>
 
 <p align="center">
@@ -402,4 +402,4 @@ other countries. App Store is a service mark of Apple Inc. Google Play is a trad
 
 ---
 
-<p align="center"><sub>OFFGRID · A <a href="https://deenod.com">DEENOD STUDIO</a> APP · BUILT WITH CARE IN TORONTO.</sub></p>
+<p align="center"><sub>OFFGRID · THE OFFLINE SURVIVAL KIT · GPL-3.0</sub></p>
