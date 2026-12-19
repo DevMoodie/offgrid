@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Política de privacidad · Nomad Pocket</title>
-  <meta name="description" content="Política de privacidad de Nomad Pocket: sin cuentas, analítica ni rastreo, y lo mínimo que guarda el servidor de avisos opcional. Privacy policy of Nomad Pocket: no accounts, analytics or tracking, and the minimum the optional alerts server keeps.">
-  <link rel="icon" href="favicon.png">
+  <title>Política de privacidad · Offgrid</title>
+  <meta name="description" content="Política de privacidad de Offgrid: sin cuentas, analítica ni rastreo, y lo mínimo que guarda el servidor de avisos opcional. Privacy policy of Offgrid: no accounts, analytics or tracking, and the minimum the optional alerts server keeps.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" sizes="48x48">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header class="brand">
-    <a href="./"><img src="icon.png" alt="Nomad Pocket"></a>
     <div>
-      <a href="./" class="name">Nomad Pocket</a>
+      <a href="./" class="wordmark">offgrid<b>.</b></a>
       <div class="tag">Política de privacidad · Privacy policy</div>
     </div>
     <nav class="lang"><a href="#es">Español</a><a href="#en">English</a></nav>
@@ -21,10 +21,10 @@
 
   <section id="es" lang="es">
     <h1>Política de privacidad</h1>
-    <p class="muted">Última actualización: 14 de noviembre de 2026</p>
+    <p class="muted">Última actualización: 19 de diciembre de 2026</p>
 
     <div class="card">
-      <strong>En resumen:</strong> Nomad Pocket no vende ni comparte ningún dato personal, y no recoge ninguno salvo lo mínimo
+      <strong>En resumen:</strong> Offgrid no vende ni comparte ningún dato personal, y no recoge ninguno salvo lo mínimo
       que guarda el servidor de avisos si activas los avisos oficiales. No hay cuentas, ni publicidad, ni analítica, ni rastreo. Lo que haces en la app se queda en tu dispositivo. La app solo se conecta
       a internet para descargar contenido y catálogos (y, si los activas, avisos oficiales) de servicios públicos de terceros, que ven tu dirección IP como en cualquier
       conexión, y, solo si activas los avisos oficiales, a nuestro servidor de avisos, que te avisa al momento y solo conoce una cuadrícula de unos 10 km
@@ -32,8 +32,10 @@
     </div>
 
     <h2>Quién es el responsable</h2>
-    <p>Nomad Pocket es una app de código abierto (GPL‑3.0 o posterior) desarrollada por Fran Linde Blázquez.
-      Contacto: <a href="mailto:fran.linde.blazquez@gmail.com">fran.linde.blazquez@gmail.com</a>.
+    <p>Offgrid es una app de código abierto (GPL‑3.0 o posterior) gestionada por [NOMBRE DEL RESPONSABLE]. Se basa en
+      <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>, de Fran Linde Blázquez y colaboradores, pero es un proyecto
+      aparte: el responsable de los datos de Offgrid y de su servidor de avisos es [NOMBRE DEL RESPONSABLE], no los autores de Nomad Pocket.
+      Contacto: <a href="mailto:[CORREO DE CONTACTO]">[CORREO DE CONTACTO]</a>.
       Esta política cubre la app en iPhone, iPad y Android, y esta web.</p>
 
     <h2>Datos que no recogemos</h2>
@@ -80,7 +82,7 @@
       Unidos, para pedir los avisos de tu zona, la app envía al Servicio Meteorológico Nacional (NWS) esa posición redondeada a unos 5 km; y,
       para los avisos al momento, nuestro servidor recibe la cuadrícula en la que está, nunca la posición (a continuación).</p>
     <p><strong>Avisos al momento</strong> (solo con los avisos oficiales activados): para que te llegue una notificación en cuanto se publica un
-      aviso, aunque no abras la app, la app se registra en el servidor de avisos de Nomad Pocket (cuando has permitido las notificaciones y
+      aviso, aunque no abras la app, la app se registra en el servidor de avisos de Offgrid (cuando has permitido las notificaciones y
       la app conoce tu posición). El servidor guarda solo: el identificador de
       notificaciones que el sistema da a la app (en iPhone, de Apple; en Android, de Firebase Cloud Messaging de Google), la cuadrícula de 0,1°
       (unos 11 × 8 km en España) en la que está tu última posición, nunca la posición, tu país, el idioma de la app, tu zona horaria, tus
@@ -118,9 +120,9 @@
 
     <h2>Conexiones a servicios de terceros</h2>
     <p>La app no tiene cuentas. Se conecta directamente a los servidores públicos de quien publica cada cosa y, solo con los avisos oficiales
-      activados, al servidor de avisos de Nomad Pocket:</p>
+      activados, al servidor de avisos de Offgrid:</p>
     <ul>
-      <li><strong>Al abrirla con conexión</strong>, y al abrir las pantallas de países, la app consulta en <a href="https://github.com/franlindebl/nomad-pocket/releases">GitHub</a>
+      <li><strong>Al abrirla con conexión</strong>, y al abrir las pantallas de países, la app consulta en <a href="https://github.com/DevMoodie/offgrid/releases">GitHub</a>
         (propiedad de Microsoft) los catálogos de mapas y paquetes de navegación de este proyecto: archivos pequeños, sin que la app envíe nada tuyo.
         Aunque no hayas descargado nada, GitHub ve tu dirección IP y cada cuánto abres la app. También sirve los mapas por país, los paquetes de
         navegación y sus puntos de emergencia, calles y direcciones (generados por este proyecto a partir de OpenStreetMap y, en algunos países,
@@ -144,7 +146,7 @@
         (<code>www.gdacs.org</code>, en el resto de países) y, para los terremotos, <a href="https://earthquake.usgs.gov">USGS</a>
         (<code>earthquake.usgs.gov</code>) y <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Salvo al NWS,
         la petición es la misma para todo el mundo y no incluye tu ubicación: qué avisos te afectan se decide en el teléfono.</li>
-      <li><strong>Solo si activas «Avisos oficiales»</strong>: el servidor de avisos de Nomad Pocket (<code>europe-west1-nomad-pocket.cloudfunctions.net</code>,
+      <li><strong>Solo si activas «Avisos oficiales»</strong>: el servidor de avisos de Offgrid (<code>europe-west1-[PROYECTO DE FIREBASE].cloudfunctions.net</code>,
         en Firebase de Google, en la Unión Europea), con los datos que se explican arriba; en Europa, la app también le pide los avisos de MeteoAlarm de tu cuadrícula. En Android, para obtener el identificador de
         notificaciones, la app pregunta a los servicios de Google Play del propio teléfono y a Firebase Installations de Google
         (<code>firebaseinstallations.googleapis.com</code>); la app no incluye ninguna librería de Google.</li>
@@ -160,19 +162,16 @@
       No lo compartimos con nadie y lo borramos cuando nos lo pidas.</p>
 
     <h2>Esta web</h2>
-    <p>Esta web (<code>nomad-pocket.app</code>) está alojada en GitHub Pages. No usa cookies, analítica ni rastreo, y no carga nada de otros sitios:
+    <p>Esta web (<code>[TU DOMINIO]</code>) está alojada en GitHub Pages. No usa cookies, analítica ni rastreo, y no carga nada de otros sitios:
       fuentes e imágenes se sirven desde la propia web. Como cualquier servidor, GitHub registra tu dirección IP al servirte las páginas, según su
       <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.
-      La web solo guarda en tu navegador si ya has cerrado el aviso de idioma, y ese dato no sale de él. El total de donaciones lo calcula
-      GitHub cada hora a partir de los datos públicos de las cadenas de bloques: tu navegador no se conecta a ellas.</p>
-    <p>Si donas, lo que sabemos depende del medio: GitHub Sponsors nos muestra tu usuario de GitHub (salvo que patrocines en privado) y nunca
-      tus datos de pago; una donación en Bitcoin o Ethereum queda registrada públicamente en su cadena de bloques, como cualquier transacción.</p>
+      La web solo guarda en tu navegador si ya has cerrado el aviso de idioma, y ese dato no sale de él.</p>
 
     <h2>Tus derechos</h2>
     <p>Puedes pedirnos acceso, rectificación o supresión de cualquier dato tuyo que tengamos (en la práctica, los correos que nos hayas enviado
       y, si tienes los avisos oficiales activados, el registro de tu móvil en el servidor de avisos, que también borras al desactivarlos)
-      escribiendo a la dirección de contacto. También puedes reclamar ante la
-      <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+      escribiendo a la dirección de contacto. También puedes reclamar ante la autoridad de protección de datos
+      de tu país (en España, la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>).</p>
 
     <h2>Enlaces externos</h2>
     <p>Los enlaces a sitios web externos se abren en el navegador; a partir de ahí se aplica la política de ese sitio.</p>
@@ -183,15 +182,15 @@
 
     <h2>Cambios</h2>
     <p>Si esta política cambia, publicaremos la nueva versión en esta página con su fecha. El código de la app es público en
-      <a href="https://github.com/franlindebl/nomad-pocket">GitHub</a>, así que cualquiera puede comprobar lo que hace.</p>
+      <a href="https://github.com/DevMoodie/offgrid">GitHub</a>, así que cualquiera puede comprobar lo que hace.</p>
   </section>
 
   <section id="en" lang="en">
     <h1>Privacy policy</h1>
-    <p class="muted">Last updated: November 14, 2026</p>
+    <p class="muted">Last updated: December 19, 2026</p>
 
     <div class="card">
-      <strong>In short:</strong> Nomad Pocket does not sell or share any personal data, and collects none except the minimum the
+      <strong>In short:</strong> Offgrid does not sell or share any personal data, and collects none except the minimum the
       alerts server keeps if you turn on official alerts. There are no accounts, ads, analytics or tracking. What you do in the app stays on your device. The app only goes online to download
       content and catalogs (and, if you turn them on, official alerts) from public third-party services, which see your IP address as with any internet connection,
       and, only if you turn on official alerts, to our alerts server, which alerts you at once and only knows a grid square of about 10 km
@@ -199,8 +198,10 @@
     </div>
 
     <h2>Who is responsible</h2>
-    <p>Nomad Pocket is an open-source app (GPL‑3.0-or-later) developed by Fran Linde Blázquez.
-      Contact: <a href="mailto:fran.linde.blazquez@gmail.com">fran.linde.blazquez@gmail.com</a>.
+    <p>Offgrid is an open-source app (GPL‑3.0-or-later) run by [OPERATOR NAME]. It is based on
+      <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a> by Fran Linde Blázquez and contributors, but it is a separate
+      project: the controller of Offgrid's data and of its alerts server is [OPERATOR NAME], not the authors of Nomad Pocket.
+      Contact: <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>.
       This policy covers the app on iPhone, iPad and Android, and this website.</p>
 
     <h2>Data we don't collect</h2>
@@ -245,7 +246,7 @@
       United States, to ask for the alerts for your area, the app sends it rounded to about 5 km to the National Weather Service (NWS); and,
       for instant alerts, our server receives the grid square it falls in, never the position (next).</p>
     <p><strong>Instant alerts</strong> (only with official alerts on): so that a notification reaches you as soon as an alert is published,
-      even if you don't open the app, the app registers with Nomad Pocket's alerts server (once you have allowed notifications and the app
+      even if you don't open the app, the app registers with Offgrid's alerts server (once you have allowed notifications and the app
       knows your position). The server keeps only: the notification identifier the
       system gives the app (on iPhone, from Apple; on Android, from Google's Firebase Cloud Messaging), the 0.1° grid square (about 11 × 8 km in
       Spain) your last position falls in, never the position itself, your country, the app's language, your time zone, your preferences (from
@@ -282,9 +283,9 @@
 
     <h2>Connections to third-party services</h2>
     <p>The app has no accounts. It connects directly to the public servers of whoever publishes each thing and, only with official alerts on,
-      to Nomad Pocket's alerts server:</p>
+      to Offgrid's alerts server:</p>
     <ul>
-      <li><strong>When it opens online</strong>, and when you open the country screens, the app checks <a href="https://github.com/franlindebl/nomad-pocket/releases">GitHub</a>
+      <li><strong>When it opens online</strong>, and when you open the country screens, the app checks <a href="https://github.com/DevMoodie/offgrid/releases">GitHub</a>
         (owned by Microsoft) for this project's map and navigation-pack catalogs: small files, with nothing of yours sent by the app.
         Even if you haven't downloaded anything, GitHub sees your IP address and how often you open the app. It also serves the country maps,
         navigation packs and their emergency points, streets and addresses (built by this project from OpenStreetMap and, in some countries,
@@ -308,7 +309,7 @@
         (<code>www.gdacs.org</code>, in other countries) and, for earthquakes, <a href="https://earthquake.usgs.gov">USGS</a>
         (<code>earthquake.usgs.gov</code>) and <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Except for the NWS,
         the request is the same for everyone and contains no location: which alerts affect you is worked out on the phone.</li>
-      <li><strong>Only if you turn on “Official alerts”</strong>: Nomad Pocket's alerts server (<code>europe-west1-nomad-pocket.cloudfunctions.net</code>,
+      <li><strong>Only if you turn on “Official alerts”</strong>: Offgrid's alerts server (<code>europe-west1-[FIREBASE PROJECT].cloudfunctions.net</code>,
         on Google's Firebase, in the European Union), with the data explained above; in Europe, the app also asks it for the MeteoAlarm warnings for your square. On Android, to get the notification identifier, the app asks
         the phone's own Google Play services and Google's Firebase Installations (<code>firebaseinstallations.googleapis.com</code>); the app
         includes no Google library.</li>
@@ -324,19 +325,16 @@
       We don't share it with anyone and we delete it when you ask.</p>
 
     <h2>This website</h2>
-    <p>This website (<code>nomad-pocket.app</code>) is hosted on GitHub Pages. It uses no cookies, analytics or tracking and loads nothing from
+    <p>This website (<code>[YOUR DOMAIN]</code>) is hosted on GitHub Pages. It uses no cookies, analytics or tracking and loads nothing from
       other sites: fonts and images are served from the site itself. Like any web server, GitHub logs your IP address when it serves the pages,
       under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.
-      The site only stores in your browser whether you have closed the language notice, and that never leaves it. The donations total is
-      worked out by GitHub every hour from the blockchains' public data: your browser doesn't connect to them.</p>
-    <p>If you donate, what we learn depends on how: GitHub Sponsors shows us your GitHub username (unless you sponsor privately) and never
-      your payment details; a Bitcoin or Ethereum donation is recorded publicly on its blockchain, like any transaction.</p>
+      The site only stores in your browser whether you have closed the language notice, and that never leaves it.</p>
 
     <h2>Your rights</h2>
     <p>You can ask us for access to, correction or deletion of any data of yours we hold (in practice, the emails you have sent us and, if you
       have official alerts on, your phone's registration on the alerts server, which turning alerts off also deletes) by writing
-      to the contact address. You can also complain to Spain's data protection authority, the
-      <a href="https://www.aepd.es/en">Agencia Española de Protección de Datos</a>.</p>
+      to the contact address. You can also complain to your country's data protection
+      authority (in Spain, the <a href="https://www.aepd.es/en">Agencia Española de Protección de Datos</a>).</p>
 
     <h2>External links</h2>
     <p>Links to external websites open in your browser; that site's policy applies from there.</p>
@@ -347,10 +345,10 @@
 
     <h2>Changes</h2>
     <p>If this policy changes, we'll publish the new version on this page with its date. The app's source code is public on
-      <a href="https://github.com/franlindebl/nomad-pocket">GitHub</a>, so anyone can verify what it does.</p>
+      <a href="https://github.com/DevMoodie/offgrid">GitHub</a>, so anyone can verify what it does.</p>
   </section>
 
-  <footer>© 2026 Fran Linde Blázquez and contributors · <a href="./">Nomad Pocket</a></footer>
+  <footer>© 2026 [OPERATOR NAME] · <a href="./">Offgrid</a> · Based on <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>, © 2026 Fran Linde Blázquez and contributors · GPL‑3.0-or-later</footer>
 </main>
 </body>
 </html>

@@ -2,23 +2,26 @@
 // Builds the landing page in both languages from one template: site/index.html (es, the root) and
 // site/en/index.html, plus site/sitemap.xml. The copy lives here, side by side, so the two pages never
 // drift apart. Phone screens come from site/img/screens/<lang>/<key>.webp (scripts/site/images.py);
-// a missing screen is replaced by an icon plate, so rerun this after new captures.
+// a missing screen is replaced by a contour plate, so rerun this after new captures.
 // Run from the repo root: node scripts/site/build.mjs [--check]   (--check fails if the output is stale)
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DONATE } from './donate.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = join(ROOT, 'site');
-const ORIGIN = 'https://nomad-pocket.app';
-const APP_STORE = 'https://apps.apple.com/app/nomad-pocket-kit-offline/id6826502392';
-const APP_ID = '6826502392';
-const GITHUB = 'https://github.com/franlindebl/nomad-pocket';
-const EMAIL = 'fran.linde.blazquez@gmail.com';
-// Flip to the store URL once the Play listing is public: the "coming soon" chip becomes Google's badge.
-const GOOGLE_PLAY = null; // 'https://play.google.com/store/apps/details?id=com.fjlinde.nomadpocket'
+// Placeholders until Offgrid has its own domain, contact address and store listings.
+const ORIGIN = 'https://[YOUR DOMAIN]';
+const EMAIL = '[CONTACT EMAIL]';
+const OPERATOR = '[OPERATOR NAME]';
+// Flip to the store URLs once the listings are public: the "coming soon" badges become links.
+const APP_STORE = null;
+const GOOGLE_PLAY = null;
+const GITHUB = 'https://github.com/DevMoodie/offgrid';
+// Offgrid is a fork of Nomad Pocket (GPL-3.0-or-later): the credit stays on every page.
+const UPSTREAM = 'https://github.com/franlindebl/nomad-pocket';
+const NOMAD = 'https://github.com/Crosstalk-Solutions/project-nomad';
 
 // Lucide icons (lucide.dev, ISC licence), the same set the app uses.
 const ICONS = {
@@ -52,46 +55,49 @@ const ICONS = {
   navigation: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
   bellRing:
     '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>',
-  heart:
-    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-  bitcoin:
-    '<path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/>',
-  // Not in Lucide: the Ethereum diamond, drawn in the same stroke style.
-  ethereum: '<path d="M12 2 5 12.2l7 4 7-4z"/><path d="m5 13.8 7 8.2 7-8.2-7 4z"/>',
-  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  phone:
+    '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
   car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
 };
 const icon = (name, extra = '') =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${ICONS[name]}</svg>`;
 
-// Category hues of the app (src/theme/tokens.ts › hues); alerts take the app's warning orange (colors.warning).
-const HUE = { maps: '#4FD1A5', medicine: '#FF6B6B', survival: '#FFD60A', ai: '#F2F2EF', reference: '#5DB4FF', education: '#8AA4FF', alerts: '#FF9F0A' };
+// Trail palette: ink plates, blaze for what's urgent, sage for what's calm.
+const HUE = { maps: '#5E7A5A', medicine: '#C2410C', survival: '#C2410C', ai: '#1D2B22', reference: '#5E7A5A', education: '#1D2B22', alerts: '#C2410C' };
 
 const COPY = {
   es: {
     path: '/',
-    title: 'Nomad Pocket: la app de emergencia que funciona en un apagón y sin internet',
+    title: 'Offgrid: la app de emergencia que funciona en un apagón y sin internet',
     description:
       'Navegador GPS con CarPlay, guías de supervivencia, hospitales cercanos, avisos oficiales, Wikipedia, cursos e IA en tu móvil, aunque haya un apagón o se caiga internet. Gratis y de código abierto.',
     ogLocale: 'es_ES',
-    ogAlt: 'Nomad Pocket: navegador GPS y guías de supervivencia en tu móvil, aunque haya un apagón.',
+    ogAlt: 'Offgrid: navegador GPS y guías de supervivencia en tu móvil, aunque haya un apagón.',
     skip: 'Saltar al contenido',
     nav: [['#escenarios', 'Por qué'], ['#funciones', 'Funciones'], ['#como-funciona', 'Cómo funciona'], ['#privacidad', 'Privacidad'], ['#preguntas', 'Preguntas']],
-    ids: { scenarios: 'escenarios', features: 'funciones', how: 'como-funciona', privacy: 'privacidad', faq: 'preguntas', download: 'descargar', support: 'soporte', donate: 'apoyar' },
+    ids: { scenarios: 'escenarios', features: 'funciones', how: 'como-funciona', privacy: 'privacidad', faq: 'preguntas', download: 'descargar', support: 'soporte' },
     langSwitch: { href: 'en/', label: 'EN', title: 'Read in English', hreflang: 'en' },
     langHint: { test: '!es', text: 'This page is also in English.', link: 'Read in English →' },
     download: 'Descargar',
     appStoreAlt: 'Descargar en el App Store',
-    soon: { small: 'Próximamente', strong: 'Android · Google Play' },
     googlePlayAlt: 'Disponible en Google Play',
+    soon: 'Próximamente en las tiendas',
     hero: {
       status: ['Sin conexión', 'todo funciona'],
       h1: 'Navegador GPS y guías de supervivencia en tu móvil, <em>aunque haya un apagón.</em>',
       lead: '<strong>Lo preparas hoy con conexión y mañana funciona sin internet, sin cobertura y sin luz.</strong> Con navegación en CarPlay, hospitales cercanos, avisos oficiales, Wikipedia, cursos y una IA que vive en tu teléfono. Gratis y de código abierto.',
       facts: ['100 % gratis', 'Código abierto', 'Sin cuentas', 'Sin anuncios'],
-      tag1: 'Sin red · todo funciona',
-      tag2: 'Ruta sin internet',
-      alts: { home: 'Inicio de Nomad Pocket: llamar a emergencias y estado de preparación', navigation: 'Navegación guiada por voz sin conexión' },
+      mock: {
+        chip: 'Sin conexión · GPS',
+        label: 'Emergencias · España',
+        number: '112',
+        call: 'Llamar',
+        alert: ['Aviso naranja por lluvias', 'AEMET · hasta las 21:00'],
+        tiles: ['Ayuda cerca', 'Primeros auxilios', 'Plan familiar', 'Compartir posición'],
+        kit: 'Tu kit',
+        ready: '4 de 4 listos',
+        items: [['Mapa · España', '4,7 GB'], ['Asistente sin conexión', '533 MB']],
+      },
     },
     ticker: ['Apagón', 'Caída de internet', 'Ciberataque', 'Tormenta', 'Inundación', 'Sin cobertura', 'Sin roaming', 'Fallo informático masivo'],
     story: {
@@ -101,7 +107,7 @@ const COPY = {
       h2: '¿Y si mañana <em>se cae internet?</em>',
       paras: [
         'Aquel lunes, España y Portugal se quedaron sin luz durante horas. Sin electricidad, las antenas de telefonía aguantaron lo que les duraron las baterías, y <strong>muchos móviles se quedaron sin datos ni cobertura</strong>: sin mapas, sin buscador, sin forma de consultar qué hacer.',
-        'Un apagón, un ciberataque, una tormenta o un fallo informático masivo bastan para dejar el móvil mudo justo cuando más falta hace. <strong>Nomad Pocket guarda lo esencial en el propio teléfono</strong>, para que siga funcionando cuando todo lo demás falla.',
+        'Un apagón, un ciberataque, una tormenta o un fallo informático masivo bastan para dejar el móvil mudo justo cuando más falta hace. <strong>Offgrid guarda lo esencial en el propio teléfono</strong>, para que siga funcionando cuando todo lo demás falla.',
       ],
     },
     scenarios: [
@@ -119,7 +125,7 @@ const COPY = {
       cut: 'Cortar la conexión',
       restore: 'Volver a conectar',
       normal: 'Un móvil cualquiera',
-      ours: 'Con Nomad Pocket',
+      ours: 'Con Offgrid',
       rows: ['Mapas y rutas', 'El hospital más cercano', 'Qué hacer ante una emergencia', 'Wikipedia', 'Asistente de IA'],
       works: 'Funciona',
       down: 'Sin conexión',
@@ -142,11 +148,11 @@ const COPY = {
       {
         screen: 'carplay', car: 'carplay-car', icon: 'car', hue: HUE.maps, over: 'CarPlay',
         h3: 'Tu ruta, en la pantalla del coche',
-        p: 'Conecta el iPhone y Nomad Pocket aparece en CarPlay: el mapa sin conexión y la navegación giro a giro en la pantalla del coche, con indicaciones por voz. También sin cobertura, en mitad de la carretera.',
+        p: 'Conecta el iPhone y Offgrid aparece en CarPlay: el mapa sin conexión y la navegación giro a giro en la pantalla del coche, con indicaciones por voz. También sin cobertura, en mitad de la carretera.',
         checks: ['Busca un destino, elige un lugar guardado o el hospital, la farmacia o la gasolinera más cercanos', 'Maniobras, distancia y hora de llegada, tu velocidad y la señal del límite de la vía', 'Empieza el viaje en el móvil o en el coche: los dos van a la par'],
         note: 'CarPlay: en iPhone.',
         alt: 'La misma ruta en el iPhone',
-        carAlt: 'Navegación giro a giro de Nomad Pocket en la pantalla de CarPlay',
+        carAlt: 'Navegación giro a giro de Offgrid en la pantalla de CarPlay',
       },
       {
         screen: 'emergency', icon: 'siren', hue: HUE.medicine, over: 'Emergencias',
@@ -160,7 +166,7 @@ const COPY = {
         h3: 'Te avisa antes de que llegue',
         p: 'Cuando AEMET, MeteoAlarm u otro servicio oficial emite un aviso naranja o rojo para tu zona, o hay un terremoto fuerte cerca, te llega una notificación en cuanto se publica, para que te prepares mientras aún hay conexión.',
         checks: ['AEMET en España, MeteoAlarm en 35 países europeos, el NWS en Estados Unidos, GDACS en el resto del mundo y terremotos de USGS y EMSC', 'El texto oficial, quién lo emite y hasta cuándo, con la zona en el mapa, la ficha de la guía, tu plan y tu mochila', 'Opcional: tú eliges desde qué nivel avisar y si quieres terremotos'],
-        note: 'Nomad Pocket no emite avisos. En una emergencia, sigue las alertas de tus autoridades y llama al número de emergencias.',
+        note: 'Offgrid no emite avisos. En una emergencia, sigue las alertas de tus autoridades y llama al número de emergencias.',
         alt: 'Aviso oficial naranja por lluvias en Madrid: texto oficial, vigencia y qué hacer',
       },
       {
@@ -212,52 +218,34 @@ const COPY = {
       zeros: [['0', 'cuentas'], ['0', 'anuncios'], ['0', 'rastreadores'], ['0', 'datos vendidos']],
       policy: 'Leer la política de privacidad',
       ossH: 'Código abierto, de verdad',
-      ossP: 'Nomad Pocket es software libre (GPL‑3.0) inspirado en Project N.O.M.A.D. Puedes leer cada línea, proponer cambios o compilarla tú. Se apoya en datos abiertos:',
+      ossP: `Offgrid es software libre (GPL‑3.0), basado en <a href="${UPSTREAM}">Nomad Pocket</a> e inspirado en <a href="${NOMAD}">Project N.O.M.A.D.</a> Puedes leer cada línea, proponer cambios o compilarla tú. Se apoya en datos abiertos:`,
       credits: ['OpenStreetMap', 'Wikipedia', 'Kiwix', 'Protomaps', 'MapLibre', 'Valhalla', 'Registros sanitarios oficiales', 'AEMET · MeteoAlarm · NWS', 'USGS · EMSC · GDACS'],
       github: 'Ver el código en GitHub',
-      disclaimer: 'Nomad Pocket es un proyecto independiente: no está afiliada a Crosstalk Solutions (Project N.O.M.A.D.) ni a estos proyectos y organismos, ni cuenta con su respaldo.',
+      disclaimer: 'Offgrid es un proyecto independiente: no está afiliado a Nomad Pocket, a Crosstalk Solutions (Project N.O.M.A.D.) ni a estos proyectos y organismos, ni cuenta con su respaldo.',
     },
     faqHead: { over: ['05', 'Preguntas'], h2: 'Preguntas <em>frecuentes</em>' },
     faq: [
       ['¿De verdad funciona sin internet?', 'Sí. Solo necesitas conexión para descargar el contenido (mejor con wifi) y para buscar actualizaciones. Después, mapas, rutas, búsqueda de calles, puntos de emergencia, guía, biblioteca y asistente funcionan en modo avión. Solo los avisos oficiales necesitan conexión para llegar.'],
       ['¿El GPS funciona sin datos?', 'Sí. El GPS recibe la señal de los satélites, no de internet, así que el mapa te sitúa aunque no haya cobertura. La primera posición puede tardar algo más que con datos.'],
-      ['¿Me avisa de tormentas o terremotos?', 'Sí, si activas los avisos oficiales. Muestra los avisos que publican AEMET (España), el Servicio Meteorológico Nacional de Estados Unidos, MeteoAlarm (35 países europeos) y GDACS en el resto del mundo, además de los terremotos de USGS y EMSC, y te notifica los naranjas y rojos de tu zona en cuanto se publican. Los avisos necesitan conexión para llegar. Nomad Pocket no emite avisos: en una emergencia, sigue las alertas de tus autoridades en el móvil y llama al número de emergencias.'],
+      ['¿Me avisa de tormentas o terremotos?', 'Sí, si activas los avisos oficiales. Muestra los avisos que publican AEMET (España), el Servicio Meteorológico Nacional de Estados Unidos, MeteoAlarm (35 países europeos) y GDACS en el resto del mundo, además de los terremotos de USGS y EMSC, y te notifica los naranjas y rojos de tu zona en cuanto se publican. Los avisos necesitan conexión para llegar. Offgrid no emite avisos: en una emergencia, sigue las alertas de tus autoridades en el móvil y llama al número de emergencias.'],
       ['¿Cuánto espacio ocupa?', 'Tú eliges. El asistente de bienvenida propone un kit para tu país y tu espacio libre (mapa y navegación, guías esenciales, Wikipedia y asistente) y puedes desactivar cada pieza. Un país ocupa desde menos de 1 MB (una isla pequeña) hasta unos 11 GB (Alemania); España, unos 4,7 GB. Estados Unidos, Canadá y Rusia van por regiones. La app te dice el tamaño exacto antes de descargar.'],
-      ['¿Funciona con CarPlay?', 'Sí. Al conectar el iPhone al coche, Nomad Pocket aparece en CarPlay con el mapa de tu país: busca destinos, encuentra emergencias cercanas y te guía por voz, todo sin conexión. Android Auto todavía no.'],
+      ['¿Funciona con CarPlay?', 'Sí. Al conectar el iPhone al coche, Offgrid aparece en CarPlay con el mapa de tu país: busca destinos, encuentra emergencias cercanas y te guía por voz, todo sin conexión. Android Auto todavía no.'],
       ['¿Funciona en mi país?', 'Hay mapas de 241 países y territorios, y rutas, búsqueda de calles y puntos de emergencia en 233; un mapa mundial viene incluido desde el primer segundo. Estados Unidos, Canadá y Rusia se descargan por regiones. En más de 25 países, las farmacias, hospitales y centros de salud se completan con registros oficiales. La app y su biblioteca están en español e inglés (tus propios archivos ZIM pueden estar en cualquier idioma).'],
-      ['¿Es gratis? ¿Dónde está el truco?', 'No hay truco: es gratis, sin anuncios, sin compras y sin suscripciones. Es un proyecto de código abierto que no vive de tus datos: no hay nada que cobrar ni nada que vender.{donate}'],
+      ['¿Es gratis? ¿Dónde está el truco?', 'No hay truco: es gratis, sin anuncios, sin compras y sin suscripciones. Es un proyecto de código abierto que no vive de tus datos: no hay nada que cobrar ni nada que vender.'],
       ['¿Qué dispositivos son compatibles?', 'iPhone y iPad con iOS 16.4 o posterior. Android 8.0 o posterior, muy pronto en Google Play. El asistente usa un modelo abierto que descargas desde la app (desde 533 MB; los más grandes necesitan más memoria) o, en los iPhone y iPad que lo tienen, Apple Intelligence.'],
       ['¿Y en Android?', 'Está en prueba cerrada en Google Play y se abrirá a todo el mundo cuando Google la apruebe, con mapas, rutas, emergencias, biblioteca, plan y asistente. Los primeros auxilios y la información médica solo están en iPhone y iPad.'],
       ['¿Recogéis mis datos?', 'No hay cuentas, ni analítica, ni publicidad, ni rastreo: lo que haces en la app se queda en tu dispositivo. Lo único que guardamos es para los avisos oficiales al momento, si los activas: el identificador de notificaciones del móvil y la cuadrícula de unos 10 km en la que estás (nunca tu posición), que se borran al desactivarlos. Los detalles, en la <a href="{privacy}">política de privacidad</a>.'],
       ['¿Sustituye a los servicios de emergencia?', 'No. Te ayuda cuando no hay red, pero la IA puede equivocarse y la información médica no sustituye a un profesional. Los avisos oficiales no sustituyen a las alertas de tus autoridades en el móvil. Si puedes, llama siempre al número de emergencias.'],
     ],
     cta: { h2: 'Prepárate hoy. <br>Mañana puede ser tarde.', p: 'Gratis, de código abierto y listo en un minuto. Funciona cuando todo lo demás falla.' },
-    donate: {
-      over: ['06', 'Apóyalo'],
-      h2: 'Gratis para todos. <em>Sostenida por quien puede.</em>',
-      p: 'Nomad Pocket no tiene anuncios, ni compras, ni inversores, y no los tendrá. Si te resulta útil y puedes, una donación ayuda a cubrir lo que cuesta (las cuentas de desarrollador de Apple y Google, el servidor de los avisos) y las horas que hay detrás. Si no puedes, recomendarla a alguien también ayuda.',
-      faq: ' Si quieres apoyarla, puedes <a href="#apoyar">hacer una donación</a>.',
-      sponsorsH: 'Con tarjeta',
-      sponsorsP: 'Una vez o cada mes, a través de GitHub Sponsors. GitHub no se queda comisión.',
-      sponsorsBtn: 'Patrocinar en GitHub',
-      btcH: 'Bitcoin',
-      btcP: 'En la red Bitcoin.',
-      ethH: 'Ethereum',
-      ethP: 'ETH o USDC, en la red Ethereum.',
-      copy: 'Copiar dirección',
-      copied: 'Copiada',
-      wallet: 'Abrir en mi cartera',
-      qr: (coin) => `Código QR de la dirección de ${coin}`,
-      note: `Las únicas direcciones válidas son las de esta web y las del <a href="${GITHUB}/blob/main/README.es.md#apoya-el-proyecto">repositorio en GitHub</a>. Son públicas: cualquiera puede ver lo que han recibido, y el total se calcula cada hora a partir de ellas.`,
-    },
-    support: { h2: '¿Dudas, errores o ideas?', p: 'Escríbenos o abre una incidencia: respondemos a todo.', mail: 'Escribir un correo', issues: 'Incidencias en GitHub' },
+    support: { h2: '¿Dudas, errores o ideas?', p: 'Escríbenos o abre una incidencia en GitHub.', mail: 'Escribir un correo', issues: 'Incidencias en GitHub' },
     footer: {
       tagline: 'El conocimiento que nunca se desconecta',
-      credits: `App gratuita y de código abierto creada por <a href="https://github.com/franlindebl">Fran Linde Blázquez</a> · Código fuente: <a href="${GITHUB}">github.com/franlindebl/nomad-pocket</a>`,
-      links: [['{privacy}', 'Privacidad'], [GITHUB, 'GitHub'], ['#soporte', 'Soporte'], ['#apoyar', 'Donar'], ['en/', 'English']],
+      credits: `Código fuente: <a href="${GITHUB}">github.com/DevMoodie/offgrid</a> · Basado en <a href="${UPSTREAM}">Nomad Pocket</a>, de Fran Linde Blázquez y colaboradores, e inspirado en <a href="${NOMAD}">Project N.O.M.A.D.</a>`,
+      links: [['{privacy}', 'Privacidad'], [GITHUB, 'GitHub'], ['#soporte', 'Soporte'], ['en/', 'English']],
       legal: [
-        '© 2026 Fran Linde Blázquez y colaboradores · Software libre bajo licencia GPL‑3.0 o posterior.',
-        'La IA puede equivocarse y la información médica no sustituye a un profesional. Nomad Pocket no emite avisos: los avisos oficiales son los que publican los servicios oficiales y pueden llegar tarde o no llegar. En una emergencia, llama siempre a los servicios de emergencia si puedes.',
+        `© 2026 ${OPERATOR} · Basado en Nomad Pocket, © 2026 Fran Linde Blázquez y colaboradores · Software libre bajo licencia GPL‑3.0 o posterior.`,
+        'La IA puede equivocarse y la información médica no sustituye a un profesional. Offgrid no emite avisos: los avisos oficiales son los que publican los servicios oficiales y pueden llegar tarde o no llegar. En una emergencia, llama siempre a los servicios de emergencia si puedes.',
         'Apple, el logotipo de Apple, iPhone, iPad y CarPlay son marcas comerciales de Apple Inc., registradas en EE. UU. y otros países. App Store es una marca de servicio de Apple Inc. Google Play es una marca de Google LLC.',
       ],
     },
@@ -266,28 +254,36 @@ const COPY = {
 
   en: {
     path: '/en/',
-    title: 'Nomad Pocket: the emergency app that works in a blackout, offline',
+    title: 'Offgrid: the emergency app that works in a blackout, offline',
     description:
       'GPS navigation with CarPlay, survival guides, nearby hospitals, official alerts, Wikipedia, courses and AI on your phone, even in a blackout or an internet outage. Free and open source.',
     ogLocale: 'en_US',
-    ogAlt: 'Nomad Pocket: GPS navigation and survival guides on your phone, even in a blackout.',
+    ogAlt: 'Offgrid: GPS navigation and survival guides on your phone, even in a blackout.',
     skip: 'Skip to content',
     nav: [['#scenarios', 'Why'], ['#features', 'Features'], ['#how-it-works', 'How it works'], ['#privacy', 'Privacy'], ['#faq', 'FAQ']],
-    ids: { donate: 'donate', scenarios: 'scenarios', features: 'features', how: 'how-it-works', privacy: 'privacy', faq: 'faq', download: 'download', support: 'support' },
+    ids: { scenarios: 'scenarios', features: 'features', how: 'how-it-works', privacy: 'privacy', faq: 'faq', download: 'download', support: 'support' },
     langSwitch: { href: '../', label: 'ES', title: 'Leer en español', hreflang: 'es' },
     langHint: { test: 'es', text: 'Esta página también está en español.', link: 'Leer en español →' },
     download: 'Download',
     appStoreAlt: 'Download on the App Store',
-    soon: { small: 'Coming soon', strong: 'Android · Google Play' },
     googlePlayAlt: 'Get it on Google Play',
+    soon: 'Coming soon to the stores',
     hero: {
       status: ['Offline', 'everything works'],
       h1: 'GPS navigation and survival guides on your phone, <em>even in a blackout.</em>',
       lead: '<strong>Set it up today while you’re online; tomorrow it works with no internet, no signal and no power.</strong> With CarPlay navigation, nearby hospitals, official alerts, Wikipedia, courses and an AI that lives on your phone. Free and open source.',
       facts: ['100% free', 'Open source', 'No accounts', 'No ads'],
-      tag1: 'No network · all works',
-      tag2: 'Route with no internet',
-      alts: { home: 'Nomad Pocket home: call emergency services and preparedness status', navigation: 'Offline voice-guided navigation' },
+      mock: {
+        chip: 'Offline · GPS fix',
+        label: 'Emergency · Spain',
+        number: '112',
+        call: 'Call',
+        alert: ['Orange rain warning', 'AEMET · until 9 PM'],
+        tiles: ['Nearby help', 'First aid', 'Family plan', 'Share position'],
+        kit: 'Your kit',
+        ready: '4 of 4 ready',
+        items: [['Map · Spain', '4.7 GB'], ['Offline assistant', '533 MB']],
+      },
     },
     ticker: ['Blackout', 'Internet outage', 'Cyberattack', 'Storm', 'Flood', 'No signal', 'No roaming', 'Massive IT failure'],
     story: {
@@ -297,7 +293,7 @@ const COPY = {
       h2: 'What if the internet <em>goes down tomorrow?</em>',
       paras: [
         'That Monday, Spain and Portugal lost power for hours. Without electricity, cell towers lasted as long as their batteries did, and <strong>many phones were left with no data and no signal</strong>: no maps, no search, no way to look up what to do.',
-        'A blackout, a cyberattack, a storm or a massive IT failure is enough to silence your phone right when you need it most. <strong>Nomad Pocket keeps the essentials on the phone itself</strong>, so it keeps working when everything else fails.',
+        'A blackout, a cyberattack, a storm or a massive IT failure is enough to silence your phone right when you need it most. <strong>Offgrid keeps the essentials on the phone itself</strong>, so it keeps working when everything else fails.',
       ],
     },
     scenarios: [
@@ -315,7 +311,7 @@ const COPY = {
       cut: 'Cut the connection',
       restore: 'Reconnect',
       normal: 'Any other phone',
-      ours: 'With Nomad Pocket',
+      ours: 'With Offgrid',
       rows: ['Maps and routes', 'The nearest hospital', 'What to do in an emergency', 'Wikipedia', 'AI assistant'],
       works: 'Works',
       down: 'Offline',
@@ -338,11 +334,11 @@ const COPY = {
       {
         screen: 'carplay', car: 'carplay-car', icon: 'car', hue: HUE.maps, over: 'CarPlay',
         h3: 'Your route on your car’s screen',
-        p: 'Connect your iPhone and Nomad Pocket shows up in CarPlay: the offline map and turn-by-turn navigation on your car’s screen, with spoken directions. Even with no signal, out on the open road.',
+        p: 'Connect your iPhone and Offgrid shows up in CarPlay: the offline map and turn-by-turn navigation on your car’s screen, with spoken directions. Even with no signal, out on the open road.',
         checks: ['Search for a destination, pick a saved place or the nearest hospital, pharmacy or fuel station', 'Maneuvers, distance and arrival time, your speed and the road’s speed limit sign', 'Start the trip on the phone or in the car: both stay in step'],
         note: 'CarPlay: on iPhone.',
         alt: 'The same route on the iPhone',
-        carAlt: 'Nomad Pocket turn-by-turn navigation on the CarPlay screen',
+        carAlt: 'Offgrid turn-by-turn navigation on the CarPlay screen',
       },
       {
         screen: 'emergency', icon: 'siren', hue: HUE.medicine, over: 'Emergency',
@@ -356,7 +352,7 @@ const COPY = {
         h3: 'Warned before it hits',
         p: 'When AEMET, MeteoAlarm or another official service issues an orange or red warning for your area, or there’s a strong earthquake nearby, you get a notification as soon as it’s published, so you can get ready while there’s still a connection.',
         checks: ['AEMET in Spain, MeteoAlarm in 35 European countries, the NWS in the US, GDACS elsewhere, and USGS and EMSC earthquakes', 'The official text, who issued it and until when, with the area on the map, the guide card, your plan and your bag', 'Optional: you choose from which level and whether you want earthquakes'],
-        note: 'Nomad Pocket doesn’t issue alerts. In an emergency, follow your authorities’ alerts and call the emergency number.',
+        note: 'Offgrid doesn’t issue alerts. In an emergency, follow your authorities’ alerts and call the emergency number.',
         alt: 'Official orange rain warning in Madrid: official text, validity and what to do',
       },
       {
@@ -408,52 +404,34 @@ const COPY = {
       zeros: [['0', 'accounts'], ['0', 'ads'], ['0', 'trackers'], ['0', 'data sold']],
       policy: 'Read the privacy policy',
       ossH: 'Truly open source',
-      ossP: 'Nomad Pocket is free software (GPL‑3.0) inspired by Project N.O.M.A.D. You can read every line, suggest changes or build it yourself. It stands on open data:',
+      ossP: `Offgrid is free software (GPL‑3.0), based on <a href="${UPSTREAM}">Nomad Pocket</a> and inspired by <a href="${NOMAD}">Project N.O.M.A.D.</a> You can read every line, suggest changes or build it yourself. It stands on open data:`,
       credits: ['OpenStreetMap', 'Wikipedia', 'Kiwix', 'Protomaps', 'MapLibre', 'Valhalla', 'Official health registers', 'AEMET · MeteoAlarm · NWS', 'USGS · EMSC · GDACS'],
       github: 'See the code on GitHub',
-      disclaimer: 'Nomad Pocket is an independent project, not affiliated with or endorsed by Crosstalk Solutions (Project N.O.M.A.D.) or these projects and bodies.',
+      disclaimer: 'Offgrid is an independent project, not affiliated with or endorsed by Nomad Pocket, Crosstalk Solutions (Project N.O.M.A.D.) or these projects and bodies.',
     },
     faqHead: { over: ['05', 'FAQ'], h2: 'Frequently asked <em>questions</em>' },
     faq: [
       ['Does it really work without internet?', 'Yes. You only need a connection to download the content (Wi‑Fi is best) and to check for updates. After that, maps, routes, street search, emergency points, the guide, the library and the assistant all work in airplane mode. Only official alerts need a connection to arrive.'],
       ['Does GPS work without data?', 'Yes. GPS receives signals from satellites, not from the internet, so the map finds you even with no signal. The first fix may take a little longer than with data.'],
-      ['Does it warn me about storms or earthquakes?', 'Yes, if you turn on official alerts. It shows the warnings published by AEMET (Spain), the US National Weather Service, MeteoAlarm (35 European countries) and GDACS elsewhere, plus USGS and EMSC earthquakes, and notifies you of the orange and red ones for your area as soon as they’re published. Alerts need a connection to arrive. Nomad Pocket doesn’t issue alerts: in an emergency, follow your authorities’ alerts on your phone and call the emergency number.'],
+      ['Does it warn me about storms or earthquakes?', 'Yes, if you turn on official alerts. It shows the warnings published by AEMET (Spain), the US National Weather Service, MeteoAlarm (35 European countries) and GDACS elsewhere, plus USGS and EMSC earthquakes, and notifies you of the orange and red ones for your area as soon as they’re published. Alerts need a connection to arrive. Offgrid doesn’t issue alerts: in an emergency, follow your authorities’ alerts on your phone and call the emergency number.'],
       ['How much space does it take?', 'You decide. The welcome wizard suggests a kit for your country and free space (map and navigation, essential guides, Wikipedia and the assistant) and you can switch off each piece. A country takes from under 1 MB (a small island) to about 11 GB (Germany); Spain is about 4.7 GB. The United States, Canada and Russia go by regions. The app shows the exact size before you download.'],
-      ['Does it work with CarPlay?', 'Yes. Connect your iPhone to the car and Nomad Pocket shows up in CarPlay with your country’s map: search for destinations, find emergency services nearby and get spoken directions, all offline. Not on Android Auto yet.'],
+      ['Does it work with CarPlay?', 'Yes. Connect your iPhone to the car and Offgrid shows up in CarPlay with your country’s map: search for destinations, find emergency services nearby and get spoken directions, all offline. Not on Android Auto yet.'],
       ['Does it work in my country?', 'There are maps for 241 countries and territories, and routes, street search and emergency points for 233; a world map is built in from the first second. The United States, Canada and Russia download by regions. In more than 25 countries, pharmacies, hospitals and health centres are completed with official registers. The app and its library are in English and Spanish (your own ZIM files can be in any language).'],
-      ['Is it free? What’s the catch?', 'No catch: it’s free, with no ads, no purchases and no subscriptions. It’s an open source project that doesn’t live off your data: there’s nothing to charge for and nothing to sell.{donate}'],
+      ['Is it free? What’s the catch?', 'No catch: it’s free, with no ads, no purchases and no subscriptions. It’s an open source project that doesn’t live off your data: there’s nothing to charge for and nothing to sell.'],
       ['Which devices are supported?', 'iPhone and iPad with iOS 16.4 or later. Android 8.0 or later, coming soon to Google Play. The assistant uses an open model you download in the app (from 533 MB; larger ones need more memory) or, on iPhones and iPads that have it, Apple Intelligence.'],
       ['What about Android?', 'It’s in a closed test on Google Play and opens to everyone once Google approves it, with maps, routes, emergency services, the library, the plan and the assistant. First aid and medical information are only on iPhone and iPad.'],
       ['Do you collect my data?', 'No accounts, no analytics, no ads, no tracking: what you do in the app stays on your device. The only thing we keep is for instant official alerts, if you turn them on: your phone’s notification identifier and the grid square of about 10 km you’re in (never your position), deleted when you turn them off. The details are in the <a href="{privacy}">privacy policy</a>.'],
       ['Does it replace the emergency services?', 'No. It helps when there’s no network, but the AI can make mistakes and medical information is no substitute for a professional. Official alerts don’t replace your authorities’ alerts on your phone. If you can, always call the emergency number.'],
     ],
     cta: { h2: 'Get ready today. <br>Tomorrow may be too late.', p: 'Free, open source and ready in a minute. It works when everything else fails.' },
-    donate: {
-      over: ['06', 'Support it'],
-      h2: 'Free for everyone. <em>Kept going by those who can.</em>',
-      p: 'Nomad Pocket has no ads, no purchases and no investors, and it never will. If you find it useful and can afford it, a donation helps cover what it costs (Apple’s and Google’s developer accounts, the alerts server) and the hours behind it. If you can’t, recommending it to someone helps too.',
-      faq: ' If you’d like to support it, you can <a href="#donate">make a donation</a>.',
-      sponsorsH: 'By card',
-      sponsorsP: 'Once or monthly, through GitHub Sponsors. GitHub takes no fee.',
-      sponsorsBtn: 'Sponsor on GitHub',
-      btcH: 'Bitcoin',
-      btcP: 'On the Bitcoin network.',
-      ethH: 'Ethereum',
-      ethP: 'ETH or USDC, on the Ethereum network.',
-      copy: 'Copy address',
-      copied: 'Copied',
-      wallet: 'Open in my wallet',
-      qr: (coin) => `QR code of the ${coin} address`,
-      note: `The only valid addresses are the ones on this site and in the <a href="${GITHUB}#support-the-project">GitHub repository</a>. They are public: anyone can see what they have received, and the total is worked out from them every hour.`,
-    },
-    support: { h2: 'Questions, bugs or ideas?', p: 'Email us or open an issue: we answer everything.', mail: 'Send an email', issues: 'Issues on GitHub' },
+    support: { h2: 'Questions, bugs or ideas?', p: 'Email us or open an issue on GitHub.', mail: 'Send an email', issues: 'Issues on GitHub' },
     footer: {
       tagline: 'Knowledge that never goes offline',
-      credits: `A free, open source app made by <a href="https://github.com/franlindebl">Fran Linde Blázquez</a> · Source code: <a href="${GITHUB}">github.com/franlindebl/nomad-pocket</a>`,
-      links: [['{privacy}', 'Privacy'], [GITHUB, 'GitHub'], ['#support', 'Support'], ['#donate', 'Donate'], ['../', 'Español']],
+      credits: `Source code: <a href="${GITHUB}">github.com/DevMoodie/offgrid</a> · Based on <a href="${UPSTREAM}">Nomad Pocket</a> by Fran Linde Blázquez and contributors, and inspired by <a href="${NOMAD}">Project N.O.M.A.D.</a>`,
+      links: [['{privacy}', 'Privacy'], [GITHUB, 'GitHub'], ['#support', 'Support'], ['../', 'Español']],
       legal: [
-        '© 2026 Fran Linde Blázquez and contributors · Free software under the GPL‑3.0-or-later licence.',
-        'The AI can make mistakes and medical information is no substitute for a professional. Nomad Pocket doesn’t issue alerts: official alerts are the ones official services publish and can arrive late or not at all. In an emergency, always call the emergency services if you can.',
+        `© 2026 ${OPERATOR} · Based on Nomad Pocket, © 2026 Fran Linde Blázquez and contributors · Free software under the GPL‑3.0-or-later licence.`,
+        'The AI can make mistakes and medical information is no substitute for a professional. Offgrid doesn’t issue alerts: official alerts are the ones official services publish and can arrive late or not at all. In an emergency, always call the emergency services if you can.',
         'Apple, the Apple logo, iPhone, iPad and CarPlay are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.',
       ],
     },
@@ -464,6 +442,21 @@ const COPY = {
 const strip = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// The contour-line motif of the Trail look: nested terrain lines, drawn in currentColor so each panel tints them.
+const CONTOURS = `<svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${[
+  'M190 -10c40 30 120 20 150 60s30 90 60 110',
+  'M220 -10c30 30 90 30 110 70s20 70 50 90',
+  'M250 -10c20 25 60 30 75 60s15 50 40 70',
+  'M160 -10c50 40 140 30 170 80s40 110 70 140',
+  'M130 -10c60 50 160 40 190 100s50 120 80 120',
+  'M100 -10c70 60 170 50 205 120s60 130 95 130',
+  'M-10 170c60-20 110 10 150 40s70 40 100 40',
+  'M-10 200c50-15 95 10 130 30s60 20 90 20',
+]
+  .map((d) => `<path d="${d}"/>`)
+  .join('')}</svg>`;
+const wordmark = (cls = '') => `<span class="wordmark${cls}">offgrid<b>.</b></span>`;
+
 function page(lang) {
   const t = COPY[lang];
   const base = lang === 'es' ? '' : '../';
@@ -472,106 +465,55 @@ function page(lang) {
   const screenPath = (key) => `img/screens/${lang}/${key}.webp`;
   const hasScreen = (key) => existsSync(join(SITE, screenPath(key)));
 
-  const phone = (key, alt, { eager = false, cls = '' } = {}) =>
-    hasScreen(key)
-      ? `<div class="phone${cls}"><img src="${base}${screenPath(key)}" width="600" height="1304" alt="${attr(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>`
-      : `<div class="phone missing"></div>`;
+  const phone = (key, alt) =>
+    `<div class="phone"><img src="${base}${screenPath(key)}" width="600" height="1304" alt="${attr(alt)}" loading="lazy" decoding="async"></div>`;
 
-  // A feature's picture: its phone screen, or (CarPlay) the car's screen with the phone in front of it.
+  // A feature's picture: its phone screen (CarPlay: the car's screen with the phone in front of it), or until there
+  // are captures of Offgrid, an ink plate with contour lines and the feature's icon.
   const media = (f) => {
-    const plate = `<div class="fallback ticks" style="--hue:${f.hue}" aria-hidden="true">${icon(f.icon)}</div>`;
-    if (!f.car || !hasScreen(f.car)) return phone(f.screen, f.alt) + plate;
-    return `<div class="car-media"><div class="car"><img src="${base}${screenPath(f.car)}" width="800" height="480" alt="${attr(f.carAlt)}" loading="lazy" decoding="async"></div>${phone(f.screen, f.alt)}</div>`;
+    if (f.car && hasScreen(f.car) && hasScreen(f.screen))
+      return `<div class="car-media"><div class="car"><img src="${base}${screenPath(f.car)}" width="800" height="480" alt="${attr(f.carAlt)}" loading="lazy" decoding="async"></div>${phone(f.screen, f.alt)}</div>`;
+    if (hasScreen(f.screen)) return phone(f.screen, f.alt);
+    return `<div class="plate" style="--hue:${f.hue}" aria-hidden="true">${CONTOURS}<span class="plate-icon">${icon(f.icon)}</span><span class="plate-label">${f.over}</span></div>`;
   };
 
-  const stores = (where) => {
-    const ios = `<a class="badge-ios" href="${APP_STORE}" data-where="${where}"><img src="${base}img/badge-app-store-${lang}.svg" width="162" height="54" alt="${attr(t.appStoreAlt)}"></a>`;
-    const android = GOOGLE_PLAY
-      ? `<a class="badge-ios" href="${GOOGLE_PLAY}"><img src="${base}img/badge-google-play-${lang}.png" width="140" height="54" alt="${attr(t.googlePlayAlt)}" style="height:54px;width:auto;margin:0 -8px"></a>`
-      : `<span class="soon">${icon('smartphone')}<span><small>${t.soon.small}</small><strong>${t.soon.strong}</strong></span></span>`;
-    return `<div class="stores">${ios}${android}</div>`;
+  // Store badges: links once the listings exist, until then the badges dimmed under a "coming soon" line.
+  const stores = () => {
+    const badge = (href, img, alt) =>
+      href ? `<a class="badge" href="${href}">${img}</a>` : `<span class="badge off" title="${attr(t.soon)}">${img}</span>`;
+    const ios = badge(APP_STORE, `<img src="${base}img/badge-app-store-${lang}.svg" width="162" height="54" alt="${attr(t.appStoreAlt)}">`);
+    const android = badge(GOOGLE_PLAY, `<img src="${base}img/badge-google-play-${lang}.png" width="180" height="54" alt="${attr(t.googlePlayAlt)}" class="gp">`);
+    return `<div class="stores">${APP_STORE && GOOGLE_PLAY ? '' : `<p class="soon">${t.soon}</p>`}<div class="badges">${ios}${android}</div></div>`;
   };
 
-  const overline = ([n, label]) => `<p class="overline"><span><b>${n}</b> / ${label}</span></p>`;
-  // The donations section shows only the ways of giving set in donate.mjs, and only when there's one.
-  const giving = DONATE.githubSponsors || DONATE.btc || DONATE.eth;
-  const fixLinks = (s) => s.replaceAll('{privacy}', priv).replaceAll('{donate}', giving ? t.donate.faq : '');
-
-  // A crypto address: its QR code (site/img/donate/qr-<coin>.svg, docs/RELEASE.md), the address to copy and a
-  // payment link that opens the visitor's wallet app.
-  const coin = (key, address, scheme) => {
-    const qr = `img/donate/qr-${key}.svg`;
-    return `<div class="panel ticks give reveal">
-          <span class="icon-badge">${icon(key === 'btc' ? 'bitcoin' : 'ethereum')}</span>
-          <h3>${t.donate[`${key}H`]}</h3>
-          <p>${t.donate[`${key}P`]}</p>
-          ${existsSync(join(SITE, qr)) ? `<img class="qr" src="${base}${qr}" width="168" height="168" alt="${attr(t.donate.qr(t.donate[`${key}H`]))}" loading="lazy">` : ''}
-          <code class="address">${address}</code>
-          <div class="actions">
-            <button class="btn btn-secondary btn-sm" type="button" data-copy="${address}" data-done="${attr(t.donate.copied)}">${icon('copy')}<span>${t.donate.copy}</span></button>
-            <a class="btn btn-secondary btn-sm" href="${scheme}:${address}">${t.donate.wallet}</a>
-          </div>
-        </div>`;
-  };
-  const donateSection = () => `  <section class="section" id="${t.ids.donate}">
-    <div class="wrap">
-      ${overline(t.donate.over)}
-      <h2 class="h2">${t.donate.h2}</h2>
-      <p class="intro">${t.donate.p}</p>
-      <p class="donate-total"><!--donations--><!--/donations--></p>
-      <div class="gives">
-        ${[
-          DONATE.githubSponsors &&
-            `<div class="panel ticks give reveal">
-          <span class="icon-badge">${icon('heart')}</span>
-          <h3>${t.donate.sponsorsH}</h3>
-          <p>${t.donate.sponsorsP}</p>
-          <a class="btn btn-primary" href="https://github.com/sponsors/${DONATE.githubSponsors}">${icon('heart')}${t.donate.sponsorsBtn}</a>
-        </div>`,
-          DONATE.btc && coin('btc', DONATE.btc, 'bitcoin'),
-          DONATE.eth && coin('eth', DONATE.eth, 'ethereum'),
-        ]
-          .filter(Boolean)
-          .join('\n        ')}
-      </div>
-      <p class="small donate-note">${t.donate.note}</p>
-    </div>
-  </section>
-
-`;
+  const overline = ([n, label]) => `<p class="overline"><b>${n}</b><span>${label}</span></p>`;
+  const fixLinks = (s) => s.replaceAll('{privacy}', priv);
 
   const alternates = ['es', 'en']
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + COPY[l].path}">`)
     .concat(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`)
     .join('\n  ');
 
-  const screenshots = ['home', 'navigation', 'carplay-car', 'emergency', 'alerts', 'firstaid', 'assistant', 'library', 'plan', 'kit']
-    .filter(hasScreen)
-    .map((k) => `${ORIGIN}/${screenPath(k)}`);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'MobileApplication',
         '@id': `${ORIGIN}/#app`,
-        name: 'Nomad Pocket',
-        alternateName: 'Nomad Pocket: Kit Offline',
+        name: 'Offgrid',
         description: t.description,
         url,
         image: `${ORIGIN}/img/icon-512.png`,
-        screenshot: screenshots,
-        operatingSystem: 'iOS 16.4, iPadOS 16.4',
+        operatingSystem: 'iOS 16.4, iPadOS 16.4, Android 8.0',
         applicationCategory: 'UtilitiesApplication',
         inLanguage: ['es', 'en'],
         isAccessibleForFree: true,
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
         offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'es' ? 'EUR' : 'USD' },
-        installUrl: APP_STORE,
-        downloadUrl: APP_STORE,
-        author: { '@type': 'Person', name: 'Fran Linde Blázquez' },
-        sameAs: [APP_STORE, GITHUB],
+        isBasedOn: UPSTREAM,
+        sameAs: [GITHUB],
       },
-      { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'Nomad Pocket', url: `${ORIGIN}/`, inLanguage: lang },
+      { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'Offgrid', url: `${ORIGIN}/`, inLanguage: lang },
       {
         '@type': 'FAQPage',
         inLanguage: lang,
@@ -580,6 +522,8 @@ function page(lang) {
     ],
   };
 
+  const m = t.hero.mock;
+  const tileIcons = ['siren', 'heartPulse', 'backpack', 'navigation'];
   const tickerItems = t.ticker.map((s) => `<li>${s}</li>`).join('');
 
   return `<!doctype html>
@@ -591,27 +535,21 @@ function page(lang) {
   <meta name="description" content="${attr(t.description)}">
   <link rel="canonical" href="${url}">
   ${alternates}
-  <meta name="theme-color" content="#0C0C0C">
-  <meta name="color-scheme" content="dark">
-  <meta name="apple-itunes-app" content="app-id=${APP_ID}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#EEEFE8">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nomad Pocket">
+  <meta property="og:site_name" content="Offgrid">
   <meta property="og:title" content="${attr(t.title)}">
   <meta property="og:description" content="${attr(t.description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${ORIGIN}/img/og-${lang}.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${attr(t.ogAlt)}">
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${lang === 'es' ? 'en_US' : 'es_ES'}">
-  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="${base}favicon.png" sizes="48x48">
   <link rel="apple-touch-icon" href="${base}img/apple-touch-icon.png">
   <link rel="manifest" href="${base}site.webmanifest">
-  <link rel="preload" href="${base}fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${base}fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}style.css">
   <link rel="stylesheet" href="${base}landing.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -623,7 +561,7 @@ function page(lang) {
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="${lang === 'es' ? './' : './'}"><img src="${base}icon.png" width="34" height="34" alt=""><span>Nomad Pocket</span></a>
+    <a class="logo" href="./" aria-label="Offgrid">${wordmark()}</a>
     <nav class="site-nav" aria-label="${lang === 'es' ? 'Secciones' : 'Sections'}">
       ${t.nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('\n      ')}
     </nav>
@@ -634,19 +572,23 @@ function page(lang) {
 
 <main id="main" class="landing">
   <section class="hero">
+    ${CONTOURS}
     <div class="wrap">
       <div>
-        <p class="status"><i></i><b>${t.hero.status[0]}</b> · ${t.hero.status[1]}</p>
+        <p class="chip"><i></i>${t.hero.status[0]} · ${t.hero.status[1]}</p>
         <h1>${t.hero.h1}</h1>
         <p class="lead">${t.hero.lead}</p>
-        ${stores('hero')}
+        ${stores()}
         <ul class="facts">${t.hero.facts.map((f) => `<li>${icon('check')}${f}</li>`).join('')}</ul>
       </div>
-      <div class="devices" aria-hidden="false">
-        ${phone('home', t.hero.alts.home, { eager: true })}
-        ${phone('navigation', t.hero.alts.navigation)}
-        <span class="tag-float t1">${icon('navigation')}${t.hero.tag2}</span>
-        <span class="tag-float t2">${icon('wifiOff')}${t.hero.tag1}</span>
+      <div class="device" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-top">${wordmark(' sm')}<span class="chip sm"><i></i>${m.chip}</span></div>
+          <div class="sos">${CONTOURS}<span class="mono">${m.label}</span><strong>${m.number}</strong><span class="call">${icon('phone')}${m.call}</span></div>
+          <div class="alert">${icon('shieldAlert')}<span><b>${m.alert[0]}</b><span class="mono">${m.alert[1]}</span></span><span>›</span></div>
+          <div class="tiles">${m.tiles.map((l, i) => `<span>${icon(tileIcons[i])}${l}</span>`).join('')}</div>
+          <div class="kit"><p><span class="mono">${m.kit}</span><b>${m.ready}</b></p>${m.items.map(([n, s]) => `<p>${icon('check')}<span>${n}</span><span class="mono">${s}</span></p>`).join('')}</div>
+        </div>
       </div>
     </div>
   </section>
@@ -657,30 +599,28 @@ function page(lang) {
     <div class="wrap">
       ${overline(t.story.over)}
       <div class="story">
-        <div>
-          <p class="stamp">${t.story.stamp}<small>${t.story.stampSmall}</small></p>
-        </div>
+        <p class="stamp">${t.story.stamp}<small>${t.story.stampSmall}</small></p>
         <div>
           <h2 class="h2">${t.story.h2}</h2>
           ${t.story.paras.map((p) => `<p>${p}</p>`).join('\n          ')}
         </div>
       </div>
       <div class="grid-3">
-        ${t.scenarios.map(([ic, h, p]) => `<article class="tile ticks reveal"><span class="icon-badge">${icon(ic)}</span><h3>${h}</h3><p>${p}</p></article>`).join('\n        ')}
+        ${t.scenarios.map(([ic, h, p]) => `<article class="tile reveal"><span class="icon-badge">${icon(ic)}</span><h3>${h}</h3><p>${p}</p></article>`).join('\n        ')}
       </div>
 
-      <div class="sim ticks reveal" data-cut="${attr(t.sim.cut)}" data-restore="${attr(t.sim.restore)}">
+      <div class="sim reveal" data-cut="${attr(t.sim.cut)}" data-restore="${attr(t.sim.restore)}">
         <div class="sim-head">
           <p class="net">${t.sim.label}: <b class="on">${t.sim.on}</b><b class="off">${t.sim.off}</b></p>
           <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">${icon('power')}<span>${t.sim.cut}</span></button>
         </div>
         <div class="sim-cols" aria-live="polite">
           <div class="sim-col normal">
-            <h3>${icon('smartphone', ' width="22" height="22"')}${t.sim.normal}</h3>
+            <h3>${icon('smartphone')}${t.sim.normal}</h3>
             <ul>${t.sim.rows.map((r) => `<li>${r}<span class="st"><span class="on">${icon('check')}${t.sim.works}</span><span class="off">${icon('x')}${t.sim.down}</span></span></li>`).join('')}</ul>
           </div>
           <div class="sim-col ours">
-            <h3><img src="${base}icon.png" width="24" height="24" alt="">${t.sim.ours}</h3>
+            <h3>${t.sim.ours}</h3>
             <ul>${t.sim.rows.map((r) => `<li>${r}<span class="st">${icon('check')}${t.sim.works}</span></li>`).join('')}</ul>
           </div>
         </div>
@@ -694,13 +634,13 @@ function page(lang) {
       ${overline(t.featuresHead.over)}
       <h2 class="h2">${t.featuresHead.h2}</h2>
       <p class="intro">${t.featuresHead.intro}</p>
-      <div class="numbers ticks">${t.featuresHead.numbers.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>
+      <div class="numbers">${t.featuresHead.numbers.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>
       ${t.features
         .map(
           (f) => `
       <article class="feature">
         <div class="feature-copy reveal">
-          <p class="overline" style="--hue:${f.hue}"><span class="icon-badge" style="--hue:${f.hue}">${icon(f.icon)}</span>${f.over}</p>
+          <p class="kicker" style="--hue:${f.hue}"><span class="icon-badge">${icon(f.icon)}</span>${f.over}</p>
           <h3>${f.h3}</h3>
           <p>${f.p}</p>
           <ul class="checks">${f.checks.map((c) => `<li>${icon('check')}<span>${c}</span></li>`).join('')}</ul>${f.note ? `\n          <p class="note">${f.note}</p>` : ''}
@@ -720,12 +660,7 @@ function page(lang) {
       <h2 class="h2">${t.how.h2}</h2>
       <p class="intro">${t.how.intro}</p>
       <ol class="steps" role="list">
-        ${t.how.steps
-          .map(
-            ([h, p], i) =>
-              `<li class="step ticks reveal"><span class="n">0${i + 1}</span><div class="bar" aria-hidden="true">${[0, 1, 2].map((k) => `<i${k <= i ? ' class="on"' : ''}></i>`).join('')}</div><h3>${h}</h3><p>${p}</p></li>`,
-          )
-          .join('\n        ')}
+        ${t.how.steps.map(([h, p], i) => `<li class="step reveal"><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
       </ol>
     </div>
   </section>
@@ -735,20 +670,21 @@ function page(lang) {
       ${overline(t.privacy.over)}
       <h2 class="h2">${t.privacy.h2}</h2>
       <div class="split">
-        <div class="panel ticks reveal">
+        <div class="panel ink reveal">
+          ${CONTOURS}
           <span class="icon-badge">${icon('shieldCheck')}</span>
           <h3>${t.privacy.ownH}</h3>
           <p>${t.privacy.ownP}</p>
           <div class="zeros">${t.privacy.zeros.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>
-          <a class="btn btn-secondary" href="${priv}">${t.privacy.policy}</a>
+          <a class="btn btn-light" href="${priv}">${t.privacy.policy}</a>
         </div>
-        <div class="panel ticks reveal">
+        <div class="panel reveal">
           <span class="icon-badge">${icon('github')}</span>
           <h3>${t.privacy.ossH}</h3>
           <p>${t.privacy.ossP}</p>
           <ul class="credits">${t.privacy.credits.map((c) => `<li>${c}</li>`).join('')}</ul>
           <a class="btn btn-secondary" href="${GITHUB}">${icon('github')}${t.privacy.github}</a>
-          <p class="small" style="margin:16px 0 0">${t.privacy.disclaimer}</p>
+          <p class="small">${t.privacy.disclaimer}</p>
         </div>
       </div>
     </div>
@@ -764,21 +700,22 @@ function page(lang) {
     </div>
   </section>
 
-  <section id="${t.ids.download}">
+  <section class="section" id="${t.ids.download}">
     <div class="wrap">
       <div class="cta reveal">
+        ${CONTOURS}
         <div>
           <h2 class="h2">${t.cta.h2}</h2>
           <p>${t.cta.p}</p>
         </div>
-        ${stores('cta')}
+        ${stores()}
       </div>
     </div>
   </section>
 
-${giving ? donateSection() : ''}  <section class="section" id="${t.ids.support}" style="padding-top:56px">
+  <section class="section" id="${t.ids.support}">
     <div class="wrap">
-      <div class="support panel ticks">
+      <div class="support panel">
         <div>
           <h2>${t.support.h2}</h2>
           <p>${t.support.p}</p>
@@ -796,11 +733,11 @@ ${giving ? donateSection() : ''}  <section class="section" id="${t.ids.support}"
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="./"><img src="${base}icon.png" width="34" height="34" alt=""><span>Nomad Pocket</span></a>
+        <a class="logo" href="./" aria-label="Offgrid">${wordmark()}</a>
         <p class="tagline">${t.footer.tagline}</p>
       </div>
       <nav aria-label="Footer">
-        ${t.footer.links.filter(([h]) => giving || h !== `#${t.ids.donate}`).map(([h, l]) => `<a href="${fixLinks(h)}">${l}</a>`).join('\n        ')}
+        ${t.footer.links.map(([h, l]) => `<a href="${fixLinks(h)}">${l}</a>`).join('\n        ')}
       </nav>
     </div>
     <p class="credits-line">${t.footer.credits}</p>
@@ -838,26 +775,15 @@ ${giving ? donateSection() : ''}  <section class="section" id="${t.ids.support}"
     }, { rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add('in'); });
-  // Donation addresses: copy to the clipboard, and say so on the button for a moment.
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    var label = b.querySelector('span'), idle = label.textContent;
-    b.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(b.dataset.copy).then(function () {
-        label.textContent = b.dataset.done;
-        setTimeout(function () { label.textContent = idle; }, 2000);
-      });
-    });
-  });
   // Suggest the other language once, when the browser's differs from the page's.
   var hint = document.querySelector('.lang-hint');
   try {
     var want = hint.dataset.test, nav = (navigator.language || '').toLowerCase().slice(0, 2);
     var differs = want.charAt(0) === '!' ? nav && nav !== want.slice(1) : nav === want;
-    if (differs && !localStorage.getItem('np-lang-hint')) hint.classList.add('show');
+    if (differs && !localStorage.getItem('og-lang-hint')) hint.classList.add('show');
     hint.querySelector('button').addEventListener('click', function () {
       hint.classList.remove('show');
-      try { localStorage.setItem('np-lang-hint', '1'); } catch (e) {}
+      try { localStorage.setItem('og-lang-hint', '1'); } catch (e) {}
     });
   } catch (e) {}
 })();

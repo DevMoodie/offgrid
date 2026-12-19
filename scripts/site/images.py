@@ -111,7 +111,7 @@ def og_card(lang: str, screen: Path | None, dst: Path):
     x = 72
     icon = Image.open(ICON).convert('RGB').resize((64, 64), Image.LANCZOS)
     canvas.paste(icon, (x, 72))
-    draw.text((x + 84, 80), 'NOMAD POCKET', font=font('ChakraPetch-Bold.ttf', 30), fill=TEXT)
+    draw.text((x + 84, 80), 'OFFGRID', font=font('ChakraPetch-Bold.ttf', 30), fill=TEXT)
     draw.rectangle((x + 84, 124, x + 94, 134), fill=ACCENT)
     draw.text((x + 104, 120), over, font=font('IBMPlexMono-Medium.ttf', 17), fill=SECONDARY)
 
