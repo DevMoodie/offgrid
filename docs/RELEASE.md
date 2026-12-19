@@ -282,8 +282,8 @@ subsets in `site/fonts`, the document pages) and `landing.css`. No analytics and
 `server/alerts`:
 
 ```bash
-cd server && npx firebase-tools deploy --only functions --project offgrid-alerts   # + firestore:rules when they change
-curl -s https://europe-west1-offgrid-alerts.cloudfunctions.net/api/health          # ok: true, poll under 5 min old
+cd server && npx firebase-tools deploy --only functions --project offgrid-58547   # + firestore:rules when they change
+curl -s https://europe-west1-offgrid-58547.cloudfunctions.net/api/health          # ok: true, poll under 5 min old
 ```
 
 `npm run build` (the predeploy step) also writes `server/alerts/data/emma.json.gz`, MeteoAlarm's region shapes for
@@ -302,11 +302,11 @@ Expo install), the geocodes download cached by file name, `npm run check`, sign-
 ran after the deploy finished answers ok (about 1–2 min; the job fails after ~5). A failure emails the owner. Pushes happen
 22:00–08:00 (commit-hours hooks), so deploys do too. Firestore rules still go by hand (`--only firestore:rules`).
 - **Google Cloud, set up once** with `scripts/alerts/setup-github-deploy.sh` (run in Cloud Shell by the owner; safe to
-  run again): service account `github-deploy@offgrid-alerts.iam.gserviceaccount.com` with only what a functions deploy
+  run again): service account `github-deploy@offgrid-58547.iam.gserviceaccount.com` with only what a functions deploy
   needs (cloudfunctions.developer, run.admin, cloudbuild.builds.editor, artifactregistry.writer, cloudscheduler.admin,
   secretmanager.viewer: the deploy checks that `APNS` and `TEST_PUSH_SECRET` exist and never reads them,
   firebase.viewer, serviceusage consumer + viewer, and serviceAccountUser on the functions' runtime account and on
-  `offgrid-alerts@appspot.gserviceaccount.com`, which firebase-tools checks before any functions deploy);
+  `offgrid-58547@appspot.gserviceaccount.com`, which firebase-tools checks before any functions deploy);
   Workload Identity pool `github`, OIDC provider `github-actions` with the condition `assertion.repository ==
   'DevMoodie/offgrid' && assertion.ref == 'refs/heads/main'`, and workloadIdentityUser for that repo on the
   service account. No key file anywhere. A 403 naming a permission in a run's log means a missing role: add it to the

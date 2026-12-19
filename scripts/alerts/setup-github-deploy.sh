@@ -2,11 +2,11 @@
 # One-time Google Cloud setup for .github/workflows/alerts-deploy.yml (docs/RELEASE.md, "Alerts server"): a service
 # account that can deploy the alerts functions and nothing else, and Workload Identity Federation so GitHub Actions
 # signs in as it with a short-lived token (no key file anywhere), trusted only from this repo's main branch.
-# Run it in Cloud Shell (console.cloud.google.com, project offgrid-alerts) as the owner; safe to run again.
+# Run it in Cloud Shell (console.cloud.google.com, project offgrid-58547) as the owner; safe to run again.
 # It prints the two repo variables the workflow reads (Settings › Secrets and variables › Actions › Variables).
 set -euo pipefail
 
-PROJECT=offgrid-alerts
+PROJECT=offgrid-58547
 REGION=europe-west1
 REPO=DevMoodie/offgrid
 SA_ID=github-deploy
@@ -46,7 +46,7 @@ gcloud iam service-accounts add-iam-policy-binding "$RUNTIME" \
   --member="serviceAccount:$SA" --role=roles/iam.serviceAccountUser --condition=None --quiet >/dev/null
 echo "granted roles/iam.serviceAccountUser on $RUNTIME"
 # firebase-tools also checks actAs on the App Engine default account before any functions deploy (even 2nd gen,
-# which doesn't run as it): the first CI run failed with "iam.serviceAccounts.ActAs on offgrid-alerts@appspot…".
+# which doesn't run as it): the first CI run failed with "iam.serviceAccounts.ActAs on offgrid-58547@appspot…".
 gcloud iam service-accounts add-iam-policy-binding "$PROJECT@appspot.gserviceaccount.com" \
   --member="serviceAccount:$SA" --role=roles/iam.serviceAccountUser --condition=None --quiet >/dev/null
 echo "granted roles/iam.serviceAccountUser on $PROJECT@appspot.gserviceaccount.com"

@@ -17,7 +17,7 @@ import NomadPush from '../../../modules/nomad-push';
 import { cellOf, lang2, type Alert, type Place, type SourceId } from './alerts-core';
 import { savePush, useAlertsState, type PushReg, type SourceCache } from './state';
 
-export const ALERTS_API = process.env.EXPO_PUBLIC_ALERTS_API?.replace(/\/$/, '') ?? 'https://europe-west1-offgrid-alerts.cloudfunctions.net/api';
+export const ALERTS_API = process.env.EXPO_PUBLIC_ALERTS_API?.replace(/\/$/, '') ?? 'https://europe-west1-offgrid-58547.cloudfunctions.net/api';
 
 /** The Firebase client config for Android (public by design; set at build time, docs/RELEASE.md). */
 const FCM = {
