@@ -97,7 +97,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>문의</h2>
   <p>본 약관에 관한 문의: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 
-  <p class="muted">본 약관은 저희가 직접 작성했습니다. 앱 판매를 시작하기 전에 변호사의 검토를 받습니다.</p>`,
+  <p class="muted">본 약관은 저희가 직접 작성했습니다.</p>`,
   },
 
   copyright: {

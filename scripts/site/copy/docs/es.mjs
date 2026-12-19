@@ -101,7 +101,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>Contacto</h2>
   <p>Preguntas sobre estos términos: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 
-  <p class="muted">Estos términos los hemos redactado nosotros. Antes de que la app se ponga a la venta, los revisa un abogado.</p>`,
+  <p class="muted">Estos términos los hemos redactado nosotros.</p>`,
   },
 
   copyright: {
