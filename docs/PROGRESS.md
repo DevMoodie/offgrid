@@ -448,10 +448,11 @@ what was left out and what a medic should check: `docs/guide-review/`. `high-ris
 usable source says to leave by clear stairs (owner's rule). The guide screens show the app's language, and the Arabic
 source's backwards "1-1-9" becomes the local number. `guide.json` grew from 1.5 to 2.4 MB.
 
-**Pending:** no native speaker has read any card, and the screens haven't been looked at on a simulator (Arabic and Urdu
-right to left above all). The assistant answers from the es/en cards only. Found on the way: eight sentences of the
-English `winter-storm`, `shelter-in-place` and `wildfire-smoke-ash` cards (and a few in other es/en cards) no longer match
-their source pages.
+The cards ship without waiting for a native speaker's review (owner's decision); none has read them yet.
+
+**Pending:** the screens haven't been looked at on a simulator (Arabic and Urdu right to left above all). The
+assistant answers from the es/en cards only. Found on the way: eight sentences of the English `winter-storm`,
+`shelter-in-place` and `wildfire-smoke-ash` cards (and a few in other es/en cards) no longer match their source pages.
 
 ### 2026-12-19 — README in Offgrid's own style
 
