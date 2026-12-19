@@ -1,6 +1,5 @@
-import { needsDirectionReload } from '@/i18n';
+import { directionReload } from '@/i18n';
 
-import { reloadAppAsync } from 'expo';
 import { DefaultTheme, router, Stack, ThemeProvider, useNavigationContainerRef, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -14,6 +13,7 @@ import { setNavigatorReadyCheck, whenNavigatorReady } from '@/components/navigat
 import { ToastHost } from '@/components/Toast';
 import { EmptyState } from '@/components/ui';
 import { bootstrap } from '@/features/bootstrap';
+import { reloadWhenIdle } from '@/i18n/reload';
 import { useSettings } from '@/stores/settings';
 import { displayFamily, useTheme } from '@/theme';
 
@@ -37,17 +37,22 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
   );
 }
 
+/** Behind the splash screen, with nothing drawn: the app comes back laid out the right way. */
+function DirectionReload() {
+  useEffect(() => reloadWhenIdle('Layout direction changed'), []);
+  return null;
+}
+
 export default function RootLayout() {
+  return directionReload ? <DirectionReload /> : <App />;
+}
+
+function App() {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const navigation = useNavigationContainerRef();
 
   useEffect(() => {
-    // Still behind the splash screen: the app comes back laid out the right way.
-    if (needsDirectionReload()) {
-      void reloadAppAsync('Layout direction changed');
-      return;
-    }
     setNavigatorReadyCheck(() => navigation.isReady());
     bootstrap().finally(() => {
       SplashScreen.hideAsync();

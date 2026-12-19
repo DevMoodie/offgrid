@@ -1,10 +1,10 @@
 // User preferences, persisted in SQLite's key-value store (sync reads at startup). The app is dark
 // only (2026-11-02): an old stored `theme` key is ignored.
-import { reloadAppAsync } from 'expo';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import { deviceLanguage, setLanguage, type AppLanguage } from '@/i18n';
+import { reloadWhenIdle } from '@/i18n/reload';
 import Storage from '@/db/kv';
 import { kvStorage } from '@/lib/kv';
 import type { UnitsPreference } from '@/lib/units';
@@ -70,7 +70,7 @@ export const useSettings = create<SettingsState>()(
         set({ language });
         // Another script or direction applies on a reload (i18n/index.ts). The write above is queued on the kv
         // connection: a read behind it resolves once it has landed, so the app comes back in the new language.
-        if (reload) void Storage.getItem('settings').then(() => reloadAppAsync('Language changed'));
+        if (reload) void Storage.getItem('settings').then(() => reloadWhenIdle('Language changed'));
       },
       setContentLanguages: (contentLanguages) => set({ contentLanguages }),
       setWifiOnly: (wifiOnly) => set({ wifiOnly }),

@@ -73,7 +73,7 @@
     "title": "Amtliche Warnungen für deinen Standort",
     "body": "Wir sagen dir Bescheid, wenn ein nationaler Wetterdienst für deine Gegend eine orange oder rote Warnung herausgibt oder es in der Nähe ein starkes Erdbeben gibt, damit du dich vorbereiten kannst, solange du noch eine Verbindung hast.",
     "privacy": "Deine Position bleibt auf deinem Telefon. Damit wir dich sofort warnen können, erhält unser Server nur das etwa 10 km große Rasterfeld, in dem du dich befindest; in den USA erhält der NWS deine Gegend auf etwa 5 km gerundet.",
-    "enable": "Warnungen einschalten",
+    "enable": "Einschalten",
     "notNow": "Nicht jetzt",
     "enabled": "Amtliche Warnungen sind an",
     "enabledNoNotifications": "An, aber Mitteilungen sind nicht erlaubt: Du siehst sie in der App."

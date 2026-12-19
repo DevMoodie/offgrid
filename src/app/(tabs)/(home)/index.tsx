@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
   stack: { flex: 1, gap: space.sm },
   tile: { borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' },
   small: { flex: 1, minHeight: 84, justifyContent: 'space-between', gap: space.sm },
-  map: { height: 150, justifyContent: 'space-between' },
+  map: { minHeight: 150, justifyContent: 'space-between', gap: space.sm },
   mapPill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 2, height: 30, paddingHorizontal: space.md, borderRadius: radius.pill },
   call: { flex: 1, minHeight: 176, justifyContent: 'space-between' },
   callNumber: { fontFamily: displayFamily, fontWeight: '700', fontSize: 56, lineHeight: 60, letterSpacing: -2.2 },

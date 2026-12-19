@@ -75,15 +75,13 @@ I18nManager.allowRTL(rtl);
 I18nManager.forceRTL(rtl);
 
 /**
- * Whether this launch came up in the wrong direction and has to reload. The root layout asks once it is mounted and
- * reloads: reloading from here, while the app is still loading, closes it (Reanimated has no surface to install on).
+ * This launch came up in the wrong direction: the root layout draws nothing and reloads (app/_layout.tsx). The marker
+ * is the language an earlier launch already reloaded for.
  */
-export function needsDirectionReload(): boolean {
-  const step = directionStep(rtl, I18nManager.isRTL, Storage.getItemSync('rtlReload') !== null);
-  if (step === 'reload') Storage.setItemSync('rtlReload', '1');
-  if (step === 'settled') Storage.removeItemSync('rtlReload');
-  return step === 'reload';
-}
+const step = directionStep(rtl, I18nManager.isRTL, Storage.getItemSync('rtlReload'), bootLanguage);
+if (step === 'reload') Storage.setItemSync('rtlReload', bootLanguage);
+if (step === 'settled') Storage.removeItemSync('rtlReload');
+export const directionReload = step === 'reload';
 
 const namespaces = Object.keys(resources.en) as Namespace[];
 
@@ -97,10 +95,13 @@ addPlugin(initReactI18next).init({
   returnNull: false,
 });
 
-/** Switches the language now. Returns true when the app must reload to apply it (another script or direction). */
+/**
+ * Switches the language now, or returns true when it takes a reload (another script or direction). The texts then
+ * change with the reload: redrawing the whole app right before one can close it (i18n/reload.ts).
+ */
 export function setLanguage(lang: AppLanguage): boolean {
-  changeLanguage(lang);
   const reload = scriptOf(lang) !== scriptOf(bootLanguage) || isRTL(lang) !== rtl;
+  if (!reload) changeLanguage(lang);
   I18nManager.allowRTL(isRTL(lang));
   I18nManager.forceRTL(isRTL(lang));
   return reload;

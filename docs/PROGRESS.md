@@ -460,7 +460,13 @@ assistant answers from the es/en cards only. Found on the way: eight sentences o
   action now. Hindi's map tile uses मैप on its button too, as everywhere else.
 - A launch whose layout direction didn't match the language reloaded while the app was still loading, and closed it
   (seen once, with the saved language edited by hand). The root layout reloads once mounted instead, once per
-  mismatch (`src/i18n/direction.ts`, tested). Not yet checked on a device.
+  mismatch (`src/i18n/direction.ts`, tested).
+- On the iPhone 17e simulator that still closed 1 launch in 6 (a different crash, inside React Native): the reload
+  landed while the app was being drawn. Now nothing is drawn before it, and it waits 400 ms (`src/i18n/reload.ts`);
+  switching language in Settings goes the same way. 20 launches, Arabic to English and back: no crash, right direction
+  each time. Not checked on Android.
+- "Turn on alerts" was cut off in de and ru: "Einschalten" and "Включить" now. Home's map card grows with its text
+  (Urdu's ran into the bottom edge).
 
 ### 2026-12-19 — Split floating tab bar
 
