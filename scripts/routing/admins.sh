@@ -24,7 +24,7 @@ KEY="admins-${ISO//,/_}"
 # and carry no user data. The app lists European servers only (emergency.ts).
 OVERPASS=(https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass.kumi.systems/api/interpreter
   https://maps.mail.ru/osm/tools/overpass/api/interpreter)
-UA="NomadPocket-routing/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA="Offgrid-routing/1.0 (+https://github.com/DevMoodie/offgrid)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 log() { echo "[admins $ISO] $*"; }

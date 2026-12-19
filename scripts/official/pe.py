@@ -23,7 +23,7 @@ import time
 import urllib.request
 
 # The portal answers 418 to a User-Agent carrying a URL (and to Python's own): the bare name it accepts.
-UA = "NomadPocket-official/1.0"
+UA = "Offgrid-official/1.0"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 PAGE = "https://www.datosabiertos.gob.pe/dataset/registro-nacional-de-entidades-prestadoras-de-servicios-de-salud-renipress"
 MIN_SHARE = 0.8

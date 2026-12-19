@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 BASE = "https://www.data.go.kr"
 PAGE = BASE + "/data/15051059/fileData.do"

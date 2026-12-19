@@ -29,7 +29,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 CKAN = "https://data.humdata.org/api/3/action/package_show?id=niger-structures-sanitaires"
 MIN_SHARE = 0.8

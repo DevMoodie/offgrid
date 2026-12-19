@@ -25,7 +25,7 @@ import sys
 import time
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 ZVA_URL = "https://dati.zva.gov.lv/fdu-registrs/export/fdu_register.csv"
 MED_URL = "https://data.gov.lv/dati/dataset/05068340-d155-49cc-9a37-ab7d63ccd769/resource/5ea6e4aa-ee21-462a-8590-283483d2b0a4/download/medicinasiestades.csv"

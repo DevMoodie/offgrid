@@ -29,7 +29,7 @@ BUILD_DATE="$(basename "$BUILD_URL" .pmtiles)"
 # A phone holds a few of these; France at z15 is 9.4 GB.
 MAX_BYTES="${MAX_BYTES:-10000000000}"
 PART_BYTES="${PART_BYTES:-$((1900 * 1024 * 1024))}"
-UA="NomadPocket-maps/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA="Offgrid-maps/1.0 (+https://github.com/DevMoodie/offgrid)"
 OUT="$WORK/out"
 mkdir -p "$OUT" "$WORK/src"
 log() { echo "[map $ID] $*"; }

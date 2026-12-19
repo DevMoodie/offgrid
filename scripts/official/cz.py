@@ -24,7 +24,7 @@ import sys
 import time
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 URL = "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
 MIN_SHARE = 0.8

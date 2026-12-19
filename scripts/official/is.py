@@ -24,7 +24,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 URL = "https://gis.is/geoserver/embaetti_landlaeknis/ows?" + urllib.parse.urlencode({
     "service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": "embaetti_landlaeknis:heilsuvera",

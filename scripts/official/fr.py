@@ -25,7 +25,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 DATASET = "https://www.data.gouv.fr/api/1/datasets/finess-structures-1/"
 GEOCODER = "https://data.geopf.fr/geocodage/search"

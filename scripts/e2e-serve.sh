@@ -16,8 +16,8 @@ mkdir -p "$SERVE"
 python3 -I "$ROOT/scripts/e2e-updates-feed.py" "$SERVE" "http://localhost:$ROUTING_PORT" >/dev/null
 python3 -I "$ROOT/scripts/e2e-alerts-feed.py" "$SERVE" "http://localhost:$ROUTING_PORT" >/dev/null
 if [[ "$LIVE" == 1 ]]; then
-  curl -fsSL -o "$SERVE/live.json" "https://github.com/franlindebl/nomad-pocket/releases/download/routing-index/routing-manifest.json"
-  curl -fsSL -o "$SERVE/maps-live.json" "https://github.com/franlindebl/nomad-pocket/releases/download/maps-index/maps-manifest.json"
+  curl -fsSL -o "$SERVE/live.json" "https://github.com/DevMoodie/offgrid/releases/download/routing-index/routing-manifest.json"
+  curl -fsSL -o "$SERVE/maps-live.json" "https://github.com/DevMoodie/offgrid/releases/download/maps-index/maps-manifest.json"
 fi
 split -b 2000000 -d -a 2 "$ROOT/e2e/fixtures/routing/ad.tar" "$SERVE/ad.tar.part"
 cp "$ROOT"/e2e/fixtures/routing/ad.{pois,streets,places,addresses}.tsv "$SERVE/"

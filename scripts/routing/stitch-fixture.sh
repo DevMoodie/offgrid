@@ -13,7 +13,7 @@ OUT="$HERE/../../e2e/fixtures/routing-stitch"
 IMAGE="${VALHALLA_IMAGE:-ghcr.io/valhalla/valhalla:3.9.1}"
 CUT=1.555
 
-curl -fsSL -A "NomadPocket-routing/1.0 (+https://github.com/franlindebl/nomad-pocket)" -o "$WORK/andorra.osm.pbf" \
+curl -fsSL -A "Offgrid-routing/1.0 (+https://github.com/DevMoodie/offgrid)" -o "$WORK/andorra.osm.pbf" \
   https://download.geofabrik.de/europe/andorra/andorra-latest.osm.pbf
 osmium extract -O -s smart -b "1.40,42.40,$(python3 -c "print($CUT + 0.02)"),42.67" "$WORK/andorra.osm.pbf" -o "$WORK/xadw.osm.pbf"
 osmium extract -O -s smart -b "$(python3 -c "print($CUT - 0.02)"),42.40,1.80,42.67" "$WORK/andorra.osm.pbf" -o "$WORK/xade.osm.pbf"

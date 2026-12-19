@@ -25,7 +25,7 @@ import sys
 import time
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 URL = "https://data.gouv.nc/api/explore/v2.1/catalog/datasets/situation_etablissements_sante/exports/csv?delimiter=%3B"
 MIN_SHARE = 0.8

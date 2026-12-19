@@ -35,7 +35,7 @@ import { closeRouter, routePackId, type RoutePackMeta } from './routing';
 import { assetUrl, ENGINE_VALHALLA, fileIntegrity, parseManifest, type ManifestPack, type RoutingManifest } from './routing-core';
 import { expectedSideFiles, expectSideFiles, forgetSideFile, importSideFile, isImporting } from './side-files';
 
-const REPO = 'franlindebl/nomad-pocket';
+const REPO = 'DevMoodie/offgrid';
 /** A fixed release whose manifest points at the current monthly release. */
 const MANIFEST_URL =
   process.env.EXPO_PUBLIC_ROUTING_MANIFEST_URL ?? `https://github.com/${REPO}/releases/download/routing-index/routing-manifest.json`;

@@ -213,7 +213,7 @@ def fetch_poly(url):
     """A Geofabrik .poly, or None when Geofabrik can't be reached. It refused the runners'
     connections for hours on 2026-12-05 and 2026-12-07 (also this job's): a failed fetch
     must not keep the whole catalog from being published."""
-    req = urllib.request.Request(url, headers={"User-Agent": "NomadPocket-routing/1.0 (+https://github.com/franlindebl/nomad-pocket)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Offgrid-routing/1.0 (+https://github.com/DevMoodie/offgrid)"})
     for attempt in range(4):
         try:
             return read_poly(urllib.request.urlopen(req, timeout=60).read().decode())

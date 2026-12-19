@@ -22,7 +22,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 IMAGE="${VALHALLA_IMAGE:-ghcr.io/valhalla/valhalla:3.9.1}"
 CONC="${CONC:-4}"
 PART_BYTES=$((1900 * 1024 * 1024))
-UA="NomadPocket-routing/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA="Offgrid-routing/1.0 (+https://github.com/DevMoodie/offgrid)"
 
 # geofabrik: one extract path, or a list merged into one build (Spain + Canary Islands).
 # clip: the extract is bigger than the country (Singapore in malaysia-singapore-brunei):

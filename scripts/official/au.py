@@ -28,7 +28,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 SERVICE = "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer"
 MIN_SHARE = 0.8

@@ -40,7 +40,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 # Kinds: pharmacy, botiquin (merged as pharmacies), hospital, clinic (health centre or consultorio).
 # A source is trusted when it gives at least this share of last month's rows.

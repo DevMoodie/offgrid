@@ -32,7 +32,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 PAGE = "http://www.dgis.salud.gob.mx/contenidos/intercambio/clues_gobmx.html"
 MIN_SHARE = 0.8

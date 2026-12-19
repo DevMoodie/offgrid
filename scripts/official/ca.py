@@ -48,7 +48,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 MIN_SHARE = 0.8
 BBOX = (41.6, -141.1, 83.2, -52.5)

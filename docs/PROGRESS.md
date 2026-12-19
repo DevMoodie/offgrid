@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — Offgrid: country packages built and hosted on DevMoodie/offgrid
+
+The app reads the routing and maps catalogs from DevMoodie/offgrid's releases (`REPO` in `routing-packs.ts`,
+`country-maps.ts`; `scripts/e2e-serve.sh` too). The workflows were already repo-relative; the build scripts' user agent,
+sent to Geofabrik, Overpass and the official registers, now names Offgrid and this repo. No secrets needed. Until the
+first `country-packages.yml` run publishes `routing-index` and `maps-index`, the app has no country downloads. Hosting
+limits and the mirror plan: `docs/PACKAGE_HOSTING.md`.
+
 ### 2026-12-07 — Country packages: Geofabrik's new folder layout, extracts with no ISO code
 
 - The monthly run of 2026-12-05 (47515723339) failed: 34 of 263 builds and the publish job, so neither catalog

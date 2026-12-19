@@ -23,7 +23,7 @@ import sys
 import time
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 DATASET = "https://data.gov.jm/api/1/metastore/schemas/dataset/items/66f1bfad-4518-41b2-99d4-27bb2675dca7"
 MIN_SHARE = 0.8

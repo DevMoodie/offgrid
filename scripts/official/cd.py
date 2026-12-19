@@ -29,7 +29,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = "NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)"
+UA = "Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)"
 COLUMNS = ["source", "code", "kind", "lat", "lon", "name", "holder", "phone", "address", "municipality", "precision"]
 MIN_SHARE = 0.8
 BBOX = (-13.5, 12.0, 5.4, 31.4)

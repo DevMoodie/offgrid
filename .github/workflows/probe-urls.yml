@@ -31,7 +31,7 @@ jobs:
         run: |
           for u in $URLS; do
             echo "::group::$u"
-            curl -sS -L --max-time 90 -A 'NomadPocket-official/1.0 (+https://github.com/franlindebl/nomad-pocket)' \
+            curl -sS -L --max-time 90 -A 'Offgrid-official/1.0 (+https://github.com/DevMoodie/offgrid)' \
               -D - -o body.bin -w 'status=%{http_code} size=%{size_download} type=%{content_type} final=%{url_effective}\n' "$u" || true
             head -c "${BYTES:-1500}" body.bin 2>/dev/null | tr -c '[:print:]\n\t' '.' ; echo
             echo "::endgroup::"

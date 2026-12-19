@@ -38,7 +38,7 @@ import { getRegion, regionName } from './regions';
 import { fileIntegrity } from './routing-core';
 import { expectedSideFiles, expectSideFiles, forgetSideFile, importSideFile, isImporting } from './side-files';
 
-const REPO = 'franlindebl/nomad-pocket';
+const REPO = 'DevMoodie/offgrid';
 const MANIFEST_URL = process.env.EXPO_PUBLIC_MAPS_MANIFEST_URL ?? `https://github.com/${REPO}/releases/download/maps-index/maps-manifest.json`;
 const CACHE_KEY = 'maps.countryManifest';
 const ACTIVE = new Set(['queued', 'running', 'paused', 'processing']);
