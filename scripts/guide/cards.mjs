@@ -7,6 +7,9 @@ export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname)
 export const cardsDir = path.join(root, 'src/data/guide');
 
 export const LANGS = ['es', 'en'];
+// Optional languages: a card in one of them is the text of an official source published in that language
+// (copy or excerpt, never our translation or our wording: docs/GUIDE_SOURCES.md); missing ones fall back to English.
+export const EXTRA_LANGS = ['fr', 'de', 'tr', 'ru', 'ar', 'ur', 'hi', 'ja', 'ko'];
 const KINDS = ['copy', 'excerpt', 'translation', 'own'];
 const REQUIRED = ['id', 'number', 'title', 'vital', 'health', 'kind', 'source', 'licence', 'keywords'];
 
@@ -32,7 +35,8 @@ export function parseCard(file) {
   const fileMatch = /^([a-z0-9-]+)\.([a-z]{2})\.md$/.exec(name);
   if (!fileMatch || fileMatch[1] !== meta.id) throw new Error(`${name}: id "${meta.id}" doesn't match the file name`);
   const lang = fileMatch[2];
-  if (!LANGS.includes(lang)) throw new Error(`${name}: unknown language ${lang}`);
+  if (!LANGS.includes(lang) && !EXTRA_LANGS.includes(lang)) throw new Error(`${name}: unknown language ${lang}`);
+  if (EXTRA_LANGS.includes(lang) && !['copy', 'excerpt'].includes(meta.kind)) throw new Error(`${name}: a ${lang} card must be copy or excerpt`);
   if (!KINDS.includes(meta.kind)) throw new Error(`${name}: kind must be one of ${KINDS.join(', ')}`);
   for (const k of ['vital', 'health']) if (!['yes', 'no'].includes(meta[k])) throw new Error(`${name}: ${k} must be yes or no`);
   if (!/^\d+\.\d+$/.test(meta.number)) throw new Error(`${name}: number must look like 1.1`);

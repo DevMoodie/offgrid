@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Builds src/data/guide.json, the emergency guide bundled with the app, from the card files in
 // src/data/guide/<id>.<lang>.md (format: docs/emergency-guide/FORMAT.md). One entry per card with both
-// languages; fails on a card missing a language, on languages that disagree about the card (number, vital,
+// languages (es, en) and any optional ones (EXTRA_LANGS); fails on a card missing es or en, on languages that disagree about the card (number, vital,
 // health, related cards) and on a related card that doesn't exist.
 //   node scripts/guide/build.mjs           write src/data/guide.json
 //   node scripts/guide/build.mjs --check   exit 1 if the committed file is stale
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { LANGS, readCards, root } from './cards.mjs';
+import { EXTRA_LANGS, LANGS, readCards, root } from './cards.mjs';
 
 const outFile = path.join(root, 'src/data/guide.json');
 
@@ -27,9 +27,12 @@ for (const [id, { langs }] of byId) {
     errors.push(`${id}: no ${missing.join(', ')} card`);
     continue;
   }
-  const [a, b] = LANGS.map((l) => langs[l]);
-  for (const k of ['number', 'vital', 'health']) if (a[k] !== b[k]) errors.push(`${id}: ${k} differs between languages`);
-  if ((a.see ?? []).join() !== (b.see ?? []).join()) errors.push(`${id}: see differs between languages`);
+  const a = langs.es;
+  const present = [...LANGS, ...EXTRA_LANGS.filter((l) => langs[l])];
+  for (const b of present.map((l) => langs[l])) {
+    for (const k of ['number', 'vital', 'health']) if (a[k] !== b[k]) errors.push(`${id}: ${k} differs between es and ${b.lang}`);
+    if ((a.see ?? []).join() !== (b.see ?? []).join()) errors.push(`${id}: see differs between es and ${b.lang}`);
+  }
   const text = (c) => ({
     title: c.title,
     kind: c.kind,
@@ -48,7 +51,7 @@ for (const [id, { langs }] of byId) {
     vital: a.vital,
     health: a.health,
     see: a.see ?? [],
-    ...Object.fromEntries(LANGS.map((l) => [l, text(langs[l])])),
+    ...Object.fromEntries(present.map((l) => [l, text(langs[l])])),
   });
 }
 for (const c of cards) for (const s of c.see) if (!byId.has(s)) errors.push(`${c.id}: related card "${s}" doesn't exist`);

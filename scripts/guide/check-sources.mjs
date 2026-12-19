@@ -57,6 +57,8 @@ export function norm(s) {
     .replace(/(\p{L})[-‐‑]\s*\n\s*(\p{L})/gu, '$1$2')
     .replace(/[-‐‑–—]/g, ' ')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    // Japanese and Chinese have no spaces between words: a line break in the page's HTML must not split one.
+    .replace(/(?<=[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]) (?=[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}])/gu, '')
     .trim();
 }
 
@@ -68,7 +70,7 @@ function sentences(body) {
     if (!line) continue;
     const heading = /^#+\s/.test(line);
     line = line.replace(/^#+\s+|^[-*]\s+|^\d+[.)]\s+/, '').replace(/\*\*|__/g, '');
-    for (const s of line.split(/(?<=[.!?;:])\s+/)) {
+    for (const s of line.split(/(?<=[.!?;:])\s+|(?<=[。！？।۔])\s*/)) {
       const n = norm(s);
       if (!n) continue;
       if (heading && n.split(' ').length <= 3) continue;

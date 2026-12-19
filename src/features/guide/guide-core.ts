@@ -33,7 +33,10 @@ export type GuideCard = {
   see: string[];
   es: GuideText;
   en: GuideText;
-};
+} & Partial<Record<GuideExtraLang, GuideText>>;
+
+/** Languages a card may also have: official texts published in them (docs/GUIDE_SOURCES.md); else English. */
+export type GuideExtraLang = 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko';
 
 /** Source id of a guide card in the assistant's sources (the path is the card id). */
 export const GUIDE_SOURCE = 'guide';

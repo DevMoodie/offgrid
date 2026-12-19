@@ -82,3 +82,25 @@ sentence of the card that it can't find in the source (after normalising whitesp
 markers, hyphenation and our bracketed notes). A card is done when it prints no miss, or when each miss is explained
 (a PDF line break inside a word, a page header splitting a paragraph). Translations and own cards are reviewed by a
 person or an agent sentence by sentence against their original or basis.
+
+## Other languages (fr, de, tr, ru, ar, ur, hi, ja, ko)
+
+Spanish and English are complete; the other app languages get a card only where an official text published in that
+language says it (`docs/GUIDE_SOURCES.md`: which sources, their licences, what each covers). A missing card falls back
+to English, and the app says the guide isn't translated yet. **We never translate a card ourselves into these
+languages, nor write one** (the owner's call: a machine or amateur translation of a medical step can kill).
+
+- File `<id>.<lang>.md`, `kind: copy` or `excerpt` only (the build refuses anything else). Body rules 1–5 apply as
+  they are: the source's sentences, whole, in order; `check-sources.mjs` must find every one of them.
+- `number`, `vital`, `health` and `see` are the English card's (the build checks it). `title` and `keywords` are in
+  the card's language: the title is the plain name of the topic (the source's own heading when it has one).
+- Only from a source whose verdict is **usable**. The `licence` line, in the card's language, says what that licence
+  asks for: US federal works "public domain, courtesy of <agency>"; Japan's PDL1.0 「出典：<publisher>「<page>」（URL）
+  を加工して作成」; CC BY 4.0 author + licence + that it is an excerpt; OGL v3.0 "Contains public sector information
+  licensed under the Open Government Licence v3.0"; Licence Ouverte 2.0 source + date of the page.
+- The card must cover the English card's topic with real steps; a source that only touches it gives no card. A
+  `vital` card needs the source's whole protocol, in order: never a vital card from fragments.
+- Translated pages of US agencies (Ready.gov in ar, fr, ja, ko, ru) carry translation errors, as the Spanish ones did:
+  compare each sentence with the English page and leave out any that says something else (and FEMA's "16 drops of
+  bleach per gallon", double the CDC/EPA dose). List what was left out in `docs/guide-review/<lang>.md`, the file a
+  native-speaking medic reviews, with the English cards still missing in that language.
