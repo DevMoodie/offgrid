@@ -7,7 +7,7 @@ import { logger } from 'firebase-functions';
 import { isDeadToken, sendApns, type ApnsKey, type ApnsPush } from './apns.ts';
 import type { Push, Registration } from './match.ts';
 
-export const BUNDLE_ID = 'com.devmoodie.offgrid';
+export const BUNDLE_ID = 'com.deenod.offgrid';
 const KIND = 'official-alert';
 
 export type Outgoing = { id: string; reg: Pick<Registration, 'platform' | 'token' | 'env'>; push: Push };

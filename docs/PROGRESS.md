@@ -449,7 +449,7 @@ deploy setup script (repo `DevMoodie/offgrid`), the app's default `ALERTS_API`
 hour before the server exists. Checked: `npm run check` (13 tests), and the functions + Firestore emulators under
 `demo-offgrid-alerts` (health 503 with no poll, register 200/400, alerts 200, test-push 401, unregister 200). Not
 deployed: the owner created the project; Blaze, Firestore EU, APNs key, secrets and the first deploy are theirs.
-`BUNDLE_ID` (the APNs topic) is `com.devmoodie.offgrid`, the rebrand's app id; `fcm-env.mjs` reads the console's
+`BUNDLE_ID` (the APNs topic) is `com.deenod.offgrid`, the app id the owner chose (the Firebase Android app too); `fcm-env.mjs` reads the console's
 `google-services.json` as is. Left: `site/privacy.html` still names the old host.
 
 ### 2026-12-07 — Country packages: Geofabrik's new folder layout, extracts with no ISO code
