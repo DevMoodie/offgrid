@@ -43,3 +43,6 @@ To fix a string, edit `src/i18n/locales/<lang>/<namespace>.json` (the key is `<n
 `home:tiles.openMap`, `home:tiles.ask`, `home:onboarding.stepOf` and `home:onboarding.tagline` were added in all nine
 languages when `claude/i18n-languages` was merged into `main`, since the Trail redesign introduced them after the
 branch was cut. Check them with the rest. `home:crisis.title` was dropped, as in English and Spanish.
+
+`home:ready.complete` was corrected later in fr, de, tr, ar, ur and ja (it said "Completed"; it's a button that opens
+the setup), and Hindi's `home:tiles.openMap` now says मैप. Check these too.

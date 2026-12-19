@@ -77,7 +77,7 @@
   "ready": {
     "title": "Deine Vorbereitung",
     "count": "{{done}} von {{total}} bereit",
-    "complete": "Vollständig",
+    "complete": "Ergänzen",
     "allDone": "Alles bereit für die Zeit ohne Internet.",
     "hintOnline": "Ergänze, was fehlt, solange du online bist.",
     "hintOffline": "Offline kann nichts geladen werden: Nutze, was du hast.",

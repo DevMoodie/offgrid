@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — Languages: "Complete" button, launch in the wrong direction
+
+- Home's readiness button said "Completed" in fr, de, tr, ar, ur and ja: "Complete" was read as a state. It's the
+  action now. Hindi's map tile uses मैप on its button too, as everywhere else.
+- A launch whose layout direction didn't match the language reloaded while the app was still loading, and closed it
+  (seen once, with the saved language edited by hand). The root layout reloads once mounted instead, once per
+  mismatch (`src/i18n/direction.ts`, tested). Not yet checked on a device.
+
 ### 2026-12-19 — Split floating tab bar
 
 The ink pill with icon-only tabs hid where you were and what the other tabs were. The bar is now split: a light
