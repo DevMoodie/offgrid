@@ -103,11 +103,12 @@ Space Grotesk 700, sentence case. Numbers that change use `fontVariant: ['tabula
 
 - UI icons: **Lucide** (`lucide-react-native`), stroke width 2 (1.75–1.9 at ≥ 22 px),
   sizes 16 / 20 / 24. The assistant is a message icon (`MessageSquareText`), never sparkles.
-- **Tab bar** (`components/TabBar.tsx`, headless `expo-router/ui` tabs): a floating ink capsule on a paper strip
-  under the screens. Inactive tabs are Lucide icons in `faint`; the active one grows into a blaze pill with its label
-  in mono capitals (spring layout transition, selection haptic). It sits in the layout, not over the content, so
-  screens end above it and get a bottom safe-area inset of 0 inside the tabs. Hidden on Android while the keyboard is
-  up. The buttons keep the native bar's SF Symbol names as testIDs for E2E.
+- **Tab bar** (`components/TabBar.tsx`, headless `expo-router/ui` tabs): split and floating on a paper strip under
+  the screens. A light `surfaceAlt` capsule holds Home, Maps and Library, each a Lucide icon over its label in mono
+  capitals (`textTertiary`, the active one in blaze); beside it a round ink button opens the assistant (blaze when
+  active). The last trigger in the layout is the round one. Selection haptic; re-tapping the active tab pops its stack.
+  It sits in the layout, not over the content, so screens end above it and get a bottom safe-area inset of 0 inside the
+  tabs. Hidden on Android while the keyboard is up. The buttons keep the native bar's SF Symbol names as testIDs for E2E.
 - **App icon and splash**: an ink tent with a blaze door on a short ground line, on paper (`components/TentMark.tsx`
   draws the same shapes in the app, e.g. the welcome step). `scripts/brand/make-icons.py` (Pillow only) writes the
   iOS 26 Icon Composer layers (`assets/expo.icon/Assets/{tent,door}.svg`; the paper fill is in `icon.json`),

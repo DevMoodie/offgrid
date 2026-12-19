@@ -439,6 +439,12 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — Split floating tab bar
+
+The ink pill with icon-only tabs hid where you were and what the other tabs were. The bar is now split: a light
+capsule with Home, Maps and Library, always labelled (active in blaze), and a round ink button for the assistant
+beside it. Same height (60 pt), so the snackbar offset holds; same testIDs, so the E2E subflows still tap them.
+
 ### 2026-12-19 — README in Offgrid's own style
 
 The READMEs (en, es) open with art in the app's Trail look instead of the icon and shields: a paper hero with

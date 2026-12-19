@@ -26,7 +26,7 @@ export default function TabsLayout() {
             <TabButton icon={BookOpen} label={t('tabs.library')} testID="books.vertical" />
           </TabTrigger>
           <TabTrigger name="assistant" href="/assistant" asChild>
-            <TabButton icon={MessageCircle} label={t('tabs.assistant')} testID="text.bubble" />
+            <TabButton icon={MessageCircle} label={t('tabs.assistant')} testID="text.bubble" round />
           </TabTrigger>
         </TabBar>
       </TabList>
