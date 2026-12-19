@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offgrid: Offline Survival Kit · 停電でも使える防災アプリ</title>
+  <meta name="description" content="CarPlay対応のGPSナビ、サバイバルガイド、近くの病院、公式の警報、Wikipedia、講座、AIをスマートフォンに。停電やインターネット障害のときも使えます。$3.99の買い切りで、広告もサブスクリプションもなし。オープンソースです。">
+  <link rel="canonical" href="https://offgrid-58547.web.app/ja/">
+  <link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/">
+  <link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/">
+  <link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/">
+  <link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/">
+  <link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/">
+  <link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/">
+  <link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/">
+  <link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/">
+  <link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/">
+  <link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/">
+  <link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/">
+  <link rel="alternate" hreflang="x-default" href="https://offgrid-58547.web.app/">
+  <meta name="theme-color" content="#EEEFE8">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Offgrid">
+  <meta property="og:title" content="Offgrid: Offline Survival Kit · 停電でも使える防災アプリ">
+  <meta property="og:description" content="CarPlay対応のGPSナビ、サバイバルガイド、近くの病院、公式の警報、Wikipedia、講座、AIをスマートフォンに。停電やインターネット障害のときも使えます。$3.99の買い切りで、広告もサブスクリプションもなし。オープンソースです。">
+  <meta property="og:url" content="https://offgrid-58547.web.app/ja/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=3c38917f">
+  <link rel="stylesheet" href="../landing.css?v=9de3c9ba">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://offgrid-58547.web.app/#app","name":"Offgrid","alternateName":"Offgrid: Offline Survival Kit","description":"CarPlay対応のGPSナビ、サバイバルガイド、近くの病院、公式の警報、Wikipedia、講座、AIをスマートフォンに。停電やインターネット障害のときも使えます。$3.99の買い切りで、広告もサブスクリプションもなし。オープンソースです。","url":"https://offgrid-58547.web.app/ja/","image":"https://offgrid-58547.web.app/img/icon-512.png","operatingSystem":"iOS 16.4, iPadOS 16.4, Android 8.0","applicationCategory":"UtilitiesApplication","inLanguage":["en","es","fr","de","ar","ru","ja","zh-Hans","hi","ur","ko","tr","id"],"license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"3.99","priceCurrency":"USD"},"isBasedOn":"https://github.com/franlindebl/nomad-pocket","sameAs":["https://github.com/DevMoodie/offgrid"]},{"@type":"WebSite","@id":"https://offgrid-58547.web.app/#site","name":"Offgrid","url":"https://offgrid-58547.web.app/","inLanguage":"ja"},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"本当にインターネットなしで使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。接続が必要なのは、コンテンツのダウンロード（Wi‑Fiがおすすめ）と更新の確認のときだけです。その後は、地図、ルート、住所検索、緊急スポット、ガイド、ライブラリ、アシスタントがすべて機内モードで使えます。公式の警報だけは、届くために接続が必要です。"}},{"@type":"Question","name":"データ通信なしでGPSは使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。GPSはインターネットではなく衛星からの信号を受信するので、電波がなくても地図上で現在地がわかります。最初の測位は、データ通信があるときより少し時間がかかることがあります。"}},{"@type":"Question","name":"嵐や地震を知らせてくれますか？","acceptedAnswer":{"@type":"Answer","text":"はい、公式の警報をオンにすれば。AEMET（スペイン）、米国国立気象局（NWS）、MeteoAlarm（ヨーロッパ35か国）、その他の地域のGDACSが発表する警報と、USGSとEMSCの地震情報を表示し、あなたの地域のオレンジと赤の警報は発表されしだい通知します。警報が届くには接続が必要です。Offgridは警報を発表しません。緊急時は、スマートフォンに届く当局の警報に従い、緊急通報番号に電話してください。"}},{"@type":"Question","name":"どのくらいの容量が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"あなたしだいです。初回のウィザードが、国と空き容量に合わせたキット（地図とナビ、基本のガイド、Wikipedia、アシスタント）を提案し、それぞれをオフにできます。1か国あたり1 MB未満（小さな島）から約11 GB（ドイツ）まで。スペインは約4.7 GBです。米国、カナダ、ロシアは地域ごとです。ダウンロード前に正確なサイズが表示されます。"}},{"@type":"Question","name":"CarPlayに対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。iPhoneを車につなぐと、Offgridがあなたの国の地図とともにCarPlayに表示されます。目的地の検索、近くの緊急サービスの検索、音声案内まで、すべてオフラインで。Android Autoにはまだ対応していません。"}},{"@type":"Question","name":"自分の国でも使えますか？","acceptedAnswer":{"@type":"Answer","text":"241の国と地域の地図があり、233の国と地域でルート、住所検索、緊急スポットを利用できます。世界地図は最初から内蔵されています。米国、カナダ、ロシアは地域ごとにダウンロードします。25か国以上では、薬局、病院、診療所を公的な登録データで補完しています。アプリとライブラリは英語とスペイン語です（ご自身のZIMファイルは何語でもかまいません）。"}},{"@type":"Question","name":"料金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"$3.99の買い切りです（またはストアでのお住まいの通貨での相当額）。広告なし、サブスクリプションなし、トラッキングなし。Offgridはあなたのデータで稼ぐことはありません。それでもオープンソース（GPL‑3.0）なので、コードを読むことも自分でビルドすることもできます。"}},{"@type":"Question","name":"対応デバイスは？","acceptedAnswer":{"@type":"Answer","text":"iOS 16.4以降のiPhoneとiPad。Android 8.0以降（Google Playでまもなく配信）。アシスタントは、アプリ内でダウンロードするオープンなモデル（533 MBから。大きなモデルにはより多くのメモリが必要）、または対応するiPhoneとiPadではApple Intelligenceを使います。"}},{"@type":"Question","name":"Androidは？","acceptedAnswer":{"@type":"Answer","text":"Google Playでクローズドテスト中で、Googleの承認後にすべての人に公開されます。地図、ルート、緊急サービス、ライブラリ、計画、アシスタントを利用できます。応急手当と医療情報はiPhoneとiPadのみです。"}},{"@type":"Question","name":"データを収集しますか？","acceptedAnswer":{"@type":"Answer","text":"アカウントなし、分析なし、広告なし、トラッキングなし。アプリでの操作はデバイスの中にとどまります。私たちが保持するのは、公式の警報の即時通知をオンにした場合だけ、スマートフォンの通知識別子と、あなたがいる約10 km四方のグリッドの区画（位置そのものは保持しません）で、オフにすると削除されます。詳しくはプライバシーポリシーをご覧ください。"}},{"@type":"Question","name":"緊急サービスの代わりになりますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ネットワークがないときの助けにはなりますが、AIは間違えることがあり、医療情報は専門家の代わりにはなりません。公式の警報は、スマートフォンに届く当局の警報の代わりにはなりません。可能なら、必ず緊急通報番号に電話してください。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<div class="lang-hint"><div class="wrap"><span></span><button type="button" aria-label="×">×</button></div></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Offgrid"><span class="wordmark">offgrid<b>.</b></span></a>
+    <nav class="site-nav" aria-label="セクション">
+      <a href="#scenarios">なぜ必要か</a>
+      <a href="#features">機能</a>
+      <a href="#how-it-works">使い方</a>
+      <a href="#privacy">プライバシー</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="lang-switch" href="#languages" title="言語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>JA</a>
+    <a class="btn btn-primary btn-sm" href="#download">アプリを入手</a>
+  </div>
+</header>
+
+<main id="main" class="landing">
+  <section class="hero">
+    <svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg>
+    <div class="wrap">
+      <div>
+        <p class="chip"><i></i>オフライン · すべて使えます</p>
+        <h1>GPSナビとサバイバルガイドをスマートフォンに。<em>停電の中でも。</em></h1>
+        <p class="lead"><strong>オンラインのうちに今日準備しておけば、明日はインターネットも電波も電気もなしで使えます。</strong>CarPlayナビ、近くの病院、公式の警報、Wikipedia、講座、そしてスマートフォンの中で動くAIも。$3.99の買い切り。広告なし、サブスクリプションなし、トラッキングなし。</p>
+        <div class="stores"><p class="soon">まもなくストアで配信</p><div class="badges"><span class="store off" aria-disabled="true"><svg viewBox="14.4 8.6 13.4 16.8" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg><span><small>ダウンロードは</small><b>App Store</b></span></span><span class="store off" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>入手は</small><b>Google Play</b></span></span></div></div>
+        <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>$3.99の買い切り</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>オープンソース</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>サブスクなし</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>広告なし</li></ul>
+      </div>
+      <div class="device" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-top"><span class="wordmark sm">offgrid<b>.</b></span><span class="chip sm"><i></i>オフライン · GPS測位中</span></div>
+          <div class="sos"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="mono">緊急通報 · スペイン</span><strong>112</strong><span class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>発信</span></div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span><b>大雨オレンジ警報</b><span class="mono">AEMET · 21時まで</span></span><span>›</span></div>
+          <div class="tiles"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg>近くの救援</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>応急手当</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>家族の計画</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>現在地を共有</span></div>
+          <div class="kit"><p><span class="mono">あなたのキット</span><b>4/4 準備完了</b></p><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>地図 · スペイン</span><span class="mono">4.7 GB</span></p><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>オフラインアシスタント</span><span class="mono">533 MB</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><ul><li>停電</li><li>インターネット障害</li><li>サイバー攻撃</li><li>嵐</li><li>洪水</li><li>圏外</li><li>ローミングなし</li><li>大規模なシステム障害</li></ul><ul><li>停電</li><li>インターネット障害</li><li>サイバー攻撃</li><li>嵐</li><li>洪水</li><li>圏外</li><li>ローミングなし</li><li>大規模なシステム障害</li></ul></div></div>
+
+  <section class="section" id="scenarios">
+    <div class="wrap">
+      <p class="overline"><b>01</b><span>なぜ必要か</span></p>
+      <div class="story">
+        <p class="stamp">28·04·2025<small>12:33 · スペインとポルトガル</small></p>
+        <div>
+          <h2 class="h2">もし明日、インターネットが<em>止まったら？</em></h2>
+          <p>あの月曜日、スペインとポルトガルでは何時間も電気が止まりました。電気がなければ、携帯電話の基地局はバッテリーが持つ間しか動きません。<strong>多くのスマートフォンがデータ通信も電波も失いました</strong>。地図も検索も使えず、どうすればいいか調べることもできませんでした。</p>
+          <p>停電、サイバー攻撃、嵐、大規模なシステム障害。どれかひとつで、いちばん必要なときにスマートフォンは沈黙します。<strong>Offgridは必要なものをスマートフォン本体に保存します</strong>。だから、ほかのすべてが止まっても動き続けます。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.513 4.856 13.12 2.17a.5.5 0 0 1 .86.46l-1.377 4.317"/><path d="M15.656 10H20a1 1 0 0 1 .78 1.63l-1.72 1.773"/><path d="M16.273 16.273 10.88 21.83a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4a1 1 0 0 1-.78-1.63l4.507-4.643"/><path d="m2 2 20 20"/></svg></span><h3>停電</h3><p>電気がなければ、基地局は長くは持ちません。地図もガイドも計画も、スマートフォンの中に残ります。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg></span><h3>インターネット障害</h3><p>通信会社や大手クラウドサービスがダウンしても、あなたが持ち歩くものは何ひとつそれに頼っていません。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3>サイバー攻撃</h3><p>使っているネットワークやサービスが攻撃されても、あなたのものはスマートフォンの中に無事に残ります。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg></span><h3>嵐や洪水</h3><p>ネットワークがつながっている間は、公式の警報が何が来るかを知らせます。悪天候で通信が途絶えても、病院や薬局、水のある場所がわかります。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><h3>圏外</h3><p>山の中、海の上、人里離れた道でも。電波が1本も立たなくても、ルートも答えも手に入ります。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><h3>旅行中</h3><p>ローミングも現地SIMもない海外で、その国の地図と緊急通報番号を手元に。</p></article>
+      </div>
+
+      <div class="sim reveal" data-cut="接続を切る" data-restore="再接続">
+        <div class="sim-head">
+          <p class="net">ネットワーク: <b class="on">接続中</b><b class="off">オフライン</b></p>
+          <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg><span>接続を切る</span></button>
+        </div>
+        <div class="sim-cols" aria-live="polite">
+          <div class="sim-col normal">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>ほかのスマートフォン</h3>
+            <ul><li>地図とルート<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>オフライン</span></span></li><li>最寄りの病院<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>オフライン</span></span></li><li>緊急時の対処法<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>オフライン</span></span></li><li>Wikipedia<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>オフライン</span></span></li><li>AIアシスタント<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>オフライン</span></span></li></ul>
+          </div>
+          <div class="sim-col ours">
+            <h3>Offgridなら</h3>
+            <ul><li>地図とルート<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span></li><li>最寄りの病院<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span></li><li>緊急時の対処法<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span></li><li>Wikipedia<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span></li><li>AIアシスタント<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>使える</span></li></ul>
+          </div>
+        </div>
+        <p class="sim-foot">地図もガイドも答えも、サーバーではなくスマートフォンの中にあります。ネットワークが止まっても影響を受けません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <p class="overline"><b>02</b><span>ポケットの中身</span></p>
+      <h2 class="h2">スマートフォンに収まる<em>サバイバルキット</em></h2>
+      <p class="intro">緊急時にネットで調べるはずのものを、すべて事前にダウンロード。ネットワークなしですぐに使えます。</p>
+      <div class="numbers"><div><strong>200+</strong><span>緊急カード</span></div><div><strong>90</strong><span>知識アーカイブ</span></div><div><strong>14</strong><span>講座</span></div><div><strong>$3.99</strong><span>買い切り、サブスクなし</span></div></div>
+      
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#5E7A5A"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>地図とナビ</p>
+          <h3>消えない地図</h3>
+          <p>国全体をスマートフォンに。すべての通り、小道、建物まで。車、徒歩、自転車のルートをネットワークなしで検索でき、画面をロックしても音声案内が続き、ルートを外れれば新しいルートを引き直します。両国をダウンロードしておけば、国境をまたぐルートもひとつにつながります。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>インターネットなしで通り、番地、場所、カテゴリを検索。近くの結果から順に、最近の場所も表示</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>地図上のどこでもタップすれば、それが何か、住所、電話番号、今営業中かがわかります</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>車では道路の制限速度を表示し、超えると警告</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>コンパス、座標とUTM、保存した場所</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>241の国と地域の地図、233のルート、さらに内蔵の世界地図</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#5E7A5A" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><span class="plate-label">地図とナビ</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#5E7A5A"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>CarPlay</p>
+          <h3>ルートを車の画面に</h3>
+          <p>iPhoneをつなぐと、OffgridがCarPlayに表示されます。オフライン地図とターンバイターンのナビを車の画面に、音声案内付きで。電波の届かない郊外の道でも使えます。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>目的地を検索、または保存した場所や最寄りの病院、薬局、ガソリンスタンドを選択</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>曲がる地点、距離、到着時刻、現在の速度と道路の制限速度標識</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>スマートフォンでも車でも出発でき、両方が同期します</span></li></ul>
+          <p class="note">CarPlay：iPhoneのみ。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#5E7A5A" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span class="plate-label">CarPlay</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#C2410C"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg></span>緊急</p>
+          <h3>必要なものが、すぐ近くに</h3>
+          <p>病院や診療所、薬局、AED、警察、消防署、飲料水、避難所、ガソリンスタンド、スーパーマーケット、大使館。近い順に、距離と方向付きで表示。ワンタップでそこまで案内します。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>今いる国の緊急通報番号に発信。オフラインでも番号がわかります</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>25か国以上で、公的な医療機関の登録データで補完</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>正確な現在地をメッセージで共有（座標とUTM）</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>GPSにデータ通信は不要。電波がなくても現在地がわかります</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#C2410C" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg></span><span class="plate-label">緊急</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#C2410C"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></svg></span>公式の警報</p>
+          <h3>来る前に知らせる</h3>
+          <p>AEMETやMeteoAlarmなどの公式機関があなたの地域にオレンジや赤の警報を出したとき、または近くで強い地震があったとき、発表されしだい通知が届きます。通信がつながっているうちに備えられます。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>スペインのAEMET、ヨーロッパ35か国のMeteoAlarm、米国のNWS、その他の地域のGDACS、そしてUSGSとEMSCの地震情報</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>公式の文面、発表元と有効期限、地図上の対象地域、ガイドのカード、あなたの計画と持ち出し袋</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>オプション：どのレベルから受け取るか、地震情報を受け取るかを選べます</span></li></ul>
+          <p class="note">Offgridは警報を発表しません。緊急時は当局の警報に従い、緊急通報番号に電話してください。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#C2410C" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></svg></span><span class="plate-label">公式の警報</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#C2410C"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>緊急ガイド</p>
+          <h3>やるべきことを、一歩ずつ</h3>
+          <p>公式の情報源に基づく200枚以上のカード：心肺蘇生、出血、やけど、窒息、火災、洪水…。最初からアプリに入っていて、ダウンロードは不要です。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>急いでいても読める短い文章</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>すべてのカードに出典とライセンスを明記し、公式の文面か私たちの表現かを示しています</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ガイド内をすぐに検索</span></li></ul>
+          <p class="note">応急手当と医療情報：iPhoneとiPadのみ。Androidではそれ以外のガイドを利用できます。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#C2410C" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><span class="plate-label">緊急ガイド</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#1D2B22"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg></span>オフラインアシスタント</p>
+          <h3>インターネットのいらないAI</h3>
+          <p>人里離れた場所で「水を安全に飲めるようにするには？」と聞いてみてください。ライブラリ、ガイド、あなたの計画をもとに答え、出典も示します。スマートフォンの中で動き、ダウンロードするオープンなモデル、またはApple Intelligence対応のiPhoneではAppleの内蔵モデルを使います。Androidではダウンロードしたモデルで動きます。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>地図について質問できます：最寄りの薬局、ルート、現在地。答えはAIではなく、あなたの地図から</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>緊急の質問には、モデルがなくてもガイドのカードをそのまま表示</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>質問は音声入力でも。声はデバイス上で処理されます</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>質問がスマートフォンの外に出ることはありません</span></li></ul>
+          <p class="note">健康と応急手当に関する回答：iPhoneとiPadのみ。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#1D2B22" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg></span><span class="plate-label">オフラインアシスタント</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#5E7A5A"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>ライブラリ</p>
+          <h3>あらゆる知識を、ネットワークなしで</h3>
+          <p>スペイン語版または英語版のWikipediaを、厳選5万記事から百科事典全体まで、空き容量に合わせて。サバイバル、水と食料、農業、修理などに関する80のアーカイブ、PDFガイド、さらにKiwixカタログの数千のアーカイブも。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>すべての本とそのPDFを全文検索</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>必要なことを学べる14の講座</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>インターネットなしで別のスマートフォンにアーカイブを渡せます</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ダークモードでも紙のようなページでも読めます</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#5E7A5A" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="plate-label">ライブラリ</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#1D2B22"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>計画と持ち出し袋</p>
+          <h3>家族がやるべきことを知っている</h3>
+          <p>地図上の集合場所、連絡先、重要な電話番号、自宅のメモ。印刷できるPDFにもなります。さらに、世帯に合わせた非常用持ち出し袋と、期限切れのリマインダーも。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>大人、子ども、ペットに必要な水、食料、薬を72時間から2週間分まで計算</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>期限が切れる前に端末内の通知でお知らせ</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>あなたが共有しない限り、計画はスマートフォンの外に出ません（バックアップを除く）</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#1D2B22" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><span class="plate-label">計画と持ち出し袋</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <p class="overline"><b>03</b><span>使い方</span></p>
+      <h2 class="h2"><em>1分で</em>準備完了</h2>
+      <p class="intro">オンラインのうちに、今日準備しましょう。明日はつながっている必要はありません。</p>
+      <ol class="steps" role="list">
+        <li class="step reveal"><span class="n">01</span><h3>国を選ぶ</h3><p>国とスマートフォンの空き容量に合わせたキットを提案します：地図とルート、ガイド、Wikipedia、アシスタント。公式の警報を受け取るかどうかも確認します。</p></li>
+        <li class="step reveal"><span class="n">02</span><h3>Wi‑Fiでダウンロード</h3><p>アプリを開いたままダウンロードしておきます。ホーム画面で準備の進み具合と足りないものがわかるので、ネットワークがあるうちに仕上げられます。</p></li>
+        <li class="step reveal"><span class="n">03</span><h3>オフラインで使う</h3><p>機内モードでも、停電中でも、人里離れた場所でも。地図、アーカイブ、講座に新しい版が出ればお知らせし、古いコピーを失わずに更新します。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <p class="overline"><b>04</b><span>あなただけのもの</span></p>
+      <h2 class="h2">追跡するものはない。<em>止まるものもない。</em></h2>
+      <div class="split">
+        <div class="panel ink reveal">
+          <svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg>
+          <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>設計からプライベート</h3>
+          <p>あなたの計画、連絡先、質問はスマートフォンの外に出ません。位置情報も、共有するか公式の警報をオンにしない限り同じです。地図、ガイド、ライブラリ、アシスタントはどのサーバーにも依存しないので、止まるものがありません。公式の警報の即時通知をオンにした場合だけ、あなたが誰かを知らない小さな自社サーバーを使います。サーバーが知るのは、あなたがいる約10 km四方のグリッドの区画だけです。</p>
+          <div class="zeros"><div><strong>0</strong><span>アカウント</span></div><div><strong>0</strong><span>広告</span></div><div><strong>0</strong><span>トラッカー</span></div><div><strong>0</strong><span>データ販売</span></div></div>
+          <a class="btn btn-light" href="/privacy">プライバシーポリシーを読む</a>
+        </div>
+        <div class="panel reveal">
+          <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+          <h3>本当のオープンソース</h3>
+          <p>Offgridはオープンソースソフトウェア（GPL‑3.0）で、<a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>をもとに、<a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a>に着想を得ています。すべてのコードを読むことも、変更を提案することも、自分でビルドすることもできます。支えているのはオープンデータです：</p>
+          <ul class="credits"><li>OpenStreetMap</li><li>Wikipedia</li><li>Kiwix</li><li>Protomaps</li><li>MapLibre</li><li>Valhalla</li><li>公的な医療機関の登録データ</li><li>AEMET · MeteoAlarm · NWS</li><li>USGS · EMSC · GDACS</li></ul>
+          <a class="btn btn-secondary" href="https://github.com/DevMoodie/offgrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHubでコードを見る</a>
+          <p class="small">Offgridは独立したプロジェクトであり、Nomad Pocket、Crosstalk Solutions（Project N.O.M.A.D.）、およびこれらのプロジェクトや機関とは提携しておらず、承認も受けていません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="overline"><b>05</b><span>よくある質問</span></p>
+      <h2 class="h2">よくある<em>質問</em></h2>
+      <div class="faq">
+        <details open><summary>本当にインターネットなしで使えますか？</summary><p>はい。接続が必要なのは、コンテンツのダウンロード（Wi‑Fiがおすすめ）と更新の確認のときだけです。その後は、地図、ルート、住所検索、緊急スポット、ガイド、ライブラリ、アシスタントがすべて機内モードで使えます。公式の警報だけは、届くために接続が必要です。</p></details>
+        <details><summary>データ通信なしでGPSは使えますか？</summary><p>はい。GPSはインターネットではなく衛星からの信号を受信するので、電波がなくても地図上で現在地がわかります。最初の測位は、データ通信があるときより少し時間がかかることがあります。</p></details>
+        <details><summary>嵐や地震を知らせてくれますか？</summary><p>はい、公式の警報をオンにすれば。AEMET（スペイン）、米国国立気象局（NWS）、MeteoAlarm（ヨーロッパ35か国）、その他の地域のGDACSが発表する警報と、USGSとEMSCの地震情報を表示し、あなたの地域のオレンジと赤の警報は発表されしだい通知します。警報が届くには接続が必要です。Offgridは警報を発表しません。緊急時は、スマートフォンに届く当局の警報に従い、緊急通報番号に電話してください。</p></details>
+        <details><summary>どのくらいの容量が必要ですか？</summary><p>あなたしだいです。初回のウィザードが、国と空き容量に合わせたキット（地図とナビ、基本のガイド、Wikipedia、アシスタント）を提案し、それぞれをオフにできます。1か国あたり1 MB未満（小さな島）から約11 GB（ドイツ）まで。スペインは約4.7 GBです。米国、カナダ、ロシアは地域ごとです。ダウンロード前に正確なサイズが表示されます。</p></details>
+        <details><summary>CarPlayに対応していますか？</summary><p>はい。iPhoneを車につなぐと、Offgridがあなたの国の地図とともにCarPlayに表示されます。目的地の検索、近くの緊急サービスの検索、音声案内まで、すべてオフラインで。Android Autoにはまだ対応していません。</p></details>
+        <details><summary>自分の国でも使えますか？</summary><p>241の国と地域の地図があり、233の国と地域でルート、住所検索、緊急スポットを利用できます。世界地図は最初から内蔵されています。米国、カナダ、ロシアは地域ごとにダウンロードします。25か国以上では、薬局、病院、診療所を公的な登録データで補完しています。アプリとライブラリは英語とスペイン語です（ご自身のZIMファイルは何語でもかまいません）。</p></details>
+        <details><summary>料金はいくらですか？</summary><p>$3.99の買い切りです（またはストアでのお住まいの通貨での相当額）。広告なし、サブスクリプションなし、トラッキングなし。Offgridはあなたのデータで稼ぐことはありません。それでもオープンソース（GPL‑3.0）なので、コードを読むことも自分でビルドすることもできます。</p></details>
+        <details><summary>対応デバイスは？</summary><p>iOS 16.4以降のiPhoneとiPad。Android 8.0以降（Google Playでまもなく配信）。アシスタントは、アプリ内でダウンロードするオープンなモデル（533 MBから。大きなモデルにはより多くのメモリが必要）、または対応するiPhoneとiPadではApple Intelligenceを使います。</p></details>
+        <details><summary>Androidは？</summary><p>Google Playでクローズドテスト中で、Googleの承認後にすべての人に公開されます。地図、ルート、緊急サービス、ライブラリ、計画、アシスタントを利用できます。応急手当と医療情報はiPhoneとiPadのみです。</p></details>
+        <details><summary>データを収集しますか？</summary><p>アカウントなし、分析なし、広告なし、トラッキングなし。アプリでの操作はデバイスの中にとどまります。私たちが保持するのは、公式の警報の即時通知をオンにした場合だけ、スマートフォンの通知識別子と、あなたがいる約10 km四方のグリッドの区画（位置そのものは保持しません）で、オフにすると削除されます。詳しくは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p></details>
+        <details><summary>緊急サービスの代わりになりますか？</summary><p>いいえ。ネットワークがないときの助けにはなりますが、AIは間違えることがあり、医療情報は専門家の代わりにはなりません。公式の警報は、スマートフォンに届く当局の警報の代わりにはなりません。可能なら、必ず緊急通報番号に電話してください。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="cta reveal">
+        <svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg>
+        <div>
+          <h2 class="h2">今日、備えよう。<br>明日では遅いかもしれない。</h2>
+          <p>$3.99の買い切り、オープンソース、1分で準備完了。ほかのすべてが止まっても動きます。</p>
+        </div>
+        <div class="stores"><p class="soon">まもなくストアで配信</p><div class="badges"><span class="store off" aria-disabled="true"><svg viewBox="14.4 8.6 13.4 16.8" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg><span><small>ダウンロードは</small><b>App Store</b></span></span><span class="store off" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>入手は</small><b>Google Play</b></span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="wrap">
+      <div class="support panel">
+        <div>
+          <h2>質問、不具合、アイデアは？</h2>
+          <p>メールを送るか、GitHubでissueを作成してください。</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary btn-sm" href="mailto:support@deenod.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>メールを送る</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/DevMoodie/offgrid/issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHubのIssues</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="./" aria-label="Offgrid"><span class="wordmark">offgrid<b>.</b></span></a>
+        <p class="tagline">オフラインにならない知識</p>
+        <p class="made">トロントで心を込めて作りました。 <a href="mailto:support@deenod.com">support@deenod.com</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/help">ヘルプ</a>
+        <a href="https://github.com/DevMoodie/offgrid/issues">フィードバック</a>
+        <a href="/privacy">プライバシー</a>
+        <a href="/terms">利用規約</a>
+        <a href="/copyright">著作権</a>
+        <a href="https://github.com/DevMoodie/offgrid">GitHub</a>
+      </nav>
+    </div>
+    <nav class="langs" id="languages" aria-label="言語">
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="../es/" hreflang="es" lang="es">Español</a>
+      <a href="../fr/" hreflang="fr" lang="fr">Français</a>
+      <a href="../de/" hreflang="de" lang="de">Deutsch</a>
+      <a href="../ar/" hreflang="ar" lang="ar">العربية</a>
+      <a href="../ru/" hreflang="ru" lang="ru">Русский</a>
+      <a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+      <a href="../zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">中文（简体）</a>
+      <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="../ur/" hreflang="ur" lang="ur">اردو</a>
+      <a href="../ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </nav>
+    <p class="credits-line">ソースコード：<a href="https://github.com/DevMoodie/offgrid">github.com/DevMoodie/offgrid</a> · Fran Linde Blázquezとコントリビューターによる<a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>をもとに、<a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a>に着想を得ています</p>
+    <div class="legal"><p>© 2026 Deenod · Nomad Pocket（© 2026 Fran Linde Blázquezとコントリビューター）をもとにしています · GPL‑3.0-or-laterライセンスのオープンソース。</p><p>AIは間違えることがあり、医療情報は専門家の代わりにはなりません。Offgridは警報を発表しません。公式の警報は公的機関が発表するもので、遅れて届いたり、届かなかったりすることがあります。緊急時は、可能なら必ず緊急サービスに電話してください。</p><p>Apple、Appleのロゴ、iPhone、iPad、CarPlayは、米国およびその他の国や地域で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。Google PlayはGoogle LLCの商標です。</p></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Outage simulator: the "normal phone" column goes dark, ours keeps working.
+  var sim = document.querySelector('.sim');
+  if (sim) {
+    var btn = sim.querySelector('button'), label = btn.querySelector('span'), touched = false;
+    var set = function (off) {
+      if (off) sim.setAttribute('data-offline', ''); else sim.removeAttribute('data-offline');
+      btn.setAttribute('aria-pressed', String(off));
+      label.textContent = off ? sim.dataset.restore : sim.dataset.cut;
+    };
+    btn.addEventListener('click', function () { touched = true; set(!sim.hasAttribute('data-offline')); });
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && 'IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        seen.disconnect();
+        setTimeout(function () { if (!touched) set(true); }, 1200);
+      }, { threshold: 0.6 });
+      seen.observe(sim);
+    }
+  }
+  // Fade sections in as they scroll into view.
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add('in'); });
+  // Suggest, once, the page in the browser's first language we have, when it isn't this one.
+  var hint = document.querySelector('.lang-hint');
+  try {
+    var pages = {"en":{"href":"../","text":"This page is also in English.","link":"Read in English →"},"es":{"href":"../es/","text":"Esta página también está en español.","link":"Leer en español →"},"fr":{"href":"../fr/","text":"Cette page existe aussi en français.","link":"Lire en français →"},"de":{"href":"../de/","text":"Diese Seite gibt es auch auf Deutsch.","link":"Auf Deutsch lesen →"},"ar":{"href":"../ar/","text":"هذه الصفحة متوفرة أيضًا بالعربية.","link":"اقرأ بالعربية ←"},"ru":{"href":"../ru/","text":"Эта страница есть и на русском.","link":"Читать на русском →"},"zh-Hans":{"href":"../zh-Hans/","text":"本页面也提供中文（简体）版本。","link":"阅读中文版 →"},"hi":{"href":"../hi/","text":"यह पेज हिन्दी में भी उपलब्ध है।","link":"हिन्दी में पढ़ें →"},"ur":{"href":"../ur/","text":"یہ صفحہ اردو میں بھی دستیاب ہے۔","link":"اردو میں پڑھیں ←"},"ko":{"href":"../ko/","text":"이 페이지는 한국어로도 제공됩니다.","link":"한국어로 읽기 →"},"tr":{"href":"../tr/","text":"Bu sayfanın Türkçesi de var.","link":"Türkçe oku →"},"id":{"href":"../id/","text":"Halaman ini juga tersedia dalam Bahasa Indonesia.","link":"Baca dalam Bahasa Indonesia →"}};
+    var have = ["en","es","fr","de","ar","ru","ja","zh-Hans","hi","ur","ko","tr","id"], page = 'ja', best = null;
+    (navigator.languages || [navigator.language || '']).some(function (n) {
+      var p = n.toLowerCase().split('-')[0];
+      var code = p === 'zh' ? 'zh-Hans' : p;
+      if (have.indexOf(code) > -1) { best = code; return true; }
+    });
+    var h = best && best !== page && pages[best];
+    if (h && !localStorage.getItem('og-lang-hint')) {
+      var span = hint.querySelector('span');
+      span.setAttribute('lang', best);
+      span.dir = ["ar","ur"].indexOf(best) > -1 ? 'rtl' : 'ltr';
+      span.textContent = h.text + ' ';
+      var a = document.createElement('a');
+      a.href = h.href; a.hreflang = best; a.textContent = h.link;
+      span.appendChild(a);
+      hint.classList.add('show');
+    }
+    hint.querySelector('button').addEventListener('click', function () {
+      hint.classList.remove('show');
+      try { localStorage.setItem('og-lang-hint', '1'); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -15,8 +15,8 @@
         "type": 301
       },
       {
-        "regex": "^/es$",
-        "destination": "/es/",
+        "regex": "^/(?P<lang>es|fr|de|ar|ru|ja|zh-Hans|hi|ur|ko|tr|id)$",
+        "destination": "/:lang/",
         "type": 301
       }
     ],

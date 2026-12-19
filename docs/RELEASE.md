@@ -220,15 +220,17 @@ External Displays menu can reach the wrong one.
 
 ## Website (landing, privacy, support)
 
-`site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page (`index.html` in English at the root, `es/index.html`),
+`site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page in 13 languages (`index.html` in English at the root, `<lang>/index.html` for es, fr, de, ar,
+ru, ja, zh-Hans, hi, ur, ko, tr, id; ar and ur right to left),
 `privacy.html` (both languages, English first, also the support/privacy URL of both stores), `help.html`, `terms.html` and
 `copyright.html` (English, modelled on deenod.com's), `404.html`, `sitemap.xml`,
 `robots.txt` and `site.webmanifest`. "Trail" look (paper, ink green, blaze orange, contour lines): `style.css` (tokens,
 self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages) and `landing.css`. No analytics and no third-party requests.
 
-- **The landing page is generated:** edit the copy (es and en side by side) in `scripts/site/build.mjs`, then
+- **The landing page is generated:** edit the copy in `scripts/site/copy/<lang>.mjs` (en.mjs is the source; every file
+  has its keys), the template in `scripts/site/build.mjs`, then
   `node scripts/site/build.mjs` (`--check` fails if `site/` is stale). Don't hand-edit `site/index.html`,
-  `site/es/index.html`, `site/{help,terms,copyright}.html` or `site/sitemap.xml`. Old `/en/` URLs redirect to `/`
+  `site/<lang>/index.html`, `site/{help,terms,copyright}.html` or `site/sitemap.xml`. Old `/en/` URLs redirect to `/`
   (`site/firebase.json`).
 - **Images:** `python3 scripts/site/images.py [--extra DIR]` turns the raw store captures
   (`docs/store/screenshots/<lang>/iphone/NN-name.png`, matched by name: home, navigation|route, emergency,
@@ -240,11 +242,12 @@ self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages)
   (`docs/readme/hero-<lang>.jpg`). A screen missing in one language falls back to the other; missing in both, the page
   shows the feature's icon instead of a phone. Rerun `build.mjs` after it.
 - **Google Play:** when the listing is public, set `GOOGLE_PLAY` in `build.mjs` to the store URL and rebuild:
-  the "coming soon" chip becomes Google's badge (`site/img/badge-google-play-<lang>.png`). In both READMEs, swap the
+  the dimmed store button becomes a link (`APP_STORE` likewise). In both READMEs, swap the
   "Google Play: coming soon" line under the App Store badge for that badge, and update Status and the FAQ. Also drop
   "Próximamente / coming soon" from the Android FAQ answers.
-- **Store badges** are Apple's and Google's official artwork, unmodified (Apple: marketing toolbox, black,
-  es-es / en-us). Keep the trademark lines in the footer.
+- **Store buttons** are drawn in the Trail style (ink pills with the Apple and Google Play logos, wording from each
+  store's localized badge) instead of the official badge artwork; Apple's and Google's badge guidelines ask for the
+  official badges, so swap them back if a review or a store objects. Keep the trademark lines in the footer.
 - **Hosting: Firebase Hosting**, project `offgrid-58547`, at `https://offgrid-58547.web.app` (no custom domain).
   `site/firebase.json` serves `site/` itself (config files and dotfiles aren't uploaded), with clean URLs, `/en` → `/en/`
   and cache headers; `site/.firebaserc` names the project. Nothing deploys on push: after rebuilding, run
