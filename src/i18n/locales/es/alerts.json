@@ -56,16 +56,20 @@
     "now": "ahora mismo",
     "minutes_one": "hace {{count}} min",
     "minutes_other": "hace {{count}} min",
+    "minutes_many": "hace {{count}} min",
     "hours_one": "hace {{count}} h",
     "hours_other": "hace {{count}} h",
+    "hours_many": "hace {{count}} h",
     "days_one": "hace {{count}} día",
-    "days_other": "hace {{count}} días"
+    "days_other": "hace {{count}} días",
+    "days_many": "hace {{count}} días"
   },
   "distance": "a {{distance}}",
   "channel": "Avisos oficiales",
   "channelBody": "Avisos meteorológicos y terremotos publicados por servicios oficiales donde estás",
   "notifyMore_one": "{{count}} aviso oficial más",
   "notifyMore_other": "{{count}} avisos oficiales más",
+  "notifyMore_many": "{{count}} avisos oficiales más",
   "notifyMoreBody": "Ábrelos en Offgrid.",
   "disclaimer": "Offgrid no emite avisos: muestra los que publican servicios oficiales y pueden retrasarse o no llegar. En una emergencia, sigue siempre las alertas de Protección Civil en el móvil (ES-Alert) y llama al {{number}}.",
   "offer": {
@@ -81,9 +85,11 @@
   "home": {
     "more_one": "y {{count}} aviso más",
     "more_other": "y {{count}} avisos más",
+    "more_many": "y {{count}} avisos más",
     "none": "Ningún aviso naranja ni rojo donde estás",
     "yellow_one": "{{count}} aviso en vigor donde estás, sin naranja ni rojo",
     "yellow_other": "{{count}} avisos en vigor donde estás, sin naranja ni rojo",
+    "yellow_many": "{{count}} avisos en vigor donde estás, sin naranja ni rojo",
     "noPosition": "Sin tu ubicación: toca para ver los del país"
   },
   "list": {
@@ -159,10 +165,12 @@
     },
     "runOk_one": "{{count}} fuente",
     "runOk_other": "{{count}} fuentes",
+    "runOk_many": "{{count}} fuentes",
     "runFailed": "falló {{names}}",
     "runOffline": "sin conexión",
     "runNotified_one": "{{count}} notificación",
     "runNotified_other": "{{count}} notificaciones",
+    "runNotified_many": "{{count}} notificaciones",
     "push": "Avisos al momento",
     "pushOn": "Activados",
     "pushOnBody": "El servidor de avisos de Offgrid consulta las fuentes cada minuto y te avisa en cuanto se publica un aviso para tu zona. Solo conoce tu cuadrícula de unos 10 km, tu idioma y tus preferencias.",

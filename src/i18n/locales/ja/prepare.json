@@ -1,0 +1,281 @@
+{
+  "title": "防災",
+  "hub": {
+    "intro": "ある日インターネットも電波も使えなくなっても、本当に大切なことを手元に。家族と落ち合う方法、連絡先、家に備えておくもの。",
+    "planTitle": "家族の防災計画",
+    "planEmpty": "集合場所、連絡先、大切な番号、健康情報",
+    "planEmptyNoHealth": "集合場所、連絡先、大切な番号",
+    "kitTitle": "防災セット",
+    "kitEmpty": "家族に必要な水と食料を計算し、そろえたものにチェック",
+    "export": "PDFを書き出して印刷",
+    "exportBody": "紙なら、スマートフォンの電池が切れても使えます。",
+    "exportFailed": "PDFを作成できませんでした",
+    "guides": "オフラインガイド",
+    "guidesBody": "今のうちにダウンロードしてください。インターネットがないとダウンロードできません。",
+    "privacy": "ここに書いた内容は、このデバイスにのみ保存されます。",
+    "reset": "計画とセットを削除",
+    "resetTitle": "すべて削除しますか？",
+    "resetBody": "連絡先、集合場所、メモ、防災セットとそのリマインダーが削除されます。この操作は取り消せません。"
+  },
+  "home": {
+    "attention_other": "{{count}}点がまもなく期限切れ",
+    "expired_other": "{{count}}点が期限切れ",
+    "contacts_other": "連絡先{{count}}件"
+  },
+  "plan": {
+    "title": "家族の防災計画",
+    "intro": "家族みんなで話し合って決め、全員に紙のコピーを渡しましょう。",
+    "meeting": "集合場所",
+    "contacts": "連絡先",
+    "numbers": "大切な番号",
+    "numbersFooter": "銀行、カード、保険、管理会社… パスワードや暗証番号は絶対に保存しないでください。",
+    "people": "健康",
+    "peopleFooter": "家族全員の服用薬、アレルギー、血液型。",
+    "homeNotes": "住まいのメモ",
+    "homeNotesEmpty": "車庫や錠を手で開ける方法、水道・ガスの元栓の場所、建物のルール…",
+    "addContact": "連絡先を追加",
+    "addNumber": "番号を追加",
+    "addPerson": "人を追加",
+    "call": "{{name}}に電話"
+  },
+  "meeting": {
+    "primary": "第一",
+    "secondary": "予備",
+    "primaryHint": "家の近く。家に戻れないときや連絡が取れないときに",
+    "secondaryHint": "近所の外。第一の場所に行けないときに",
+    "notSet": "未設定",
+    "place": "場所",
+    "placePlaceholder": "例：学校の正門",
+    "details": "いつ・何をするか",
+    "detailsPlaceholder": "例：連絡が取れなければ18時にそこに集合。1時間待つ。",
+    "pin": "地図のピン",
+    "noPin": "なし",
+    "noMarkers": "地図に配置するには、マップで地図を長押ししてピンを置き、ここで選んでください。",
+    "showOnMap": "地図に表示",
+    "remove": "集合場所を削除"
+  },
+  "entry": {
+    "newContact": "新しい連絡先",
+    "editContact": "連絡先を編集",
+    "newNumber": "新しい番号",
+    "editNumber": "番号を編集",
+    "newPerson": "新しい人",
+    "editPerson": "人を編集",
+    "required": "保存するには最初の欄を入力してください。"
+  },
+  "fields": {
+    "contact": {
+      "name": "名前",
+      "namePlaceholder": "例：山田花子",
+      "relation": "続柄",
+      "relationPlaceholder": "例：姉、近所の人、小児科医",
+      "phone": "電話",
+      "phonePlaceholder": "例：090 1234 5678",
+      "note": "メモ",
+      "notePlaceholder": "住所、受付時間…"
+    },
+    "number": {
+      "label": "内容",
+      "labelPlaceholder": "例：火災保険",
+      "value": "番号または参照番号",
+      "valuePlaceholder": "例：証券番号 1234567 · 0120 123 456",
+      "note": "メモ",
+      "notePlaceholder": "例：水濡れ被害も補償"
+    },
+    "person": {
+      "name": "名前",
+      "namePlaceholder": "例：太郎",
+      "medications": "服用薬",
+      "medicationsPlaceholder": "例：発作時に吸入薬を2回",
+      "allergies": "アレルギー",
+      "allergiesPlaceholder": "例：ペニシリン",
+      "bloodType": "血液型",
+      "bloodTypePlaceholder": "例：A+",
+      "note": "メモ",
+      "notePlaceholder": "例：1型糖尿病"
+    }
+  },
+  "kit": {
+    "title": "防災セット",
+    "intro": "電気、水道、お店がなくても最低72時間しのぐための基本。",
+    "household": "家族構成",
+    "adults": "大人",
+    "children": "子ども",
+    "pets": "ペット",
+    "days": {
+      "3": "72時間",
+      "7": "1週間",
+      "14": "2週間"
+    },
+    "water": "水",
+    "food": "食料",
+    "medication": "薬",
+    "progress": "{{done}}/{{total}} 準備済み",
+    "sources": "目安：Ready.govとスペインの市民保護局の推奨では、水は1人1日4 L（約1ガロン）。",
+    "addItem": "品目を追加",
+    "details": "{{item}}の詳細",
+    "expires": "期限 {{month}}",
+    "soon": "まもなく期限切れ · {{month}}",
+    "expired": "期限切れ · {{month}}",
+    "quantity": {
+      "food": "{{days}}日分 · {{kcal}} kcal",
+      "medication": "{{days}}日分"
+    },
+    "categories": {
+      "water": "水",
+      "food": "食料",
+      "light": "明かりと電源",
+      "comms": "通信",
+      "health": "健康と衛生",
+      "documents": "お金と書類",
+      "tools": "道具と防寒",
+      "family": "子どもとペット",
+      "custom": "自分の品目"
+    },
+    "items": {
+      "water": {
+        "title": "飲料水",
+        "hint": "ボトル入りを涼しく暗い場所に"
+      },
+      "waterPurification": {
+        "title": "浄水タブレットまたは浄水器",
+        "hint": "ボトルの水がなくなったときに"
+      },
+      "food": {
+        "title": "調理不要の食料",
+        "hint": "缶詰、豆の缶詰、ナッツ、クラッカー"
+      },
+      "canOpener": {
+        "title": "手動の缶切り",
+        "hint": "ないと缶詰を開けられません"
+      },
+      "stove": {
+        "title": "キャンプ用コンロと燃料",
+        "hint": "屋外か換気の良い場所でのみ使用"
+      },
+      "flashlight": {
+        "title": "懐中電灯またはヘッドライト",
+        "hint": "1人に1つ"
+      },
+      "batteries": {
+        "title": "予備の電池",
+        "hint": "懐中電灯とラジオに合うサイズで"
+      },
+      "powerBank": {
+        "title": "充電済みのモバイルバッテリー",
+        "hint": "数か月ごとに充電"
+      },
+      "candles": {
+        "title": "ろうそくまたはケミカルライト",
+        "hint": "火のついたろうそくから目を離さないこと"
+      },
+      "radio": {
+        "title": "電池式または手回しラジオ",
+        "hint": "インターネットがないときの情報源"
+      },
+      "whistle": {
+        "title": "笛",
+        "hint": "声を枯らさずに助けを呼べます"
+      },
+      "printedPlan": {
+        "title": "この計画を印刷したもの",
+        "hint": "「防災」からPDFで書き出せます"
+      },
+      "firstAid": {
+        "title": "救急箱",
+        "hint": "包帯、ガーゼ、消毒薬、はさみ"
+      },
+      "medication": {
+        "title": "常備薬",
+        "hint": "処方箋のコピーも一緒に"
+      },
+      "painRelief": {
+        "title": "鎮痛剤・解熱剤",
+        "hint": "子どもがいれば子ども用も"
+      },
+      "hygiene": {
+        "title": "せっけん、ウェットティッシュ、トイレットペーパー",
+        "hint": "生理用品も"
+      },
+      "masks": {
+        "title": "マスク",
+        "hint": "粉じん、煙、感染症対策に"
+      },
+      "cash": {
+        "title": "現金",
+        "hint": "小銭や少額紙幣で。カード端末は使えません"
+      },
+      "documentCopies": {
+        "title": "書類のコピー",
+        "hint": "身分証、パスポート、保険証、処方箋を防水袋に"
+      },
+      "spareKeys": {
+        "title": "合鍵",
+        "hint": "家と車の"
+      },
+      "multitool": {
+        "title": "マルチツール",
+        "hint": "はさみとドライバー付き"
+      },
+      "lighter": {
+        "title": "ライターとマッチ",
+        "hint": "防水袋に入れて"
+      },
+      "blanket": {
+        "title": "毛布またはエマージェンシーシート",
+        "hint": "1人に1枚"
+      },
+      "clothes": {
+        "title": "暖かい服と丈夫な靴",
+        "hint": "雨具も"
+      },
+      "tape": {
+        "title": "ガムテープとごみ袋",
+        "hint": "覆う、固定する、しまうために"
+      },
+      "kidsFood": {
+        "title": "子どもが食べられる食料",
+        "hint": "必要なら粉ミルクも"
+      },
+      "kidsEntertainment": {
+        "title": "ゲーム、本、鉛筆",
+        "hint": "ライブラリで絵本もダウンロードできます"
+      },
+      "babySupplies": {
+        "title": "おむつとおしりふき",
+        "hint": "赤ちゃんがいる場合"
+      },
+      "petSupplies": {
+        "title": "ペットのフードと水",
+        "hint": "リード、キャリー、ペットの薬も"
+      }
+    }
+  },
+  "item": {
+    "new": "新しい品目",
+    "name": "名前",
+    "namePlaceholder": "例：予備のメガネ",
+    "have": "用意済み",
+    "expiry": "期限",
+    "addExpiry": "期限を追加",
+    "removeExpiry": "期限を削除",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月",
+    "reminder": "交換できるよう、{{month}}の初めにお知らせします。",
+    "notificationsOff": "通知がオフです。リマインダーを受け取るには、設定でOffgridの通知をオンにしてください。",
+    "note": "メモ",
+    "notePlaceholder": "数量、保管場所…"
+  },
+  "reminders": {
+    "channel": "防災セットのリマインダー",
+    "title": "防災セットを確認しましょう",
+    "body": "{{item}}の期限は{{month}}です。交換するのに良いタイミングです。"
+  },
+  "doc": {
+    "title": "防災計画",
+    "fileName": "防災計画",
+    "intro": "防災セットと一緒に保管し、家族全員にコピーを渡しましょう。",
+    "generated": "{{date}}更新",
+    "footer": "Offgridで作成。6か月ごとに見直してください。"
+  }
+}

@@ -3,7 +3,8 @@
 // extended for multiple languages and courses.
 import type { Hue } from '@/theme';
 
-export type Localized = { es: string; en: string };
+/** Catalog text: Spanish and English always, the other app languages when translated (English otherwise). */
+export type Localized = { es: string; en: string } & Partial<Record<string, string>>;
 export type ContentLanguage = 'es' | 'en' | 'mul';
 
 export type CatalogResource = {

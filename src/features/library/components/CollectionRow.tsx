@@ -1,11 +1,11 @@
 // One collection in the Library's list: its name, what of it is on the phone (titles, or what it takes to
 // start it) and a count with slanted segments, "4/18". The row says how much you have; the collection's
 // own screen shows it, then what's missing.
-import { ChevronRight } from 'lucide-react-native';
+
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { IconBadge, PressableScale, ProgressBar, Text } from '@/components/ui';
+import { ChevronForward, IconBadge, PressableScale, ProgressBar, Text } from '@/components/ui';
 import { monoFamily, space, useTheme } from '@/theme';
 
 import type { Collection } from '../collections';
@@ -60,7 +60,7 @@ export function CollectionRow({ collection, onPress }: { collection: Collection;
           {total}
         </Text>
       ) : null}
-      <ChevronRight size={18} color={colors.textTertiary} />
+      <ChevronForward size={18} color={colors.textTertiary} />
     </PressableScale>
   );
 }

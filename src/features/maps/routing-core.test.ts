@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import {
+  valhallaLanguage,
   assetUrl,
   bridgeLimitGaps,
   cumulativeDistances,
@@ -69,6 +70,13 @@ test('parseRoute reads distance, time, shape and Spanish maneuvers', () => {
   near(r.shape[0][0], -3.7035, 0.001);
   near(r.bbox[3], 40.480135, 1e-5);
   near(r.bbox[0], -3.703795, 1e-5);
+});
+
+test('valhallaLanguage: directions in the app language when Valhalla has it, English otherwise', () => {
+  assert.equal(valhallaLanguage('ja'), 'ja-JP');
+  assert.equal(valhallaLanguage('ar'), 'ar-SA');
+  assert.equal(valhallaLanguage('ur'), 'en-US');
+  assert.equal(valhallaLanguage('xx'), 'en-US');
 });
 
 test('routeRequest', () => {

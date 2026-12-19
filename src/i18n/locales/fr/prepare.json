@@ -1,0 +1,287 @@
+{
+  "title": "Préparation",
+  "hub": {
+    "intro": "Si un jour il n’y a plus d’Internet ni de réseau, gardez l’essentiel à portée de main : comment vous retrouver, qui appeler et quoi avoir chez vous.",
+    "planTitle": "Plan familial",
+    "planEmpty": "Points de rendez-vous, contacts, numéros importants et santé",
+    "planEmptyNoHealth": "Points de rendez-vous, contacts et numéros importants",
+    "kitTitle": "Kit d’urgence",
+    "kitEmpty": "Calculez l’eau et la nourriture pour votre foyer et cochez ce que vous avez",
+    "export": "Exporter un PDF à imprimer",
+    "exportBody": "Sur papier, il reste utilisable même quand la batterie du téléphone est vide.",
+    "exportFailed": "Impossible de créer le PDF",
+    "guides": "Guides hors ligne",
+    "guidesBody": "Téléchargez-les maintenant : sans Internet, vous ne pourrez plus le faire.",
+    "privacy": "Tout ce que vous écrivez ici est enregistré uniquement sur cet appareil.",
+    "reset": "Supprimer le plan et le kit",
+    "resetTitle": "Tout supprimer ?",
+    "resetBody": "Vos contacts, points de rendez-vous, notes, kit et rappels associés seront supprimés. Cette action est irréversible."
+  },
+  "home": {
+    "attention_one": "{{count}} expire bientôt",
+    "attention_many": "{{count}} expirent bientôt",
+    "attention_other": "{{count}} expirent bientôt",
+    "expired_one": "{{count}} expiré",
+    "expired_many": "{{count}} expirés",
+    "expired_other": "{{count}} expirés",
+    "contacts_one": "{{count}} contact",
+    "contacts_many": "{{count}} de contacts",
+    "contacts_other": "{{count}} contacts"
+  },
+  "plan": {
+    "title": "Plan familial",
+    "intro": "Décidez-le ensemble et donnez une copie papier à chacun.",
+    "meeting": "Points de rendez-vous",
+    "contacts": "Contacts",
+    "numbers": "Numéros importants",
+    "numbersFooter": "Banque, cartes, assurance, syndic… N’enregistrez jamais de mots de passe ni de codes PIN.",
+    "people": "Santé",
+    "peopleFooter": "Médicaments, allergies et groupe sanguin de chaque personne du foyer.",
+    "homeNotes": "Notes sur le logement",
+    "homeNotesEmpty": "Comment ouvrir le garage ou la serrure à la main, robinets d’arrêt d’eau et de gaz, règles de l’immeuble…",
+    "addContact": "Ajouter un contact",
+    "addNumber": "Ajouter un numéro",
+    "addPerson": "Ajouter une personne",
+    "call": "Appeler {{name}}"
+  },
+  "meeting": {
+    "primary": "Principal",
+    "secondary": "Secours",
+    "primaryHint": "Près de chez vous, si vous ne pouvez pas rentrer ou vous joindre",
+    "secondaryHint": "Hors du quartier, au cas où le principal serait inaccessible",
+    "notSet": "Non défini",
+    "place": "Lieu",
+    "placePlaceholder": "Ex. : Portail de l’école",
+    "details": "Quand et que faire",
+    "detailsPlaceholder": "Ex. : Si on n’arrive pas à se joindre, on se retrouve là-bas à 18 h. Attendre 1 heure.",
+    "pin": "Repère sur la carte",
+    "noPin": "Aucun",
+    "noMarkers": "Pour le placer sur la carte, appuyez longuement sur la carte dans Cartes pour poser un repère, puis choisissez-le ici.",
+    "showOnMap": "Voir sur la carte",
+    "remove": "Supprimer le point de rendez-vous"
+  },
+  "entry": {
+    "newContact": "Nouveau contact",
+    "editContact": "Modifier le contact",
+    "newNumber": "Nouveau numéro",
+    "editNumber": "Modifier le numéro",
+    "newPerson": "Nouvelle personne",
+    "editPerson": "Modifier la personne",
+    "required": "Remplissez le premier champ pour enregistrer."
+  },
+  "fields": {
+    "contact": {
+      "name": "Nom",
+      "namePlaceholder": "Ex. : Ana López",
+      "relation": "Lien",
+      "relationPlaceholder": "Ex. : Sœur, voisin, pédiatre",
+      "phone": "Téléphone",
+      "phonePlaceholder": "Ex. : 600 123 456",
+      "note": "Note",
+      "notePlaceholder": "Adresse, horaires…"
+    },
+    "number": {
+      "label": "De quoi il s’agit",
+      "labelPlaceholder": "Ex. : Assurance habitation",
+      "value": "Numéro ou référence",
+      "valuePlaceholder": "Ex. : Contrat 1234567 · 900 123 456",
+      "note": "Note",
+      "notePlaceholder": "Ex. : Couvre les dégâts des eaux"
+    },
+    "person": {
+      "name": "Nom",
+      "namePlaceholder": "Ex. : Lucas",
+      "medications": "Médicaments",
+      "medicationsPlaceholder": "Ex. : Ventoline, 2 bouffées en cas de crise",
+      "allergies": "Allergies",
+      "allergiesPlaceholder": "Ex. : Pénicilline",
+      "bloodType": "Groupe sanguin",
+      "bloodTypePlaceholder": "Ex. : A+",
+      "note": "Note",
+      "notePlaceholder": "Ex. : Diabète de type 1"
+    }
+  },
+  "kit": {
+    "title": "Kit d’urgence",
+    "intro": "L’essentiel pour tenir au moins 72 heures sans électricité, sans eau courante et sans magasins.",
+    "household": "Votre foyer",
+    "adults": "Adultes",
+    "children": "Enfants",
+    "pets": "Animaux",
+    "days": {
+      "3": "72 h",
+      "7": "1 semaine",
+      "14": "2 semaines"
+    },
+    "water": "Eau",
+    "food": "Nourriture",
+    "medication": "Médicaments",
+    "progress": "{{done}} sur {{total}} prêts",
+    "sources": "Quantités indicatives : 4 L (environ 1 gallon) d’eau par personne et par jour, comme le recommandent Ready.gov et la Protection civile espagnole.",
+    "addItem": "Ajouter un article",
+    "details": "Détails : {{item}}",
+    "expires": "Expire en {{month}}",
+    "soon": "Expire bientôt · {{month}}",
+    "expired": "Expiré · {{month}}",
+    "quantity": {
+      "food": "{{days}} jours · {{kcal}} kcal",
+      "medication": "Pour {{days}} jours"
+    },
+    "categories": {
+      "water": "Eau",
+      "food": "Nourriture",
+      "light": "Éclairage et énergie",
+      "comms": "Communication",
+      "health": "Santé et hygiène",
+      "documents": "Argent et documents",
+      "tools": "Outils et chaleur",
+      "family": "Enfants et animaux",
+      "custom": "Mes articles"
+    },
+    "items": {
+      "water": {
+        "title": "Eau potable",
+        "hint": "En bouteilles, dans un endroit frais et sombre"
+      },
+      "waterPurification": {
+        "title": "Pastilles de purification ou filtre",
+        "hint": "Au cas où l’eau en bouteille viendrait à manquer"
+      },
+      "food": {
+        "title": "Nourriture sans cuisson",
+        "hint": "Conserves, légumineuses en boîte, fruits secs, crackers"
+      },
+      "canOpener": {
+        "title": "Ouvre-boîte manuel",
+        "hint": "Sans lui, les conserves ne servent à rien"
+      },
+      "stove": {
+        "title": "Réchaud de camping et combustible",
+        "hint": "Uniquement à l’extérieur ou dans un endroit bien aéré"
+      },
+      "flashlight": {
+        "title": "Lampe torche ou frontale",
+        "hint": "Une par personne"
+      },
+      "batteries": {
+        "title": "Piles de rechange",
+        "hint": "Aux formats de votre lampe et de votre radio"
+      },
+      "powerBank": {
+        "title": "Batterie externe chargée",
+        "hint": "Rechargez-la tous les quelques mois"
+      },
+      "candles": {
+        "title": "Bougies ou bâtons lumineux",
+        "hint": "Ne laissez jamais une bougie sans surveillance"
+      },
+      "radio": {
+        "title": "Radio à piles ou à manivelle",
+        "hint": "Votre source d’informations sans Internet"
+      },
+      "whistle": {
+        "title": "Sifflet",
+        "hint": "Pour appeler à l’aide sans vous casser la voix"
+      },
+      "printedPlan": {
+        "title": "Ce plan, imprimé",
+        "hint": "Exportez-le en PDF depuis Préparation"
+      },
+      "firstAid": {
+        "title": "Trousse de premiers secours",
+        "hint": "Pansements, compresses, antiseptique, ciseaux"
+      },
+      "medication": {
+        "title": "Traitement habituel",
+        "hint": "Avec des copies des ordonnances"
+      },
+      "painRelief": {
+        "title": "Antidouleurs et médicaments contre la fièvre",
+        "hint": "Aussi en doses pour enfants s’il y en a"
+      },
+      "hygiene": {
+        "title": "Savon, lingettes et papier toilette",
+        "hint": "Et protections hygiéniques"
+      },
+      "masks": {
+        "title": "Masques",
+        "hint": "Contre la poussière, la fumée ou les infections"
+      },
+      "cash": {
+        "title": "Espèces",
+        "hint": "En petites coupures : les terminaux de paiement ne fonctionneront pas"
+      },
+      "documentCopies": {
+        "title": "Copies des documents",
+        "hint": "Pièce d’identité, passeport, assurance et ordonnances, dans une pochette étanche"
+      },
+      "spareKeys": {
+        "title": "Doubles des clés",
+        "hint": "De la maison et de la voiture"
+      },
+      "multitool": {
+        "title": "Outil multifonction",
+        "hint": "Avec ciseaux et tournevis"
+      },
+      "lighter": {
+        "title": "Briquet et allumettes",
+        "hint": "Dans une pochette étanche"
+      },
+      "blanket": {
+        "title": "Couvertures ou couvertures de survie",
+        "hint": "Une par personne"
+      },
+      "clothes": {
+        "title": "Vêtements chauds et chaussures solides",
+        "hint": "Et un imperméable"
+      },
+      "tape": {
+        "title": "Ruban adhésif renforcé et sacs-poubelle",
+        "hint": "Pour couvrir, réparer et ranger"
+      },
+      "kidsFood": {
+        "title": "De la nourriture que les enfants mangeront vraiment",
+        "hint": "Et du lait infantile si nécessaire"
+      },
+      "kidsEntertainment": {
+        "title": "Jeux, livres et crayons",
+        "hint": "Téléchargez aussi des histoires dans la Bibliothèque"
+      },
+      "babySupplies": {
+        "title": "Couches et lingettes",
+        "hint": "S’il y a des bébés à la maison"
+      },
+      "petSupplies": {
+        "title": "Nourriture et eau pour les animaux",
+        "hint": "Plus une laisse, une caisse de transport et leurs médicaments"
+      }
+    }
+  },
+  "item": {
+    "new": "Nouvel article",
+    "name": "Nom",
+    "namePlaceholder": "Ex. : Lunettes de rechange",
+    "have": "Je l’ai",
+    "expiry": "Date d’expiration",
+    "addExpiry": "Ajouter une date d’expiration",
+    "removeExpiry": "Supprimer la date",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "reminder": "Nous vous le rappellerons début {{month}} pour que vous puissiez le remplacer.",
+    "notificationsOff": "Les notifications sont désactivées : activez-les pour Offgrid dans Réglages pour recevoir le rappel.",
+    "note": "Note",
+    "notePlaceholder": "Quantité, où vous le rangez…"
+  },
+  "reminders": {
+    "channel": "Rappels du kit",
+    "title": "Vérifiez votre kit d’urgence",
+    "body": "{{item}} expire en {{month}}. C’est le bon moment pour le remplacer."
+  },
+  "doc": {
+    "title": "Plan d’urgence",
+    "fileName": "Plan d’urgence",
+    "intro": "Gardez-le avec le kit et donnez-en une copie à chaque personne du foyer.",
+    "generated": "Mis à jour le {{date}}",
+    "footer": "Créé avec Offgrid. Relisez-le tous les 6 mois."
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "title": "Vorsorge",
+  "hub": {
+    "intro": "Falls es eines Tages kein Internet und kein Netz gibt, hab das Wichtigste griffbereit: wie ihr euch findet, wen du anrufst und was du zu Hause vorrätig hast.",
+    "planTitle": "Familienplan",
+    "planEmpty": "Treffpunkte, Kontakte, wichtige Nummern und Gesundheit",
+    "planEmptyNoHealth": "Treffpunkte, Kontakte und wichtige Nummern",
+    "kitTitle": "Notfallset",
+    "kitEmpty": "Berechne Wasser und Essen für deinen Haushalt und hake ab, was du hast",
+    "export": "PDF zum Drucken exportieren",
+    "exportBody": "Auf Papier funktioniert es auch, wenn der Akku leer ist.",
+    "exportFailed": "PDF konnte nicht erstellt werden",
+    "guides": "Offline-Ratgeber",
+    "guidesBody": "Lade sie jetzt: Ohne Internet geht das nicht mehr.",
+    "privacy": "Alles, was du hier eingibst, wird nur auf diesem Gerät gespeichert.",
+    "reset": "Plan und Set löschen",
+    "resetTitle": "Alles löschen?",
+    "resetBody": "Deine Kontakte, Treffpunkte, Notizen, dein Set und seine Erinnerungen werden gelöscht. Das kann nicht rückgängig gemacht werden."
+  },
+  "home": {
+    "attention_one": "{{count}} läuft bald ab",
+    "attention_other": "{{count}} laufen bald ab",
+    "expired_one": "{{count}} abgelaufen",
+    "expired_other": "{{count}} abgelaufen",
+    "contacts_one": "{{count}} Kontakt",
+    "contacts_other": "{{count}} Kontakte"
+  },
+  "plan": {
+    "title": "Familienplan",
+    "intro": "Sprecht ihn gemeinsam ab und gebt allen eine Kopie auf Papier.",
+    "meeting": "Treffpunkte",
+    "contacts": "Kontakte",
+    "numbers": "Wichtige Nummern",
+    "numbersFooter": "Bank, Karten, Versicherung, Hausverwaltung … Speichere nie Passwörter oder PINs.",
+    "people": "Gesundheit",
+    "peopleFooter": "Medikamente, Allergien und Blutgruppe aller im Haushalt.",
+    "homeNotes": "Notizen zum Zuhause",
+    "homeNotesEmpty": "Wie man Garage oder Schloss von Hand öffnet, Absperrhähne für Wasser und Gas, Hausordnung …",
+    "addContact": "Kontakt hinzufügen",
+    "addNumber": "Nummer hinzufügen",
+    "addPerson": "Person hinzufügen",
+    "call": "{{name}} anrufen"
+  },
+  "meeting": {
+    "primary": "Haupttreffpunkt",
+    "secondary": "Ersatztreffpunkt",
+    "primaryHint": "In der Nähe der Wohnung, falls ihr nicht zurückkönnt oder euch nicht erreicht",
+    "secondaryHint": "Außerhalb des Viertels, falls der Haupttreffpunkt nicht erreichbar ist",
+    "notSet": "Nicht festgelegt",
+    "place": "Ort",
+    "placePlaceholder": "Z. B. Schultor",
+    "details": "Wann und was tun",
+    "detailsPlaceholder": "Z. B. Wenn wir uns nicht erreichen, treffen wir uns dort um 18 Uhr. 1 Stunde warten.",
+    "pin": "Kartenmarkierung",
+    "noPin": "Keine",
+    "noMarkers": "Um ihn auf der Karte festzulegen, drücke unter „Karten“ lange auf die Karte, um eine Markierung zu setzen, und wähle sie dann hier aus.",
+    "showOnMap": "Auf Karte zeigen",
+    "remove": "Treffpunkt entfernen"
+  },
+  "entry": {
+    "newContact": "Neuer Kontakt",
+    "editContact": "Kontakt bearbeiten",
+    "newNumber": "Neue Nummer",
+    "editNumber": "Nummer bearbeiten",
+    "newPerson": "Neue Person",
+    "editPerson": "Person bearbeiten",
+    "required": "Fülle das erste Feld aus, um zu speichern."
+  },
+  "fields": {
+    "contact": {
+      "name": "Name",
+      "namePlaceholder": "Z. B. Ana López",
+      "relation": "Beziehung",
+      "relationPlaceholder": "Z. B. Schwester, Nachbar, Kinderärztin",
+      "phone": "Telefon",
+      "phonePlaceholder": "Z. B. 600 123 456",
+      "note": "Notiz",
+      "notePlaceholder": "Adresse, Öffnungszeiten …"
+    },
+    "number": {
+      "label": "Was es ist",
+      "labelPlaceholder": "Z. B. Hausratversicherung",
+      "value": "Nummer oder Referenz",
+      "valuePlaceholder": "Z. B. Police 1234567 · 900 123 456",
+      "note": "Notiz",
+      "notePlaceholder": "Z. B. Deckt Wasserschäden ab"
+    },
+    "person": {
+      "name": "Name",
+      "namePlaceholder": "Z. B. Lucas",
+      "medications": "Medikamente",
+      "medicationsPlaceholder": "Z. B. Ventolin, 2 Hübe bei einem Anfall",
+      "allergies": "Allergien",
+      "allergiesPlaceholder": "Z. B. Penicillin",
+      "bloodType": "Blutgruppe",
+      "bloodTypePlaceholder": "Z. B. A+",
+      "note": "Notiz",
+      "notePlaceholder": "Z. B. Diabetes Typ 1"
+    }
+  },
+  "kit": {
+    "title": "Notfallset",
+    "intro": "Das Nötigste, um mindestens 72 Stunden ohne Strom, fließendes Wasser oder Geschäfte auszukommen.",
+    "household": "Dein Haushalt",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "pets": "Haustiere",
+    "days": {
+      "3": "72 h",
+      "7": "1 Woche",
+      "14": "2 Wochen"
+    },
+    "water": "Wasser",
+    "food": "Essen",
+    "medication": "Medikamente",
+    "progress": "{{done}} von {{total}} bereit",
+    "sources": "Richtwerte: 4 L (etwa 1 Gallone) Wasser pro Person und Tag, wie von Ready.gov und dem spanischen Zivilschutz empfohlen.",
+    "addItem": "Artikel hinzufügen",
+    "details": "Details zu {{item}}",
+    "expires": "Läuft im {{month}} ab",
+    "soon": "Läuft bald ab · {{month}}",
+    "expired": "Abgelaufen · {{month}}",
+    "quantity": {
+      "food": "{{days}} Tage · {{kcal}} kcal",
+      "medication": "Für {{days}} Tage"
+    },
+    "categories": {
+      "water": "Wasser",
+      "food": "Essen",
+      "light": "Licht und Strom",
+      "comms": "Kommunikation",
+      "health": "Gesundheit und Hygiene",
+      "documents": "Geld und Dokumente",
+      "tools": "Werkzeug und Wärme",
+      "family": "Kinder und Haustiere",
+      "custom": "Meine Artikel"
+    },
+    "items": {
+      "water": {
+        "title": "Trinkwasser",
+        "hint": "In Flaschen, kühl und dunkel gelagert"
+      },
+      "waterPurification": {
+        "title": "Entkeimungstabletten oder Wasserfilter",
+        "hint": "Falls das Flaschenwasser ausgeht"
+      },
+      "food": {
+        "title": "Essen, das nicht gekocht werden muss",
+        "hint": "Konserven, Bohnen aus der Dose, Nüsse, Cracker"
+      },
+      "canOpener": {
+        "title": "Manueller Dosenöffner",
+        "hint": "Ohne ihn sind Dosen nutzlos"
+      },
+      "stove": {
+        "title": "Campingkocher und Brennstoff",
+        "hint": "Nur im Freien oder bei guter Belüftung"
+      },
+      "flashlight": {
+        "title": "Taschenlampe oder Stirnlampe",
+        "hint": "Eine pro Person"
+      },
+      "batteries": {
+        "title": "Ersatzbatterien",
+        "hint": "In den Größen für Taschenlampe und Radio"
+      },
+      "powerBank": {
+        "title": "Geladene Powerbank",
+        "hint": "Alle paar Monate aufladen"
+      },
+      "candles": {
+        "title": "Kerzen oder Knicklichter",
+        "hint": "Kerzen nie unbeaufsichtigt lassen"
+      },
+      "radio": {
+        "title": "Batterie- oder Kurbelradio",
+        "hint": "Deine Nachrichtenquelle ohne Internet"
+      },
+      "whistle": {
+        "title": "Trillerpfeife",
+        "hint": "Um Hilfe zu rufen, ohne die Stimme zu verlieren"
+      },
+      "printedPlan": {
+        "title": "Dieser Plan, ausgedruckt",
+        "hint": "Exportiere ihn als PDF unter „Vorsorge“"
+      },
+      "firstAid": {
+        "title": "Erste-Hilfe-Set",
+        "hint": "Pflaster, Mullbinden, Desinfektionsmittel, Schere"
+      },
+      "medication": {
+        "title": "Regelmäßige Medikamente",
+        "hint": "Mit Kopien der Rezepte"
+      },
+      "painRelief": {
+        "title": "Schmerz- und Fiebermittel",
+        "hint": "Bei Kindern im Haushalt auch in Kinderdosierung"
+      },
+      "hygiene": {
+        "title": "Seife, Feuchttücher und Toilettenpapier",
+        "hint": "Und Hygieneartikel für die Periode"
+      },
+      "masks": {
+        "title": "Atemschutzmasken",
+        "hint": "Gegen Staub, Rauch oder Infektionen"
+      },
+      "cash": {
+        "title": "Bargeld",
+        "hint": "In kleinen Scheinen: Kartenterminals funktionieren nicht"
+      },
+      "documentCopies": {
+        "title": "Kopien von Dokumenten",
+        "hint": "Ausweis, Reisepass, Versicherung und Rezepte, in einer wasserdichten Hülle"
+      },
+      "spareKeys": {
+        "title": "Ersatzschlüssel",
+        "hint": "Für Wohnung und Auto"
+      },
+      "multitool": {
+        "title": "Multitool",
+        "hint": "Mit Schere und Schraubendreher"
+      },
+      "lighter": {
+        "title": "Feuerzeug und Streichhölzer",
+        "hint": "In einer wasserdichten Hülle"
+      },
+      "blanket": {
+        "title": "Decken oder Rettungsdecken",
+        "hint": "Eine pro Person"
+      },
+      "clothes": {
+        "title": "Warme Kleidung und feste Schuhe",
+        "hint": "Und eine Regenjacke"
+      },
+      "tape": {
+        "title": "Gewebeband und Müllbeutel",
+        "hint": "Zum Abdecken, Befestigen und Verstauen"
+      },
+      "kidsFood": {
+        "title": "Essen, das die Kinder wirklich essen",
+        "hint": "Und Säuglingsnahrung, falls nötig"
+      },
+      "kidsEntertainment": {
+        "title": "Spiele, Bücher und Stifte",
+        "hint": "Lade auch Geschichten in der Bibliothek"
+      },
+      "babySupplies": {
+        "title": "Windeln und Feuchttücher",
+        "hint": "Wenn Babys im Haushalt sind"
+      },
+      "petSupplies": {
+        "title": "Futter und Wasser für Haustiere",
+        "hint": "Dazu Leine, Transportbox und ihre Medikamente"
+      }
+    }
+  },
+  "item": {
+    "new": "Neuer Artikel",
+    "name": "Name",
+    "namePlaceholder": "Z. B. Ersatzbrille",
+    "have": "Hab ich",
+    "expiry": "Ablaufdatum",
+    "addExpiry": "Ablaufdatum hinzufügen",
+    "removeExpiry": "Datum entfernen",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "reminder": "Wir erinnern dich Anfang {{month}}, damit du es ersetzen kannst.",
+    "notificationsOff": "Mitteilungen sind aus: Schalte sie in den Einstellungen für Offgrid ein, um die Erinnerung zu erhalten.",
+    "note": "Notiz",
+    "notePlaceholder": "Menge, wo du es aufbewahrst …"
+  },
+  "reminders": {
+    "channel": "Erinnerungen zum Notfallset",
+    "title": "Prüfe dein Notfallset",
+    "body": "{{item}} läuft im {{month}} ab. Ein guter Moment, es zu ersetzen."
+  },
+  "doc": {
+    "title": "Notfallplan",
+    "fileName": "Notfallplan",
+    "intro": "Bewahre ihn beim Notfallset auf und gib allen im Haushalt eine Kopie.",
+    "generated": "Aktualisiert am {{date}}",
+    "footer": "Erstellt mit Offgrid. Alle 6 Monate überprüfen."
+  }
+}

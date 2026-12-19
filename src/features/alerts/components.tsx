@@ -3,7 +3,6 @@
 import { router } from 'expo-router';
 import {
   Activity,
-  ChevronRight,
   CloudFog,
   CloudLightning,
   CloudRain,
@@ -28,7 +27,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { showToast } from '@/components/Toast';
-import { Badge, Button, Card, ListRow, Row, Text } from '@/components/ui';
+import { Badge, Button, Card, ChevronForward, ListRow, Row, Text } from '@/components/ui';
 import { useEmergencyNumber, useHereCountry } from '@/features/maps/emergency';
 import { useSettings } from '@/stores/settings';
 import { space, useTheme, type Colors } from '@/theme';
@@ -248,7 +247,7 @@ export function AlertsHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
               {line}
             </Text>
           </View>
-          <ChevronRight size={18} color={colors.textTertiary} />
+          <ChevronForward size={18} color={colors.textTertiary} />
         </Row>
       </Card>
     );
@@ -280,7 +279,7 @@ export function AlertsHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
             </Text>
           ) : null}
         </View>
-        <ChevronRight size={18} color={colors.textTertiary} />
+        <ChevronForward size={18} color={colors.textTertiary} />
       </Row>
     </Card>
   );

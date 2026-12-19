@@ -13,7 +13,7 @@ import { useSettings } from '@/stores/settings';
 
 import NomadVoice from '../../../modules/nomad-voice';
 import { useGuidance } from './guidance';
-import { speedLimitAt, type Route } from './routing-core';
+import { speedLimitAt, valhallaLanguage, type Route } from './routing-core';
 import { SPEED_WATCH, watchSpeed } from './speed-core';
 import { isNewWay, keysOf, lowerFirst, nextCue, spokenDistance, START_KEY } from './voice-core';
 
@@ -29,7 +29,9 @@ let speedWatch = SPEED_WATCH;
 let chimedAt = 0;
 const CHIME_MS = 400;
 
-const voiceLanguage = () => (i18n.language === 'es' ? 'es-ES' : 'en-US');
+/** The directions' locale (routing-core valhallaLanguage): the phrases around them and the voice follow it. */
+const voiceLanguage = () => valhallaLanguage(i18n.language);
+const voiceLng = () => voiceLanguage().slice(0, 2);
 
 /** One sentence spoken now (the assistant's map answer to a dictated question). Silent without a voice for the language. */
 export function speak(text: string) {
@@ -47,7 +49,7 @@ function say(text: string) {
 
 function distanceWords(meters: number): string {
   const { value, unit } = spokenDistance(meters, measurementSystem());
-  return i18n.t(`maps:voice.unit.${unit}`, { count: value, value: new Intl.NumberFormat(i18n.language).format(value) });
+  return i18n.t(`maps:voice.unit.${unit}`, { lng: voiceLng(), count: value, value: new Intl.NumberFormat(voiceLanguage()).format(value) });
 }
 
 /** Each fix by car: over the limit for a moment warns (in the units the badge shows, so red is what warns). */
@@ -101,7 +103,7 @@ export function watchVoice() {
     });
     if (!cue) return;
     for (const k of keysOf(cue)) spoken.add(k);
-    say(cue.kind === 'early' ? i18n.t('maps:voice.in', { distance: distanceWords(cue.distanceM ?? 0), instruction: lowerFirst(cue.text) }) : cue.text);
+    say(cue.kind === 'early' ? i18n.t('maps:voice.in', { lng: voiceLng(), distance: distanceWords(cue.distanceM ?? 0), instruction: voiceLanguage().startsWith('de') ? cue.text : lowerFirst(cue.text) }) : cue.text);
   });
   // Muted mid-prompt: silence now.
   useSettings.subscribe((s, prev) => {

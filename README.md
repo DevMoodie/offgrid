@@ -1,32 +1,24 @@
 <p align="center">
-  <img src="assets/images/icon.png" width="104" alt="Offgrid icon">
+  <img src="docs/readme/hero.png" alt="Offgrid. Works when nothing else does. The offline survival kit for your phone.">
 </p>
 
-<h1 align="center">Offgrid</h1>
+<p align="center">
+  <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-app-store.png" width="260" alt="Coming soon to the App Store"></a>
+  &nbsp;&nbsp;
+  <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-google-play.png" width="260" alt="Coming soon to Google Play"></a>
+</p>
 
 <p align="center">
-  <b>Offgrid: Offline Survival Kit</b><br>
-  GPS navigation and survival guides on your phone, even in a blackout.<br>
-  Set it up today while you're online; tomorrow it works with no internet, no signal and no power.<br>
-  Nearby hospitals, official alerts, an emergency guide, Wikipedia, courses and an AI that lives on your phone. Open source.<br>
+  <b>$3.99, once.</b> No ads. No subscriptions. No tracking.<br>
+  <a href="https://offgrid-58547.web.app">offgrid-58547.web.app</a> · <a href="README.es.md">Leer en español</a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/screens.png" alt="Offgrid on iPhone: setup, Home, Maps, Library and the offline assistant">
+</p>
+
+<p align="center">
   <sub>A fork of <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a> by Fran Linde Blázquez, inspired by <a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a> by Crosstalk Solutions.</sub>
-</p>
-
-<p align="center">
-  <b>App Store: coming soon</b> · <b>Google Play: coming soon</b><br>
-  <sub>$3.99, one-time purchase. No ads, no subscriptions, no tracking.</sub>
-</p>
-
-<p align="center">
-  <img alt="iOS 16.4+" src="https://img.shields.io/badge/iOS-16.4%2B-1D2B22?logo=apple">
-  <img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-1D2B22?logo=android&logoColor=3DDC84">
-  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-1D2B22">
-  <img alt="Works offline" src="https://img.shields.io/badge/works-100%25%20offline-C2410C">
-  <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-C2410C">
-</p>
-
-<p align="center">
-  <a href="https://offgrid-58547.web.app">offgrid-58547.web.app</a> · <a href="README.es.md">🇪🇸 Leer en español</a>
 </p>
 
 ---
@@ -70,7 +62,7 @@ until the new one is ready.
 
 **200+** emergency cards · **90** knowledge archives · **14** courses · **$3.99** one-time, no ads, no subscriptions
 
-### 🆘 Emergency
+### Emergency
 
 - **The emergency number of the country you're in** in one big button on Home, and an SOS button
   on the map. The app works out the country from your position, offline (235 countries and
@@ -94,7 +86,7 @@ until the new one is ready.
 
 <sub>First aid and medical information: on iPhone and iPad. On Android, the guide keeps its other 100+ cards (fires, floods, earthquakes, gas leaks…).</sub>
 
-### 🔔 Official alerts
+### Official alerts
 
 - **Warnings where you are**: when an official service issues an orange or red warning for your
   area, or there's a strong earthquake nearby, your phone lets you know, so you can get ready while
@@ -116,7 +108,7 @@ until the new one is ready.
   they're the official services' own and can arrive late or not at all. In an emergency, follow
   your authorities' alerts on your phone and call the emergency number.
 
-### 🗺️ Maps and navigation
+### Maps and navigation
 
 **Your whole country on your phone**: every street, path and building, in one download
 that also carries its routes, emergency points and every street and place for search, with
@@ -137,7 +129,7 @@ Compass, coordinates and UTM, saved places, and units that follow your country (
 miles). Maps for 241 countries and territories, routes for 233, plus a basic world map built
 in from the first second. The United States, Canada and Russia come by regions.
 
-### 🚗 CarPlay
+### CarPlay
 
 - **Your route on your car's screen**: connect your iPhone and Offgrid shows up in CarPlay
   with the offline map and turn-by-turn navigation, spoken directions included. Even with no
@@ -150,7 +142,7 @@ in from the first second. The United States, Canada and Russia come by regions.
   limit sign.
 - **Phone and car in step**: start the trip on either one; ending it on one ends it on both.
 
-### 📚 Library
+### Library
 
 - **Wikipedia** in Spanish or English, sized to your storage: its 50,000 best articles summarized
   (~250 MB) or in full (1.2 GB in Spanish, 2.7 GB in English), up to the whole encyclopedia.
@@ -166,7 +158,7 @@ in from the first second. The United States, Canada and Russia come by regions.
 - **Pass it on without internet**: send a downloaded archive to another phone (AirDrop, Quick
   Share, Files) and add it there with "Import a ZIM file", also from an SD card.
 
-### ✨ Offline assistant
+### Offline assistant
 
 - **An AI that doesn't need the internet**: ask "how do I make water safe to drink?" in the middle
   of nowhere and it answers from your library, with sources you can open. It searches your archives
@@ -188,7 +180,7 @@ in from the first second. The United States, Canada and Russia come by regions.
   device (on Android, from Android 13). Conversations are saved on the phone, and nothing you ask
   ever leaves it.
 
-### 🎒 Plan and bag
+### Plan and bag
 
 **Your family knows what to do**: a main and a backup meeting point on the map, contacts
 with a call button, important numbers, each person's medication, allergies and blood type (on
@@ -338,9 +330,12 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
   and health centres and add them (`scripts/official/<cc>.py`; what each country publishes:
   [docs/OFFICIAL_POINTS_WORLD.md](docs/OFFICIAL_POINTS_WORLD.md)). The big gaps: India, China,
   Indonesia, Pakistan, Nigeria and Brazil.
-- **Translations**: the app speaks Spanish and English. A new language means the interface
-  (`src/i18n/locales`), the catalog texts (`src/data/catalog.json`), the system strings
-  (`locales/`) and the emergency guide's cards (`src/data/guide/`).
+- **Translations**: the interface speaks English, Spanish, French, German, Turkish, Russian, Arabic,
+  Urdu, Hindi, Japanese and Korean. The nine newest need native speakers to check them: start from
+  [docs/i18n-review](docs/i18n-review/README.md). A new language means the interface
+  (`src/i18n/locales`, registered in `src/i18n/resources.ts` and `src/i18n/index.ts`), the catalog
+  texts (`src/data/catalog.json`), the system strings (`locales/`, listed in `app.json`) and the
+  emergency guide's cards (`src/data/guide/`, Spanish and English only for now).
 - **Content**: suggest collections for the catalog (`src/data/catalog.json`).
 
 ## Status
@@ -404,3 +399,7 @@ version, copyright and license text is listed in the app under **Settings › Cr
 in `e2e/fixtures` are third-party test data, see [e2e/fixtures/README.md](e2e/fixtures/README.md).
 Apple, the Apple logo, iPhone, iPad and CarPlay are trademarks of Apple Inc., registered in the U.S. and
 other countries. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.
+
+---
+
+<p align="center"><sub>OFFGRID · THE OFFLINE SURVIVAL KIT · GPL-3.0</sub></p>

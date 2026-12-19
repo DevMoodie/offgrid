@@ -439,6 +439,15 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — README in Offgrid's own style
+
+The READMEs (en, es) open with art in the app's Trail look instead of the icon and shields: a paper hero with
+the tent and wordmark, the headline and rounded label chips beside the ink tile with Home, our own "coming soon"
+store buttons (ink tiles, no Apple or Google badges), and a strip of five screenshots of the new UI. Emoji left
+the headings. `scripts/brand/make-readme.py` draws it all with the repo's fonts from `docs/readme/src` (rerun
+after new screenshots); the buttons point to the site until the store listings exist. The GitHub repo left
+Nomad Pocket's fork network (credits and GPL notices stay).
+
 ### 2026-12-19 — Offgrid: country packages built and hosted on DevMoodie/offgrid
 
 The app reads the routing and maps catalogs from DevMoodie/offgrid's releases (`REPO` in `routing-packs.ts`,
@@ -469,6 +478,24 @@ Re-tapping the active tab still pops its stack to the root. Not run: the Maestro
 - **App id** is now `com.deenod.offgrid` (owner's pick; the Firebase Android app and the alerts server's APNs topic
   use it): `app.json`, E2E flows and scripts, DEVELOPMENT.md and E2E.md. The old `com.devmoodie.offgrid` install is a
   different app on devices.
+
+### 2026-12-19 — Nine more interface languages (fr, de, tr, ru, ar, ur, hi, ja, ko)
+
+- Interface, iOS permission prompts (`locales/`) and catalog texts in 11 languages; machine-translated, each with a
+  review file for native speakers (`docs/i18n-review/`). The emergency guide's cards stay Spanish/English, with a
+  note in the guide; the assistant's prompts and map-command parser are Spanish/English only.
+- Language pickers (onboarding, Settings) list every language in its own name. The launch language is read from the
+  saved settings before anything renders (`src/i18n/index.ts` `bootLanguage`): fonts and layout direction follow it,
+  and a change to another script or direction reloads the app.
+- RTL for Arabic and Urdu (`I18nManager.forceRTL`); chevrons follow the reading direction (`ChevronForward`/`Back`),
+  turn and bearing arrows don't.
+- Fonts per script (`src/theme/tokens.ts`): Space Grotesk lacks Cyrillic, so Russian uses IBM Plex Sans; Japanese
+  (Hiragino on iOS), Korean, Hindi and Arabic the system fonts; Urdu Noto Nastaliq Urdu (bundled for Android, built
+  into iOS). Taller lines for Devanagari, Arabic and Nastaliq; no uppercase or tracking where there is no case;
+  uppercase labels follow the app language (Turkish İ), in `<Text>`.
+- Directions and the navigation voice follow the app language where Valhalla has it (all but Urdu).
+- `check:i18n` compares every language with English, plural keys in each language's CLDR forms (Spanish gained
+  `_many`).
 
 ### 2026-12-19 — Rebrand to Offgrid, Trail theme
 

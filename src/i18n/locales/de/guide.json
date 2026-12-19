@@ -1,0 +1,33 @@
+{
+  "title": "Notfallratgeber",
+  "intro": "Kurze Notfalltexte aus offiziellen Quellen oder auf deren Grundlage verfasst, immer offline verfügbar. Sie ersetzen keinen Anruf beim Notruf.",
+  "search": "Ratgeber durchsuchen",
+  "empty": "Kein Eintrag zu diesem Thema.",
+  "moreLibrary": "Weitere Ratgeber in der Bibliothek",
+  "moreLibraryBody": "Survival-Archive zum Laden und Offline-Lesen.",
+  "vital": "Lebenswichtig",
+  "source": "Quelle",
+  "licence": "Lizenz",
+  "related": "Verwandte Einträge",
+  "ownNotice": "Dieser Eintrag ist kein offizieller Text: Nomad Pocket hat ihn nach den genannten Leitlinien verfasst, weil es keinen offiziellen Text gibt, der wiedergegeben werden darf.",
+  "translationNotice": "Getreue Übersetzung von Nomad Pocket. Der Originaltext ist auf Englisch.",
+  "translationNoticeEs": "Getreue Übersetzung von Nomad Pocket. Der Originaltext ist auf Spanisch.",
+  "untranslated": "Der Ratgeber ist noch nicht in deine Sprache übersetzt, daher sind die Einträge auf Englisch.",
+  "noteBy": "Hinweis von Nomad Pocket",
+  "sections": {
+    "1": "Erste Hilfe",
+    "2": "Medikamente und Erste-Hilfe-Set",
+    "3": "Wasser",
+    "4": "Lebensmittel",
+    "5": "Stromausfall und Energie",
+    "6": "Kälte und Hitze",
+    "7": "Unterkunft, Ausrüstung und Evakuierung",
+    "8": "Kommunikation",
+    "9": "Katastrophen",
+    "10": "Krieg, Explosionen und Gefahrstoffe",
+    "11": "Hygiene und Epidemien",
+    "12": "Überleben in der Natur",
+    "13": "Mit der Lage umgehen",
+    "14": "Sicherheit zu Hause und persönlich"
+  }
+}

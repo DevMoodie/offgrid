@@ -1,0 +1,497 @@
+{
+  "title": "マップ",
+  "controls": {
+    "regions": "マイマップ",
+    "markers": "保存した場所",
+    "north": "北を上に戻す",
+    "locate": "現在地を表示",
+    "search": "検索",
+    "emergency": "緊急",
+    "recenter": "現在地に戻る",
+    "overview": "ルート全体",
+    "northUp": "北を上",
+    "points": "地図上の地点"
+  },
+  "empty": {
+    "title": "お住まいの国の地図をダウンロード",
+    "body": "道路のない簡易世界地図を表示しています。国の地図をダウンロードすると、道路、ルート、緊急地点をオフラインで使えます。",
+    "country": "{{name}}をダウンロード",
+    "pickCountry": "国を選択",
+    "downloadingTitle": "{{name}}をダウンロード中",
+    "downloadingBody": "完了すると、道路、ルート、緊急地点がここでオフラインで使えます。その間もアプリは使えます。",
+    "stoppedTitle": "{{name}}のダウンロードが停止しました",
+    "stoppedBody": "ダウンロード済みの部分は保持されます。再試行すると続きから再開します。",
+    "percent": "{{pct}}%",
+    "seeDownloads": "ダウンロードを見る"
+  },
+  "loadingAssets": "オフライン地図を準備中…",
+  "credit": "© OpenStreetMap contributors",
+  "location": {
+    "deniedTitle": "位置情報がオフです",
+    "deniedBody": "地図上で現在地を表示するには、設定で位置情報へのアクセスを許可してください。GPSを使うのでオフラインでも動作します。",
+    "openSettings": "設定を開く",
+    "unavailable": "現在地を取得できませんでした。屋外でもう一度お試しください。"
+  },
+  "regions": {
+    "title": "マイマップ",
+    "intro": "国ごとに、詳細な地図、オフラインナビ、緊急地点が含まれます。",
+    "world": "簡易世界地図",
+    "worldBody": "国、大都市、主要道路のみで、細かい道路はありません。アプリに付属しています。",
+    "included": "付属",
+    "addCountry": "国を追加",
+    "addFirstCountry": "お住まいの国をダウンロード",
+    "addCountryBody": "地図、ナビ、緊急地点",
+    "other": "その他の地図",
+    "withRouting": "地図とナビ",
+    "mapOnly": "地図",
+    "routingOnly": "ナビのみ",
+    "downloadingPct": "ダウンロード中… {{pct}}%",
+    "preparingPct": "検索と地点を準備中… {{pct}}%",
+    "failed": "ダウンロードが停止しました",
+    "retry": "再試行",
+    "deleteTitle": "{{name}}を削除しますか？",
+    "deleteBody": "{{size}}が空きます。いつでも再ダウンロードできます。",
+    "update": "アップデート",
+    "updateAvailable": "新しい地図があります",
+    "updateBody": "新しいバージョンの地図があります（{{size}}）。オンラインのうちにダウンロードしてください。"
+  },
+  "picker": {
+    "title": "国を選択",
+    "search": "国を検索",
+    "suggested": "お住まいの国",
+    "noResults": "「{{query}}」に一致する国はありません"
+  },
+  "continent": {
+    "europe": "ヨーロッパ",
+    "africa": "アフリカ",
+    "asia": "アジア",
+    "north-america": "北アメリカ",
+    "south-america": "南アメリカ",
+    "oceania": "オセアニア",
+    "antarctica": "南極"
+  },
+  "download": {
+    "group": "{{name}}の地図",
+    "titleWorld": "簡易世界地図",
+    "estimating": "サイズを計算中…",
+    "size": "ダウンロードサイズ",
+    "free": "このデバイスの空き容量：{{size}}",
+    "notEnough": "空き容量が足りません。{{needed}}必要ですが、空きは{{free}}です。",
+    "offline": "地図のダウンロードにはインターネット接続が必要です。ダウンロード後はオフラインで使えます。",
+    "estimateFailed": "サイズを計算できませんでした：{{error}}",
+    "action": "ダウンロード · {{size}}"
+  },
+  "points": {
+    "title": "地図上の地点",
+    "show": "地図に表示",
+    "showBody": "ダウンロードした地図の病院、給水所、避難所など。拡大すると表示されます。",
+    "legend": "色の意味",
+    "kinds": {
+      "health": "病院、診療所、薬局、AED、救急車",
+      "security": "警察、消防署、軍事施設",
+      "water": "飲料水、湧き水、避難所、集合場所",
+      "supplies": "スーパー、ホームセンター、ガソリンスタンド",
+      "official": "役所、大使館、領事館"
+    },
+    "footer": "地点をタップすると、詳細の確認、電話、案内ができます。距離順の一覧はSOSにあります。"
+  },
+  "markers": {
+    "title": "保存した場所",
+    "emptyTitle": "保存した場所はありません",
+    "emptyBody": "地図上のどこかを長押しすると、ピンを置けます。",
+    "new": "新しい場所",
+    "edit": "場所",
+    "name": "名前",
+    "namePlaceholder": "例：キャンプ、水場…",
+    "note": "メモ",
+    "notePlaceholder": "任意",
+    "defaultName": "ピン{{n}}",
+    "showOnMap": "地図に表示",
+    "deleteTitle": "「{{name}}」を削除しますか？",
+    "coordinates": "座標",
+    "takeMeThere": "ここへ案内"
+  },
+  "search": {
+    "placeholder": "場所、道路、座標を検索",
+    "hint": "ダウンロードした地図の町、道路、場所。座標（10進数、度分秒、UTM）も使えます。",
+    "noMaps": "オフラインで検索するには地図をダウンロードしてください。座標は貼り付けて使えます。",
+    "indexing": "{{name}}の検索を準備中… {{percent}}%",
+    "noResults": "地図に「{{query}}」と一致するものはありません",
+    "coordinates": "この座標へ移動",
+    "recent": {
+      "title": "最近",
+      "clear": "消去",
+      "clearTitle": "最近の検索を消去しますか？",
+      "clearBody": "検索で選んだ場所が消去されます。保存した場所は残ります。"
+    }
+  },
+  "place": {
+    "takeMeThere": "ここへ案内",
+    "save": "保存",
+    "saved": "保存済み",
+    "callNumber": "{{number}}に電話",
+    "close": "閉じる",
+    "emergencyYes": "救急外来あり",
+    "emergencyNo": "救急外来なし",
+    "hours": "営業時間：{{hours}}",
+    "openNow": "営業中",
+    "closedNow": "営業時間外"
+  },
+  "call": {
+    "failedTitle": "電話をかけられませんでした",
+    "failedBody": "このデバイスで電話をかけられない場合は、別の電話から{{number}}にかけてください。",
+    "invalid": "「{{number}}」は電話番号ではないようです。",
+    "chooseTitle": "番号を選択"
+  },
+  "guidance": {
+    "start": "開始",
+    "toward": "{{name}}へ",
+    "straightLine": "直線表示：道路や道に沿っていません",
+    "arrived": "目的地に到着しました",
+    "arrivedEnds": "案内は1分後に自動で終了します。",
+    "stop": "終了",
+    "waiting": "GPSを待機中…",
+    "accuracy": "精度 ± {{distance}}",
+    "noCompass": "コンパスなし：矢印は地図の北を基準にしています",
+    "deniedTitle": "位置情報がオフです",
+    "deniedBody": "案内には位置情報が必要です。GPSを使うのでオフラインでも動作します。",
+    "time": {
+      "auto": "車で{{time}}",
+      "pedestrian": "徒歩{{time}}",
+      "bicycle": "自転車で{{time}}"
+    },
+    "notice": "ナビ実行中"
+  },
+  "emergency": {
+    "title": "緊急",
+    "call": "{{number}}に電話",
+    "callAmbulance": "{{number}}に電話（救急車）",
+    "callPolice": "{{number}}に電話（警察）",
+    "numberIn": "{{country}}の緊急通報番号です。",
+    "numberInAmbulance": "{{country}}には共通の緊急通報番号がありません。これは救急車の番号です。",
+    "numberInPolice": "{{country}}には共通の緊急通報番号がありません。これは警察の番号です。",
+    "share": "現在地を共有",
+    "shareMessage": "現在地：{{coords}}（UTM {{utm}}）、精度 ± {{accuracy}}、{{time}}時点。{{url}}",
+    "myPosition": "現在地",
+    "fromMapCenter": "位置情報なし：地図の中心からの距離",
+    "locating": "現在地を取得中…",
+    "category": {
+      "health": "医療",
+      "security": "安全",
+      "water": "水・避難所",
+      "supplies": "物資",
+      "official": "公共機関"
+    },
+    "empty": "ダウンロードした地域に、この種類の場所はありません。",
+    "noDataTitle": "緊急地点",
+    "noDataBody": "地図の緊急地点は、オンラインになると自動でダウンロードされます。",
+    "noRegions": "お住まいの国の地図をダウンロードしてください。病院、薬局、飲料水、避難所が含まれます。",
+    "pickRegion": "国を選択",
+    "fetch": "ダウンロード · {{name}}",
+    "fetching": "{{name}}をダウンロード中… {{done}}/{{total}}",
+    "failed": "{{name}}をダウンロードできませんでした：{{error}}",
+    "offline": "緊急地点のダウンロードにはインターネット接続が必要です。",
+    "regionInfo_other": "{{count}}か所 · {{date}}",
+    "regions": "地図ごとの地点",
+    "refresh": "アップデート",
+    "source": "OpenStreetMapのデータと、一部の国では公的な医療機関の登録情報です。不完全だったり古かったりする場合があります。緊急時は{{number}}に電話してください。",
+    "preparingTitle": "緊急地点を準備中",
+    "preparingBody": "地図の病院、薬局、飲料水、避難所をダウンロード中…",
+    "bundled": "地図に付属",
+    "regionFromTiles_other": "地図から取得した地点{{count}}か所"
+  },
+  "police": {
+    "guardiaCivil": "Guardia Civil（治安警備隊）",
+    "nacional": "国家警察",
+    "local": "地方警察",
+    "autonomica": "自治州警察"
+  },
+  "dir": {
+    "0": "北",
+    "1": "北東",
+    "2": "東",
+    "3": "南東",
+    "4": "南",
+    "5": "南西",
+    "6": "西",
+    "7": "北西"
+  },
+  "kind": {
+    "hospital": "病院",
+    "clinic": "診療所",
+    "pharmacy": "薬局",
+    "defibrillator": "AED",
+    "ambulance_station": "救急隊",
+    "police": "警察",
+    "fire_station": "消防署",
+    "military": "軍事施設",
+    "drinking_water": "飲料水",
+    "spring": "湧き水",
+    "shelter": "避難所",
+    "assembly_point": "集合場所",
+    "fuel": "ガソリンスタンド",
+    "supermarket": "スーパー",
+    "hardware": "ホームセンター",
+    "townhall": "役所",
+    "embassy": "大使館・領事館",
+    "country": "国",
+    "region": "地域",
+    "city": "市",
+    "town": "町",
+    "village": "村",
+    "hamlet": "集落",
+    "locality": "地名",
+    "suburb": "地区",
+    "neighbourhood": "地区",
+    "quarter": "地区",
+    "macrohood": "区域",
+    "isolated_dwelling": "一軒家",
+    "street": "通り",
+    "path": "小道",
+    "place": "場所",
+    "doctors": "医院",
+    "dentist": "歯科",
+    "veterinary": "動物病院",
+    "water_point": "給水所",
+    "toilets": "トイレ",
+    "restaurant": "レストラン",
+    "cafe": "カフェ",
+    "bar": "バー",
+    "pub": "パブ",
+    "fast_food": "ファストフード",
+    "hotel": "ホテル",
+    "hostel": "ホステル",
+    "guest_house": "ゲストハウス",
+    "camp_site": "キャンプ場",
+    "alpine_hut": "山小屋",
+    "school": "学校",
+    "university": "大学",
+    "college": "専門学校",
+    "kindergarten": "幼稚園",
+    "library": "図書館",
+    "station": "駅",
+    "bus_stop": "バス停",
+    "bus_station": "バスターミナル",
+    "aerodrome": "空港",
+    "ferry_terminal": "フェリーターミナル",
+    "parking": "駐車場",
+    "charging_station": "充電スタンド",
+    "bank": "銀行",
+    "atm": "ATM",
+    "post_office": "郵便局",
+    "park": "公園",
+    "garden": "庭園",
+    "playground": "遊び場",
+    "peak": "山頂",
+    "viewpoint": "展望地",
+    "beach": "海岸",
+    "forest": "森林",
+    "nature_reserve": "自然保護区",
+    "national_park": "国立公園",
+    "protected_area": "保護地域",
+    "museum": "博物館",
+    "attraction": "観光名所",
+    "artwork": "芸術作品",
+    "monument": "記念碑",
+    "memorial": "慰霊碑",
+    "castle": "城",
+    "ruins": "遺跡",
+    "archaeological_site": "考古遺跡",
+    "place_of_worship": "礼拝所",
+    "cemetery": "墓地",
+    "theatre": "劇場",
+    "cinema": "映画館",
+    "stadium": "スタジアム",
+    "sports_centre": "スポーツセンター",
+    "marina": "マリーナ",
+    "convenience": "商店",
+    "bakery": "パン屋",
+    "marketplace": "市場",
+    "courthouse": "裁判所",
+    "community_centre": "公民館",
+    "social_facility": "福祉施設",
+    "nursing_home": "介護施設",
+    "administrative": "行政区域",
+    "residential": "住宅地",
+    "industrial": "工業地域",
+    "address": "住所",
+    "address_approx": "おおよその住所",
+    "marker": "保存した場所"
+  },
+  "route": {
+    "costing": {
+      "auto": "車",
+      "pedestrian": "徒歩",
+      "bicycle": "自転車"
+    },
+    "remaining": "{{distance}} · {{time}} · {{eta}}着",
+    "left": "{{distance}} · {{eta}}着",
+    "steps": "経路案内",
+    "stepsTitle": "経路案内",
+    "computing": "ルートを検索中…",
+    "noPack": "道路や道に沿って案内するには、この地域のナビデータをダウンロードしてください。",
+    "summary": "{{distance}} · {{time}}",
+    "toll": "有料道路",
+    "ferry": "フェリー",
+    "noRoute": "実行中のルートはありません。",
+    "error": {
+      "noRoad": "出発地または目的地の近くに道路や道がありません。",
+      "noPath": "この移動手段では2地点間のルートがありません。",
+      "tooFar": "この移動手段では遠すぎます。",
+      "other": "ルートが見つかりませんでした。",
+      "unavailable": "このビルドではルート検索を利用できません。"
+    },
+    "lastStretch": "ルートはここまでです。矢印に従って目的地へ進んでください。"
+  },
+  "packs": {
+    "download": "この国のナビをダウンロード"
+  },
+  "country": {
+    "map": "詳細な地図",
+    "mapFull": "すべての道路、小道、建物。",
+    "mapReduced": "道路と幹線道路。非常に広い国なので、スマートフォンに収まるよう少し詳細を減らしています。",
+    "routing": "オフラインナビ",
+    "routingBody": "車、徒歩、自転車のルートとターンバイターンの案内。",
+    "routingMissing": "この国ではまだ利用できません。目的地まで直線で案内します。",
+    "points": "緊急地点と道路",
+    "pointsBody": "病院、薬局、警察、飲料水、避難所と、検索用のすべての道路。",
+    "wifiHint": "Wi‑Fiに接続し、充電しながらがおすすめです。その間もアプリは使えます。",
+    "routingUnknown": "オフラインのため確認できませんでした。オンラインになったらもう一度お試しください。",
+    "regionsTitle": "地域",
+    "regionsBody": "地域ごとに地図、ナビ、緊急地点が含まれます。お住まいの地域をダウンロードし、ほかの地域はいつでも追加できます。",
+    "regionsBodyShared": "地域ごとに詳細な地図が含まれます。{{name}}全体のナビ、検索、緊急地点（{{size}}）は最初の地域と一緒にダウンロードされるので、地域をまたぐルートも使えます。",
+    "regionsBodySharedIn": "地域ごとに詳細な地図が含まれます。{{name}}全体のナビ、検索、緊急地点はすでにスマートフォンにあります。",
+    "allRegions": "{{name}}全体",
+    "onPhone": "このスマートフォン内",
+    "chooseRegion": "地域を1つ以上選んでください",
+    "removeRegion": "{{name}}を削除",
+    "crossRegions": "ダウンロード済みの2つの地域の間は1つのルートになります。持っていない地域へは直線になります。"
+  },
+  "parts": {
+    "us-west": {
+      "name": "西部",
+      "states": "カリフォルニア、ワシントン、オレゴン、ネバダ、アリゾナ、ユタ、コロラド、ニューメキシコ、アイダホ、モンタナ、ワイオミング"
+    },
+    "us-midwest": {
+      "name": "中西部",
+      "states": "イリノイ、オハイオ、ミシガン、インディアナ、ウィスコンシン、ミネソタ、アイオワ、ミズーリ、カンザス、ネブラスカ、ノース・サウスダコタ"
+    },
+    "us-northeast": {
+      "name": "北東部",
+      "states": "ニューヨーク、ペンシルベニア、ニュージャージー、マサチューセッツ、コネチカット、ロードアイランド、バーモント、ニューハンプシャー、メイン"
+    },
+    "us-south": {
+      "name": "南部",
+      "states": "テキサス、フロリダ、ジョージア、ノース・サウスカロライナ、バージニア、テネシー、アラバマ、ルイジアナ、ケンタッキー、メリーランド、ワシントンD.C.など"
+    },
+    "us-alaska": {
+      "name": "アラスカ",
+      "states": ""
+    },
+    "us-hawaii": {
+      "name": "ハワイ",
+      "states": ""
+    },
+    "ca-bc-yukon": {
+      "name": "ブリティッシュコロンビア・ユーコン",
+      "states": "バンクーバー、ビクトリア、ケロウナ、ホワイトホース"
+    },
+    "ca-prairies": {
+      "name": "プレーリー",
+      "states": "アルバータ、サスカチュワン、マニトバ"
+    },
+    "ca-ontario": {
+      "name": "オンタリオ",
+      "states": ""
+    },
+    "ca-quebec": {
+      "name": "ケベック",
+      "states": ""
+    },
+    "ca-atlantic": {
+      "name": "大西洋岸",
+      "states": "ニューブランズウィック、ノバスコシア、プリンスエドワードアイランド、ニューファンドランド・ラブラドール"
+    },
+    "ca-nwt": {
+      "name": "ノースウエスト準州",
+      "states": ""
+    },
+    "ca-nunavut": {
+      "name": "ヌナブト",
+      "states": ""
+    },
+    "ru-central": {
+      "name": "中央",
+      "states": "モスクワ、ヴォロネジ、ヤロスラヴリ、トゥーラ、リャザン、スモレンスク"
+    },
+    "ru-northwest": {
+      "name": "北西",
+      "states": "サンクトペテルブルク、カリーニングラード、ムルマンスク、アルハンゲリスク、カレリア"
+    },
+    "ru-south": {
+      "name": "南部",
+      "states": "ロストフ・ナ・ドヌ、クラスノダール、ソチ、ヴォルゴグラード、アストラハン、北カフカス"
+    },
+    "ru-volga": {
+      "name": "ヴォルガ",
+      "states": "ニジニ・ノヴゴロド、カザン、サマーラ、ウファ、ペルミ、サラトフ"
+    },
+    "ru-ural": {
+      "name": "ウラル",
+      "states": "エカテリンブルク、チェリャビンスク、チュメニ、スルグト"
+    },
+    "ru-siberia": {
+      "name": "シベリア",
+      "states": "ノヴォシビルスク、オムスク、クラスノヤルスク、イルクーツク、バルナウル"
+    },
+    "ru-far-east": {
+      "name": "極東",
+      "states": "ウラジオストク、ハバロフスク、ヤクーツク、カムチャツカ、サハリン"
+    }
+  },
+  "voice": {
+    "in": "{{distance}}先、{{instruction}}",
+    "unit": {
+      "m_other": "{{value}}メートル",
+      "km_other": "{{value}}キロメートル",
+      "ft_other": "{{value}}フィート",
+      "yd_other": "{{value}}ヤード",
+      "mi_other": "{{value}}マイル"
+    },
+    "mute": "音声案内をミュート",
+    "unmute": "音声案内をオン"
+  },
+  "carplay": {
+    "destinations": "目的地",
+    "search": "検索",
+    "saved": "保存済み",
+    "savedEmpty": "スマートフォンの地図で場所を保存すると、ここに表示されます。",
+    "emergency": "近くの緊急施設",
+    "searchEmpty": "ダウンロードした地図に結果はありません。",
+    "go": "出発",
+    "rerouting": "ルートを再検索中…",
+    "noLocation": "GPSを待機中…",
+    "straightLine": "直線表示：道路に沿っていません",
+    "lineTo": "{{dir}}へ直進（直線）",
+    "noPermission": "ナビを使うには、スマートフォンで位置情報へのアクセスを許可してください。",
+    "via": "{{street}}経由",
+    "exit": "出口{{n}}",
+    "alongAt": "ルート上{{distance}}先"
+  },
+  "speed": {
+    "now": "速度 {{value}} {{unit}}",
+    "limit": "制限 {{value}} {{unit}}"
+  },
+  "preview": {
+    "title": "{{from}}から{{to}}まで",
+    "straight": "直線距離 {{distance}}：この区間をカバーするナビデータがありません。",
+    "fromHereOnly": "ナビは常に現在地から始まります。",
+    "mode": {
+      "auto": "車",
+      "pedestrian": "徒歩",
+      "bicycle": "自転車"
+    },
+    "avoiding": "アラート範囲を避けています。",
+    "avoidFailed": "1つのナビデータの範囲内で、アラート範囲を迂回するルートが見つかりません。"
+  }
+}

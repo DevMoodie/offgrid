@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offgrid: Offline Survival Kit · 停电也能用的应急 App</title>
+  <meta name="description" content="支持 CarPlay 的 GPS 导航、求生指南、附近医院、官方预警、Wikipedia、课程和 AI，全部装进手机，停电或断网时照样能用。一次性 $3.99，无广告、无订阅，而且开源。">
+  <link rel="canonical" href="https://offgrid-58547.web.app/zh-Hans/">
+  <link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/">
+  <link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/">
+  <link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/">
+  <link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/">
+  <link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/">
+  <link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/">
+  <link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/">
+  <link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/">
+  <link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/">
+  <link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/">
+  <link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/">
+  <link rel="alternate" hreflang="x-default" href="https://offgrid-58547.web.app/">
+  <meta name="theme-color" content="#EEEFE8">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Offgrid">
+  <meta property="og:title" content="Offgrid: Offline Survival Kit · 停电也能用的应急 App">
+  <meta property="og:description" content="支持 CarPlay 的 GPS 导航、求生指南、附近医院、官方预警、Wikipedia、课程和 AI，全部装进手机，停电或断网时照样能用。一次性 $3.99，无广告、无订阅，而且开源。">
+  <meta property="og:url" content="https://offgrid-58547.web.app/zh-Hans/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=15f97a27">
+  <link rel="stylesheet" href="../landing.css?v=9de3c9ba">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://offgrid-58547.web.app/#app","name":"Offgrid","alternateName":"Offgrid: Offline Survival Kit","description":"支持 CarPlay 的 GPS 导航、求生指南、附近医院、官方预警、Wikipedia、课程和 AI，全部装进手机，停电或断网时照样能用。一次性 $3.99，无广告、无订阅，而且开源。","url":"https://offgrid-58547.web.app/zh-Hans/","image":"https://offgrid-58547.web.app/img/icon-512.png","operatingSystem":"iOS 16.4, iPadOS 16.4, Android 8.0","applicationCategory":"UtilitiesApplication","inLanguage":["en","es","fr","de","ar","ru","ja","zh-Hans","hi","ur","ko","tr","id"],"license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"3.99","priceCurrency":"USD"},"isBasedOn":"https://github.com/franlindebl/nomad-pocket","sameAs":["https://github.com/DevMoodie/offgrid"]},{"@type":"WebSite","@id":"https://offgrid-58547.web.app/#site","name":"Offgrid","url":"https://offgrid-58547.web.app/","inLanguage":"zh-Hans"},{"@type":"FAQPage","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"真的不需要网络就能用吗？","acceptedAnswer":{"@type":"Answer","text":"是的。只有下载内容（最好用 Wi‑Fi）和检查更新时需要联网。之后，地图、路线、街道搜索、紧急地点、指南、资料库和助手在飞行模式下都能用。只有官方预警需要网络才能收到。"}},{"@type":"Question","name":"没有数据，GPS 能用吗？","acceptedAnswer":{"@type":"Answer","text":"能。GPS 接收的是卫星信号，而不是互联网，所以即使没有信号，地图也能找到你的位置。首次定位可能比有数据时稍慢一些。"}},{"@type":"Question","name":"它会提醒我暴风雨或地震吗？","acceptedAnswer":{"@type":"Answer","text":"会，只要你开启官方预警。它会显示 AEMET（西班牙）、美国国家气象局（NWS）、MeteoAlarm（欧洲 35 国）和其他地区的 GDACS 发布的预警，以及 USGS 和 EMSC 的地震信息；你所在地区的橙色和红色预警一发布就会通知你。预警需要网络才能收到。Offgrid 不发布预警：紧急情况下，请遵循手机上收到的当地政府预警并拨打紧急电话。"}},{"@type":"Question","name":"需要多少存储空间？","acceptedAnswer":{"@type":"Answer","text":"由你决定。欢迎向导会根据你的国家和可用空间推荐一套应急包（地图和导航、基本指南、Wikipedia 和助手），每一项都可以关掉。一个国家从不到 1 MB（小岛）到约 11 GB（德国）不等；西班牙约 4.7 GB。美国、加拿大和俄罗斯按地区划分。下载前 App 会显示确切大小。"}},{"@type":"Question","name":"支持 CarPlay 吗？","acceptedAnswer":{"@type":"Answer","text":"支持。把 iPhone 连接到汽车，Offgrid 就会带着你所在国家的地图出现在 CarPlay 中：搜索目的地、查找附近的紧急服务、获得语音导航，全部离线完成。暂不支持 Android Auto。"}},{"@type":"Question","name":"在我的国家能用吗？","acceptedAnswer":{"@type":"Answer","text":"提供 241 个国家和地区的地图，以及 233 个国家和地区的路线、街道搜索和紧急地点；世界地图从一开始就内置。美国、加拿大和俄罗斯按地区下载。在 25 个以上国家，药店、医院和卫生中心用官方名录补充。App 及其资料库提供英语和西班牙语（你自己的 ZIM 文件可以是任何语言）。"}},{"@type":"Question","name":"多少钱？","acceptedAnswer":{"@type":"Answer","text":"一次性 $3.99（或商店中以你所在货币计的等值价格）。无广告、无订阅、无追踪：Offgrid 不靠你的数据赚钱。它依然是开源的（GPL‑3.0）：你可以阅读代码，或者自己编译。"}},{"@type":"Question","name":"支持哪些设备？","acceptedAnswer":{"@type":"Answer","text":"运行 iOS 16.4 或更高版本的 iPhone 和 iPad。Android 8.0 或更高版本，即将上架 Google Play。助手使用你在 App 内下载的开放模型（533 MB 起；更大的模型需要更多内存），或者在支持的 iPhone 和 iPad 上使用 Apple Intelligence。"}},{"@type":"Question","name":"Android 版呢？","acceptedAnswer":{"@type":"Answer","text":"目前正在 Google Play 上进行封闭测试，Google 审核通过后将向所有人开放，提供地图、路线、紧急服务、资料库、计划和助手。急救和医疗信息仅限 iPhone 和 iPad。"}},{"@type":"Question","name":"你们会收集我的数据吗？","acceptedAnswer":{"@type":"Answer","text":"没有账户、没有分析、没有广告、没有追踪：你在 App 里做的一切都留在你的设备上。我们唯一保存的，是你开启即时官方预警时所需的信息：手机的通知标识符和你所在的约 10 公里网格（绝不是你的位置），关闭预警后即删除。详情请见隐私政策。"}},{"@type":"Question","name":"它能代替紧急服务吗？","acceptedAnswer":{"@type":"Answer","text":"不能。它能在没有网络时帮上忙，但 AI 可能出错，医疗信息也不能代替专业人士。官方预警不能代替手机上收到的当地政府预警。如果可以，请务必拨打紧急电话。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="lang-hint"><div class="wrap"><span></span><button type="button" aria-label="×">×</button></div></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Offgrid"><span class="wordmark">offgrid<b>.</b></span></a>
+    <nav class="site-nav" aria-label="栏目">
+      <a href="#scenarios">为什么</a>
+      <a href="#features">功能</a>
+      <a href="#how-it-works">使用方法</a>
+      <a href="#privacy">隐私</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="lang-switch" href="#languages" title="语言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>ZH</a>
+    <a class="btn btn-primary btn-sm" href="#download">获取 App</a>
+  </div>
+</header>
+
+<main id="main" class="landing">
+  <section class="hero">
+    <svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg>
+    <div class="wrap">
+      <div>
+        <p class="chip"><i></i>离线 · 一切照常</p>
+        <h1>手机上的 GPS 导航和求生指南，<em>停电时也能用。</em></h1>
+        <p class="lead"><strong>今天联网时设置好，明天没有网络、没有信号、没有电也能用。</strong>还有 CarPlay 导航、附近医院、官方预警、Wikipedia、课程，以及一个运行在你手机上的 AI。一次性 $3.99。无广告、无订阅、无追踪。</p>
+        <div class="stores"><p class="soon">即将上架应用商店</p><div class="badges"><span class="store off" aria-disabled="true"><svg viewBox="14.4 8.6 13.4 16.8" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg><span><small>下载于</small><b>App Store</b></span></span><span class="store off" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>下载应用，请到</small><b>Google Play</b></span></span></div></div>
+        <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>一次性 $3.99</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>开源</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>无订阅</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>无广告</li></ul>
+      </div>
+      <div class="device" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-top"><span class="wordmark sm">offgrid<b>.</b></span><span class="chip sm"><i></i>离线 · GPS 已定位</span></div>
+          <div class="sos"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="mono">紧急电话 · 西班牙</span><strong>112</strong><span class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>拨打</span></div>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span><b>暴雨橙色预警</b><span class="mono">AEMET · 有效至 21:00</span></span><span>›</span></div>
+          <div class="tiles"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg>附近求助</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>急救</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>家庭计划</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>分享位置</span></div>
+          <div class="kit"><p><span class="mono">你的应急包</span><b>4/4 已就绪</b></p><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>地图 · 西班牙</span><span class="mono">4.7 GB</span></p><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>离线助手</span><span class="mono">533 MB</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><ul><li>停电</li><li>断网</li><li>网络攻击</li><li>暴风雨</li><li>洪水</li><li>无信号</li><li>无漫游</li><li>大规模 IT 故障</li></ul><ul><li>停电</li><li>断网</li><li>网络攻击</li><li>暴风雨</li><li>洪水</li><li>无信号</li><li>无漫游</li><li>大规模 IT 故障</li></ul></div></div>
+
+  <section class="section" id="scenarios">
+    <div class="wrap">
+      <p class="overline"><b>01</b><span>为什么</span></p>
+      <div class="story">
+        <p class="stamp">28·04·2025<small>12:33 · 西班牙和葡萄牙</small></p>
+        <div>
+          <h2 class="h2">如果明天<em>互联网瘫痪了呢？</em></h2>
+          <p>那个星期一，西班牙和葡萄牙停电长达数小时。没有电，手机基站只能靠电池撑一阵，<strong>很多手机既没有数据也没有信号</strong>：没有地图，无法搜索，也查不到该怎么办。</p>
+          <p>一次停电、一次网络攻击、一场暴风雨或一次大规模 IT 故障，就足以让你的手机在最需要的时候失声。<strong>Offgrid 把最重要的东西存在手机本身</strong>，所以其他一切都失灵时，它依然能用。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.513 4.856 13.12 2.17a.5.5 0 0 1 .86.46l-1.377 4.317"/><path d="M15.656 10H20a1 1 0 0 1 .78 1.63l-1.72 1.773"/><path d="M16.273 16.273 10.88 21.83a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4a1 1 0 0 1-.78-1.63l4.507-4.643"/><path d="m2 2 20 20"/></svg></span><h3>停电</h3><p>没有电，基站撑不了多久。你的地图、指南和计划都留在手机里。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg></span><h3>断网</h3><p>运营商或大型云服务出了故障，你随身带的东西都不依赖它们。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3>网络攻击</h3><p>即使你使用的网络或服务遭到攻击，属于你的东西也完好地留在手机里。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg></span><h3>暴风雨或洪水</h3><p>网络还在时，官方预警提前告诉你会发生什么；恶劣天气让网络中断后，你仍然知道医院、药店和水源在哪里。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><h3>无信号</h3><p>山里、海上、偏僻的公路：一格信号都没有，也能查路线、找答案。</p></article>
+        <article class="tile reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><h3>出行</h3><p>在国外没有漫游、没有当地 SIM 卡，也有当地地图和所在国家的紧急电话。</p></article>
+      </div>
+
+      <div class="sim reveal" data-cut="断开网络" data-restore="重新连接">
+        <div class="sim-head">
+          <p class="net">网络: <b class="on">已连接</b><b class="off">离线</b></p>
+          <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg><span>断开网络</span></button>
+        </div>
+        <div class="sim-cols" aria-live="polite">
+          <div class="sim-col normal">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>其他手机</h3>
+            <ul><li>地图和路线<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>离线</span></span></li><li>最近的医院<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>离线</span></span></li><li>紧急情况怎么办<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>离线</span></span></li><li>Wikipedia<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>离线</span></span></li><li>AI 助手<span class="st"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>离线</span></span></li></ul>
+          </div>
+          <div class="sim-col ours">
+            <h3>装了 Offgrid</h3>
+            <ul><li>地图和路线<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span></li><li>最近的医院<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span></li><li>紧急情况怎么办<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span></li><li>Wikipedia<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span></li><li>AI 助手<span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>可用</span></li></ul>
+          </div>
+        </div>
+        <p class="sim-foot">你的地图、指南和答案都在手机里，而不是在服务器上：网络断了，它们也不受影响。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <p class="overline"><b>02</b><span>口袋里有什么</span></p>
+      <h2 class="h2">一部手机<em>装得下的求生包</em></h2>
+      <p class="intro">紧急时你会上网查的一切，都提前下载好，没有网络也能直接用。</p>
+      <div class="numbers"><div><strong>200+</strong><span>张应急卡片</span></div><div><strong>90</strong><span>个知识档案</span></div><div><strong>14</strong><span>门课程</span></div><div><strong>$3.99</strong><span>一次性，无订阅</span></div></div>
+      
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#5E7A5A"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>地图和导航</p>
+          <h3>不会消失的地图</h3>
+          <p>整个国家装进手机：每条街道、小路和建筑。没有网络也能规划驾车、步行或骑行路线，锁屏后语音导航照常播报，偏离路线会自动重新规划。下载两个国家后，一条路线就能跨越国境。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>无需网络即可搜索街道、门牌号、地点和类别，附近的优先，并显示最近去过的地方</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>点按地图上的任意位置：看它是什么、地址、电话以及现在是否营业</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>驾车时显示道路限速，超速时提醒</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>指南针、坐标和 UTM、收藏的地点</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>241 个国家和地区的地图，233 个的路线，另有内置世界地图</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#5E7A5A" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><span class="plate-label">地图和导航</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#5E7A5A"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>CarPlay</p>
+          <h3>路线显示在车载屏幕上</h3>
+          <p>连接 iPhone，Offgrid 就会出现在 CarPlay 中：离线地图和逐向导航显示在车载屏幕上，并有语音提示。即使在没有信号的野外公路上也能用。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>搜索目的地，或选择收藏的地点、最近的医院、药店或加油站</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>转向提示、距离和到达时间，你的车速和道路限速标志</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>在手机或车上开始行程都可以：两边保持同步</span></li></ul>
+          <p class="note">CarPlay：仅限 iPhone。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#5E7A5A" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span class="plate-label">CarPlay</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#C2410C"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg></span>紧急情况</p>
+          <h3>你需要的，就在身边</h3>
+          <p>医院和卫生中心、药店、除颤器、警察局、消防站、饮用水、避难所、加油站、超市和大使馆：由近到远排列，显示距离和方向。点一下就能导航过去。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>拨打你所在国家的紧急电话：离线也知道号码</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>在 25 个以上国家，用官方医疗机构名录补充数据</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>通过消息分享你的精确位置（坐标和 UTM）</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>GPS 不需要数据：没有信号也知道自己在哪</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#C2410C" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg></span><span class="plate-label">紧急情况</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#C2410C"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></svg></span>官方预警</p>
+          <h3>在灾害到来之前收到提醒</h3>
+          <p>当 AEMET、MeteoAlarm 或其他官方机构为你所在地区发布橙色或红色预警，或附近发生强烈地震时，预警一发布你就会收到通知，趁还有网络做好准备。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>西班牙的 AEMET、欧洲 35 国的 MeteoAlarm、美国的 NWS、其他地区的 GDACS，以及 USGS 和 EMSC 的地震信息</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>官方原文、发布机构和有效期，地图上的影响范围、指南卡片、你的计划和应急包</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>可选：你决定从哪个级别开始接收，以及是否接收地震信息</span></li></ul>
+          <p class="note">Offgrid 不发布预警。紧急情况下，请遵循当地政府的预警并拨打紧急电话。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#C2410C" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></svg></span><span class="plate-label">官方预警</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#C2410C"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>应急指南</p>
+          <h3>一步一步告诉你怎么做</h3>
+          <p>200 多张基于官方资料的卡片：心肺复苏、出血、烧伤、窒息、火灾、洪水…… 从第一分钟起就在 App 里，无需下载。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>文字简短，匆忙中也能快速读完</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>每张卡片都注明来源和许可，并说明是官方原文还是我们的表述</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>指南内即时搜索</span></li></ul>
+          <p class="note">急救和医疗信息：仅限 iPhone 和 iPad。Android 上提供指南的其余内容。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#C2410C" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><span class="plate-label">应急指南</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#1D2B22"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg></span>离线助手</p>
+          <h3>不需要互联网的 AI</h3>
+          <p>在荒郊野外问它“怎样让水可以安全饮用？”：它会根据你的资料库、指南和计划作答，并给出来源。它运行在你的手机上，使用你下载的开放模型；在支持 Apple Intelligence 的 iPhone 上，也可以使用 Apple 的内置模型。Android 上使用你下载的模型。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>问它地图相关的问题：最近的药店、一条路线、你在哪里。答案来自你的地图，而不是 AI</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>紧急问题直接给出指南卡片原文，即使没有模型也可以</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>可以用语音提问：你的声音在设备上处理</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>你的问题永远不会离开手机</span></li></ul>
+          <p class="note">健康和急救类回答：仅限 iPhone 和 iPad。</p>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#1D2B22" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg></span><span class="plate-label">离线助手</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#5E7A5A"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>资料库</p>
+          <h3>所有知识，无需网络</h3>
+          <p>西班牙语或英语版 Wikipedia，从 50,000 篇精选文章到整部百科全书，按你的存储空间选择。80 个关于求生、水和食物、农业、维修等主题的档案，PDF 指南，还有 Kiwix 目录中的数千个档案。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>在所有书籍及其 PDF 中全文搜索</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>14 门课程，想学什么都能学</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>无需网络即可把档案传给另一部手机</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>可用深色模式或纸张页面阅读</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#5E7A5A" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="plate-label">资料库</span></div>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-copy reveal">
+          <p class="kicker" style="--hue:#1D2B22"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>计划和应急包</p>
+          <h3>让家人知道该怎么做</h3>
+          <p>地图上的集合点、联系人、重要电话和家中备忘，还能导出为可打印的 PDF。另有按家庭规模配置的应急包，并在物品过期前提醒你。</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>按成人、儿童和宠物计算水、食物和药品，从 72 小时到两周</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>物品过期前发送本地提醒</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>除非你分享（或在你的备份中），你的计划永远不会离开手机</span></li></ul>
+        </div>
+        <div class="feature-media reveal">
+          <div class="plate" style="--hue:#1D2B22" aria-hidden="true"><svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg><span class="plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><span class="plate-label">计划和应急包</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <p class="overline"><b>03</b><span>使用方法</span></p>
+      <h2 class="h2"><em>一分钟</em>就绪</h2>
+      <p class="intro">今天趁有网络时设置好，明天就不再需要网络。</p>
+      <ol class="steps" role="list">
+        <li class="step reveal"><span class="n">01</span><h3>选择你的国家</h3><p>App 会根据你的国家和手机存储空间推荐一套应急包：地图和路线、指南、Wikipedia 和助手。还会询问你是否需要官方预警。</p></li>
+        <li class="step reveal"><span class="n">02</span><h3>用 Wi‑Fi 下载</h3><p>保持 App 打开，让它下载。首页会显示你的准备程度和还缺什么，方便你趁网络还在时补齐。</p></li>
+        <li class="step reveal"><span class="n">03</span><h3>离线使用</h3><p>飞行模式、停电或荒郊野外都能用。当你的地图、档案或课程有新版本时，它会提醒你，并在不丢失旧版本的情况下更新。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <p class="overline"><b>04</b><span>只属于你</span></p>
+      <h2 class="h2">没有可追踪的。<em>也没有会宕机的。</em></h2>
+      <div class="split">
+        <div class="panel ink reveal">
+          <svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg>
+          <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>隐私源于设计</h3>
+          <p>你的计划、联系人和问题永远不会离开手机；你的位置也一样，除非你主动分享或开启官方预警。地图、指南、资料库和助手不依赖任何服务器，所以没有什么会宕机。只有当你开启即时官方预警时，才会用到我们的一台小型服务器，它不知道你是谁：它只知道你所在的约 10 公里网格。</p>
+          <div class="zeros"><div><strong>0</strong><span>账户</span></div><div><strong>0</strong><span>广告</span></div><div><strong>0</strong><span>追踪器</span></div><div><strong>0</strong><span>出售的数据</span></div></div>
+          <a class="btn btn-light" href="/privacy">阅读隐私政策</a>
+        </div>
+        <div class="panel reveal">
+          <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+          <h3>真正的开源</h3>
+          <p>Offgrid 是开源软件（GPL‑3.0），基于 <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>，灵感来自 <a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a>。你可以阅读每一行代码、提出修改建议，或者自己编译。它建立在开放数据之上：</p>
+          <ul class="credits"><li>OpenStreetMap</li><li>Wikipedia</li><li>Kiwix</li><li>Protomaps</li><li>MapLibre</li><li>Valhalla</li><li>官方医疗机构名录</li><li>AEMET · MeteoAlarm · NWS</li><li>USGS · EMSC · GDACS</li></ul>
+          <a class="btn btn-secondary" href="https://github.com/DevMoodie/offgrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>在 GitHub 上查看代码</a>
+          <p class="small">Offgrid 是一个独立项目，与 Nomad Pocket、Crosstalk Solutions（Project N.O.M.A.D.）以及上述项目和机构均无关联，也未获得其认可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="overline"><b>05</b><span>常见问题</span></p>
+      <h2 class="h2">常见<em>问题</em></h2>
+      <div class="faq">
+        <details open><summary>真的不需要网络就能用吗？</summary><p>是的。只有下载内容（最好用 Wi‑Fi）和检查更新时需要联网。之后，地图、路线、街道搜索、紧急地点、指南、资料库和助手在飞行模式下都能用。只有官方预警需要网络才能收到。</p></details>
+        <details><summary>没有数据，GPS 能用吗？</summary><p>能。GPS 接收的是卫星信号，而不是互联网，所以即使没有信号，地图也能找到你的位置。首次定位可能比有数据时稍慢一些。</p></details>
+        <details><summary>它会提醒我暴风雨或地震吗？</summary><p>会，只要你开启官方预警。它会显示 AEMET（西班牙）、美国国家气象局（NWS）、MeteoAlarm（欧洲 35 国）和其他地区的 GDACS 发布的预警，以及 USGS 和 EMSC 的地震信息；你所在地区的橙色和红色预警一发布就会通知你。预警需要网络才能收到。Offgrid 不发布预警：紧急情况下，请遵循手机上收到的当地政府预警并拨打紧急电话。</p></details>
+        <details><summary>需要多少存储空间？</summary><p>由你决定。欢迎向导会根据你的国家和可用空间推荐一套应急包（地图和导航、基本指南、Wikipedia 和助手），每一项都可以关掉。一个国家从不到 1 MB（小岛）到约 11 GB（德国）不等；西班牙约 4.7 GB。美国、加拿大和俄罗斯按地区划分。下载前 App 会显示确切大小。</p></details>
+        <details><summary>支持 CarPlay 吗？</summary><p>支持。把 iPhone 连接到汽车，Offgrid 就会带着你所在国家的地图出现在 CarPlay 中：搜索目的地、查找附近的紧急服务、获得语音导航，全部离线完成。暂不支持 Android Auto。</p></details>
+        <details><summary>在我的国家能用吗？</summary><p>提供 241 个国家和地区的地图，以及 233 个国家和地区的路线、街道搜索和紧急地点；世界地图从一开始就内置。美国、加拿大和俄罗斯按地区下载。在 25 个以上国家，药店、医院和卫生中心用官方名录补充。App 及其资料库提供英语和西班牙语（你自己的 ZIM 文件可以是任何语言）。</p></details>
+        <details><summary>多少钱？</summary><p>一次性 $3.99（或商店中以你所在货币计的等值价格）。无广告、无订阅、无追踪：Offgrid 不靠你的数据赚钱。它依然是开源的（GPL‑3.0）：你可以阅读代码，或者自己编译。</p></details>
+        <details><summary>支持哪些设备？</summary><p>运行 iOS 16.4 或更高版本的 iPhone 和 iPad。Android 8.0 或更高版本，即将上架 Google Play。助手使用你在 App 内下载的开放模型（533 MB 起；更大的模型需要更多内存），或者在支持的 iPhone 和 iPad 上使用 Apple Intelligence。</p></details>
+        <details><summary>Android 版呢？</summary><p>目前正在 Google Play 上进行封闭测试，Google 审核通过后将向所有人开放，提供地图、路线、紧急服务、资料库、计划和助手。急救和医疗信息仅限 iPhone 和 iPad。</p></details>
+        <details><summary>你们会收集我的数据吗？</summary><p>没有账户、没有分析、没有广告、没有追踪：你在 App 里做的一切都留在你的设备上。我们唯一保存的，是你开启即时官方预警时所需的信息：手机的通知标识符和你所在的约 10 公里网格（绝不是你的位置），关闭预警后即删除。详情请见<a href="/privacy">隐私政策</a>。</p></details>
+        <details><summary>它能代替紧急服务吗？</summary><p>不能。它能在没有网络时帮上忙，但 AI 可能出错，医疗信息也不能代替专业人士。官方预警不能代替手机上收到的当地政府预警。如果可以，请务必拨打紧急电话。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="cta reveal">
+        <svg class="contours" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M190 -10c40 30 120 20 150 60s30 90 60 110"/><path d="M220 -10c30 30 90 30 110 70s20 70 50 90"/><path d="M250 -10c20 25 60 30 75 60s15 50 40 70"/><path d="M160 -10c50 40 140 30 170 80s40 110 70 140"/><path d="M130 -10c60 50 160 40 190 100s50 120 80 120"/><path d="M100 -10c70 60 170 50 205 120s60 130 95 130"/><path d="M-10 170c60-20 110 10 150 40s70 40 100 40"/><path d="M-10 200c50-15 95 10 130 30s60 20 90 20"/></svg>
+        <div>
+          <h2 class="h2">今天就做好准备。<br>明天可能就太晚了。</h2>
+          <p>一次性 $3.99，开源，一分钟就绪。在其他一切都失灵时依然能用。</p>
+        </div>
+        <div class="stores"><p class="soon">即将上架应用商店</p><div class="badges"><span class="store off" aria-disabled="true"><svg viewBox="14.4 8.6 13.4 16.8" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg><span><small>下载于</small><b>App Store</b></span></span><span class="store off" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>下载应用，请到</small><b>Google Play</b></span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="wrap">
+      <div class="support panel">
+        <div>
+          <h2>有问题、发现错误或有想法？</h2>
+          <p>给我们发邮件，或在 GitHub 上提交 issue。</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary btn-sm" href="mailto:support@deenod.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>发送邮件</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/DevMoodie/offgrid/issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub Issues</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="./" aria-label="Offgrid"><span class="wordmark">offgrid<b>.</b></span></a>
+        <p class="tagline">永不离线的知识</p>
+        <p class="made">在多伦多用心打造。 <a href="mailto:support@deenod.com">support@deenod.com</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/zh-Hans/help">帮助</a>
+        <a href="https://github.com/DevMoodie/offgrid/issues">反馈</a>
+        <a href="/privacy">隐私</a>
+        <a href="/zh-Hans/terms">条款</a>
+        <a href="/zh-Hans/copyright">版权</a>
+        <a href="https://github.com/DevMoodie/offgrid">GitHub</a>
+      </nav>
+    </div>
+    <nav class="langs" id="languages" aria-label="语言">
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="../es/" hreflang="es" lang="es">Español</a>
+      <a href="../fr/" hreflang="fr" lang="fr">Français</a>
+      <a href="../de/" hreflang="de" lang="de">Deutsch</a>
+      <a href="../ar/" hreflang="ar" lang="ar">العربية</a>
+      <a href="../ru/" hreflang="ru" lang="ru">Русский</a>
+      <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="../zh-Hans/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文（简体）</a>
+      <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="../ur/" hreflang="ur" lang="ur">اردو</a>
+      <a href="../ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="../tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    </nav>
+    <p class="credits-line">源代码：<a href="https://github.com/DevMoodie/offgrid">github.com/DevMoodie/offgrid</a> · 基于 Fran Linde Blázquez 及贡献者的 <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>，灵感来自 <a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a></p>
+    <div class="legal"><p>© 2026 Deenod · 基于 Nomad Pocket，© 2026 Fran Linde Blázquez 及贡献者 · 依据 GPL‑3.0-or-later 许可证开源。</p><p>AI 可能出错，医疗信息不能代替专业人士。Offgrid 不发布预警：官方预警由官方机构发布，可能延迟送达或无法送达。紧急情况下，如果可以，请务必拨打紧急服务电话。</p><p>Apple、Apple 标志、iPhone、iPad 和 CarPlay 是 Apple Inc. 在美国和其他国家和地区注册的商标。App Store 是 Apple Inc. 的服务标记。Google Play 是 Google LLC 的商标。</p></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Outage simulator: the "normal phone" column goes dark, ours keeps working.
+  var sim = document.querySelector('.sim');
+  if (sim) {
+    var btn = sim.querySelector('button'), label = btn.querySelector('span'), touched = false;
+    var set = function (off) {
+      if (off) sim.setAttribute('data-offline', ''); else sim.removeAttribute('data-offline');
+      btn.setAttribute('aria-pressed', String(off));
+      label.textContent = off ? sim.dataset.restore : sim.dataset.cut;
+    };
+    btn.addEventListener('click', function () { touched = true; set(!sim.hasAttribute('data-offline')); });
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && 'IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        seen.disconnect();
+        setTimeout(function () { if (!touched) set(true); }, 1200);
+      }, { threshold: 0.6 });
+      seen.observe(sim);
+    }
+  }
+  // Fade sections in as they scroll into view.
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add('in'); });
+  // Suggest, once, the page in the browser's first language we have, when it isn't this one.
+  var hint = document.querySelector('.lang-hint');
+  try {
+    var pages = {"en":{"href":"../","text":"This page is also in English.","link":"Read in English →"},"es":{"href":"../es/","text":"Esta página también está en español.","link":"Leer en español →"},"fr":{"href":"../fr/","text":"Cette page existe aussi en français.","link":"Lire en français →"},"de":{"href":"../de/","text":"Diese Seite gibt es auch auf Deutsch.","link":"Auf Deutsch lesen →"},"ar":{"href":"../ar/","text":"هذه الصفحة متوفرة أيضًا بالعربية.","link":"اقرأ بالعربية ←"},"ru":{"href":"../ru/","text":"Эта страница есть и на русском.","link":"Читать на русском →"},"ja":{"href":"../ja/","text":"このページは日本語でもご覧いただけます。","link":"日本語で読む →"},"hi":{"href":"../hi/","text":"यह पेज हिन्दी में भी उपलब्ध है।","link":"हिन्दी में पढ़ें →"},"ur":{"href":"../ur/","text":"یہ صفحہ اردو میں بھی دستیاب ہے۔","link":"اردو میں پڑھیں ←"},"ko":{"href":"../ko/","text":"이 페이지는 한국어로도 제공됩니다.","link":"한국어로 읽기 →"},"tr":{"href":"../tr/","text":"Bu sayfanın Türkçesi de var.","link":"Türkçe oku →"},"id":{"href":"../id/","text":"Halaman ini juga tersedia dalam Bahasa Indonesia.","link":"Baca dalam Bahasa Indonesia →"}};
+    var have = ["en","es","fr","de","ar","ru","ja","zh-Hans","hi","ur","ko","tr","id"], page = 'zh-Hans', best = null;
+    (navigator.languages || [navigator.language || '']).some(function (n) {
+      var p = n.toLowerCase().split('-')[0];
+      var code = p === 'zh' ? 'zh-Hans' : p;
+      if (have.indexOf(code) > -1) { best = code; return true; }
+    });
+    var h = best && best !== page && pages[best];
+    if (h && !localStorage.getItem('og-lang-hint')) {
+      var span = hint.querySelector('span');
+      span.setAttribute('lang', best);
+      span.dir = ["ar","ur"].indexOf(best) > -1 ? 'rtl' : 'ltr';
+      span.textContent = h.text + ' ';
+      var a = document.createElement('a');
+      a.href = h.href; a.hreflang = best; a.textContent = h.link;
+      span.appendChild(a);
+      hint.classList.add('show');
+    }
+    hint.querySelector('button').addEventListener('click', function () {
+      hint.classList.remove('show');
+      try { localStorage.setItem('og-lang-hint', '1'); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

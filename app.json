@@ -8,8 +8,17 @@
     "scheme": "offgrid",
     "userInterfaceStyle": "light",
     "locales": {
+      "en": "./locales/en.json",
       "es": "./locales/es.json",
-      "en": "./locales/en.json"
+      "fr": "./locales/fr.json",
+      "de": "./locales/de.json",
+      "tr": "./locales/tr.json",
+      "ru": "./locales/ru.json",
+      "ar": "./locales/ar.json",
+      "ur": "./locales/ur.json",
+      "hi": "./locales/hi.json",
+      "ja": "./locales/ja.json",
+      "ko": "./locales/ko.json"
     },
     "ios": {
       "icon": "./assets/expo.icon",
@@ -70,7 +79,11 @@
               "./assets/fonts/SpaceGrotesk-Medium.ttf",
               "./assets/fonts/SpaceGrotesk-Bold.ttf",
               "./assets/fonts/IBMPlexMono-Regular.ttf",
-              "./assets/fonts/IBMPlexMono-Medium.ttf"
+              "./assets/fonts/IBMPlexMono-Medium.ttf",
+              "./assets/fonts/IBMPlexSans-Regular.ttf",
+              "./assets/fonts/IBMPlexSans-Medium.ttf",
+              "./assets/fonts/IBMPlexSans-SemiBold.ttf",
+              "./assets/fonts/IBMPlexSans-Bold.ttf"
             ]
           },
           "android": {
@@ -104,6 +117,40 @@
                     "weight": 500
                   }
                 ]
+              },
+              {
+                "fontFamily": "IBM Plex Sans",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/IBMPlexSans-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/IBMPlexSans-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/IBMPlexSans-SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./assets/fonts/IBMPlexSans-Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Noto Nastaliq Urdu",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/NotoNastaliqUrdu-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/NotoNastaliqUrdu-Bold.ttf",
+                    "weight": 700
+                  }
+                ]
               }
             ]
           }
@@ -115,12 +162,30 @@
         {
           "supportedLocales": {
             "ios": [
+              "en",
               "es",
-              "en"
+              "fr",
+              "de",
+              "tr",
+              "ru",
+              "ar",
+              "ur",
+              "hi",
+              "ja",
+              "ko"
             ],
             "android": [
+              "en",
               "es",
-              "en"
+              "fr",
+              "de",
+              "tr",
+              "ru",
+              "ar",
+              "ur",
+              "hi",
+              "ja",
+              "ko"
             ]
           }
         }

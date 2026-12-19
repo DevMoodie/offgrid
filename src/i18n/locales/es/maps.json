@@ -21,7 +21,7 @@
     "downloadingBody": "Cuando termine tendrás aquí sus calles, rutas y puntos de emergencia, sin conexión. Puedes seguir usando la app mientras tanto.",
     "stoppedTitle": "La descarga de {{name}} se ha detenido",
     "stoppedBody": "Lo ya descargado se conserva: al reintentar sigue donde lo dejó.",
-    "percent": "{{pct}}\u00a0%",
+    "percent": "{{pct}} %",
     "seeDownloads": "Ver descargas"
   },
   "loadingAssets": "Preparando el mapa sin conexión…",
@@ -45,8 +45,8 @@
     "withRouting": "Mapa y navegación",
     "mapOnly": "Mapa",
     "routingOnly": "Solo navegación",
-    "downloadingPct": "Descargando… {{pct}}\u00a0%",
-    "preparingPct": "Preparando búsqueda y puntos… {{pct}}\u00a0%",
+    "downloadingPct": "Descargando… {{pct}} %",
+    "preparingPct": "Preparando búsqueda y puntos… {{pct}} %",
     "failed": "La descarga se interrumpió",
     "retry": "Reintentar",
     "deleteTitle": "¿Eliminar {{name}}?",
@@ -115,7 +115,7 @@
     "placeholder": "Buscar lugares, calles o coordenadas",
     "hint": "Pueblos, calles y sitios de tus mapas descargados. También coordenadas: decimales, grados o UTM.",
     "noMaps": "Descarga un mapa para buscar sin conexión. Mientras tanto puedes pegar coordenadas.",
-    "indexing": "Preparando la búsqueda en {{name}}… {{percent}}\u00a0%",
+    "indexing": "Preparando la búsqueda en {{name}}… {{percent}} %",
     "noResults": "Nada coincide con «{{query}}» en tus mapas",
     "coordinates": "Ir a estas coordenadas",
     "recent": {
@@ -193,6 +193,7 @@
     "offline": "Necesitas conexión a internet para descargar los puntos de emergencia.",
     "regionInfo_one": "{{count}} punto · {{date}}",
     "regionInfo_other": "{{count}} puntos · {{date}}",
+    "regionInfo_many": "{{count}} puntos · {{date}}",
     "regions": "Puntos por mapa",
     "refresh": "Actualizar",
     "source": "Datos de OpenStreetMap y, en algunos países, de registros sanitarios oficiales. Pueden estar incompletos o desactualizados: ante una emergencia, llama al {{number}}.",
@@ -200,7 +201,8 @@
     "preparingBody": "Descargando los hospitales, farmacias, agua potable y refugios de tus mapas…",
     "bundled": "Incluidos con el mapa",
     "regionFromTiles_one": "{{count}} punto del mapa",
-    "regionFromTiles_other": "{{count}} puntos del mapa"
+    "regionFromTiles_other": "{{count}} puntos del mapa",
+    "regionFromTiles_many": "{{count}} puntos del mapa"
   },
   "police": {
     "guardiaCivil": "Guardia Civil",
@@ -456,14 +458,19 @@
     "unit": {
       "m_one": "{{value}} metro",
       "m_other": "{{value}} metros",
+      "m_many": "{{value}} metros",
       "km_one": "{{value}} kilómetro",
       "km_other": "{{value}} kilómetros",
+      "km_many": "{{value}} kilómetros",
       "ft_one": "{{value}} pie",
       "ft_other": "{{value}} pies",
+      "ft_many": "{{value}} pies",
       "yd_one": "{{value}} yarda",
       "yd_other": "{{value}} yardas",
+      "yd_many": "{{value}} yardas",
       "mi_one": "{{value}} milla",
-      "mi_other": "{{value}} millas"
+      "mi_other": "{{value}} millas",
+      "mi_many": "{{value}} millas"
     },
     "mute": "Silenciar las indicaciones por voz",
     "unmute": "Activar las indicaciones por voz"

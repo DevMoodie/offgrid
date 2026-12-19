@@ -1,15 +1,23 @@
 import type { LucideIcon } from 'lucide-react-native';
-import { Search, X } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 
+import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES, type AppLanguage } from '@/i18n';
 import { fontFamily, monoFamily, radius, space, typography, useTheme, type Hue } from '@/theme';
 
 import { Button } from './Button';
 import { IconBadge } from './IconBadge';
 import { PressableScale } from './Pressable';
 import { Text } from './Text';
+
+/**
+ * Chevrons that follow the reading direction: forward points right, and left in Arabic and Urdu (the layout is
+ * mirrored). Arrows about the real world (turns, bearings) must not use these.
+ */
+export const ChevronForward = I18nManager.isRTL ? ChevronLeft : ChevronRight;
+export const ChevronBack = I18nManager.isRTL ? ChevronRight : ChevronLeft;
 
 /** Mono label followed by a hairline that runs to the edge (and an optional action at the end). */
 export function SectionHeader({
@@ -159,6 +167,17 @@ export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
   return <View style={[{ height: StyleSheet.hairlineWidth, backgroundColor: colors.border }, style]} />;
 }
 
+/** The app's languages, each in its own name, as chips that wrap over lines (eleven don't fit a segmented control). */
+export function LanguagePicker({ value, onChange }: { value: AppLanguage; onChange: (l: AppLanguage) => void }) {
+  return (
+    <Row style={{ flexWrap: 'wrap' }}>
+      {SUPPORTED_LANGUAGES.map((l) => (
+        <Chip key={l} testID={`language-${l}`} label={LANGUAGE_NAMES[l]} selected={l === value} onPress={() => onChange(l)} />
+      ))}
+    </Row>
+  );
+}
+
 export function Row({ children, gap = space.sm, style, align = 'center' }: { children: ReactNode; gap?: number; style?: StyleProp<ViewStyle>; align?: ViewStyle['alignItems'] }) {
   return <View style={[{ flexDirection: 'row', alignItems: align, gap }, style]}>{children}</View>;
 }
@@ -177,7 +196,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    height: 34,
+    minHeight: 34,
     paddingHorizontal: 14,
     borderWidth: 1,
     borderRadius: radius.pill,

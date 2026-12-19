@@ -1,0 +1,33 @@
+{
+  "title": "Guide d’urgence",
+  "intro": "Des textes d’urgence courts, issus de sources officielles ou rédigés à partir d’elles, toujours disponibles hors ligne. Ils ne remplacent pas un appel au numéro d’urgence.",
+  "search": "Rechercher dans le guide",
+  "empty": "Aucune fiche sur ce sujet.",
+  "moreLibrary": "Plus de guides dans la Bibliothèque",
+  "moreLibraryBody": "Des archives de survie à télécharger et à lire hors ligne.",
+  "vital": "Vital",
+  "source": "Source",
+  "licence": "Licence",
+  "related": "Fiches liées",
+  "ownNotice": "Cette fiche n’est pas un texte officiel : Nomad Pocket l’a rédigée en suivant les recommandations citées, car aucun texte officiel ne peut être reproduit.",
+  "translationNotice": "Traduction fidèle par Nomad Pocket. Le texte original est en anglais.",
+  "translationNoticeEs": "Traduction fidèle par Nomad Pocket. Le texte original est en espagnol.",
+  "untranslated": "Le guide n’est pas encore traduit dans votre langue : les fiches sont en anglais.",
+  "noteBy": "Note de Nomad Pocket",
+  "sections": {
+    "1": "Premiers secours",
+    "2": "Médicaments et trousse de secours",
+    "3": "Eau",
+    "4": "Nourriture",
+    "5": "Coupures de courant et énergie",
+    "6": "Froid et chaleur",
+    "7": "Abri, kit et évacuation",
+    "8": "Communication",
+    "9": "Catastrophes",
+    "10": "Guerre, explosions et matières dangereuses",
+    "11": "Hygiène et épidémies",
+    "12": "Survie en pleine nature",
+    "13": "Tenir le coup",
+    "14": "Sécurité du domicile et des personnes"
+  }
+}

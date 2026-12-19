@@ -10,8 +10,13 @@
     "cleanUrls": true,
     "redirects": [
       {
-        "regex": "^/en$",
-        "destination": "/en/",
+        "regex": "^/en(/.*)?$",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "regex": "^/(?P<lang>es|fr|de|ar|ru|ja|zh-Hans|hi|ur|ko|tr|id)$",
+        "destination": "/:lang/",
         "type": 301
       }
     ],

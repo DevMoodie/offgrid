@@ -1,0 +1,99 @@
+{
+  "appName": "Offgrid",
+  "tabs": {
+    "home": "Ana Sayfa",
+    "library": "Kitaplık",
+    "maps": "Haritalar",
+    "courses": "Kurslar",
+    "assistant": "Asistan"
+  },
+  "actions": {
+    "download": "İndir",
+    "downloadSize": "İndir · {{size}}",
+    "open": "Aç",
+    "cancel": "İptal",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "retry": "Tekrar dene",
+    "delete": "Sil",
+    "done": "Bitti",
+    "close": "Kapat",
+    "continue": "Devam et",
+    "clear": "Temizle",
+    "save": "Kaydet",
+    "back": "Geri"
+  },
+  "status": {
+    "installed": "Yüklü",
+    "queued": "Sırada",
+    "running": "İndiriliyor",
+    "paused": "Duraklatıldı",
+    "processing": "Hazırlanıyor",
+    "failed": "Başarısız",
+    "done": "Tamamlandı",
+    "cancelled": "İptal edildi",
+    "notInstalled": "Yüklü değil"
+  },
+  "storage": {
+    "notEnough": "Yeterli alan yok: bunun için {{needed}} boş alan gerekiyor (sıradaki indirmeler ve sistem için bir pay dahil), sizde {{free}} var.",
+    "notEnoughShort": "Yeterli depolama alanı yok"
+  },
+  "downloads": {
+    "title": "İndirmeler",
+    "empty": "Etkin indirme yok",
+    "emptyBody": "İndirdiğiniz her şey ilerlemesiyle birlikte burada görünür.",
+    "eta": "{{time}} kaldı",
+    "active_one": "{{count}} etkin indirme",
+    "active_other": "{{count}} etkin indirme",
+    "queuedCount_one": "{{count}} sırada",
+    "queuedCount_other": "{{count}} sırada",
+    "finished": "{{title}} çevrimdışı kullanıma hazır",
+    "preparing": "Arama ve acil durum noktaları hazırlanıyor",
+    "percent": "%{{pct}}",
+    "preparingTitle": "Hazırlanıyor: {{name}}",
+    "missing_one": "Bu cihazda bir indirme eksik. Çevrimiçiyken yeniden indirin.",
+    "missing_other": "Bu cihazda {{count}} indirme eksik. Çevrimiçiyken yeniden indirin.",
+    "needsConnection": "İndirmek için internet bağlantısı gerekiyor.",
+    "keepAwake": "İndirme sırasında ekran açık kalır. Uygulamadan çıkarsanız indirme yavaşlayabilir veya duraklayabilir.",
+    "waiting": {
+      "wifi": "Wi‑Fi bekleniyor",
+      "offline": "Bağlantı bekleniyor"
+    },
+    "wifi": {
+      "title": "Yalnızca Wi‑Fi ile indirme",
+      "bodyOne": "Hücresel veri kullanıyorsunuz. “{{title}}”, bir Wi‑Fi ağına bağlandığınızda indirilecek.",
+      "bodyMany_one": "Hücresel veri kullanıyorsunuz. {{count}} indirme, bir Wi‑Fi ağına bağlandığınızda başlayacak.",
+      "bodyMany_other": "Hücresel veri kullanıyorsunuz. {{count}} indirme, bir Wi‑Fi ağına bağlandığınızda başlayacak.",
+      "wait": "Wi‑Fi için bekle",
+      "useMobileData": "Hücresel veri kullan",
+      "useMobileDataAll": "Tümü için hücresel veri kullan"
+    },
+    "error": {
+      "secure": "Güvenli bağlantı kurulamadı. Bu ağ engelliyor olabilir: başka bir Wi‑Fi ağı veya hücresel veri deneyin.",
+      "offline": "Bağlantı yok. Çevrimiçi olduğunuzda tekrar deneyin.",
+      "server": "Sunucu yanıt vermedi (hata {{status}}). Daha sonra tekrar deneyin.",
+      "integrity": "Dosya hasarlı geldi ve silindi. Tekrar deneyin.",
+      "restored": "İndirme, yedeğinizle birlikte geri yüklenmedi. Yeniden indirmek için tekrar deneyin.",
+      "other": "İndirme durdu. Tekrar deneyin."
+    }
+  },
+  "errors": {
+    "generic": "Bir sorun oluştu",
+    "screenFailed": "Bu ekran gösterilemedi. İndirdikleriniz hâlâ telefonunuzda."
+  },
+  "health": {
+    "disclaimer": "Bilgi amaçlıdır, tıbbi tavsiye değildir. Acil bir durumda profesyonel yardım alın."
+  },
+  "language": {
+    "es": "İspanyolca",
+    "en": "İngilizce",
+    "mul": "Birden fazla dil"
+  },
+  "included": {
+    "label": "Dahil",
+    "in": "Zaten “{{name}}” içinde.",
+    "open": "{{name}} içinde var. Aç",
+    "hint": "Yalnızca bu sürümü tutmak için önce “{{name}}” arşivini silin.",
+    "openIncluding": "Aç: “{{name}}”"
+  }
+}

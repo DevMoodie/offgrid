@@ -7,7 +7,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, S
 import Animated, { FadeInDown, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Badge, Button, Card, IconBadge, IconButton, PressableScale, Row, Segmented, Text } from '@/components/ui';
+import { Badge, Button, Card, IconBadge, IconButton, LanguagePicker, PressableScale, Row, Text } from '@/components/ui';
 import { ramGB, SYSTEM_MODEL_ID } from '@/features/assistant/models';
 import { downloadModel } from '@/features/assistant/register';
 import { useSystemModel } from '@/features/assistant/system';
@@ -37,7 +37,7 @@ import type { AppLanguage } from '@/i18n';
 import { formatBytes } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import { freeBytes, STORAGE_HEADROOM } from '@/lib/storage';
-import { useSettings } from '@/stores/settings';
+import { useSettings, type CatalogLanguage } from '@/stores/settings';
 import { displayFamily, layout, radius, space, useTheme, type Hue } from '@/theme';
 
 type Piece = 'country' | 'guides' | 'wikipedia' | 'assistant';
@@ -47,7 +47,7 @@ const IN_FLIGHT: DownloadStatus[] = ['queued', 'running', 'paused', 'processing'
 const WIKIPEDIA_IDS = new Set(Object.values(catalog.wikipedia).flatMap((options) => options.map((o) => o.resourceId)));
 
 /** Content languages follow the app language: Spanish speakers also get the (many) English-only guides. */
-const contentLanguagesFor = (l: AppLanguage): AppLanguage[] => (l === 'es' ? ['es', 'en'] : ['en']);
+const contentLanguagesFor = (l: AppLanguage): CatalogLanguage[] => (l === 'es' ? ['es', 'en'] : ['en']);
 
 function KitRow({
   icon,
@@ -184,7 +184,7 @@ export default function OnboardingScreen() {
     const modelDownloading = !modelInstalled && pendingIds.has(model.id);
     // Proposed even next to the phone's own model, which answers far worse (docs/ASSISTANT_QUALITY_PLAN.md).
     const modelBytes = modelInstalled || modelDownloading ? 0 : model.sizeBytes;
-    const wikiLang = s.contentLanguages.includes(s.language) ? s.language : (s.contentLanguages[0] ?? 'en');
+    const wikiLang = s.language === 'es' && s.contentLanguages.includes('es') ? 'es' : (s.contentLanguages.find((l) => l === 'en') ?? s.contentLanguages[0] ?? 'en');
     const installedWiki = catalog.wikipedia[wikiLang]?.find((o) => installedIds.has(o.resourceId));
     // Any Wikipedia on its way: the free space has shrunk since it was picked, so a new pick
     // could be another variant (another id, which the download queue wouldn't dedupe).
@@ -383,14 +383,7 @@ export default function OnboardingScreen() {
               <Text variant="overline" color="textSecondary">
                 {t('onboarding.appLanguage')}
               </Text>
-              <Segmented<AppLanguage>
-                value={s.language}
-                onChange={setLanguage}
-                options={[
-                  { value: 'es', label: 'Español' },
-                  { value: 'en', label: 'English' },
-                ]}
-              />
+              <LanguagePicker value={s.language} onChange={setLanguage} />
             </View>
           </ScrollView>
           <Button testID="onboarding-start" title={t('onboarding.start')} size="lg" fullWidth onPress={() => setStep(1)} />

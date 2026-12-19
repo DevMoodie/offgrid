@@ -1,11 +1,11 @@
 // Native list for nautilus document collections (zimgit-*: medicine, water, knots…), shown by
 // the reader instead of their desktop web page: search, title, author and description.
-import { ChevronDown, ChevronRight, File, FileText, Film, Image as ImageIcon, Music, SearchX, type LucideIcon } from 'lucide-react-native';
+import { ChevronDown, File, FileText, Film, Image as ImageIcon, Music, SearchX, type LucideIcon } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { EmptyState, IconBadge, PressableScale, SearchField, Text } from '@/components/ui';
+import { ChevronForward, EmptyState, IconBadge, PressableScale, SearchField, Text } from '@/components/ui';
 import { layout, radius, space, useTheme, type Hue } from '@/theme';
 
 import { fileKind, fileLabel, filterCollection, type CollectionDoc, type FileKind } from '../collection';
@@ -49,7 +49,7 @@ function DocRow({ doc, hue, onOpen }: { doc: CollectionDoc; hue: Hue; onOpen: (p
   const [expanded, setExpanded] = useState(false);
   const multiple = doc.files.length > 1;
   const kind = fileKind(doc.files[0]);
-  const Chevron = multiple && expanded ? ChevronDown : ChevronRight;
+  const Chevron = multiple && expanded ? ChevronDown : ChevronForward;
 
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>

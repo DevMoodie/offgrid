@@ -1,0 +1,504 @@
+{
+  "title": "Karten",
+  "controls": {
+    "regions": "Deine Karten",
+    "markers": "Gespeicherte Orte",
+    "north": "Nach Norden ausrichten",
+    "locate": "Meinen Standort zeigen",
+    "search": "Suchen",
+    "emergency": "Notfall",
+    "recenter": "Zentrieren",
+    "overview": "Routenübersicht",
+    "northUp": "Norden oben",
+    "points": "Punkte auf der Karte"
+  },
+  "empty": {
+    "title": "Lade die Karte deines Landes",
+    "body": "Du siehst eine einfache Weltkarte ohne Straßen. Lade dein Land, um Straßen, Routen und Notfallpunkte offline zu haben.",
+    "country": "{{name}} laden",
+    "pickCountry": "Land wählen",
+    "downloadingTitle": "{{name}} wird geladen",
+    "downloadingBody": "Danach hast du hier seine Straßen, Routen und Notfallpunkte, offline. Du kannst die App währenddessen weiter nutzen.",
+    "stoppedTitle": "Download von {{name}} angehalten",
+    "stoppedBody": "Was schon geladen ist, bleibt erhalten: Ein neuer Versuch macht dort weiter, wo er aufgehört hat.",
+    "percent": "{{pct}} %",
+    "seeDownloads": "Downloads ansehen"
+  },
+  "loadingAssets": "Offline-Karte wird vorbereitet …",
+  "credit": "© OpenStreetMap-Mitwirkende",
+  "location": {
+    "deniedTitle": "Standort ist aus",
+    "deniedBody": "Erlaube in den Einstellungen den Standortzugriff, um zu sehen, wo du auf der Karte bist. Das funktioniert offline per GPS.",
+    "openSettings": "Einstellungen öffnen",
+    "unavailable": "Dein Standort konnte nicht ermittelt werden. Versuch es im Freien erneut."
+  },
+  "regions": {
+    "title": "Deine Karten",
+    "intro": "Jedes Land kommt mit voll detaillierter Karte, Offline-Navigation und seinen Notfallpunkten.",
+    "world": "Einfache Weltkarte",
+    "worldBody": "Nur Länder, große Städte und Hauptstraßen, keine Straßen im Detail. In der App enthalten.",
+    "included": "Enthalten",
+    "addCountry": "Land hinzufügen",
+    "addFirstCountry": "Lade dein Land",
+    "addCountryBody": "Karte, Navigation und Notfallpunkte",
+    "other": "Andere Karten",
+    "withRouting": "Karte und Navigation",
+    "mapOnly": "Karte",
+    "routingOnly": "Nur Navigation",
+    "downloadingPct": "Wird geladen … {{pct}} %",
+    "preparingPct": "Suche und Punkte werden vorbereitet … {{pct}} %",
+    "failed": "Der Download wurde unterbrochen",
+    "retry": "Erneut versuchen",
+    "deleteTitle": "{{name}} löschen?",
+    "deleteBody": "Das gibt {{size}} frei. Du kannst es jederzeit erneut laden.",
+    "update": "Aktualisieren",
+    "updateAvailable": "Eine neuere Karte ist verfügbar",
+    "updateBody": "Eine neuere Version der Karte ist verfügbar ({{size}}). Lade sie, solange du online bist."
+  },
+  "picker": {
+    "title": "Land wählen",
+    "search": "Land suchen",
+    "suggested": "Dein Land",
+    "noResults": "Kein Land passt zu „{{query}}“"
+  },
+  "continent": {
+    "europe": "Europa",
+    "africa": "Afrika",
+    "asia": "Asien",
+    "north-america": "Nordamerika",
+    "south-america": "Südamerika",
+    "oceania": "Ozeanien",
+    "antarctica": "Antarktis"
+  },
+  "download": {
+    "group": "Karte von {{name}}",
+    "titleWorld": "Einfache Weltkarte",
+    "estimating": "Größe wird berechnet …",
+    "size": "Downloadgröße",
+    "free": "{{size}} frei auf diesem Gerät",
+    "notEnough": "Nicht genug Speicher: Du brauchst {{needed}} und hast {{free}} frei.",
+    "offline": "Zum Laden von Karten brauchst du eine Internetverbindung. Danach funktionieren sie offline.",
+    "estimateFailed": "Größe konnte nicht berechnet werden: {{error}}",
+    "action": "Laden · {{size}}"
+  },
+  "points": {
+    "title": "Punkte auf der Karte",
+    "show": "Auf der Karte zeigen",
+    "showBody": "Krankenhäuser, Wasser, Notunterkünfte und mehr aus deinen geladenen Karten. Sie erscheinen beim Hineinzoomen.",
+    "legend": "Was jede Farbe bedeutet",
+    "kinds": {
+      "health": "Krankenhäuser, Gesundheitszentren, Apotheken, Defibrillatoren und Rettungswachen",
+      "security": "Polizei, Feuerwachen und militärische Anlagen",
+      "water": "Trinkwasser, Quellen, Notunterkünfte und Sammelplätze",
+      "supplies": "Supermärkte, Baumärkte und Tankstellen",
+      "official": "Rathäuser, Botschaften und Konsulate"
+    },
+    "footer": "Tippe auf einen Punkt, um zu sehen, was er ist, dort anzurufen oder hinzugehen. Die vollständige Liste, nach Entfernung sortiert, findest du unter SOS."
+  },
+  "markers": {
+    "title": "Gespeicherte Orte",
+    "emptyTitle": "Keine gespeicherten Orte",
+    "emptyBody": "Drücke lange auf eine beliebige Stelle der Karte, um eine Markierung zu setzen.",
+    "new": "Neuer Ort",
+    "edit": "Ort",
+    "name": "Name",
+    "namePlaceholder": "Z. B. Lager, Wasserstelle …",
+    "note": "Notiz",
+    "notePlaceholder": "Optional",
+    "defaultName": "Markierung {{n}}",
+    "showOnMap": "Auf Karte zeigen",
+    "deleteTitle": "„{{name}}“ löschen?",
+    "coordinates": "Koordinaten",
+    "takeMeThere": "Hinführen"
+  },
+  "search": {
+    "placeholder": "Orte, Straßen oder Koordinaten suchen",
+    "hint": "Orte, Straßen und Plätze in deinen geladenen Karten. Auch Koordinaten: dezimal, in Grad oder UTM.",
+    "noMaps": "Lade eine Karte, um offline zu suchen. Bis dahin kannst du Koordinaten einfügen.",
+    "indexing": "Suche in {{name}} wird vorbereitet … {{percent}} %",
+    "noResults": "Nichts passt zu „{{query}}“ in deinen Karten",
+    "coordinates": "Zu diesen Koordinaten",
+    "recent": {
+      "title": "Zuletzt",
+      "clear": "Leeren",
+      "clearTitle": "Letzte Suchen leeren?",
+      "clearBody": "Die Orte, die du in der Suche gewählt hast, werden entfernt. Deine gespeicherten Orte bleiben."
+    }
+  },
+  "place": {
+    "takeMeThere": "Hinführen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "callNumber": "{{number}} anrufen",
+    "close": "Schließen",
+    "emergencyYes": "Notaufnahme",
+    "emergencyNo": "Keine Notaufnahme",
+    "hours": "Öffnungszeiten: {{hours}}",
+    "openNow": "Jetzt geöffnet",
+    "closedNow": "Jetzt geschlossen"
+  },
+  "call": {
+    "failedTitle": "Anruf konnte nicht gestartet werden",
+    "failedBody": "Wenn dieses Gerät nicht telefonieren kann, wähle {{number}} von einem anderen Telefon.",
+    "invalid": "„{{number}}“ sieht nicht wie eine Telefonnummer aus.",
+    "chooseTitle": "Nummer wählen"
+  },
+  "guidance": {
+    "start": "Start",
+    "toward": "Nach {{name}}",
+    "straightLine": "Luftlinie: folgt keinen Straßen oder Wegen",
+    "arrived": "Du bist angekommen",
+    "arrivedEnds": "Die Zielführung endet in einer Minute von selbst.",
+    "stop": "Beenden",
+    "waiting": "Warte auf GPS …",
+    "accuracy": "Genauigkeit ± {{distance}}",
+    "noCompass": "Kein Kompass: Der Pfeil zeigt relativ zum Kartennorden",
+    "deniedTitle": "Standort ist aus",
+    "deniedBody": "Die Zielführung braucht deinen Standort. Sie funktioniert offline dank GPS.",
+    "time": {
+      "auto": "{{time}} mit dem Auto",
+      "pedestrian": "{{time}} zu Fuß",
+      "bicycle": "{{time}} mit dem Rad"
+    },
+    "notice": "Navigation läuft"
+  },
+  "emergency": {
+    "title": "Notfall",
+    "call": "{{number}} anrufen",
+    "callAmbulance": "{{number}} anrufen (Rettungsdienst)",
+    "callPolice": "{{number}} anrufen (Polizei)",
+    "numberIn": "Notrufnummer in {{country}}.",
+    "numberInAmbulance": "{{country}} hat keine einheitliche Notrufnummer: Das ist die des Rettungsdienstes.",
+    "numberInPolice": "{{country}} hat keine einheitliche Notrufnummer: Das ist die der Polizei.",
+    "share": "Meine Position teilen",
+    "shareMessage": "Meine Position: {{coords}} (UTM {{utm}}), Genauigkeit ± {{accuracy}}, um {{time}}. {{url}}",
+    "myPosition": "Deine Position",
+    "fromMapCenter": "Kein Standort: Entfernungen ab Kartenmitte",
+    "locating": "Standort wird ermittelt …",
+    "category": {
+      "health": "Gesundheit",
+      "security": "Sicherheit",
+      "water": "Wasser & Unterkunft",
+      "supplies": "Versorgung",
+      "official": "Behörden"
+    },
+    "empty": "Keine Orte dieser Art in deinen geladenen Regionen.",
+    "noDataTitle": "Notfallpunkte",
+    "noDataBody": "Die Notfallpunkte deiner Karten werden automatisch geladen, sobald du online bist.",
+    "noRegions": "Lade die Karte deines Landes: Sie bringt Krankenhäuser, Apotheken, Trinkwasser und Notunterkünfte mit.",
+    "pickRegion": "Land wählen",
+    "fetch": "Laden · {{name}}",
+    "fetching": "{{name}} wird geladen … {{done}} von {{total}}",
+    "failed": "{{name}} konnte nicht geladen werden: {{error}}",
+    "offline": "Zum Laden der Notfallorte brauchst du eine Internetverbindung.",
+    "regionInfo_one": "{{count}} Ort · {{date}}",
+    "regionInfo_other": "{{count}} Orte · {{date}}",
+    "regions": "Punkte nach Karte",
+    "refresh": "Aktualisieren",
+    "source": "Daten von OpenStreetMap und in einigen Ländern aus amtlichen Gesundheitsregistern. Sie können unvollständig oder veraltet sein: Ruf im Notfall {{number}} an.",
+    "preparingTitle": "Notfallpunkte werden vorbereitet",
+    "preparingBody": "Krankenhäuser, Apotheken, Trinkwasser und Notunterkünfte deiner Karten werden geladen …",
+    "bundled": "In der Karte enthalten",
+    "regionFromTiles_one": "{{count}} Punkt aus der Karte",
+    "regionFromTiles_other": "{{count}} Punkte aus der Karte"
+  },
+  "police": {
+    "guardiaCivil": "Guardia Civil",
+    "nacional": "Nationalpolizei",
+    "local": "Ortspolizei",
+    "autonomica": "Regionalpolizei"
+  },
+  "dir": {
+    "0": "N",
+    "1": "NO",
+    "2": "O",
+    "3": "SO",
+    "4": "S",
+    "5": "SW",
+    "6": "W",
+    "7": "NW"
+  },
+  "kind": {
+    "hospital": "Krankenhaus",
+    "clinic": "Gesundheitszentrum",
+    "pharmacy": "Apotheke",
+    "defibrillator": "Defibrillator",
+    "ambulance_station": "Rettungswache",
+    "police": "Polizei",
+    "fire_station": "Feuerwache",
+    "military": "Militärische Anlage",
+    "drinking_water": "Trinkwasser",
+    "spring": "Quelle",
+    "shelter": "Notunterkunft",
+    "assembly_point": "Sammelplatz",
+    "fuel": "Tankstelle",
+    "supermarket": "Supermarkt",
+    "hardware": "Baumarkt",
+    "townhall": "Rathaus",
+    "embassy": "Botschaft oder Konsulat",
+    "country": "Land",
+    "region": "Region",
+    "city": "Stadt",
+    "town": "Kleinstadt",
+    "village": "Dorf",
+    "hamlet": "Weiler",
+    "locality": "Ortschaft",
+    "suburb": "Stadtteil",
+    "neighbourhood": "Viertel",
+    "quarter": "Viertel",
+    "macrohood": "Bezirk",
+    "isolated_dwelling": "Einzelhaus",
+    "street": "Straße",
+    "path": "Weg",
+    "place": "Ort",
+    "doctors": "Arztpraxis",
+    "dentist": "Zahnarzt",
+    "veterinary": "Tierarzt",
+    "water_point": "Wasserstelle",
+    "toilets": "Toiletten",
+    "restaurant": "Restaurant",
+    "cafe": "Café",
+    "bar": "Bar",
+    "pub": "Kneipe",
+    "fast_food": "Schnellimbiss",
+    "hotel": "Hotel",
+    "hostel": "Hostel",
+    "guest_house": "Pension",
+    "camp_site": "Campingplatz",
+    "alpine_hut": "Berghütte",
+    "school": "Schule",
+    "university": "Universität",
+    "college": "Hochschule",
+    "kindergarten": "Kindergarten",
+    "library": "Bibliothek",
+    "station": "Bahnhof",
+    "bus_stop": "Bushaltestelle",
+    "bus_station": "Busbahnhof",
+    "aerodrome": "Flughafen",
+    "ferry_terminal": "Fähranleger",
+    "parking": "Parkplatz",
+    "charging_station": "Ladestation",
+    "bank": "Bank",
+    "atm": "Geldautomat",
+    "post_office": "Postamt",
+    "park": "Park",
+    "garden": "Garten",
+    "playground": "Spielplatz",
+    "peak": "Gipfel",
+    "viewpoint": "Aussichtspunkt",
+    "beach": "Strand",
+    "forest": "Wald",
+    "nature_reserve": "Naturschutzgebiet",
+    "national_park": "Nationalpark",
+    "protected_area": "Schutzgebiet",
+    "museum": "Museum",
+    "attraction": "Sehenswürdigkeit",
+    "artwork": "Kunstwerk",
+    "monument": "Denkmal",
+    "memorial": "Gedenkstätte",
+    "castle": "Burg",
+    "ruins": "Ruine",
+    "archaeological_site": "Archäologische Stätte",
+    "place_of_worship": "Gotteshaus",
+    "cemetery": "Friedhof",
+    "theatre": "Theater",
+    "cinema": "Kino",
+    "stadium": "Stadion",
+    "sports_centre": "Sportzentrum",
+    "marina": "Jachthafen",
+    "convenience": "Laden",
+    "bakery": "Bäckerei",
+    "marketplace": "Markt",
+    "courthouse": "Gericht",
+    "community_centre": "Gemeindezentrum",
+    "social_facility": "Sozialeinrichtung",
+    "nursing_home": "Pflegeheim",
+    "administrative": "Verwaltungsgebiet",
+    "residential": "Wohngebiet",
+    "industrial": "Industriegebiet",
+    "address": "Adresse",
+    "address_approx": "Ungefähre Adresse",
+    "marker": "Gespeicherter Ort"
+  },
+  "route": {
+    "costing": {
+      "auto": "Auto",
+      "pedestrian": "Zu Fuß",
+      "bicycle": "Rad"
+    },
+    "remaining": "{{distance}} · {{time}} · Ankunft {{eta}}",
+    "left": "{{distance}} · Ankunft {{eta}}",
+    "steps": "Wegbeschreibung",
+    "stepsTitle": "Wegbeschreibung",
+    "computing": "Route wird gesucht …",
+    "noPack": "Lade die Navigation für dieses Gebiet, um Straßen und Wegen zu folgen.",
+    "summary": "{{distance}} · {{time}}",
+    "toll": "Maut",
+    "ferry": "Fähre",
+    "noRoute": "Keine Route aktiv.",
+    "error": {
+      "noRoad": "In der Nähe von Start oder Ziel gibt es keine Straße und keinen Weg.",
+      "noPath": "Mit diesem Verkehrsmittel gibt es keinen Weg zwischen den beiden Punkten.",
+      "tooFar": "Zu weit für dieses Verkehrsmittel.",
+      "other": "Keine Route gefunden.",
+      "unavailable": "Navigation ist in dieser Version nicht verfügbar."
+    },
+    "lastStretch": "Die Route endet hier: Folge dem Pfeil zum Ziel."
+  },
+  "packs": {
+    "download": "Navigation für dieses Land laden"
+  },
+  "country": {
+    "map": "Voll detaillierte Karte",
+    "mapFull": "Jede Straße, jeder Weg und jedes Gebäude.",
+    "mapReduced": "Straßen und Landstraßen. Das Land ist sehr groß: etwas weniger Details, damit es aufs Telefon passt.",
+    "routing": "Offline-Navigation",
+    "routingBody": "Routen mit Auto, zu Fuß und mit dem Rad, mit Abbiegehinweisen.",
+    "routingMissing": "In diesem Land noch nicht verfügbar: Du wirst per Luftlinie zum Ziel geführt.",
+    "points": "Notfallpunkte und Straßen",
+    "pointsBody": "Krankenhäuser, Apotheken, Polizei, Trinkwasser und Notunterkünfte, dazu jede Straße in der Suche.",
+    "wifiHint": "Am besten im WLAN und mit Ladekabel. Du kannst die App währenddessen weiter nutzen.",
+    "routingUnknown": "Offline nicht prüfbar. Versuch es erneut, sobald du online bist.",
+    "regionsTitle": "Regionen",
+    "regionsBody": "Jede Region bringt ihre Karte, ihre Navigation und ihre Notfallpunkte mit. Lade deine und füge jederzeit weitere hinzu.",
+    "regionsBodyShared": "Jede Region bringt ihre voll detaillierte Karte mit. Navigation, Suche und Notfallpunkte für ganz {{name}} ({{size}}) kommen mit der ersten Region, damit Routen von einer Region in eine andere funktionieren.",
+    "regionsBodySharedIn": "Jede Region bringt ihre voll detaillierte Karte mit. Navigation, Suche und Notfallpunkte für ganz {{name}} sind schon auf dem Telefon.",
+    "allRegions": "Ganz {{name}}",
+    "onPhone": "Auf diesem Telefon",
+    "chooseRegion": "Wähle mindestens eine Region",
+    "removeRegion": "{{name}} löschen",
+    "crossRegions": "Zwischen zwei geladenen Regionen ist die Route eine einzige Strecke; zu einer, die du nicht hast, geht sie per Luftlinie."
+  },
+  "parts": {
+    "us-west": {
+      "name": "Westen",
+      "states": "Kalifornien, Washington, Oregon, Nevada, Arizona, Utah, Colorado, New Mexico, Idaho, Montana und Wyoming"
+    },
+    "us-midwest": {
+      "name": "Mittlerer Westen",
+      "states": "Illinois, Ohio, Michigan, Indiana, Wisconsin, Minnesota, Iowa, Missouri, Kansas, Nebraska sowie North und South Dakota"
+    },
+    "us-northeast": {
+      "name": "Nordosten",
+      "states": "New York, Pennsylvania, New Jersey, Massachusetts, Connecticut, Rhode Island, Vermont, New Hampshire und Maine"
+    },
+    "us-south": {
+      "name": "Süden",
+      "states": "Texas, Florida, Georgia, North und South Carolina, Virginia, Tennessee, Alabama, Louisiana, Kentucky, Maryland, Washington, D.C. und weitere"
+    },
+    "us-alaska": {
+      "name": "Alaska",
+      "states": ""
+    },
+    "us-hawaii": {
+      "name": "Hawaii",
+      "states": ""
+    },
+    "ca-bc-yukon": {
+      "name": "British Columbia und Yukon",
+      "states": "Vancouver, Victoria, Kelowna und Whitehorse"
+    },
+    "ca-prairies": {
+      "name": "Prärieprovinzen",
+      "states": "Alberta, Saskatchewan und Manitoba"
+    },
+    "ca-ontario": {
+      "name": "Ontario",
+      "states": ""
+    },
+    "ca-quebec": {
+      "name": "Québec",
+      "states": ""
+    },
+    "ca-atlantic": {
+      "name": "Atlantikprovinzen",
+      "states": "New Brunswick, Nova Scotia, Prince Edward Island sowie Neufundland und Labrador"
+    },
+    "ca-nwt": {
+      "name": "Nordwest-Territorien",
+      "states": ""
+    },
+    "ca-nunavut": {
+      "name": "Nunavut",
+      "states": ""
+    },
+    "ru-central": {
+      "name": "Zentrum",
+      "states": "Moskau, Woronesch, Jaroslawl, Tula, Rjasan und Smolensk"
+    },
+    "ru-northwest": {
+      "name": "Nordwesten",
+      "states": "Sankt Petersburg, Kaliningrad, Murmansk, Archangelsk und Karelien"
+    },
+    "ru-south": {
+      "name": "Süden",
+      "states": "Rostow am Don, Krasnodar, Sotschi, Wolgograd, Astrachan und Nordkaukasus"
+    },
+    "ru-volga": {
+      "name": "Wolga",
+      "states": "Nischni Nowgorod, Kasan, Samara, Ufa, Perm und Saratow"
+    },
+    "ru-ural": {
+      "name": "Ural",
+      "states": "Jekaterinburg, Tscheljabinsk, Tjumen und Surgut"
+    },
+    "ru-siberia": {
+      "name": "Sibirien",
+      "states": "Nowosibirsk, Omsk, Krasnojarsk, Irkutsk und Barnaul"
+    },
+    "ru-far-east": {
+      "name": "Ferner Osten",
+      "states": "Wladiwostok, Chabarowsk, Jakutsk, Kamtschatka und Sachalin"
+    }
+  },
+  "voice": {
+    "in": "In {{distance}} {{instruction}}",
+    "unit": {
+      "m_one": "{{value}} Meter",
+      "m_other": "{{value}} Metern",
+      "km_one": "{{value}} Kilometer",
+      "km_other": "{{value}} Kilometern",
+      "ft_one": "{{value}} Fuß",
+      "ft_other": "{{value}} Fuß",
+      "yd_one": "{{value}} Yard",
+      "yd_other": "{{value}} Yards",
+      "mi_one": "{{value}} Meile",
+      "mi_other": "{{value}} Meilen"
+    },
+    "mute": "Sprachansagen stummschalten",
+    "unmute": "Sprachansagen einschalten"
+  },
+  "carplay": {
+    "destinations": "Ziele",
+    "search": "Suchen",
+    "saved": "Gespeichert",
+    "savedEmpty": "Speichere Orte auf der Karte im Telefon, um sie hier zu haben.",
+    "emergency": "Notfall in der Nähe",
+    "searchEmpty": "Keine Ergebnisse in deinen geladenen Karten.",
+    "go": "Los",
+    "rerouting": "Neue Route …",
+    "noLocation": "Warte auf GPS …",
+    "straightLine": "Luftlinie: folgt keinen Straßen",
+    "lineTo": "Richtung {{dir}}, Luftlinie",
+    "noPermission": "Erlaube auf dem Telefon den Standortzugriff, um zu navigieren.",
+    "via": "Über {{street}}",
+    "exit": "Ausfahrt {{n}}",
+    "alongAt": "{{distance}} entlang der Route"
+  },
+  "speed": {
+    "now": "Tempo {{value}} {{unit}}",
+    "limit": "Limit {{value}} {{unit}}"
+  },
+  "preview": {
+    "title": "Von {{from}} nach {{to}}",
+    "straight": "{{distance}} Luftlinie: Kein Routenpaket deckt diese Strecke ab.",
+    "fromHereOnly": "Die Navigation startet immer an deinem Standort.",
+    "mode": {
+      "auto": "Mit dem Auto",
+      "pedestrian": "Zu Fuß",
+      "bicycle": "Mit dem Rad"
+    },
+    "avoiding": "Warngebiet wird umfahren.",
+    "avoidFailed": "Ich finde innerhalb eines Routenpakets keine Route um das Warngebiet herum."
+  }
+}
