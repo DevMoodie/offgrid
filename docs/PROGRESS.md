@@ -486,6 +486,19 @@ Re-tapping the active tab still pops its stack to the root. Not run: the Maestro
 - New icon and splash (contour rings around a blaze summit), `scripts/brand/make-icons.py` now Pillow only.
 - Privacy URL in Settings points at `https://offgrid-58547.web.app/privacy.html` (Firebase Hosting). README and README.es rewritten for Offgrid (coming-soon store placeholders, no screenshots or donations, $3.99 one-time); `.github/FUNDING.yml` deleted.
 
+### 2026-12-19 — Alerts server: moved to Offgrid's own Firebase project (`offgrid-58547`)
+
+The fork no longer points at upstream's `nomad-pocket` project: `server/.firebaserc`, both alerts workflows, the
+deploy setup script (repo `DevMoodie/offgrid`), the app's default `ALERTS_API`
+(`https://europe-west1-offgrid-58547.cloudfunctions.net/api`), the sources' User-Agents (`OffgridAlerts/1.0`,
+`Offgrid/<version>`, contact the repo) and the local secrets folder (`~/.offgrid/secrets/`). Region stays
+`europe-west1`. `alerts-health.yml` now waits for `GCP_DEPLOY_SA` like the deploy, so the fork doesn't fail twice an
+hour before the server exists. Checked: `npm run check` (13 tests), and the functions + Firestore emulators under
+`demo-offgrid-alerts` (health 503 with no poll, register 200/400, alerts 200, test-push 401, unregister 200). Not
+deployed: the owner created the project; Blaze, Firestore EU, APNs key, secrets and the first deploy are theirs.
+`BUNDLE_ID` (the APNs topic) is `com.deenod.offgrid`, the app id the owner chose (the Firebase Android app too); `fcm-env.mjs` reads the console's
+`google-services.json` as is.
+
 ### 2026-12-07 — Country packages: Geofabrik's new folder layout, extracts with no ISO code
 
 - The monthly run of 2026-12-05 (47515723339) failed: 34 of 263 builds and the publish job, so neither catalog

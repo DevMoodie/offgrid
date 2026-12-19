@@ -3,7 +3,7 @@
 // IPC", spike). Data-only with priority HIGH, like the alerts server will: the app's own receiver
 // (modules/nomad-push) shows it, so it looks the same whether the app is open, in the background or swiped away.
 //
-//   FCM_SERVICE_ACCOUNT=~/.nomad-pocket/secrets/fcm-service-account.json \
+//   FCM_SERVICE_ACCOUNT=~/.offgrid/secrets/fcm-service-account.json \
 //     node scripts/alerts/fcm-send.mjs <token|@file> [title] [body]
 //
 // The service account key never goes in the repo. OAuth2 by hand (JWT RS256 with node:crypto): no Google library.
@@ -11,13 +11,13 @@ import { createSign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
-const [tokenArg, title = 'Nomad Pocket · prueba', body] = process.argv.slice(2);
+const [tokenArg, title = 'Offgrid · prueba', body] = process.argv.slice(2);
 if (!tokenArg) {
   console.error('usage: fcm-send.mjs <token|@file> [title] [body]');
   process.exit(2);
 }
 const token = (tokenArg.startsWith('@') ? readFileSync(tokenArg.slice(1).replace(/^~/, homedir()), 'utf8') : tokenArg).trim();
-const saPath = (process.env.FCM_SERVICE_ACCOUNT ?? '~/.nomad-pocket/secrets/fcm-service-account.json').replace(/^~/, homedir());
+const saPath = (process.env.FCM_SERVICE_ACCOUNT ?? '~/.offgrid/secrets/fcm-service-account.json').replace(/^~/, homedir());
 const sa = JSON.parse(readFileSync(saPath, 'utf8'));
 
 const b64url = (s) => Buffer.from(s).toString('base64url');

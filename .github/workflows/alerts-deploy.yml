@@ -32,7 +32,7 @@ permissions:
 
 env:
   FIREBASE_TOOLS: firebase-tools@15.36.0
-  HEALTH_URL: https://europe-west1-nomad-pocket.cloudfunctions.net/api/health
+  HEALTH_URL: https://europe-west1-offgrid-58547.cloudfunctions.net/api/health
 
 jobs:
   deploy:
@@ -87,7 +87,7 @@ jobs:
         if: vars.GCP_WIF_PROVIDER != '' && vars.GCP_DEPLOY_SA != ''
         working-directory: server
         run: |
-          npx -y "$FIREBASE_TOOLS" deploy --only functions --project nomad-pocket --force --non-interactive
+          npx -y "$FIREBASE_TOOLS" deploy --only functions --project offgrid-58547 --force --non-interactive
           echo "DEPLOYED_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
 
       # The scheduler runs the poll every minute: one that ran after the deploy finished and answers ok means the new

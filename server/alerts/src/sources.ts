@@ -46,7 +46,7 @@ const URLS = {
 /** How often one MeteoAlarm country's feed is read (avg delay ~1.5 min, never over ~3; the terms ask < 5 and ≤ 10). */
 export const METEOALARM_EVERY_MS = 3 * 60_000;
 
-const UA = 'NomadPocketAlerts/1.0 (+https://github.com/franlindebl/nomad-pocket)';
+const UA = 'OffgridAlerts/1.0 (+https://github.com/DevMoodie/offgrid)';
 const TIMEOUT_MS = 20_000;
 
 async function get(url: string, headers: Record<string, string> = {}): Promise<Response> {

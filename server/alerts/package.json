@@ -1,8 +1,8 @@
 {
-  "name": "nomad-pocket-alerts",
+  "name": "offgrid-alerts",
   "private": true,
   "license": "GPL-3.0-or-later",
-  "description": "Nomad Pocket official alerts push server (Cloud Functions for Firebase); docs/ALERTS_PLAN.md, phase 2",
+  "description": "Offgrid official alerts push server (Cloud Functions for Firebase); docs/ALERTS_PLAN.md, phase 2",
   "main": "lib/index.js",
   "engines": {
     "node": "22"

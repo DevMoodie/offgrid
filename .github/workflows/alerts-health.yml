@@ -12,13 +12,15 @@ permissions: {}
 
 jobs:
   health:
+    # Off until the deploy is set up (the same repo variable alerts-deploy.yml waits for): no server, nothing to watch.
+    if: vars.GCP_DEPLOY_SA != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - name: GET /health
         run: |
           set -euo pipefail
-          body=$(curl -sS --max-time 30 --retry 2 --retry-delay 20 -w '\n%{http_code}' https://europe-west1-nomad-pocket.cloudfunctions.net/api/health)
+          body=$(curl -sS --max-time 30 --retry 2 --retry-delay 20 -w '\n%{http_code}' https://europe-west1-offgrid-58547.cloudfunctions.net/api/health)
           code=$(printf '%s' "$body" | tail -n1)
           printf '%s\n' "$body" | head -n -1 | head -c 2000
           echo

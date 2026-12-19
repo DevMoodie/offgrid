@@ -1657,7 +1657,7 @@ region `europe-west1`, one instance at most. `server/firebase.json` deploys it w
   `/v1/alerts` (+1 state read a minute per country), 1 per `/health` every 20 s at most. Before this, every source
   change read every row.
 - Secrets in Secret Manager: `APNS` (JSON: the .p8 key, key id, team id) and `TEST_PUSH_SECRET`; FCM uses the
-  functions' own service account. Local copies only in `~/.nomad-pocket/secrets/`.
+  functions' own service account. Local copies only in `~/.offgrid/secrets/`.
 
 ### Credits (`src/features/credits`, `src/app/settings/{credits,packages,license}.tsx`)
 
@@ -1694,7 +1694,7 @@ Storage layout). `ios/` and `android/` are generated from it.
 | `huggingface.co` | GGUF models |
 | `overpass-api.de`, `overpass.private.coffee`, `overpass.kumi.systems` (European operators only) | emergency points for a map without bundled points (only the region bbox is sent; public servers, best effort) |
 | `www.aemet.es`, `api.weather.gov`, `earthquake.usgs.gov`, `www.seismicportal.eu`, `www.gdacs.org` | **only while Official alerts are on**: the warnings and earthquakes (Official alerts). The same request for everyone except NWS, which gets the position snapped to 0.05° (~5 km) |
-| `europe-west1-nomad-pocket.cloudfunctions.net` (our alerts server, Firebase, EU) | **only while Official alerts are on**: the push registration (token, 0.1° cell, country, language, time zone, prefs), `/health`, and in MeteoAlarm countries the warnings for the registered cell (`/v1/alerts`). The server itself reads AEMET, MeteoAlarm (`feeds.meteoalarm.org`), NWS (`api.weather.gov`, including `/points` with the cell's corners), USGS, EMSC and GDACS |
+| `europe-west1-offgrid-58547.cloudfunctions.net` (our alerts server, Firebase, EU) | **only while Official alerts are on**: the push registration (token, 0.1° cell, country, language, time zone, prefs), `/health`, and in MeteoAlarm countries the warnings for the registered cell (`/v1/alerts`). The server itself reads AEMET, MeteoAlarm (`feeds.meteoalarm.org`), NWS (`api.weather.gov`, including `/points` with the cell's corners), USGS, EMSC and GDACS |
 | `firebaseinstallations.googleapis.com` + the phone's Play services (Android) | **only while Official alerts are on**: the FCM token for the alerts push (`modules/nomad-push`) |
 | `nomad-pocket.app` | privacy policy / support page (`site/`), opened in the browser from Settings |
 
