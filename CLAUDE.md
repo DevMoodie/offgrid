@@ -93,7 +93,7 @@ modules/            nomad-zim, nomad-llm, nomad-route, nomad-files, nomad-locati
 plugins/            config plugins (Android backup rules, no Firebase)   locales/  localised InfoPlist strings (es, en)
 scripts/            check-i18n, validate-catalog, licenses.mjs (+ licenses/), e2e*, maps/ (asset generators),
                     routing/ (pack builds), store-screenshots
-e2e/                Maestro flows, subflows, fixtures     site/  privacy/support site (GitHub Pages)
+e2e/                Maestro flows, subflows, fixtures     site/  privacy/support site (Firebase Hosting)
 assets/             fonts (Chakra Petch, IBM Plex Sans/Mono), icons, splash, maps/basemap-assets.zip
 docs/               the docs above + screenshots/ + store/
 ```

@@ -117,7 +117,7 @@ plugins/                     config plugins (backup rules, no Firebase, no Insta
 locales/                     InfoPlist strings (localised permission prompts), es + en
 scripts/                     checks, licenses.mjs (+ licenses/), E2E runners, map asset generators, store screenshots
 e2e/                         Maestro flows (docs/E2E.md); fixtures/README.md credits the third-party fixtures
-site/                        privacy/support site, deployed by .github/workflows/pages.yml
+site/                        privacy/support site, on Firebase Hosting (site/firebase.json)
 assets/                      fonts, icons, splash, maps/basemap-assets.zip, maps/world.pmtiles (bundled z0–5)
 ```
 

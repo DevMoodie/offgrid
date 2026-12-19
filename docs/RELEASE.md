@@ -220,8 +220,7 @@ External Displays menu can reach the wrong one.
 
 ## Website (landing, privacy, support)
 
-`site/` is a static site deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`
-that touches `site/**`. It holds the landing page (`index.html` in Spanish at the root, `en/index.html`),
+`site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page (`index.html` in Spanish at the root, `en/index.html`),
 `privacy.html` (both languages, also the support/privacy URL of both stores), `404.html`, `sitemap.xml`,
 `robots.txt` and `site.webmanifest`. "Trail" look (paper, ink green, blaze orange, contour lines): `style.css` (tokens,
 self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages) and `landing.css`. No analytics and no third-party requests.
@@ -244,16 +243,11 @@ self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages)
   "Próximamente / coming soon" from the Android FAQ answers.
 - **Store badges** are Apple's and Google's official artwork, unmodified (Apple: marketing toolbox, black,
   es-es / en-us). Keep the trademark lines in the footer.
-- **Domain `nomad-pocket.app`** (bought at GoDaddy; `.app` is HTTPS-only, GitHub Pages issues the certificate).
-  Order matters, or the github.io URL the apps link to breaks: (1) at GoDaddy, DNS: four `A` records for `@` to
-  185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (optionally `AAAA` 2606:50c0:8000::153,
-  …8001::153, …8002::153, …8003::153) and `CNAME` `www` → `franlindebl.github.io`; remove GoDaddy's parking
-  records for `@`; (2) wait until `dig nomad-pocket.app +short` answers those IPs; (3) set the custom domain
-  `nomad-pocket.app` under the repo's Settings › Pages (the site deploys from Actions, so a `CNAME` file in
-  `site/` would be ignored; `gh api -X PUT repos/franlindebl/nomad-pocket/pages -f cname=nomad-pocket.app`); (4) tick "Enforce
-  HTTPS" once the certificate is issued. GitHub then redirects `franlindebl.github.io/nomad-pocket/*` to the
-  domain, so the URLs already in the apps and store listings keep working. Optionally verify the domain for the
-  account (Settings › Pages › Verified domains) so nobody else can claim it.
+- **Hosting: Firebase Hosting**, project `offgrid-58547`, at `https://offgrid-58547.web.app` (no custom domain).
+  `site/firebase.json` serves `site/` itself (config files and dotfiles aren't uploaded), with clean URLs, `/en` → `/en/`
+  and cache headers; `site/.firebaserc` names the project. Nothing deploys on push: after rebuilding, run
+  `cd site && firebase deploy --only hosting --project offgrid-58547` (logged in with `firebase login`). Try it first with
+  `cd site && firebase emulators:start --only hosting --project demo-offgrid`.
 - **Google Search Console**: domain property `nomad-pocket.app` (owner's Google account), verified by a `TXT @`
   `google-site-verification=…` record at GoDaddy: keep it or the property loses verification. Sitemap
   `https://nomad-pocket.app/sitemap.xml` submitted 2026-11-03 (read OK, 3 pages). After a big change to the
