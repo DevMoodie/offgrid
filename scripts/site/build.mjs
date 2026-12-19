@@ -68,7 +68,7 @@ const HUE = { maps: '#5E7A5A', medicine: '#C2410C', survival: '#C2410C', ai: '#1
 const COPY = {
   es: {
     path: '/',
-    title: 'Offgrid: la app de emergencia que funciona en un apagón y sin internet',
+    title: 'Offgrid: Offline Survival Kit · la app de emergencia que funciona en un apagón y sin internet',
     description:
       'Navegador GPS con CarPlay, guías de supervivencia, hospitales cercanos, avisos oficiales, Wikipedia, cursos e IA en tu móvil, aunque haya un apagón o se caiga internet. Gratis y de código abierto.',
     ogLocale: 'es_ES',
@@ -254,7 +254,7 @@ const COPY = {
 
   en: {
     path: '/en/',
-    title: 'Offgrid: the emergency app that works in a blackout, offline',
+    title: 'Offgrid: Offline Survival Kit · the emergency app that works in a blackout',
     description:
       'GPS navigation with CarPlay, survival guides, nearby hospitals, official alerts, Wikipedia, courses and AI on your phone, even in a blackout or an internet outage. Free and open source.',
     ogLocale: 'en_US',
@@ -501,6 +501,7 @@ function page(lang) {
         '@type': 'MobileApplication',
         '@id': `${ORIGIN}/#app`,
         name: 'Offgrid',
+        alternateName: 'Offgrid: Offline Survival Kit',
         description: t.description,
         url,
         image: `${ORIGIN}/img/icon-512.png`,
