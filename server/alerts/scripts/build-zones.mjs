@@ -30,7 +30,7 @@ if (existsSync(out) && !process.argv.includes('--force')) process.exit(0);
 mkdirSync(dirname(cache), { recursive: true });
 
 if (!existsSync(cache)) {
-  const res = await fetch(GEOCODES, { headers: { 'User-Agent': 'NomadPocketAlerts/1.0 (+https://github.com/franlindebl/nomad-pocket)' } });
+  const res = await fetch(GEOCODES, { headers: { 'User-Agent': 'OffgridAlerts/1.0 (+https://github.com/DevMoodie/offgrid)' } });
   if (!res.ok) throw new Error(`geocodes: HTTP ${res.status}`);
   writeFileSync(cache, Buffer.from(await res.arrayBuffer()));
 }

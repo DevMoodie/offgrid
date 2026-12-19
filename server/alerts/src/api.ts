@@ -171,7 +171,7 @@ export async function handle(req: Request, secrets: { testPush: string; apns: ()
     if (!authorised(req.get('authorization'), secrets.testPush)) return reply(401, { error: 'unauthorised' });
     const platform = body.platform === 'android' ? 'android' : 'ios';
     if (!validToken(platform, body.token)) return reply(400, { error: 'token' });
-    const title = typeof body.title === 'string' ? body.title : 'Nomad Pocket';
+    const title = typeof body.title === 'string' ? body.title : 'Offgrid';
     const text = typeof body.body === 'string' ? body.body : `Prueba ${new Date(now).toISOString()}`;
     const push = { title, body: text, collapseId: 'test', timeSensitive: body.level === 'time-sensitive', expires: now + 6 * 3600_000 };
     if (platform === 'ios') {

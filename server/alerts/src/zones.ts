@@ -44,7 +44,7 @@ export function emmaZonesOf(cell: LatLon, country: string, t: EmmaTable = emmaTa
 /** The countries the table has regions for. */
 export const emmaCountries = (t: EmmaTable = emmaTable()): Set<string> => new Set(Object.values(t.zones).map((z) => z.c));
 
-const UA = 'NomadPocketAlerts/1.0 (+https://github.com/franlindebl/nomad-pocket)';
+const UA = 'OffgridAlerts/1.0 (+https://github.com/DevMoodie/offgrid)';
 
 /** "https://api.weather.gov/zones/forecast/TXZ213" → "forecast/TXZ213", the form parseNws gives alerts' zones. */
 export const nwsZoneKey = (url: unknown): string | null => {

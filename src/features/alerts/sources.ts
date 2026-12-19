@@ -23,7 +23,7 @@ const TIMEOUT_MS = 20_000;
 /** NWS gets the position snapped to this grid (~5 km): the only time a position, approximate, leaves the phone. */
 export const NWS_GRID = 0.05;
 
-const userAgent = () => `NomadPocket/${Constants.expoConfig?.version ?? '0'} (github.com/franlindebl/nomad-pocket)`;
+const userAgent = () => `Offgrid/${Constants.expoConfig?.version ?? '0'} (github.com/DevMoodie/offgrid)`;
 
 class HttpError extends Error {
   constructor(readonly status: number) {

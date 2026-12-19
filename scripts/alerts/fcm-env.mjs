@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
-const path = process.env.FCM_CLIENT_CONFIG ?? `${homedir()}/.nomad-pocket/secrets/firebase-android.json`;
+const path = process.env.FCM_CLIENT_CONFIG ?? `${homedir()}/.offgrid/secrets/firebase-android.json`;
 const c = JSON.parse(readFileSync(path, 'utf8'));
 const vars = {
   EXPO_PUBLIC_FCM_PROJECT_ID: c.projectId,

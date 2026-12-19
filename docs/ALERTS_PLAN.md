@@ -373,7 +373,7 @@ unproven) and a Hetzner VPS (~4–5 €/month, patching): **Firebase**, the proj
   key and the test-push secret.
 - Budget against the free tier: ~44 k scheduled runs/month (2 M invocations free), a few seconds of 256 MB each
   (~20 k GB-s of 400 k free), Firestore writes only when a source or a registration changes (20 k writes/day free).
-- Secrets on the owner's Mac, never in the repo: `~/.nomad-pocket/secrets/` (the APNs `.p8` + `apns.json` with its key and team
+- Secrets on the owner's Mac, never in the repo: `~/.offgrid/secrets/` (the APNs `.p8` + `apns.json` with its key and team
   ids: team-scoped, sandbox + production; `fcm-service-account.json`; `firebase-android.json`, the Android
   client config, which ships in the APK and isn't secret).
 

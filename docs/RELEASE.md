@@ -282,8 +282,8 @@ subsets in `site/fonts`, the document pages) and `landing.css`. No analytics and
 `server/alerts`:
 
 ```bash
-cd server && npx firebase-tools deploy --only functions --project nomad-pocket   # + firestore:rules when they change
-curl -s https://europe-west1-nomad-pocket.cloudfunctions.net/api/health          # ok: true, poll under 5 min old
+cd server && npx firebase-tools deploy --only functions --project offgrid-alerts   # + firestore:rules when they change
+curl -s https://europe-west1-offgrid-alerts.cloudfunctions.net/api/health          # ok: true, poll under 5 min old
 ```
 
 `npm run build` (the predeploy step) also writes `server/alerts/data/emma.json.gz`, MeteoAlarm's region shapes for
@@ -302,13 +302,13 @@ Expo install), the geocodes download cached by file name, `npm run check`, sign-
 ran after the deploy finished answers ok (about 1–2 min; the job fails after ~5). A failure emails the owner. Pushes happen
 22:00–08:00 (commit-hours hooks), so deploys do too. Firestore rules still go by hand (`--only firestore:rules`).
 - **Google Cloud, set up once** with `scripts/alerts/setup-github-deploy.sh` (run in Cloud Shell by the owner; safe to
-  run again): service account `github-deploy@nomad-pocket.iam.gserviceaccount.com` with only what a functions deploy
+  run again): service account `github-deploy@offgrid-alerts.iam.gserviceaccount.com` with only what a functions deploy
   needs (cloudfunctions.developer, run.admin, cloudbuild.builds.editor, artifactregistry.writer, cloudscheduler.admin,
   secretmanager.viewer: the deploy checks that `APNS` and `TEST_PUSH_SECRET` exist and never reads them,
   firebase.viewer, serviceusage consumer + viewer, and serviceAccountUser on the functions' runtime account and on
-  `nomad-pocket@appspot.gserviceaccount.com`, which firebase-tools checks before any functions deploy);
+  `offgrid-alerts@appspot.gserviceaccount.com`, which firebase-tools checks before any functions deploy);
   Workload Identity pool `github`, OIDC provider `github-actions` with the condition `assertion.repository ==
-  'franlindebl/nomad-pocket' && assertion.ref == 'refs/heads/main'`, and workloadIdentityUser for that repo on the
+  'DevMoodie/offgrid' && assertion.ref == 'refs/heads/main'`, and workloadIdentityUser for that repo on the
   service account. No key file anywhere. A 403 naming a permission in a run's log means a missing role: add it to the
   script and run it again, never Editor.
 - **Repo variables** (Settings › Secrets and variables › Actions › Variables; not secrets, they aren't secret):
@@ -317,10 +317,10 @@ ran after the deploy finished answers ok (about 1–2 min; the job fails after ~
 - The command above stays as the manual fallback (and for a deploy that can't wait for the 22:00 push).
 
 The owner's Google account is logged in (`npx firebase-tools login` in Terminal). Secrets live in Secret Manager
-(`npx firebase-tools functions:secrets:set NAME --data-file <file>`; local copies in `~/.nomad-pocket/secrets/`).
+(`npx firebase-tools functions:secrets:set NAME --data-file <file>`; local copies in `~/.offgrid/secrets/`).
 Budget alert at 1 € a month on the billing account. `.github/workflows/alerts-health.yml` checks `/health` twice an
 hour and fails (GitHub emails the owner) when the last poll is over 5 minutes old. A test push to a token:
-`curl -X POST …/api/v1/test-push -H "Authorization: Bearer $(cat ~/.nomad-pocket/secrets/test-push-secret)" -d
+`curl -X POST …/api/v1/test-push -H "Authorization: Bearer $(cat ~/.offgrid/secrets/test-push-secret)" -d
 '{"platform":"ios","env":"sandbox","token":"…"}'` (`node scripts/alerts/fcm-send.mjs <token>` for FCM directly).
 
 ## Android (Google Play)
