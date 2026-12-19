@@ -1,6 +1,6 @@
 import { StyleSheet, Switch as RNSwitch, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useTheme } from '@/theme';
+import { radius, useTheme } from '@/theme';
 
 import { PressableScale } from './Pressable';
 import { Text } from './Text';
@@ -70,6 +70,6 @@ export function Switch({
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', padding: 3, borderWidth: 1 },
-  segment: { flex: 1, height: 32, alignItems: 'center', justifyContent: 'center' },
+  track: { flexDirection: 'row', padding: 3, borderWidth: 1, borderRadius: radius.md },
+  segment: { flex: 1, height: 32, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
 });

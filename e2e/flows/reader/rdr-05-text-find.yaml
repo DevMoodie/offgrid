@@ -1,5 +1,5 @@
 # RDR-05 + RDR-07 — text size up/down/reset and find in page with match counter.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, reader, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

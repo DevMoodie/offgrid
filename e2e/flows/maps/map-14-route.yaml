@@ -2,7 +2,7 @@
 # Andorra la Vella to coordinates in Sant Julià de Lòria the panel follows the roads (next
 # maneuver, remaining distance), the directions sheet lists the maneuvers, switching to
 # "A pie" routes again, and coordinates outside the pack fall back to a straight line.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, maps, seeded-route]
 ---
 - setLocation:

@@ -1,6 +1,6 @@
 # CarPlay check (scripts/carplay/e2e-carplay.sh): a trip started on the phone, which the car must show.
 # Runs on the app as the car left it (no relaunch: the phone adopted the React Native the car started).
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 ---
 - tapOn: { id: "map" }
 - extendedWaitUntil:

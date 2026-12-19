@@ -1,7 +1,7 @@
 # IPAD-01 — every main screen on iPad, portrait and landscape, with the library and a map seeded.
 # Visual check: review the screenshots (layout, truncation, empty space). On iPad the tabs
 # are a text bar at the top, so they are tapped by name (index 0: the top-most match).
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [ipad, seeded, seeded-map]
 ---
 - launchApp:
@@ -15,7 +15,7 @@ tags: [ipad, seeded, seeded-map]
     visible: "En una emergencia|EN UNA EMERGENCIA"
     timeout: 10000
 - takeScreenshot: 01-home
-- tapOn: { text: "Biblioteca", index: 0 }
+- tapOn: { id: "books.vertical" }
 - assertVisible: "Colecciones|COLECCIONES"
 - takeScreenshot: 02-library
 - tapOn: { id: "collection-wikipedia" }
@@ -40,7 +40,7 @@ tags: [ipad, seeded, seeded-map]
 - setOrientation: PORTRAIT
 - tapOn: { id: "BackButton" }
 - tapOn: { id: "BackButton" }   # out of the Wikipedia collection, back to the Library
-- tapOn: { text: "Mapas", index: 0 }
+- tapOn: { id: "map" }
 - extendedWaitUntil:
     visible: "Tus mapas"
     timeout: 20000
@@ -49,7 +49,7 @@ tags: [ipad, seeded, seeded-map]
 - tapOn: "Melilla.*"
 - waitForAnimationToEnd
 - takeScreenshot: 07b-map-region
-- tapOn: { text: "Biblioteca", index: 0 }
+- tapOn: { id: "books.vertical" }
 - scrollUntilVisible:
     element: { id: "collection-courses" }
 - tapOn: { id: "collection-courses" }
@@ -58,10 +58,10 @@ tags: [ipad, seeded, seeded-map]
     visible: { id: "lesson-check-1" }
     timeout: 30000
 - takeScreenshot: 08-course
-- tapOn: { text: "Asistente", index: 0 }
+- tapOn: { id: "text.bubble" }
 - assertVisible: "Elige un modelo para empezar|¿En qué te ayudo\\?"
 - takeScreenshot: 09-assistant
-- tapOn: { text: "Inicio", index: 0 }
+- tapOn: { id: "house" }
 - tapOn: { id: "open-settings" }
 - assertVisible: "Idioma de la app"
 - takeScreenshot: 10-settings

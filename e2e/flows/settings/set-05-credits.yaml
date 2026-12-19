@@ -1,5 +1,5 @@
 # SET-05 — Settings › Créditos y licencias: the GPL notice, source links, native libraries and a JS package's licence text.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, settings]
 ---
 - runFlow: ../../subflows/launch.yaml
@@ -8,7 +8,7 @@ tags: [full, settings]
     element: { id: "settings-credits" }
     direction: DOWN
 - tapOn: { id: "settings-credits" }
-- assertVisible: "Nomad Pocket es software libre.*"
+- assertVisible: "Offgrid es software libre.*"
 - assertVisible: { id: "credits-source" }
 - assertVisible: { id: "credits-gpl" }
 - takeScreenshot: 01-credits

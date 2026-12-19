@@ -52,14 +52,15 @@
     "planTitle": "Meanwhile: your family plan",
     "planBody": "Meeting point, contacts and medical details, at hand even with no network.",
     "planBodyNoHealth": "Meeting point, contacts and important numbers, at hand even with no network.",
-    "finish": "Go to Nomad"
+    "finish": "Go to Offgrid",
+    "stepOf": "Step {{n}} of {{total}}",
+    "tagline": "Offline survival kit"
   },
   "network": {
     "online": "Online",
     "offline": "Offline · everything you downloaded still works"
   },
   "crisis": {
-    "title": "In an emergency",
     "nearby": "Emergency services nearby",
     "firstAid": "First aid",
     "guides": "Survival guides",
@@ -69,7 +70,8 @@
     "callPolice": "Call {{number}} (police)",
     "callLabel": "Call emergency services",
     "callLabelAmbulance": "Call an ambulance",
-    "callLabelPolice": "Call the police"
+    "callLabelPolice": "Call the police",
+    "callPill": "Call"
   },
   "downloadsHint": "Leave it on Wi‑Fi and charging. You can keep using the app.",
   "ready": {
@@ -114,5 +116,9 @@
     "planContacts_other": "{{count}} contacts · no meeting point yet",
     "label": "ready"
   },
-  "storageLine": "Using {{used}} · {{free}} free"
+  "storageLine": "Using {{used}} · {{free}} free",
+  "tiles": {
+    "openMap": "Open map",
+    "ask": "Ask anything, offline"
+  }
 }

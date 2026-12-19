@@ -3,9 +3,13 @@
 The first alerts-push texts of the previous draft went into App Store Connect with 2.5.0 (what was sent, and the
 App Privacy change to Coarse Location: `listing-2.5.0.md`). This draft is the next one: the App Store description
 with the corrections of the 2026-11-13 audit of the public texts against the app (`docs/PROGRESS.md`, same date),
-already applied to the README and nomad-pocket.app. The owner reviews it before it goes into App Store Connect with
-the next version; copy it into that version's `listing-<version>.md` then. Name, subtitle, promotional text,
+already applied to the README. The owner reviews it before it goes into App Store Connect with
+the next version; copy it into that version's `listing-<version>.md` then. Subtitle, promotional text,
 keywords, screenshots and App Review notes stay as in 2.5.0. es-MX = es-ES, en-GB = en-US, as before.
+
+**Offgrid (2026-12-19, owner's decisions):** store name `Offgrid: Offline Survival Kit` (29 characters; the home-screen
+name stays `Offgrid`). Paid app, **$3.99 one-time** (no in-app purchases): never say free, gratis or "no purchases";
+the line is "One-time purchase. No ads, no subscriptions, no tracking." Keep the open-source (GPL) credit.
 
 ## App Store description (whole text, replaces the current one)
 
@@ -37,7 +41,7 @@ paragraph of 2.5.0). What changes and why:
 
 Un apagón, un ciberataque, una tormenta o un fallo informático masivo, y tu móvil se queda mudo: sin mapas, sin buscador, sin respuestas. Justo cuando más lo necesitas.
 
-Nomad Pocket es tu kit de supervivencia offline: sigue funcionando cuando todo lo demás falla. Prepáralo hoy en un minuto, mientras tienes conexión. Mañana, sin red, tu móvil seguirá sabiendo dónde estás, cómo llegar, dónde está el hospital más cercano y qué hacer ante una herida. Solo necesita batería.
+Offgrid es tu kit de supervivencia offline: sigue funcionando cuando todo lo demás falla. Prepáralo hoy en un minuto, mientras tienes conexión. Mañana, sin red, tu móvil seguirá sabiendo dónde estás, cómo llegar, dónde está el hospital más cercano y qué hacer ante una herida. Solo necesita batería.
 
 LISTO EN UN MINUTO
 • Elige tu país y descarga tu kit: una propuesta a la medida de tu país y del espacio de tu teléfono
@@ -74,9 +78,9 @@ UNA IA QUE NO NECESITA INTERNET
 • Dicta tus preguntas; tu voz se procesa en el propio dispositivo
 
 TUYA Y DE NADIE MÁS
-Sin cuentas, sin anuncios, sin compras y sin rastreo. Gratis. Tu plan, tus contactos y tus preguntas no salen de tu móvil. Mapas, guías, biblioteca y asistente no dependen de ningún servidor, así que no hay nada que pueda caerse. Solo los avisos oficiales al momento, si los activas, usan un pequeño servidor nuestro que no sabe quién eres: únicamente conoce la cuadrícula de unos 10 km en la que estás.
+Sin cuentas. Compra única. Sin anuncios, sin suscripciones, sin rastreo. Tu plan, tus contactos y tus preguntas no salen de tu móvil. Mapas, guías, biblioteca y asistente no dependen de ningún servidor, así que no hay nada que pueda caerse. Solo los avisos oficiales al momento, si los activas, usan un pequeño servidor nuestro que no sabe quién eres: únicamente conoce la cuadrícula de unos 10 km en la que estás.
 
-Código abierto (GPL-3.0), inspirado en Project N.O.M.A.D. Datos de OpenStreetMap, Wikipedia, Kiwix, Protomaps, registros sanitarios oficiales y servicios meteorológicos; Nomad Pocket no está afiliada a ellos.
+Código abierto (GPL-3.0), inspirado en Project N.O.M.A.D. Datos de OpenStreetMap, Wikipedia, Kiwix, Protomaps, registros sanitarios oficiales y servicios meteorológicos; Offgrid no está afiliada a ellos.
 
 La IA puede equivocarse y la información médica no sustituye a un profesional. En una emergencia, llama siempre a los servicios de emergencia si puedes.
 ```
@@ -88,7 +92,7 @@ What if the internet goes down tomorrow?
 
 A blackout, a cyberattack, a storm or a massive IT failure, and your phone goes silent: no maps, no search, no answers. Right when you need them most.
 
-Nomad Pocket is your offline survival kit: it keeps working when everything else fails. Set it up today in a minute, while you're online. Tomorrow, with no network, your phone still knows where you are, how to get where you need to go, where the nearest hospital or drinking water is, and what to do about a wound. All it needs is battery.
+Offgrid is your offline survival kit: it keeps working when everything else fails. Set it up today in a minute, while you're online. Tomorrow, with no network, your phone still knows where you are, how to get where you need to go, where the nearest hospital or drinking water is, and what to do about a wound. All it needs is battery.
 
 READY IN A MINUTE
 • Pick your country and download your kit: one proposal sized for your country and your phone's storage
@@ -125,9 +129,9 @@ AN AI THAT DOESN'T NEED THE INTERNET
 • Dictate your questions; your voice is processed on the device itself
 
 YOURS AND NOBODY ELSE'S
-No accounts, no ads, no purchases, no tracking. Free. Your plan, your contacts and your questions never leave your phone. Maps, guides, library and assistant depend on no server, so there's nothing to go down. Only instant official alerts, if you turn them on, use a small server of ours that doesn't know who you are: all it knows is the grid square of about 10 km you're in.
+No accounts. One-time purchase. No ads, no subscriptions, no tracking. Your plan, your contacts and your questions never leave your phone. Maps, guides, library and assistant depend on no server, so there's nothing to go down. Only instant official alerts, if you turn them on, use a small server of ours that doesn't know who you are: all it knows is the grid square of about 10 km you're in.
 
-Open source (GPL-3.0), inspired by Project N.O.M.A.D. Data from OpenStreetMap, Wikipedia, Kiwix, Protomaps, official health registers and weather services; Nomad Pocket is not affiliated with them.
+Open source (GPL-3.0), inspired by Project N.O.M.A.D. Data from OpenStreetMap, Wikipedia, Kiwix, Protomaps, official health registers and weather services; Offgrid is not affiliated with them.
 
 The AI can make mistakes and medical information is no substitute for a professional. In an emergency, always call the emergency services if you can.
 ```

@@ -1,5 +1,5 @@
 # RDR-02 — "search in this book" sheet finds and opens an article.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, reader, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

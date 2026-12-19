@@ -2,7 +2,7 @@
 # decides by itself when to search: a greeting gets a reply without sources and the
 # "Buscar en mi biblioteca" button, which answers again searching; a question calls the
 # search_library tool and cites sources. Asserts structure only.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [nightly, assistant, seeded, seeded-model]
 ---
 - runFlow: ../../subflows/launch.yaml

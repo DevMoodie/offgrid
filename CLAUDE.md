@@ -1,11 +1,12 @@
-# Nomad Pocket — guide for Claude sessions
+# Offgrid — guide for Claude sessions
 
-Nomad Pocket is an offline-first iOS + Android app (Expo / React Native) inspired by
-[Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) (independent, not affiliated with it):
+Offgrid is an offline-first iOS + Android app (Expo / React Native), a fork of
+[Nomad Pocket](https://github.com/franlindebl/nomad-pocket) by Fran Linde Blázquez, itself inspired by
+[Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) (independent, not affiliated with either):
 download knowledge (Kiwix ZIM archives: Wikipedia, medicine, survival, DIY, books,
 courses), offline maps and a local AI model while online, then use it all with no
-connection. GPL-3.0-or-later, public repo `github.com/franlindebl/nomad-pocket`, bundle id
-`com.fjlinde.nomadpocket`, submitted to the App Store (ASC app 6826502392).
+connection. GPL-3.0-or-later, repo `github.com/DevMoodie/offgrid`, bundle id and Android package
+`com.devmoodie.offgrid`. Docs below still describe Nomad Pocket's store history where they mention releases.
 
 The owner writes in Spanish: answer in Spanish. Code, comments, commits and docs are in
 English. User-facing strings are Spanish + English (i18n).
@@ -40,7 +41,7 @@ English. User-facing strings are Spanish + English (i18n).
   Compiler on, typed routes on. TypeScript 6, strict.
 - **Expo has breaking changes every SDK: don't trust memory.** Before touching an Expo/RN
   API, read `https://docs.expo.dev/versions/v58.0.0/` (or `https://docs.expo.dev/llms.txt`).
-- Expo Router (`src/app/`), native tabs (`expo-router/native-tabs`), native stacks and
+- Expo Router (`src/app/`), headless tabs (`expo-router/ui`) with our own bar (`components/TabBar.tsx`), native stacks and
   form sheets. State: zustand. Persistence: expo-sqlite (+ `expo-sqlite/kv-store`).
   Files: expo-file-system 58 (`File`, `Directory`, `DownloadTask`). i18n: i18next.
 - Native: local Expo modules `modules/nomad-zim` (libkiwix/libzim),
@@ -94,7 +95,7 @@ plugins/            config plugins (Android backup rules, no Firebase)   locales
 scripts/            check-i18n, validate-catalog, licenses.mjs (+ licenses/), e2e*, maps/ (asset generators),
                     routing/ (pack builds), store-screenshots
 e2e/                Maestro flows, subflows, fixtures     site/  privacy/support site (Firebase Hosting)
-assets/             fonts (Chakra Petch, IBM Plex Sans/Mono), icons, splash, maps/basemap-assets.zip
+assets/             fonts (Space Grotesk, IBM Plex Mono), icons, splash, maps/basemap-assets.zip
 docs/               the docs above + screenshots/ + store/
 ```
 
@@ -112,10 +113,10 @@ docs/               the docs above + screenshots/ + store/
   content only through `features/content/items.ts` (one exception: ZIM id migration in
   `library/register.ts` rewrites rows directly). Details in ARCHITECTURE.md.
 - **UI.** Use `src/components/ui` and theme tokens; never hard-code colors, sizes or radii.
-  The app is **dark only** with one palette (the "Precisión" look: black, signal yellow, square panels
-  with corner marks, cut corners on key controls; `docs/STYLE_GUIDE.md`). Don't add light-mode branches.
-  Tab roots draw their title with `<Screen title=…>` + `largeTitle()` (native large titles
-  render blank inside native tabs on iOS 26). Screens with their own `ScrollView`/`FlatList`
+  The app is **light only** with one palette (the "Trail" look: paper ground, ink green, one blaze-orange accent,
+  rounded tiles, Space Grotesk + uppercase IBM Plex Mono labels; `docs/STYLE_GUIDE.md`). Don't add dark-mode branches.
+  Tab roots draw their title with `<Screen title=…>` + `largeTitle()` and clear the status bar themselves (the
+  tab screens start at the window top and end above the floating tab bar). Screens with their own `ScrollView`/`FlatList`
   spread `layout.column` into the content style (720 pt centred column on iPad).
 - **i18n.** Every user-facing string goes through i18next, in **both** `es` and `en`
   (`src/i18n/locales/<lang>/<namespace>.json`; new namespaces must be registered in
@@ -156,7 +157,8 @@ docs/               the docs above + screenshots/ + store/
 
 ## Platform pitfalls already paid for
 
-- iOS 26: native large title blank in native tabs → in-content titles (above).
+- iOS 26: native large title blank in native tabs → in-content titles (above); the native tabs are gone since,
+  the in-content titles stayed.
 - Android R8 strips libkiwix JNI fields → `modules/nomad-zim/android/consumer-rules.pro`.
 - Android R8 strips the constructor of WorkManager's Room database (`WorkDatabase_Impl`, built by reflection; WorkManager
   comes with expo-background-task for official alerts): the release APK crashed at startup → keep rule in `app.json`

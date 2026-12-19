@@ -4,7 +4,7 @@
 # `maps-server` flows). One download brings the map (two parts, reassembled) and the
 # routing pack (two parts): guidance switches to roads, the pack's emergency points reach
 # Emergencias, its street names, named places and house numbers the search, and "Tus mapas" lists one row for the country.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, maps, routing-server, maps-server]
 ---
 - setLocation:

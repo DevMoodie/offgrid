@@ -3,7 +3,7 @@
 # moved to Madrid, a manual check finds the orange warning drawn over the city and the M 4.8 quake 25 km away and
 # notifies both (the run log says so); the list, an alert's official text and actions, the quake's facts; Home's
 # card; off again in Settings, the card goes.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, full, alerts, alerts-server]
 ---
 - setLocation:

@@ -1,36 +1,32 @@
 <p align="center">
-  <img src="assets/images/icon.png" width="104" alt="Nomad Pocket icon">
+  <img src="assets/images/icon.png" width="104" alt="Offgrid icon">
 </p>
 
-<h1 align="center">Nomad Pocket</h1>
+<h1 align="center">Offgrid</h1>
 
 <p align="center">
-  <b>GPS navigation and survival guides on your phone, even in a blackout.</b><br>
+  <b>Offgrid: Offline Survival Kit</b><br>
+  GPS navigation and survival guides on your phone, even in a blackout.<br>
   Set it up today while you're online; tomorrow it works with no internet, no signal and no power.<br>
-  CarPlay navigation, nearby hospitals, official alerts, an emergency guide, Wikipedia, courses and an AI that lives on your phone. Free and open source.<br>
-  <sub>Inspired by <a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a> by Crosstalk Solutions.</sub>
+  Nearby hospitals, official alerts, an emergency guide, Wikipedia, courses and an AI that lives on your phone. Open source.<br>
+  <sub>A fork of <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a> by Fran Linde Blázquez, inspired by <a href="https://github.com/Crosstalk-Solutions/project-nomad">Project N.O.M.A.D.</a> by Crosstalk Solutions.</sub>
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/nomad-pocket-kit-offline/id6826502392"><img src="site/img/badge-app-store-en.svg" height="48" alt="Download on the App Store"></a>
-  <a href="https://play.google.com/store/apps/details?id=com.fjlinde.nomadpocket"><img src="site/img/badge-google-play-en.png" height="62" alt="Get it on Google Play"></a>
+  <b>App Store: coming soon</b> · <b>Google Play: coming soon</b><br>
+  <sub>$3.99, one-time purchase. No ads, no subscriptions, no tracking.</sub>
 </p>
 
 <p align="center">
-  <img alt="iOS 16.4+" src="https://img.shields.io/badge/iOS-16.4%2B-0c0c0c?logo=apple">
-  <img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-0c0c0c?logo=android&logoColor=3DDC84">
-  <img alt="CarPlay" src="https://img.shields.io/badge/CarPlay-yes-0c0c0c?logo=apple">
-  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-0c0c0c">
-  <img alt="Works offline" src="https://img.shields.io/badge/works-100%25%20offline-FFD60A">
-  <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-FFD60A">
+  <img alt="iOS 16.4+" src="https://img.shields.io/badge/iOS-16.4%2B-1D2B22?logo=apple">
+  <img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-1D2B22?logo=android&logoColor=3DDC84">
+  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-1D2B22">
+  <img alt="Works offline" src="https://img.shields.io/badge/works-100%25%20offline-C2410C">
+  <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-C2410C">
 </p>
 
 <p align="center">
-  <a href="https://nomad-pocket.app/en/">nomad-pocket.app</a> · <a href="README.es.md">🇪🇸 Leer en español</a>
-</p>
-
-<p align="center">
-  <img src="docs/readme/hero-en.jpg" alt="Nomad Pocket: your kit, Home with the emergency number, offline navigation, emergency services nearby and the offline assistant" width="100%">
+  <a href="https://offgrid-58547.web.app">offgrid-58547.web.app</a> · <a href="README.es.md">🇪🇸 Leer en español</a>
 </p>
 
 ---
@@ -43,7 +39,7 @@ way to look up what to do. A blackout, a cyberattack, a storm or a massive IT fa
 2024 a single faulty update knocked out millions of computers worldwide) is enough to silence
 your phone right when you need it most.
 
-**Nomad Pocket keeps the essentials on the phone itself**, so it keeps working when everything
+**Offgrid keeps the essentials on the phone itself**, so it keeps working when everything
 else fails:
 
 - **Blackout**: without power, cell towers don't last long. Your maps, guides and plan stay on your phone.
@@ -58,26 +54,21 @@ server) to the device everyone already carries.
 
 ## Ready in a minute
 
-<table>
-  <tr>
-    <td align="center" width="40%"><img src="docs/readme/en/kit.jpg" width="240" alt="Your offline content: the kit proposed for your country"></td>
-    <td>
-      <b>1. Pick your country.</b> The app proposes a kit sized for your country and your phone's
-      free space: the map with routes, the essential guides, Wikipedia and the assistant. Switch off
-      what you don't want, and choose whether you want official alerts.<br><br>
-      <b>2. Download it on Wi‑Fi.</b> Leave it downloading with the app open (on iPhone it also
-      carries on in the background). Home tells you how prepared you are and what's missing, so you
-      can finish while the network is up.<br><br>
-      <b>3. Use it offline.</b> In airplane mode, in a blackout or in the middle of nowhere. When your
-      maps, archives or courses have newer versions, it lets you know, and it keeps the old copy
-      until the new one is ready.
-    </td>
-  </tr>
-</table>
+**1. Pick your country.** The app proposes a kit sized for your country and your phone's
+free space: the map with routes, the essential guides, Wikipedia and the assistant. Switch off
+what you don't want, and choose whether you want official alerts.
+
+**2. Download it on Wi‑Fi.** Leave it downloading with the app open (on iPhone it also
+carries on in the background). Home tells you how prepared you are and what's missing, so you
+can finish while the network is up.
+
+**3. Use it offline.** In airplane mode, in a blackout or in the middle of nowhere. When your
+maps, archives or courses have newer versions, it lets you know, and it keeps the old copy
+until the new one is ready.
 
 ## What's inside
 
-**200+** emergency cards · **90** knowledge archives · **14** courses · **$0**, no purchases, no ads
+**200+** emergency cards · **90** knowledge archives · **14** courses · **$3.99** one-time, no ads, no subscriptions
 
 ### 🆘 Emergency
 
@@ -101,14 +92,6 @@ server) to the device everyone already carries.
   rest following official guidelines (ERC 2025, NHS…), and the card says so. Every card names its
   source and license. In the app from the first minute, nothing to download.
 
-<table>
-  <tr>
-    <td align="center" width="33%"><img src="docs/readme/en/home.jpg" width="240" alt="Home: call emergency services and preparation status"></td>
-    <td align="center" width="33%"><img src="docs/readme/en/emergency.jpg" width="240" alt="Emergency services nearby, offline"></td>
-    <td align="center" width="33%"><img src="docs/readme/en/firstaid.jpg" width="240" alt="Emergency guide with first-aid cards"></td>
-  </tr>
-</table>
-
 <sub>First aid and medical information: on iPhone and iPad. On Android, the guide keeps its other 100+ cards (fires, floods, earthquakes, gas leaks…).</sub>
 
 ### 🔔 Official alerts
@@ -129,49 +112,34 @@ server) to the device everyone already carries.
   hazard, your family plan, your bag and the emergency number. Home shows the warnings in force
   where you are, and you can ask the assistant "any alerts near me?" or whether one crosses your route.
 - Off unless you turn them on (the welcome wizard asks). They need a connection to arrive, and
-  MeteoAlarm's warnings need notifications and location allowed. Nomad Pocket doesn't issue alerts:
+  MeteoAlarm's warnings need notifications and location allowed. Offgrid doesn't issue alerts:
   they're the official services' own and can arrive late or not at all. In an emergency, follow
   your authorities' alerts on your phone and call the emergency number.
 
-<p align="center">
-  <img src="docs/readme/en/alerts.jpg" width="240" alt="An official orange rain warning: the official text, who issued it, until when and what to do">
-</p>
-
 ### 🗺️ Maps and navigation
 
-<table>
-  <tr>
-    <td align="center" width="40%"><img src="docs/readme/en/navigation.jpg" width="240" alt="Offline turn-by-turn navigation"></td>
-    <td>
-      <b>Your whole country on your phone</b>: every street, path and building, in one download
-      that also carries its routes, emergency points and every street and place for search, with
-      house numbers wherever OpenStreetMap has them.<br><br>
-      <b>Routes by car, on foot or by bike</b> with no network: spoken directions that keep guiding
-      you with the screen locked, a camera that follows the road, the list of turns and a new route
-      if you leave it. By car, the road's speed limit where OpenStreetMap has it, and a warning when
-      you go over it. With both countries downloaded, one route crosses the border, ferries
-      included. Where no road leads, an arrow points the way as the crow flies.<br><br>
-      <b>Search with no internet</b>: streets, house numbers, places and categories ("pharmacy"),
-      with what's near you first, your recent places, and coordinates in decimal, degrees or UTM.
-      Tap any point of the map to see what it is, its address and, when the map has them, its phone
-      and whether it's open now.<br><br>
-      Compass, coordinates and UTM, saved places, and units that follow your country (km or
-      miles). Maps for 241 countries and territories, routes for 233, plus a basic world map built
-      in from the first second. The United States, Canada and Russia come by regions.
-    </td>
-  </tr>
-</table>
+**Your whole country on your phone**: every street, path and building, in one download
+that also carries its routes, emergency points and every street and place for search, with
+house numbers wherever OpenStreetMap has them.
+
+**Routes by car, on foot or by bike** with no network: spoken directions that keep guiding
+you with the screen locked, a camera that follows the road, the list of turns and a new route
+if you leave it. By car, the road's speed limit where OpenStreetMap has it, and a warning when
+you go over it. With both countries downloaded, one route crosses the border, ferries
+included. Where no road leads, an arrow points the way as the crow flies.
+
+**Search with no internet**: streets, house numbers, places and categories ("pharmacy"),
+with what's near you first, your recent places, and coordinates in decimal, degrees or UTM.
+Tap any point of the map to see what it is, its address and, when the map has them, its phone
+and whether it's open now.
+
+Compass, coordinates and UTM, saved places, and units that follow your country (km or
+miles). Maps for 241 countries and territories, routes for 233, plus a basic world map built
+in from the first second. The United States, Canada and Russia come by regions.
 
 ### 🚗 CarPlay
 
-<table>
-  <tr>
-    <td align="center" width="70%"><img src="docs/readme/en/carplay-car.jpg" width="100%" alt="Offline turn-by-turn navigation on the CarPlay screen"></td>
-    <td align="center" width="30%"><img src="docs/readme/en/carplay.jpg" width="160" alt="The same route on the iPhone"></td>
-  </tr>
-</table>
-
-- **Your route on your car's screen**: connect your iPhone and Nomad Pocket shows up in CarPlay
+- **Your route on your car's screen**: connect your iPhone and Offgrid shows up in CarPlay
   with the offline map and turn-by-turn navigation, spoken directions included. Even with no
   signal, out on the open road.
 - **From the car**: search for a destination (or "fuel stations along the route"), pick a saved
@@ -220,33 +188,21 @@ server) to the device everyone already carries.
   device (on Android, from Android 13). Conversations are saved on the phone, and nothing you ask
   ever leaves it.
 
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="docs/readme/en/library.jpg" width="240" alt="Offline library with Wikipedia and collections"></td>
-    <td align="center" width="50%"><img src="docs/readme/en/assistant.jpg" width="240" alt="Offline assistant answering with sources"></td>
-  </tr>
-</table>
-
 ### 🎒 Plan and bag
 
-<table>
-  <tr>
-    <td align="center" width="40%"><img src="docs/readme/en/plan.jpg" width="240" alt="Family plan with meeting points and contacts"></td>
-    <td>
-      <b>Your family knows what to do</b>: a main and a backup meeting point on the map, contacts
-      with a call button, important numbers, each person's medication, allergies and blood type (on
-      iPhone and iPad) and home notes (where the gas valve is). Also as a printable PDF. Your plan
-      only leaves your phone if you share it, or inside your system backups.<br><br>
-      <b>An emergency bag sized to your household</b>: adults, children and pets, for 72 hours, one
-      week or two. Water (4 litres per person per day), food and at least 30 days of medication
-      worked out for you, a checklist you can add to, and a local reminder before anything
-      expires.<br><br>
-      <b>Your preparation</b> on Home: map, guides, Wikipedia, assistant, plan and bag, each with
-      its status, plus a card when there are official alerts where you are or your data is months
-      old and has a newer version.
-    </td>
-  </tr>
-</table>
+**Your family knows what to do**: a main and a backup meeting point on the map, contacts
+with a call button, important numbers, each person's medication, allergies and blood type (on
+iPhone and iPad) and home notes (where the gas valve is). Also as a printable PDF. Your plan
+only leaves your phone if you share it, or inside your system backups.
+
+**An emergency bag sized to your household**: adults, children and pets, for 72 hours, one
+week or two. Water (4 litres per person per day), food and at least 30 days of medication
+worked out for you, a checklist you can add to, and a local reminder before anything
+expires.
+
+**Your preparation** on Home: map, guides, Wikipedia, assistant, plan and bag, each with
+its status, plus a card when there are official alerts where you are or your data is months
+old and has a newer version.
 
 ## Private by design
 
@@ -263,11 +219,11 @@ of the books you read can't reach the network.
 **With official alerts on** (opt-in), the phone downloads the warnings of AEMET, GDACS, USGS and
 EMSC, which get no location, and in the US asks the National Weather Service for its area's
 warnings with a position rounded to about 5 km. It also registers with our small alerts server
-(`server/alerts`, on Firebase in the EU) so warnings arrive at once: the server keeps the push
+(`server/alerts`, our own Firebase project `offgrid-58547`, in europe-west1) so warnings arrive at once: the server keeps the push
 token, the ~10 km grid square you're in (never your position), your country, language, time zone
 and alert settings, and deletes them when you turn alerts off or after 90 days without a renewal.
 On Android the push token comes from the phone's Google Play services and Firebase Installations;
-the app includes no Google library. [Privacy policy](https://nomad-pocket.app/privacy.html).
+the app includes no Google library. [Privacy policy](https://offgrid-58547.web.app/privacy.html).
 
 ## FAQ
 
@@ -292,7 +248,7 @@ with no signal. The first fix may take a little longer than with data.
 Yes, if you turn on official alerts. It shows the warnings published by AEMET (Spain), the US
 National Weather Service, MeteoAlarm (35 European countries) and GDACS elsewhere, plus USGS and
 EMSC earthquakes, and notifies you of the orange and red ones for your area as soon as they're
-published. Alerts need a connection to arrive. Nomad Pocket doesn't issue alerts: in an
+published. Alerts need a connection to arrive. Offgrid doesn't issue alerts: in an
 emergency, follow your authorities' alerts on your phone and call the emergency number.
 </details>
 
@@ -318,7 +274,7 @@ in Spanish and English (your own ZIM files can be in any language). Map labels i
 <details>
 <summary><b>Does it work with CarPlay?</b></summary>
 
-Yes. Connect your iPhone to the car and Nomad Pocket shows up in CarPlay with your country's
+Yes. Connect your iPhone to the car and Offgrid shows up in CarPlay with your country's
 map: search for destinations, find emergency services nearby and get spoken directions, all
 offline. Android Auto isn't supported yet.
 </details>
@@ -326,8 +282,8 @@ offline. Android Auto isn't supported yet.
 <details>
 <summary><b>Which devices are supported? What about Android?</b></summary>
 
-iPhone and iPad with iOS 16.4 or later, on the App Store. Android 8.0 or later, on
-[Google Play](https://play.google.com/store/apps/details?id=com.fjlinde.nomadpocket), with maps, routes, emergency services, the library, the plan and the
+iPhone and iPad with iOS 16.4 or later, and Android 8.0 or later (both coming soon to the
+stores), with maps, routes, emergency services, the library, the plan and the
 assistant. First aid and medical information are only on
 iPhone and iPad, so Android has 103 guide cards, 79 archives and 12 courses. The assistant uses an
 open model you download in the app (from 533 MB; larger ones need more memory) or, on iPhones and
@@ -344,7 +300,7 @@ phone. If you can, always call the emergency number.
 
 ## Open source, open data
 
-Nomad Pocket is free software under the **GPL-3.0-or-later** license, built entirely on open
+Offgrid is open source under the **GPL-3.0-or-later** license, built entirely on open
 knowledge. The GPL covers the project's code; the data below keeps its own license:
 
 | Content | Source | License |
@@ -367,7 +323,7 @@ The country packages are built in the open: a monthly
 builds its routing graph and border crossings, extracts its emergency points, streets, places and
 house numbers, adds the official health registers that
 [another monthly workflow](.github/workflows/official-points.yml) downloads, and publishes them as
-[GitHub Releases](https://github.com/franlindebl/nomad-pocket/releases). Anyone can audit or
+[GitHub Releases](https://github.com/DevMoodie/offgrid/releases). Anyone can audit or
 rebuild them.
 
 ### Contributing
@@ -376,7 +332,7 @@ Ideas, bug reports and pull requests are welcome: read [CONTRIBUTING.md](CONTRIB
 (GPL-3.0-or-later contributions, how to build from a clean clone, the checks to run).
 Security problems: [SECURITY.md](SECURITY.md). Good places to start:
 
-- **Try it on your phone** and [open an issue](https://github.com/franlindebl/nomad-pocket/issues)
+- **Try it on your phone** and [open an issue](https://github.com/DevMoodie/offgrid/issues)
   with what broke or confused you.
 - **Official data for your country**: find your country's open registers of pharmacies, hospitals
   and health centres and add them (`scripts/official/<cc>.py`; what each country publishes:
@@ -389,10 +345,9 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
 
 ## Status
 
-On the [App Store](https://apps.apple.com/app/nomad-pocket-kit-offline/id6826502392) for iPhone
-and iPad, with CarPlay since 2.2 and official alerts since 2.4 (instant, with MeteoAlarm, from
-2.5). On [Google Play](https://play.google.com/store/apps/details?id=com.fjlinde.nomadpocket) for Android since 2026-11-15 (2.5.0).
-Progress, backlog and known limits: [docs/PROGRESS.md](docs/PROGRESS.md).
+Not in the stores yet: coming soon to the App Store (iPhone and iPad) and Google Play (Android), at
+$3.99 as a one-time purchase. Offgrid builds on Nomad Pocket's released app (2.5); progress, backlog
+and known limits: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## For developers
 
@@ -416,34 +371,36 @@ node scripts/site/build.mjs         # regenerates the landing page (site/)
 
 Requires Node 22.13+ or 24.3+ (Expo SDK 58's minimum), Xcode (27+ for the iOS 27 simulator
 runtime that Apple Intelligence and the E2E suite need; plain builds may work on Xcode 26) and
-Android Studio. No accounts are needed for simulator and emulator builds. The README's screenshots
-are generated from the store captures by `python3 scripts/site/images.py`. Docs:
+Android Studio. No accounts are needed for simulator and emulator builds. Docs:
 [Development](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Style guide](docs/STYLE_GUIDE.md) · [E2E tests](docs/E2E.md) · [Release](docs/RELEASE.md) ·
 [Android and Google Play](docs/ANDROID_PLAY.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Agent guide](CLAUDE.md)
 
 ## Disclaimer
 
-Nomad Pocket is a preparedness tool, not a replacement for emergency services or
+Offgrid is a preparedness tool, not a replacement for emergency services or
 professional medical advice. Map data, emergency points and guides come from open sources
 and can be incomplete or out of date, and the AI can make mistakes. Official alerts are the
-ones official services publish: Nomad Pocket doesn't issue alerts, and they can arrive late or
+ones official services publish: Offgrid doesn't issue alerts, and they can arrive late or
 not at all. In an emergency, follow your authorities' alerts on your phone and always call your
 local emergency number.
 
 ## Credits and license
 
-Inspired by [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) by
-Crosstalk Solutions. Made possible by Kiwix, Wikipedia, OpenStreetMap, Protomaps, MapLibre,
-Valhalla, llama.cpp, the official health registers of each country, and the alerts of AEMET,
-MeteoAlarm, the NWS, USGS, EMSC and GDACS. Nomad Pocket is an independent project: it is not
-affiliated with or endorsed by Crosstalk Solutions, Project N.O.M.A.D. or any of these projects
-or bodies.
+Offgrid is a fork of [Nomad Pocket](https://github.com/franlindebl/nomad-pocket) by Fran Linde
+Blázquez ([franlindebl](https://github.com/franlindebl)), which was inspired by
+[Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) by Crosstalk Solutions.
+Almost everything here started as their work; thank you. Made possible by Kiwix, Wikipedia,
+OpenStreetMap, Protomaps, MapLibre, Valhalla, llama.cpp, the official health registers of each
+country, and the alerts of AEMET, MeteoAlarm, the NWS, USGS, EMSC and GDACS. Offgrid is an
+independent project: it is not affiliated with or endorsed by Nomad Pocket, Crosstalk Solutions,
+Project N.O.M.A.D. or any of these projects or bodies.
 
-Copyright (C) 2026 Fran Linde Blázquez and contributors. GPL-3.0-or-later: see
-[LICENSE](LICENSE). Every bundled library, font and data set with its version, copyright and
-license text is listed in the app under **Settings › Credits & licenses** (generated by
-`node scripts/licenses.mjs`). Map data © OpenStreetMap contributors (ODbL); the files in
-`e2e/fixtures` are third-party test data, see [e2e/fixtures/README.md](e2e/fixtures/README.md).
+Copyright (C) 2026 DevMoodie (Offgrid).
+Copyright (C) 2026 Fran Linde Blázquez and contributors (Nomad Pocket).
+GPL-3.0-or-later: see [LICENSE](LICENSE). Every bundled library, font and data set with its
+version, copyright and license text is listed in the app under **Settings › Credits & licenses**
+(generated by `node scripts/licenses.mjs`). Map data © OpenStreetMap contributors (ODbL); the files
+in `e2e/fixtures` are third-party test data, see [e2e/fixtures/README.md](e2e/fixtures/README.md).
 Apple, the Apple logo, iPhone, iPad and CarPlay are trademarks of Apple Inc., registered in the U.S. and
 other countries. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.

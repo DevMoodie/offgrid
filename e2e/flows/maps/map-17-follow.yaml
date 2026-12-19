@@ -4,7 +4,7 @@
 # of the dot, the route behind it gone) while driving along the road; "Norte arriba" keeps
 # the map north up and turns the arrow; panning the map stops it ("Recentrar" brings
 # it back) and the route button shows the whole trip.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, maps, seeded-route]
 ---
 - setLocation:

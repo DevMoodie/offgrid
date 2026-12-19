@@ -2,7 +2,7 @@
 # with a library installed, Apple Intelligence's router (iOS 27 simulator) reads "se me está acabando la gasolina y
 # estoy cerca de Sant Julià de Lòria" as petrol stations near that town, and the answer is the map card (Andorra seeded).
 # A library question naming a town the maps have gets a "Ver … en el mapa" chip under its answer.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [nightly, assistant, maps, seeded, seeded-country, ios-only]
 ---
 - setLocation:

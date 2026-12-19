@@ -99,7 +99,7 @@ export function useEmergencyNumber(): EmergencyNumber {
   return emergencyNumber();
 }
 
-const USER_AGENT = 'NomadPocket/1.0 (+https://github.com/franlindebl/nomad-pocket)';
+const USER_AGENT = 'Offgrid/1.0 (+https://github.com/DevMoodie/offgrid)';
 const CELL_DEGREES = 3;
 
 export type SyncState = { status: 'running'; done: number; total: number } | { status: 'failed'; error: string };

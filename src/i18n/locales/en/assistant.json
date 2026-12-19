@@ -77,8 +77,8 @@
   "regenerate": "Regenerate answer",
   "report": {
     "label": "Report answer",
-    "subject": "Nomad Pocket: assistant answer reported",
-    "body": "Tell us what is wrong with this answer (offensive, dangerous, false…):\n\n\n— Answer —\n{{answer}}\n\n— Nomad Pocket {{version}} · {{platform}} —",
+    "subject": "Offgrid: assistant answer reported",
+    "body": "Tell us what is wrong with this answer (offensive, dangerous, false…):\n\n\n— Answer —\n{{answer}}\n\n— Offgrid {{version}} · {{platform}} —",
     "noMail": "No mail app found. Write to us at {{email}}"
   },
   "searchLibrary": "Search my library",

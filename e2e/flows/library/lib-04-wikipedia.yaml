@@ -1,5 +1,5 @@
 # LIB-04 — the Wikipedia picker lists sizes per content language with a download button.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, library]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -3,7 +3,7 @@
 # no" leaves Home without the offer or any alerts card, also after a relaunch; Settings › Avisos oficiales turns them
 # on; that first check records what is already in force without ringing it (the run log has no notification) and
 # Home shows the orange warning.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, alerts, alerts-server]
 ---
 - setLocation:

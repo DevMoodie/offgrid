@@ -1,14 +1,15 @@
 import * as Haptics from 'expo-haptics';
-import { CheckCircle2 } from 'lucide-react-native';
+import { Check } from 'lucide-react-native';
 import { useEffect } from 'react';
-import { AccessibilityInfo, Platform, StyleSheet } from 'react-native';
-import Animated, { FadeOutUp, withSpring, type EntryAnimationsValues } from 'react-native-reanimated';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
+import Animated, { FadeOutDown, withSpring, type EntryAnimationsValues } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
 import { create } from 'zustand';
 
+import { TAB_BAR_HEIGHT } from '@/components/TabBar';
 import { Text } from '@/components/ui';
-import { space, useTheme } from '@/theme';
+import { radius, space, useTheme } from '@/theme';
 
 type Toast = { id: number; message: string };
 
@@ -25,13 +26,13 @@ export function showToast(message: string, haptic = true) {
   if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibilityWithOptions(message, { queue: true });
 }
 
-// Slides down from just above the screen and bounces, fully opaque the whole time:
-// FadeInUp.springify() springs the opacity too, so the pill flickered translucent as it bounced.
-function enterFromTop(values: EntryAnimationsValues) {
+// Rises from below the screen and settles, fully opaque the whole time: FadeInDown.springify() springs the opacity
+// too, and the bar flickered translucent as it bounced.
+function enterFromBottom(values: EntryAnimationsValues) {
   'worklet';
   return {
-    initialValues: { transform: [{ translateY: -(values.targetOriginY + values.targetHeight) }] },
-    animations: { transform: [{ translateY: withSpring(0, { damping: 18 }) }] },
+    initialValues: { transform: [{ translateY: values.windowHeight - values.targetOriginY }] },
+    animations: { transform: [{ translateY: withSpring(0, { damping: 18, stiffness: 180 }) }] },
   };
 }
 
@@ -41,7 +42,7 @@ function enterFromTop(values: EntryAnimationsValues) {
 // Its container is an accessibility-modal view by default, which hides the whole app behind it from
 // VoiceOver and from the XCTest snapshot Maestro reads (every E2E flow saw an empty screen): turn that off.
 // Android draws its sheets inside the activity's view tree (FullWindowOverlay is iOS-only).
-/** Floating confirmation pill at the top of the screen. Mount once at the root. */
+/** Snackbar that rises from the bottom, just above the tab bar. Mount once at the root. */
 export function ToastHost() {
   if (Platform.OS !== 'ios') return <ToastPill />;
   return (
@@ -64,16 +65,20 @@ function ToastPill() {
   }, [toast, hide]);
 
   if (!toast) return null;
+  // Lines up just above the tab bar (same bottom spacing as `TabBar`); over a modal it floats at the same height.
+  const bottom = Math.max(insets.bottom - space.sm, space.md) + TAB_BAR_HEIGHT + space.md;
   return (
     <Animated.View
       key={toast.id}
-      entering={enterFromTop}
-      exiting={FadeOutUp.duration(200)}
+      entering={enterFromBottom}
+      exiting={FadeOutDown.duration(200)}
       pointerEvents="none"
       accessibilityLiveRegion="polite"
-      style={[styles.toast, { top: insets.top + space.sm, backgroundColor: colors.surfaceAlt, borderColor: colors.outline, shadowColor: colors.shadow }]}>
-      <CheckCircle2 size={18} color={colors.accent} />
-      <Text variant="footnote" weight="600" numberOfLines={2} style={{ flexShrink: 1 }}>
+      style={[styles.toast, { bottom, backgroundColor: colors.ink, shadowColor: colors.shadow }]}>
+      <View style={[styles.badge, { backgroundColor: colors.accent }]}>
+        <Check size={14} color={colors.onAccent} strokeWidth={3} />
+      </View>
+      <Text variant="footnote" weight="600" tint={colors.onInk} numberOfLines={2} style={{ flex: 1 }}>
         {toast.message}
       </Text>
     </Animated.View>
@@ -83,18 +88,20 @@ function ToastPill() {
 const styles = StyleSheet.create({
   toast: {
     position: 'absolute',
-    alignSelf: 'center',
-    maxWidth: 420,
-    marginHorizontal: space.gutter,
+    left: space.gutter,
+    right: space.gutter,
+    minHeight: 52,
+    borderRadius: radius.lg,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
-    paddingHorizontal: space.lg,
+    gap: space.md,
+    paddingLeft: space.md,
+    paddingRight: space.lg,
     paddingVertical: space.md,
-    borderWidth: 1,
-    shadowOpacity: 1,
-    shadowRadius: 24,
+    shadowOpacity: 0.22,
+    shadowRadius: 20,
     shadowOffset: { width: 0, height: 8 },
-    elevation: 6,
+    elevation: 8,
   },
+  badge: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

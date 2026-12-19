@@ -1,5 +1,5 @@
 # MAP-06 + MAP-07 — long-press on the map adds a place; it is listed, can be edited and deleted.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, maps]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { DarkTheme, router, Stack, ThemeProvider, useNavigationContainerRef, type ErrorBoundaryProps } from 'expo-router';
+import { DefaultTheme, router, Stack, ThemeProvider, useNavigationContainerRef, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { AlertTriangle } from 'lucide-react-native';
@@ -51,7 +51,7 @@ export default function RootLayout() {
     });
   }, [navigation]);
 
-  const base = DarkTheme;
+  const base = DefaultTheme;
   const navTheme = {
     ...base,
     colors: { ...base.colors, background: colors.bg, card: colors.bg, text: colors.text, border: colors.border, primary: colors.accent },
@@ -89,7 +89,7 @@ export default function RootLayout() {
           <Stack.Screen name="alerts/[id]" options={{ title: '' }} />
         </Stack>
         <ToastHost />
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
       </ThemeProvider>
     </GestureHandlerRootView>
   );

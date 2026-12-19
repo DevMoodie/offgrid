@@ -178,7 +178,7 @@
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
     "reminder": "We'll remind you at the start of {{month}} so you can replace it.",
-    "notificationsOff": "Notifications are off: turn them on for Nomad Pocket in Settings to get the reminder.",
+    "notificationsOff": "Notifications are off: turn them on for Offgrid in Settings to get the reminder.",
     "note": "Note",
     "notePlaceholder": "Amount, where you keep it…"
   },
@@ -192,6 +192,6 @@
     "fileName": "Emergency plan",
     "intro": "Keep it with the kit and give a copy to everyone at home.",
     "generated": "Updated {{date}}",
-    "footer": "Made with Nomad Pocket. Review it every 6 months."
+    "footer": "Made with Offgrid. Review it every 6 months."
   }
 }

@@ -1,6 +1,6 @@
 # MAP-24 — a place picked in search comes back under "Recientes" when the search opens again with nothing
 # typed; picking it there opens its card; "Limpiar" asks, then empties the list.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, maps, seeded-map]
 ---
 - runFlow: ../../subflows/launch.yaml

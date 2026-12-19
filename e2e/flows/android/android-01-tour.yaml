@@ -2,7 +2,7 @@
 # rows, find bar and keyboard, bookmarks list, setup wizard). Real downloads (1 MB + 12 MB):
 # a release build can't be seeded. Run with npm run e2e:android.
 # Tabs are a text bar at the bottom whose labels repeat on Home's cards: tapped by position.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - runFlow: ../../subflows/launch.yaml
@@ -13,7 +13,7 @@ tags: [android, network, routing-live, maps-live]
 - back
 
 # Collection level: its download button confirms first.
-- tapOn: { point: "63%,93%" }   # Biblioteca
+- tapOn: { id: "books.vertical" }   # Biblioteca
 - assertNotVisible: "Medicina.*"   # no health features on Android (src/lib/health.ts)
 - tapOn: "Supervivencia.*"
 - tapOn: { id: "pack-download-survival-essential" }
@@ -23,7 +23,7 @@ tags: [android, network, routing-live, maps-live]
 - back
 
 # Reader: a small archive, bookmarks list (B3), find bar over the keyboard (B2).
-- openLink: nomadpocket:///library/resource/devdocs_en_bash
+- openLink: offgrid:///library/resource/devdocs_en_bash
 - tapOn: "Descargar · .*"
 - tapOn:   # the emulator is on mobile data: "Descargas solo con Wi-Fi"
     text: "(?i)usar datos móviles"
@@ -67,7 +67,7 @@ tags: [android, network, routing-live, maps-live]
 - back
 
 # Places: the delete button sits beside the row (B1).
-- tapOn: { point: "37%,93%" }   # Mapas
+- tapOn: { id: "map" }   # Mapas
 - extendedWaitUntil:
     visible: "Tus mapas"
     timeout: 20000
@@ -87,7 +87,7 @@ tags: [android, network, routing-live, maps-live]
 - back
 
 # Course: the lesson check sits beside the lesson's button (B1).
-- openLink: nomadpocket:///library/resource/freecodecamp_es_all
+- openLink: offgrid:///library/resource/freecodecamp_es_all
 - tapOn: "Descargar · .*"
 - tapOn:   # the emulator is on mobile data: "Descargas solo con Wi-Fi"
     text: "(?i)usar datos móviles"
@@ -96,7 +96,7 @@ tags: [android, network, routing-live, maps-live]
     visible: "Abrir"
     timeout: 180000
 - back
-- tapOn: { point: "63%,93%" }   # Biblioteca: Cursos is one of its collections
+- tapOn: { id: "books.vertical" }   # Biblioteca: Cursos is one of its collections
 - scrollUntilVisible:
     element: { id: "collection-courses" }
 - tapOn: { id: "collection-courses" }
@@ -109,6 +109,6 @@ tags: [android, network, routing-live, maps-live]
 - takeScreenshot: 09-course
 - back
 
-- tapOn: { point: "88%,93%" }   # Asistente
+- tapOn: { id: "text.bubble" }   # Asistente
 - assertVisible: "Elige un modelo para empezar|¿En qué te ayudo\\?"
 - takeScreenshot: 10-assistant

@@ -3,7 +3,7 @@
 # Home offers alerts once ("Nuevo", "Activar avisos" / "Ahora no"). Turned on from that card in Madrid, against the
 # stand-in feeds of scripts/e2e-alerts-feed.py: the card gives way to the orange warning in force, and the offer
 # doesn't come back after a relaunch.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, full, alerts, alerts-server, seeded-onboarded]
 ---
 - setLocation:

@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Nomad Pocket",
-    "slug": "nomad-pocket",
+    "name": "Offgrid",
+    "slug": "offgrid",
     "version": "2.5.1",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
-    "scheme": "nomadpocket",
-    "userInterfaceStyle": "dark",
+    "scheme": "offgrid",
+    "userInterfaceStyle": "light",
     "locales": {
       "es": "./locales/es.json",
       "en": "./locales/en.json"
@@ -16,7 +16,7 @@
       "entitlements": {
         "com.apple.developer.usernotifications.time-sensitive": true
       },
-      "bundleIdentifier": "com.fjlinde.nomadpocket",
+      "bundleIdentifier": "com.deenod.offgrid",
       "buildNumber": "52",
       "supportsTablet": true,
       "infoPlist": {
@@ -28,7 +28,7 @@
         "UIFileSharingEnabled": true,
         "LSSupportsOpeningDocumentsInPlace": true,
         "ITSAppUsesNonExemptEncryption": false,
-        "NSPhotoLibraryUsageDescription": "Nomad Pocket no accede a tus fotos. Algunas librerías incluidas pueden leer imágenes de la fototeca, pero la app nunca lo solicita.",
+        "NSPhotoLibraryUsageDescription": "Offgrid no accede a tus fotos. Algunas librerías incluidas pueden leer imágenes de la fototeca, pero la app nunca lo solicita.",
         "UIBackgroundModes": [
           "location",
           "audio"
@@ -36,7 +36,7 @@
       }
     },
     "android": {
-      "package": "com.fjlinde.nomadpocket",
+      "package": "com.deenod.offgrid",
       "versionCode": 34,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -44,7 +44,7 @@
         "android.permission.WRITE_EXTERNAL_STORAGE"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#0C0C0C",
+        "backgroundColor": "#EEEFE8",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -56,8 +56,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0C0C0C",
-          "image": "./assets/images/splash-icon-dark.png",
+          "backgroundColor": "#EEEFE8",
+          "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
       ],
@@ -66,13 +66,9 @@
         {
           "ios": {
             "fonts": [
-              "./assets/fonts/ChakraPetch-Medium.ttf",
-              "./assets/fonts/ChakraPetch-SemiBold.ttf",
-              "./assets/fonts/ChakraPetch-Bold.ttf",
-              "./assets/fonts/IBMPlexSans-Regular.ttf",
-              "./assets/fonts/IBMPlexSans-Medium.ttf",
-              "./assets/fonts/IBMPlexSans-SemiBold.ttf",
-              "./assets/fonts/IBMPlexSans-Bold.ttf",
+              "./assets/fonts/SpaceGrotesk-Regular.ttf",
+              "./assets/fonts/SpaceGrotesk-Medium.ttf",
+              "./assets/fonts/SpaceGrotesk-Bold.ttf",
               "./assets/fonts/IBMPlexMono-Regular.ttf",
               "./assets/fonts/IBMPlexMono-Medium.ttf"
             ]
@@ -80,39 +76,18 @@
           "android": {
             "fonts": [
               {
-                "fontFamily": "Chakra Petch",
+                "fontFamily": "Space Grotesk",
                 "fontDefinitions": [
                   {
-                    "path": "./assets/fonts/ChakraPetch-Medium.ttf",
-                    "weight": 500
-                  },
-                  {
-                    "path": "./assets/fonts/ChakraPetch-SemiBold.ttf",
-                    "weight": 600
-                  },
-                  {
-                    "path": "./assets/fonts/ChakraPetch-Bold.ttf",
-                    "weight": 700
-                  }
-                ]
-              },
-              {
-                "fontFamily": "IBM Plex Sans",
-                "fontDefinitions": [
-                  {
-                    "path": "./assets/fonts/IBMPlexSans-Regular.ttf",
+                    "path": "./assets/fonts/SpaceGrotesk-Regular.ttf",
                     "weight": 400
                   },
                   {
-                    "path": "./assets/fonts/IBMPlexSans-Medium.ttf",
+                    "path": "./assets/fonts/SpaceGrotesk-Medium.ttf",
                     "weight": 500
                   },
                   {
-                    "path": "./assets/fonts/IBMPlexSans-SemiBold.ttf",
-                    "weight": 600
-                  },
-                  {
-                    "path": "./assets/fonts/IBMPlexSans-Bold.ttf",
+                    "path": "./assets/fonts/SpaceGrotesk-Bold.ttf",
                     "weight": 700
                   }
                 ]
@@ -153,7 +128,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Nomad Pocket usa tu ubicación para mostrarte en los mapas sin conexión, medir distancias y guiarte hasta lugares y puntos de emergencia, también con la pantalla bloqueada mientras navegas.",
+          "locationWhenInUsePermission": "Offgrid usa tu ubicación para mostrarte en los mapas sin conexión, medir distancias y guiarte hasta lugares y puntos de emergencia, también con la pantalla bloqueada mientras navegas.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -189,7 +164,7 @@
         {
           "enableRemoteNotifications": true,
           "icon": "./assets/images/notification-icon.png",
-          "color": "#F2643A"
+          "color": "#C2410C"
         }
       ],
       "./plugins/with-android-backup-rules",
@@ -200,7 +175,7 @@
         "./plugins/with-carplay",
         {
           "enabled": true,
-          "entitlement": true
+          "entitlement": false
         }
       ],
       [
@@ -214,8 +189,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Nomad Pocket usa el micrófono solo cuando tocas el botón de dictar en el asistente, para escribir tu pregunta con la voz. El audio se procesa en tu dispositivo y no se guarda ni se envía.",
-          "speechRecognitionPermission": "Nomad Pocket convierte tu voz en texto en tu dispositivo, sin conexión, cuando dictas una pregunta al asistente."
+          "microphonePermission": "Offgrid usa el micrófono solo cuando tocas el botón de dictar en el asistente, para escribir tu pregunta con la voz. El audio se procesa en tu dispositivo y no se guarda ni se envía.",
+          "speechRecognitionPermission": "Offgrid convierte tu voz en texto en tu dispositivo, sin conexión, cuando dictas una pregunta al asistente."
         }
       ],
       "expo-background-task"

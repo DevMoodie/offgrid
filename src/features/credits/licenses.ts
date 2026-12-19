@@ -14,7 +14,7 @@ export {
   type CreditsData,
 } from './credits-core';
 
-export const SOURCE_URL = 'https://github.com/franlindebl/nomad-pocket';
+export const SOURCE_URL = 'https://github.com/DevMoodie/offgrid';
 
 let cache: CreditsData | undefined;
 

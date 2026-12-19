@@ -79,8 +79,11 @@ export function buildMapStyle(opts: {
   lang: string;
   assets: MapAssets;
   sources: MapSourceInput[];
+  /** The app's map ground (land and the background behind tiles), over the flavor's own. */
+  ground?: string;
 }): StyleSpecification {
-  const flavor = namedFlavor(opts.scheme);
+  const named = namedFlavor(opts.scheme);
+  const flavor = opts.ground ? { ...named, background: opts.ground, earth: opts.ground } : named;
   const style: StyleSpecification = {
     version: 8,
     glyphs: opts.assets.glyphs,

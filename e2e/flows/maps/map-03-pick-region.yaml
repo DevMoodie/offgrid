@@ -1,6 +1,6 @@
 # MAP-03 — the country picker (countries only, the phone's country first) opens the
 # country sheet: what the download brings and its size, from the local catalogs.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, maps, routing-server, maps-server]
 ---
 - runFlow: ../../subflows/launch.yaml

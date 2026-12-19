@@ -37,7 +37,7 @@ final class CarSpeedView: UIView {
     signView.layer.cornerRadius = Self.sign / 2
     signView.layer.borderWidth = 5
     signView.layer.borderColor = SpeedColors.signRing.cgColor
-    limitLabel.font = Self.font("ChakraPetch-Bold", 18, .heavy)
+    limitLabel.font = Self.font("SpaceGrotesk-Bold", 18, .heavy)
     limitLabel.textColor = SpeedColors.signText
     limitLabel.textAlignment = .center
     limitLabel.adjustsFontSizeToFitWidth = true
@@ -50,9 +50,9 @@ final class CarSpeedView: UIView {
     panel.layer.shadowOpacity = 0.5
     panel.layer.shadowRadius = 8
     panel.layer.shadowOffset = CGSize(width: 0, height: 3)
-    valueLabel.font = Self.font("ChakraPetch-SemiBold", 19, .semibold)
+    valueLabel.font = Self.font("SpaceGrotesk-Bold", 19, .semibold)
     valueLabel.textAlignment = .center
-    unitLabel.font = Self.font("IBMPlexSans-Medium", 11, .medium)
+    unitLabel.font = Self.font("SpaceGrotesk-Medium", 11, .medium)
     unitLabel.textAlignment = .center
 
     let numbers = UIStackView(arrangedSubviews: [valueLabel, unitLabel])

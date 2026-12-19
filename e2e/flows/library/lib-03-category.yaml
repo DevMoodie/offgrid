@@ -1,5 +1,5 @@
 # LIB-03 — a collection lists every level with its resources and confirms before downloading one level.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, library]
 ---
 - runFlow: ../../subflows/launch.yaml

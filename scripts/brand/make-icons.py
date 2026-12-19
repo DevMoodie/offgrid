@@ -1,94 +1,83 @@
-"""Draws the app icon and splash from one vector source (the "B · Brújula" design, 2026-11-02):
-a graduated grey bezel, the north half of the needle in signal yellow, the south half in outline,
-on the app's near-black. Writes:
+"""Draws the Offgrid icon and splash: an ink-green tent with a blaze door on a short ground line, on paper (the same
+shapes as src/components/TentMark.tsx). Writes:
 
-  assets/expo.icon/Assets/{ring,needle}.svg   iOS 26 Icon Composer layers (icon.json sets the fill)
+  assets/expo.icon/Assets/{tent,door}.svg + icon.json   iOS 26 Icon Composer layers and fill
   assets/images/icon.png                      1024 px, opaque (App Store, fallbacks)
   assets/images/android-icon-{foreground,background,monochrome}.png   adaptive icon layers
-  assets/images/notification-icon.png         96 px white silhouette
-  assets/images/splash-icon{,-dark}.png       the glyph on transparent (the splash is dark only)
-  site/icon.png, site/favicon.png             the privacy/support site
+  assets/images/notification-icon.png         96 px white silhouette, door cut out
+  assets/images/splash-icon.png               the tent on transparent (the splash is paper)
 
-Colours: bg and accent of src/theme/tokens.ts and the bezel grey #8F8F89. Rerun after changing them.
-Needs cairosvg (and the cairo library) and Pillow.
-Usage: python3 -I scripts/brand/make-icons.py
+Colours: ink, paper and accent of src/theme/tokens.ts. Rerun after changing them or the tent. Needs Pillow only.
+Usage: python3 scripts/brand/make-icons.py
 """
-import io
-import math
-import os
+import json
+from pathlib import Path
+from PIL import Image, ImageDraw
 
-import cairosvg
-from PIL import Image
+ROOT = Path(__file__).resolve().parents[2]
+IMG = ROOT / 'assets/images'
+ICON = ROOT / 'assets/expo.icon'
+INK, PAPER, BLAZE = '#1D2B22', '#EEEFE8', '#C2410C'
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
-BG = "#0C0C0C"
-YELLOW = "#FFD60A"
-GREY = "#8F8F89"
-
-
-def bezel(ring):
-    """Grey ring with ticks every 15 degrees (longer at 45 and 90), none at north."""
-    s = f'<circle cx="512" cy="512" r="336" fill="none" stroke="{ring}" stroke-width="16"/>'
-    for d in range(15, 360, 15):
-        a = math.radians(d)
-        length = 46 if d % 90 == 0 else 30 if d % 45 == 0 else 18
-        x1, y1 = 512 + 300 * math.sin(a), 512 - 300 * math.cos(a)
-        x2, y2 = 512 + (300 - length) * math.sin(a), 512 - (300 - length) * math.cos(a)
-        s += f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{ring}" stroke-width="12"/>'
-    return s
+# TentMark's shapes, in its 512 box.
+BODY = [(256, 112), (424, 318), (424, 362), (88, 362), (88, 318)]
+DOOR = [(256, 222), (344, 362), (168, 362)]
+GROUND = (160, 380, 352, 396)
+CENTER = (256, 254)
+# The tent spans this much of the 1024 icon's width.
+SCALE = 0.62 * 1024 / (424 - 88)
 
 
-def needle(north, south, hub_fill):
-    """North marker and north half in yellow, south half in outline, hub ring."""
-    return (
-        f'<rect x="498" y="150" width="28" height="60" fill="{north}"/>'
-        f'<path d="M512 262L588 512H436Z" fill="{north}"/>'
-        f'<path d="M436 512H588L512 762Z" fill="none" stroke="{south}" stroke-width="16" stroke-linejoin="miter"/>'
-        f'<circle cx="512" cy="512" r="30" fill="{hub_fill}" stroke="{north}" stroke-width="14"/>'
-    )
+def to_icon(pts, box=1.0):
+    """512-box points to a 1024 canvas, centred; box < 1 shrinks the artwork (Android safe zone)."""
+    s = SCALE * box
+    return [(512 + (x - CENTER[0]) * s, 512 + (y - CENTER[1]) * s) for x, y in pts]
 
 
-def svg(inner, background=None, scale=1.0):
-    """1024 canvas; `scale` shrinks the drawing around the centre (adaptive icon safe zone)."""
-    bg = f'<rect width="1024" height="1024" fill="{background}"/>' if background else ""
-    g = f'<g transform="translate(512 512) scale({scale}) translate(-512 -512)">{inner}</g>'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{bg}{g}</svg>'
+def ground(box=1.0):
+    x0, y0, x1, y1 = GROUND
+    return to_icon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], box)
 
 
-def png(source, size, path, opaque=False):
-    data = cairosvg.svg2png(bytestring=source.encode(), output_width=size, output_height=size)
-    img = Image.open(io.BytesIO(data)).convert("RGBA")
-    if opaque:
-        img = img.convert("RGB")
-    full = os.path.join(ROOT, path)
-    img.save(full, optimize=True)
-    print(f"{path} {size}px")
+def draw(size, bg, body, door, box=1.0, cut_door=False):
+    """Renders at 4x and downsamples. cut_door leaves the door transparent (silhouettes)."""
+    S = size * 4
+    k = S / 1024
+    sc = lambda pts: [(x * k, y * k) for x, y in pts]
+    im = Image.new('RGBA', (S, S), bg)
+    d = ImageDraw.Draw(im)
+    d.polygon(sc(to_icon(BODY, box)), fill=body)
+    d.polygon(sc(ground(box)), fill=body)
+    d.polygon(sc(to_icon(DOOR, box)), fill=(0, 0, 0, 0) if cut_door else door)
+    return im.resize((size, size), Image.LANCZOS)
 
 
-def write(path, text):
-    with open(os.path.join(ROOT, path), "w") as f:
-        f.write(text + "\n")
-    print(path)
+# iOS / generic icon
+draw(1024, PAPER, INK, BLAZE).convert('RGB').save(IMG / 'icon.png')
+# Android adaptive: solid paper background, artwork inside the 66% safe zone.
+Image.new('RGB', (512, 512), PAPER).save(IMG / 'android-icon-background.png')
+draw(512, (0, 0, 0, 0), INK, BLAZE, box=0.62).save(IMG / 'android-icon-foreground.png')
+draw(432, (0, 0, 0, 0), 'white', None, box=0.62, cut_door=True).save(IMG / 'android-icon-monochrome.png')
+# Splash on paper.
+draw(456, (0, 0, 0, 0), INK, BLAZE, box=0.9).save(IMG / 'splash-icon.png')
+# Android status-bar notification icon: white silhouette, a little larger so it reads at 24 dp.
+draw(96, (0, 0, 0, 0), 'white', None, box=1.25, cut_door=True).save(IMG / 'notification-icon.png')
 
-
-GLYPH = bezel(GREY) + needle(YELLOW, GREY, BG)
-WHITE = bezel("#FFFFFF") + needle("#FFFFFF", "#FFFFFF", "none")
-# Android adaptive icons draw a 108 dp layer and show the central 66 dp circle (61 %): the bezel
-# (672 of 1024) is shrunk to sit inside it with a little air.
-SAFE = 0.86
-
-# iOS 26 Icon Composer layers: the fill colour lives in icon.json.
-write("assets/expo.icon/Assets/ring.svg", svg(bezel(GREY)))
-write("assets/expo.icon/Assets/needle.svg", svg(needle(YELLOW, GREY, BG)))
-
-png(svg(GLYPH, BG), 1024, "assets/images/icon.png", opaque=True)
-png(svg("", BG), 512, "assets/images/android-icon-background.png", opaque=True)
-png(svg(GLYPH, None, SAFE), 512, "assets/images/android-icon-foreground.png")
-png(svg(WHITE, None, SAFE), 432, "assets/images/android-icon-monochrome.png")
-# Notification icons show at 24 dp: the ring and needle only, no ticks.
-RING_ONLY = '<circle cx="512" cy="512" r="336" fill="none" stroke="#FFFFFF" stroke-width="40"/>'
-png(svg(RING_ONLY + needle("#FFFFFF", "#FFFFFF", "none"), None, 1.3), 96, "assets/images/notification-icon.png")
-png(svg(GLYPH), 456, "assets/images/splash-icon-dark.png")
-png(svg(GLYPH), 456, "assets/images/splash-icon.png")
-png(svg(GLYPH, BG), 256, "site/icon.png", opaque=True)
-png(svg(GLYPH, BG), 48, "site/favicon.png", opaque=True)
+# iOS 26 Icon Composer layers (assets/expo.icon).
+assets = ICON / 'Assets'
+for old in assets.glob('*.svg'):
+    old.unlink()
+path = lambda pts: 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + ' Z'
+svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>\n'
+(assets / 'tent.svg').write_text(svg(f'<path d="{path(to_icon(BODY))} {path(ground())}" fill="{INK}"/>'))
+(assets / 'door.svg').write_text(svg(f'<path d="{path(to_icon(DOOR))}" fill="{BLAZE}"/>'))
+icon = {
+    'fill': {'automatic-gradient': 'extended-srgb:0.93333,0.93725,0.90980,1.00000'},
+    'groups': [
+        {'layers': [{'image-name': 'door.svg', 'name': 'door'}], 'shadow': {'kind': 'neutral', 'opacity': 0.4}, 'translucency': {'enabled': True, 'value': 0.3}},
+        {'layers': [{'image-name': 'tent.svg', 'name': 'tent'}], 'shadow': {'kind': 'neutral', 'opacity': 0.3}},
+    ],
+    'supported-platforms': {'circles': ['watchOS'], 'squares': 'shared'},
+}
+(ICON / 'icon.json').write_text(json.dumps(icon, indent=2) + '\n')
+print('ok')

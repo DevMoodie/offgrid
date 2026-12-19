@@ -1,5 +1,5 @@
 # X-01 — bookmarks, places and course progress survive an app restart.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, cross, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

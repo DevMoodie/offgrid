@@ -66,8 +66,8 @@
   "channelBody": "Weather warnings and earthquakes published by official services where you are",
   "notifyMore_one": "{{count}} more official alert",
   "notifyMore_other": "{{count}} more official alerts",
-  "notifyMoreBody": "Open them in Nomad Pocket.",
-  "disclaimer": "Nomad Pocket doesn't issue alerts: it shows those published by official services, and they may be late or not arrive. In an emergency, always follow the authorities' alerts on your phone (cell broadcast) and call {{number}}.",
+  "notifyMoreBody": "Open them in Offgrid.",
+  "disclaimer": "Offgrid doesn't issue alerts: it shows those published by official services, and they may be late or not arrive. In an emergency, always follow the authorities' alerts on your phone (cell broadcast) and call {{number}}.",
   "offer": {
     "badge": "New",
     "title": "Official alerts where you are",
@@ -144,7 +144,7 @@
     "position": "Location used",
     "positionNone": "None yet",
     "positionAt": "Approximate (about 100 m) · {{ago}}",
-    "positionBody": "Kept only on your phone and updated when you open the app. To alert you at once, Nomad Pocket's alerts server only gets the grid square of about 10 km you are in. In the USA it is also sent to the NWS, rounded to about 5 km, to ask for that point's alerts.",
+    "positionBody": "Kept only on your phone and updated when you open the app. To alert you at once, Offgrid's alerts server only gets the grid square of about 10 km you are in. In the USA it is also sent to the NWS, rounded to about 5 km, to ask for that point's alerts.",
     "sources": "Sources checked",
     "backgroundBody": "The system decides when to check: hours can pass between checks, especially on iPhone or if you close the app completely. Opening the app always checks.",
     "runs": "Recent checks",
@@ -165,7 +165,7 @@
     "runNotified_other": "{{count}} notifications",
     "push": "Instant alerts",
     "pushOn": "On",
-    "pushOnBody": "Nomad Pocket's alerts server checks the sources every minute and alerts you as soon as a warning is published for your area. It only knows your grid square of about 10 km, your language and your preferences.",
+    "pushOnBody": "Offgrid's alerts server checks the sources every minute and alerts you as soon as a warning is published for your area. It only knows your grid square of about 10 km, your language and your preferences.",
     "pushOff": "Not available right now"
   }
 }

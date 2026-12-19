@@ -1,7 +1,7 @@
 # AI-09 — a finished answer offers Copy (puts it on the clipboard, "Copiado" toast) and, being the last one, Regenerate
 # (answers the same question again; the buttons come back once it ends). Needs the system model
 # (Apple Intelligence, iOS 27 simulator). Asserts structure only: the answer text is not deterministic.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [nightly, assistant, seeded, ios-only]
 ---
 - runFlow: ../../subflows/launch.yaml

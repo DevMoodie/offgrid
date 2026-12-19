@@ -1,13 +1,13 @@
 import * as Device from 'expo-device';
 import { router } from 'expo-router';
-import { BellRing, BookOpen, Check, Compass, Map, ShieldCheck, MessageSquareText, Stethoscope, Tent, Users, X, type LucideIcon } from 'lucide-react-native';
+import { BellRing, BookOpen, Check, Map, ShieldCheck, MessageSquareText, Stethoscope, Tent, Users, X, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Badge, Button, Card, IconBadge, IconButton, PressableScale, Row, Segmented, Switch, Text } from '@/components/ui';
+import { Badge, Button, Card, IconBadge, IconButton, PressableScale, Row, Segmented, Text } from '@/components/ui';
 import { ramGB, SYSTEM_MODEL_ID } from '@/features/assistant/models';
 import { downloadModel } from '@/features/assistant/register';
 import { useSystemModel } from '@/features/assistant/system';
@@ -31,13 +31,14 @@ import { AlertsDisclaimer } from '@/features/alerts/components';
 import { declineAlerts, enableAlerts, markAlertsOffered } from '@/features/alerts/enable';
 import { useAlertsState } from '@/features/alerts/state';
 import { showToast } from '@/components/Toast';
+import { TentMark } from '@/components/TentMark';
 import { useItems } from '@/features/content/items';
 import type { AppLanguage } from '@/i18n';
 import { formatBytes } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import { freeBytes, STORAGE_HEADROOM } from '@/lib/storage';
 import { useSettings } from '@/stores/settings';
-import { layout, radius, space, useTheme, type Hue } from '@/theme';
+import { displayFamily, layout, radius, space, useTheme, type Hue } from '@/theme';
 
 type Piece = 'country' | 'guides' | 'wikipedia' | 'assistant';
 
@@ -82,7 +83,7 @@ function KitRow({
       accessibilityState={onChange ? { checked: value } : undefined}
       accessibilityLabel={[title, body, size, badge?.label].filter(Boolean).join(', ')}
       restOpacity={onChange && !value ? 0.6 : 1}
-      style={[styles.piece, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      style={[styles.piece, { backgroundColor: value || !onChange ? colors.surfaceAlt : colors.surface, borderColor: value && onChange ? colors.ink : 'transparent' }]}>
       <IconBadge icon={icon} hue={hue} size={40} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="headline">{title}</Text>
@@ -98,8 +99,12 @@ function KitRow({
       {badge ? (
         <Badge label={badge.label} tone={badge.tone} />
       ) : onChange ? (
-        <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-          <Switch value={value} onValueChange={onChange} />
+        <View
+          pointerEvents="none"
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+          style={[styles.tick, value ? { backgroundColor: colors.ink, borderColor: colors.ink } : { borderColor: colors.outline }]}>
+          {value ? <Check size={14} color={colors.onInk} strokeWidth={3} /> : null}
         </View>
       ) : null}
     </PressableScale>
@@ -317,10 +322,17 @@ export default function OnboardingScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       keyboardVerticalOffset={insets.bottom}
       style={[styles.root, { backgroundColor: colors.bg, paddingTop: insets.top + space.lg }]}>
-      <Row style={styles.dots}>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <View key={i} style={[styles.dot, { backgroundColor: i <= step ? colors.accent : colors.surfaceAlt, width: i === step ? 24 : 8 }]} />
-        ))}
+      <Row style={styles.header}>
+        <View style={{ flex: 1, gap: space.sm }}>
+          <Text variant="overline" color="textSecondary">
+            {t('onboarding.stepOf', { n: step + 1, total: 5 })}
+          </Text>
+          <Row gap={4}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <View key={i} style={[styles.seg, { backgroundColor: i <= step ? colors.accent : colors.surfacePressed }]} />
+            ))}
+          </Row>
+        </View>
         {rerun ? (
           // The first run can't be skipped; a second one is only a look at what's missing.
           <IconButton
@@ -337,14 +349,20 @@ export default function OnboardingScreen() {
       {step === 0 ? (
         <Animated.View key="s0" entering={FadeInDown.duration(320)} exiting={FadeOutUp.duration(200)} style={styles.flex}>
           <ScrollView contentContainerStyle={styles.content}>
-            <View style={[styles.logo, { backgroundColor: colors.ink }]}>
-              <Compass size={40} color={colors.accent} strokeWidth={1.75} />
+            <View style={[styles.hero, { backgroundColor: colors.ink }]}>
+              <TentMark size={88} body={colors.onInk} />
+              <Text style={[styles.wordmark, { color: colors.onInk }]} accessibilityLabel={tc('appName')}>
+                offgrid<Text style={[styles.wordmark, { color: colors.accent }]}>.</Text>
+              </Text>
+              <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.7 }}>
+                {t('onboarding.tagline')}
+              </Text>
             </View>
-            <Text variant="display">{t('onboarding.welcomeTitle')}</Text>
+            <Text variant="title1">{t('onboarding.welcomeTitle')}</Text>
             <Text variant="body" color="textSecondary">
               {HEALTH_FEATURES ? t('onboarding.welcomeBody') : t('onboarding.welcomeBodyNoHealth')}
             </Text>
-            <View style={{ gap: space.md }}>
+            <View style={styles.points}>
               {[
                 { icon: Map, hue: 'maps' as Hue, key: 'pointMaps' },
                 HEALTH_FEATURES
@@ -353,12 +371,12 @@ export default function OnboardingScreen() {
                 { icon: MessageSquareText, hue: 'ai' as Hue, key: 'pointAi' },
                 { icon: Users, hue: 'survival' as Hue, key: 'pointPlan' },
               ].map((p) => (
-                <Row key={p.key} gap={space.md}>
+                <View key={p.key} style={[styles.point, { backgroundColor: colors.surface }]}>
                   <IconBadge icon={p.icon} hue={p.hue} size={36} />
-                  <Text variant="callout" style={{ flex: 1 }}>
+                  <Text variant="footnote" weight="600">
                     {t(`onboarding.${p.key}`)}
                   </Text>
-                </Row>
+                </View>
               ))}
             </View>
             <View style={{ gap: space.sm, marginTop: space.md }}>
@@ -497,16 +515,24 @@ export default function OnboardingScreen() {
                 badge={kit.modelInstalled ? installedBadge : kit.modelDownloading ? downloadingBadge : undefined}
               />
             </View>
-            <Card style={{ gap: space.xs }}>
-              <Row style={{ justifyContent: 'space-between' }}>
-                <Text variant="headline">{t('onboarding.kit.total')}</Text>
-                {countryPending ? <ActivityIndicator color={colors.textSecondary} /> : <Text variant="headline" tabular>{formatBytes(kit.total)}</Text>}
+            <Card style={{ gap: space.xs }} background={colors.ink}>
+              <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.75 }}>
+                  {t('onboarding.kit.total')}
+                </Text>
+                {countryPending ? (
+                  <ActivityIndicator color={colors.onInk} />
+                ) : (
+                  <Text tint={colors.onInk} style={styles.total} tabular>
+                    {formatBytes(kit.total)}
+                  </Text>
+                )}
               </Row>
-              <Text variant="footnote" color={fits ? 'textSecondary' : 'danger'} tabular>
+              <Text variant="footnote" tint={fits ? colors.onInk : colors.accentSoft} style={{ opacity: fits ? 0.75 : 1 }} tabular>
                 {fits ? t('onboarding.free', { size: formatBytes(Math.max(0, kit.free)) }) : t('onboarding.tooBig')}
               </Text>
               {countryFailed ? (
-                <Text variant="footnote" color="warning">
+                <Text variant="footnote" tint={colors.accentSoft}>
                   {countrySize.status === 'offline' ? t('onboarding.kit.offline') : t('onboarding.kit.sizeFailed')}
                 </Text>
               ) : null}
@@ -549,8 +575,10 @@ export default function OnboardingScreen() {
       {step === 3 ? (
         <Animated.View key="s3" entering={FadeInDown.duration(320)} style={styles.flex}>
           <ScrollView contentContainerStyle={styles.content}>
-            <IconBadge icon={BellRing} hue="survival" size={64} />
-            <Text variant="display">{ta('offer.title')}</Text>
+            <View style={[styles.badge, { backgroundColor: colors.accentSoft }]}>
+              <BellRing size={30} color={colors.accent} strokeWidth={2} />
+            </View>
+            <Text variant="title1">{ta('offer.title')}</Text>
             <Text variant="body" color="textSecondary">
               {ta('offer.body')}
             </Text>
@@ -583,8 +611,10 @@ export default function OnboardingScreen() {
       {step === 4 ? (
         <Animated.View key="s4" entering={FadeInDown.duration(320)} style={styles.flex}>
           <ScrollView contentContainerStyle={styles.content}>
-            <IconBadge icon={started ? ShieldCheck : Check} hue="agriculture" size={64} />
-            <Text variant="display">{started ? t('onboarding.readyTitle') : t('onboarding.readyTitleEmpty')}</Text>
+            <View style={[styles.badge, { backgroundColor: colors.success }]}>
+              {started ? <ShieldCheck size={30} color={colors.onInk} strokeWidth={2} /> : <Check size={30} color={colors.onInk} strokeWidth={2.6} />}
+            </View>
+            <Text variant="title1">{started ? t('onboarding.readyTitle') : t('onboarding.readyTitleEmpty')}</Text>
             <Text variant="body" color="textSecondary">
               {started ? t('onboarding.readyBodyDownloads') : t('onboarding.readyBodyEmpty')}
             </Text>
@@ -611,18 +641,24 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1, ...layout.column, paddingHorizontal: space.gutter },
   flex: { flex: 1, gap: space.lg },
-  dots: { gap: 6, marginBottom: space.lg },
+  header: { gap: space.md, marginBottom: space.lg, alignItems: 'flex-end' },
   close: { marginLeft: 'auto' },
-  dot: { height: 8 },
+  seg: { flex: 1, height: 4, borderRadius: 2 },
   content: { gap: space.lg, paddingBottom: space.xl },
-  logo: { width: 80, height: 80, alignItems: 'center', justifyContent: 'center' },
+  hero: { borderRadius: radius.xl, borderCurve: 'continuous', alignItems: 'center', paddingVertical: space.xxl, gap: space.sm },
+  wordmark: { fontFamily: displayFamily, fontWeight: '700', fontSize: 34, lineHeight: 38, letterSpacing: -1.2 },
+  points: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  point: { flexBasis: '48%', flexGrow: 1, gap: space.sm, padding: space.md, borderRadius: radius.lg, borderCurve: 'continuous' },
+  badge: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
+  total: { fontFamily: displayFamily, fontWeight: '700', fontSize: 30, lineHeight: 34, letterSpacing: -0.8 },
+  tick: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   piece: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
     padding: space.lg,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     borderCurve: 'continuous',
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 2,
   },
 });

@@ -1,6 +1,6 @@
 # LIB-08 — "Limpiar" on Library's "Seguir leyendo" and on Home's "Continuar" clears the reading history after asking;
 # both sections then disappear.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, library, home, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

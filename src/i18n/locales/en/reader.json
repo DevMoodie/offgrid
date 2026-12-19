@@ -38,7 +38,7 @@
   "openFailedBody": "The file may be damaged or incomplete.",
   "pageCrashed": "This page couldn't be shown",
   "pageCrashedBody": "It needs more memory than this device can give it. Go back or open another page.",
-  "externalLinkTitle": "Leave Nomad Pocket?",
+  "externalLinkTitle": "Leave Offgrid?",
   "externalLinkBody": "This link opens {{target}} outside the app.",
   "loading": "Opening…",
   "dismiss": "Dismiss",

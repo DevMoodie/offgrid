@@ -1,5 +1,5 @@
 # PREP-04 — a map place becomes the meeting point, opens on the map and survives a restart.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, prepare, maps, seeded-map]
 ---
 - runFlow: ../../subflows/launch.yaml

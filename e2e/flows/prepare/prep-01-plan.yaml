@@ -1,5 +1,5 @@
 # PREP-01 — Home's "Mi plan familiar" opens the family plan; it keeps contacts, a meeting point, health and home notes.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, prepare]
 ---
 - runFlow: ../../subflows/launch.yaml

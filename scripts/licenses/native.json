@@ -1,11 +1,12 @@
 {
   "_about": "Hand-kept credits for what package-lock.json can't see: prebuilt native libraries (modules/*/scripts/fetch-ios-libs.sh, modules/*/android/build.gradle, pods and Maven artifacts pulled by npm packages) and bundled data. Keep versions in step with those files, then run `node scripts/licenses.mjs`. `text` is a path relative to this folder (../../LICENSE is the app's own GPL-3.0); null means there is no text to reproduce and `url` says where the terms are.",
   "app": {
-    "id": "nomad-pocket",
-    "name": "Nomad Pocket",
+    "id": "offgrid",
+    "name": "Offgrid",
     "license": "GPL-3.0-or-later",
-    "copyright": ["Copyright (C) 2026 Fran Linde Blázquez and contributors"],
-    "url": "https://github.com/franlindebl/nomad-pocket",
+    "copyright": ["Copyright (C) 2026 DevMoodie (Offgrid)", "Copyright (C) 2026 Fran Linde Blázquez and contributors (Nomad Pocket)"],
+    "url": "https://github.com/DevMoodie/offgrid",
+    "note": "Offgrid is a fork of Nomad Pocket by Fran Linde Blázquez (https://github.com/franlindebl/nomad-pocket), under the same GPL-3.0-or-later.",
     "text": "../../LICENSE"
   },
   "native": [
@@ -73,7 +74,7 @@
         "Copyright (C) 2014-2021 Evgeny Grin (Karlson2k)"
       ],
       "url": "https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-0.9.76.tar.gz",
-      "note": "Statically linked. The complete source of Nomad Pocket (the work that uses the library) is published under GPL-3.0, so it can be rebuilt and relinked with a modified libmicrohttpd.",
+      "note": "Statically linked. The complete source of Offgrid (the work that uses the library) is published under GPL-3.0, so it can be rebuilt and relinked with a modified libmicrohttpd.",
       "text": "texts/LGPL-2.1.txt"
     },
     {
@@ -781,16 +782,16 @@
       "text": "texts/noto-sans-OFL.txt"
     },
     {
-      "id": "chakra-petch",
-      "name": "Chakra Petch (app font)",
+      "id": "space-grotesk",
+      "name": "Space Grotesk (app font)",
       "license": "OFL-1.1",
-      "copyright": ["Copyright 2018 The Chakra Petch Project Authors"],
-      "url": "https://github.com/cadsondemak/Chakra-Petch",
-      "text": "texts/chakra-petch-OFL.txt"
+      "copyright": ["Copyright 2020 The Space Grotesk Project Authors"],
+      "url": "https://github.com/floriankarsten/space-grotesk",
+      "text": "texts/space-grotesk-OFL.txt"
     },
     {
       "id": "ibm-plex",
-      "name": "IBM Plex Sans and IBM Plex Mono (app fonts)",
+      "name": "IBM Plex Mono (app font)",
       "license": "OFL-1.1",
       "copyright": ["Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\""],
       "url": "https://github.com/IBM/plex",
@@ -811,7 +812,7 @@
       "license": "CC BY 4.0 with MeteoAlarm's redistribution terms",
       "copyright": ["EUMETNET – MeteoAlarm and the participating National Meteorological and Hydrological Services"],
       "url": "https://meteoalarm.org/en/live/page/terms-and-conditions",
-      "note": "Official weather warnings for most of Europe (feeds.meteoalarm.org), read by Nomad Pocket's alerts server and shown with the issuing national service and its time of issue, when Official alerts are on. Time delays between this website and the www.meteoalarm.org website are possible. For the most up-to-date awareness information as published by the participating National Meteorological and Hydrological Services, please refer to www.meteoalarm.org.",
+      "note": "Official weather warnings for most of Europe (feeds.meteoalarm.org), read by Offgrid's alerts server and shown with the issuing national service and its time of issue, when Official alerts are on. Time delays between this website and the www.meteoalarm.org website are possible. For the most up-to-date awareness information as published by the participating National Meteorological and Hydrological Services, please refer to www.meteoalarm.org.",
       "text": null
     },
     {

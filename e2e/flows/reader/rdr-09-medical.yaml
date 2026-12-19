@@ -1,5 +1,5 @@
 # RDR-09 — a medical archive shows the disclaimer; once dismissed it stays dismissed after reopening.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [full, reader, seeded, ios-only]
 ---
 - runFlow: ../../subflows/launch.yaml

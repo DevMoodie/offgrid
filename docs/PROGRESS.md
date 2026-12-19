@@ -447,6 +447,45 @@ sent to Geofabrik, Overpass and the official registers, now names Offgrid and th
 first `country-packages.yml` run publishes `routing-index` and `maps-index`, the app has no country downloads. Hosting
 limits and the mirror plan: `docs/PACKAGE_HOSTING.md`.
 
+### 2026-12-19 — Offgrid's own UI: tent icon, floating tab bar, bento Home, onboarding, downloads, snackbar
+
+So Offgrid stops looking like Nomad Pocket (owner's call):
+- **Icon**: an ink tent with a blaze door on paper (picked from Seedream takes, redrawn as vectors without the
+  star); `scripts/brand/make-icons.py` and `components/TentMark.tsx` draw the same shapes.
+- **Tab bar**: the native tabs are replaced by headless `expo-router/ui` tabs with a floating ink capsule
+  (`components/TabBar.tsx`); the active tab is a blaze pill with its label. The bar sits under the screens, so the
+  tab screens get a bottom inset of 0 and `Screen`/Home now clear the status bar themselves (native tabs used to).
+  E2E taps the tabs by testID on both platforms (the old SF Symbol names); Android's position taps and iPad's label
+  taps are gone.
+- **Home** is a bento board: map tile (`home-map`), the emergency number as the blaze tile (`home-call`), nearby and
+  first aid/guides, a readiness ring tile with Complete (`home-readiness`), the family plan, and an assistant tile
+  (`home-ask`); the readiness rows stay below.
+- **Onboarding**: "Step n of 5" with a segmented bar, an ink hero with the tent and wordmark, the welcome points as
+  tiles, kit pieces as selectable tiles with a check (still `accessibilityRole="switch"`), an ink total card.
+- **Downloads**: an ink overview card (`downloads-summary`) and each download as a tile with a progress ring.
+- **Snackbar** (`showToast`): an ink bar with a blaze check that rises from the bottom, above the tab bar.
+- Map controls, the map search bar and the catalog download buttons are rounded (no outlines).
+Re-tapping the active tab still pops its stack to the root. Not run: the Maestro suite and an Android build.
+- **App id** is now `com.deenod.offgrid` (owner's pick; the Firebase Android app and the alerts server's APNs topic
+  use it): `app.json`, E2E flows and scripts, DEVELOPMENT.md and E2E.md. The old `com.devmoodie.offgrid` install is a
+  different app on devices.
+
+### 2026-12-19 — Rebrand to Offgrid, Trail theme
+
+- The fork is **Offgrid** (`com.devmoodie.offgrid`, slug and URL scheme `offgrid`, native project `Offgrid`): app name,
+  permission strings, every user-facing "Nomad Pocket" (en + es), the assistant's persona, Credits (Offgrid first,
+  Nomad Pocket's copyright kept, "a fork of Nomad Pocket by Fran Linde Blázquez" in Settings › About and the app
+  credit's note), source URL `github.com/DevMoodie/offgrid`, Overpass User-Agent, podspec homepages, E2E app id and
+  deep links. Kept on purpose: the emergency guide's "Written by / Translated by Nomad Pocket" lines (they credit who
+  wrote and translated those cards). Not touched here (other sessions): alerts server ids and UA, the routing/map
+  pack repo (`REPO` in `maps/{routing-packs,country-maps}.ts`), `site/`, workflows.
+- **Trail theme** (design canvas "Trail screens"): light only (paper `#EEEFE8`, tiles `#E1E4D9`, ink `#1D2B22`, blaze
+  `#C2410C`, sage `#5E7A5A`, map ground `#E4E7DC`), Space Grotesk 400/500/700 + IBM Plex Mono, rounded tiles and pill
+  buttons. `CornerTicks`/`ChamferFill` (Precisión's shapes) are gone. Home: "offgrid." wordmark, ink emergency card
+  with a 72 pt number and a blaze Call pill. Chat: ink user bubble, blaze send. Map: light basemap on the Trail ground.
+- New icon and splash (contour rings around a blaze summit), `scripts/brand/make-icons.py` now Pillow only.
+- Privacy URL in Settings points at `https://offgrid-58547.web.app/privacy.html` (Firebase Hosting). README and README.es rewritten for Offgrid (coming-soon store placeholders, no screenshots or donations, $3.99 one-time); `.github/FUNDING.yml` deleted.
+
 ### 2026-12-07 — Country packages: Geofabrik's new folder layout, extracts with no ISO code
 
 - The monthly run of 2026-12-05 (47515723339) failed: 34 of 263 builds and the publish job, so neither catalog

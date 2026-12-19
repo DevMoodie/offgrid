@@ -1,6 +1,6 @@
 # SRCH-05 — online, the Library search offers the same words in Kiwix's whole catalog: the row opens
 # Explore with the query already typed.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [nightly, search, network]
 ---
 - runFlow: ../../subflows/launch.yaml

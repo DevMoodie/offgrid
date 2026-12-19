@@ -1,5 +1,5 @@
 # Opens Courses, a section of the Library tab.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 ---
 - runFlow: tab-library.yaml
 - scrollUntilVisible:

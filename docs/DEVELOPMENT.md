@@ -84,11 +84,11 @@ Release build on the iOS simulator (what the E2E suite and most manual checks us
 Metro, real startup speed):
 
 ```bash
-xcodebuild -workspace ios/NomadPocket.xcworkspace -scheme NomadPocket \
+xcodebuild -workspace ios/Offgrid.xcworkspace -scheme Offgrid \
   -configuration Release -sdk iphonesimulator -derivedDataPath ios/build/sim \
   -packageAuthorizationProvider netrc build
-xcrun simctl install booted ios/build/sim/Build/Products/Release-iphonesimulator/NomadPocket.app
-xcrun simctl launch booted com.fjlinde.nomadpocket
+xcrun simctl install booted ios/build/sim/Build/Products/Release-iphonesimulator/Offgrid.app
+xcrun simctl launch booted com.deenod.offgrid
 ```
 
 Release APK for the emulator (signed with the debug keystore; no Play signing yet):
@@ -100,9 +100,9 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
 On a physical iPhone you need your own Apple team *and your own bundle id*:
-`com.fjlinde.nomadpocket` is registered to the maintainer, so another team can't sign it. Locally
+`com.deenod.offgrid` is registered to the maintainer, so another team can't sign it. Locally
 change `ios.bundleIdentifier` in `app.json` (don't commit that), run `npx expo prebuild`, open
-`ios/NomadPocket.xcworkspace` in Xcode and select your team with automatic signing, or build from
+`ios/Offgrid.xcworkspace` in Xcode and select your team with automatic signing, or build from
 the command line with `DEVELOPMENT_TEAM=<your team> CODE_SIGN_STYLE=Automatic
 -allowProvisioningUpdates`. llama.rn's extended-virtual-addressing and increased-memory-limit
 entitlements are only added to production builds (`NODE_ENV=production`), and whether a free
@@ -128,28 +128,28 @@ Unit tests import with `.ts` extensions and no `@/` aliases (Node loads them dir
 
 ## Debugging
 
-- iOS simulator logs: `xcrun simctl spawn booted log stream --predicate 'process == "NomadPocket"'`;
+- iOS simulator logs: `xcrun simctl spawn booted log stream --predicate 'process == "Offgrid"'`;
   JS `console.*` shows there in Release builds too.
 - Android: `adb logcat | grep -E "ReactNativeJS|nomad|kiwix|AndroidRuntime"`.
 - A physical iPhone with a TestFlight build (no Developer Mode needed): `brew install
   libimobiledevice`, plug it in and unlock it. `idevicecrashreport -k <dir>` copies the crash and
   jetsam reports (`-k` keeps them on the phone); `idevicesyslog > log.txt` records the live system
   log while you reproduce. A kill for memory leaves no app crash report: look for
-  `NomadPocket … killed by jetsam reason per-process-limit` in the log.
+  `Offgrid … killed by jetsam reason per-process-limit` in the log.
   (`xcrun devicectl` needs Developer Mode on the phone.)
 - A Release build on the owner's phone (Developer Mode on; a new phone must first be paired,
   `xcrun devicectl manage pair --device <udid>`, before the Developer Mode switch appears in
-  Settings): `xcodebuild build -workspace ios/NomadPocket.xcworkspace -scheme NomadPocket
+  Settings): `xcodebuild build -workspace ios/Offgrid.xcworkspace -scheme Offgrid
   -configuration Release -destination 'id=<udid>' -derivedDataPath ios/build/dd-device
   -packageAuthorizationProvider netrc DEVELOPMENT_TEAM=F3VY6C7GKX CODE_SIGN_STYLE=Automatic
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration` plus the App Store Connect key
   flags (`docs/RELEASE.md`), then `xcrun devicectl device install app --device <udid>
-  ios/build/dd-device/Build/Products/Release-iphoneos/NomadPocket.app` and `xcrun devicectl device
-  process launch --device <udid> com.fjlinde.nomadpocket`. Downloads write `[dltrace]` lines
-  (per-file phases, total speed every 10 s): `idevicesyslog -u <udid> -p NomadPocket | grep
+  ios/build/dd-device/Build/Products/Release-iphoneos/Offgrid.app` and `xcrun devicectl device
+  process launch --device <udid> com.deenod.offgrid`. Downloads write `[dltrace]` lines
+  (per-file phases, total speed every 10 s): `idevicesyslog -u <udid> -p Offgrid | grep
   dltrace`. CFNetwork's `summary for task` lines in the same log give each request's TCP
   connection and protocol (how the HTTP/2 multiplexing of GitHub ranges was found).
-- Simulator app data: `xcrun simctl get_app_container booted com.fjlinde.nomadpocket data`
+- Simulator app data: `xcrun simctl get_app_container booted com.deenod.offgrid data`
   → `Documents/content/…`; the databases are in `Library/Application Support/SQLite/nomad.db` (user data;
   open it with `sqlite3`) and `Documents/content/index/search.db` (map search index and emergency points). Drop a
   `.zim` into `Documents/content/zim/` or a `.pmtiles` (named after a region id) into
@@ -157,8 +157,8 @@ Unit tests import with `.ts` extensions and no `@/` aliases (Node loads them dir
 - Re-run the setup wizard: Settings → "Revisar descargas recomendadas" ("Review recommended downloads"), or reinstall.
 - UI automation: Maestro (`maestro --device <udid> hierarchy`, `maestro studio`) or `axe`
   on iOS; `adb shell uiautomator dump` + `adb shell input tap x y` on Android.
-- Deep links: `xcrun simctl openurl booted "nomadpocket:///library/resource/<id>"`
-  (scheme `nomadpocket`, any route works).
+- Deep links: `xcrun simctl openurl booted "offgrid:///library/resource/<id>"`
+  (scheme `offgrid`, any route works).
 
 ## Build gotchas
 
@@ -173,4 +173,4 @@ Unit tests import with `.ts` extensions and no `@/` aliases (Node loads them dir
 - Apple Intelligence fails every request on the iOS 26.5 simulator (`GenerationError -1`):
   use iOS 27. (Android has no system model: the assistant uses downloadable models only.)
 - `xcodebuild` builds for a simulator need `ios/` from `npx expo prebuild`; the E2E runner
-  builds `ios/build/sim/…/NomadPocket.app` itself when it is missing.
+  builds `ios/build/sim/…/Offgrid.app` itself when it is missing.

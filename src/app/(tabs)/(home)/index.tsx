@@ -1,39 +1,43 @@
+// Home as a bento board: a map preview, the emergency number as the one blaze tile, shortcuts, how prepared you
+// are, and the assistant one tap away. Data and testIDs are the ones the old list layout used.
 import * as Network from 'expo-network';
 import { router, type Href } from 'expo-router';
 import {
   AlertTriangle,
+  ArrowUp,
+  Backpack,
   BookOpen,
   Check,
   ChevronRight,
   Download,
   HeartPulse,
   Map,
+  MessageSquareText,
   Phone,
   RefreshCw,
   Settings,
   Siren,
-  MessageSquareText,
   Stethoscope,
   Tent,
   Users,
-  Backpack,
   type LucideIcon,
 } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, Line, Pattern, Rect } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 import {
   Button,
   Card,
-  ChamferFill,
   IconBadge,
   IconButton,
   ListGroup,
   ListRow,
   PressableScale,
   ProgressBar,
+  ProgressRing,
   Row,
   Screen,
   SectionHeader,
@@ -53,7 +57,7 @@ import { useUpdates } from '@/features/updates/updates';
 import { formatBytes } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import { freeBytes } from '@/lib/storage';
-import { chamfer, displayFamily, space, useTheme, type Hue } from '@/theme';
+import { displayFamily, radius, space, useTheme, type Hue } from '@/theme';
 
 const READY_ICONS: Record<ReadinessKey, { icon: LucideIcon; hue: Hue }> = {
   map: { icon: Map, hue: 'maps' },
@@ -73,49 +77,91 @@ function downloadsLabel(downloads: { status: string }[], tc: (k: string, options
     .join(' · ');
 }
 
-function QuickAction({ icon: Icon, title, onPress, testID }: { icon: LucideIcon; title: string; onPress: () => void; testID: string }) {
-  const { colors } = useTheme();
+/** One bento tile: a rounded block that opens something. */
+function Tile({
+  children,
+  onPress,
+  testID,
+  accessibilityLabel,
+  background,
+  style,
+}: {
+  children: ReactNode;
+  onPress: () => void;
+  testID: string;
+  accessibilityLabel: string;
+  background: string;
+  style?: StyleProp<ViewStyle>;
+}) {
   return (
-    <Card style={styles.quick} onPress={onPress} testID={testID} accessibilityLabel={title} padded={false}>
-      <Icon size={22} color={colors.accent} strokeWidth={1.9} />
-      <Text variant="footnote" weight="600" numberOfLines={3}>
-        {title}
-      </Text>
-    </Card>
-  );
-}
-
-/** The emergency number as the screen's one big signal-yellow block: cut corner, faint diagonal hatch. */
-function CallBlock({ number, label, accessibilityLabel, onPress }: { number: string; label: string; accessibilityLabel: string; onPress: () => void }) {
-  const { colors } = useTheme();
-  return (
-    <PressableScale testID="home-call" accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} haptic="medium" style={styles.call}>
-      <ChamferFill color={colors.accent} cut={chamfer.lg} />
-      <View style={styles.hatch} pointerEvents="none">
-        <Svg width="100%" height="100%">
-          <Defs>
-            <Pattern id="call-hatch" width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <Line x1={0} y1={0} x2={0} y2={7} stroke={colors.onAccent} strokeOpacity={0.12} strokeWidth={1} />
-            </Pattern>
-          </Defs>
-          <Rect width="100%" height="100%" fill="url(#call-hatch)" />
-        </Svg>
-      </View>
-      <View style={{ flex: 1, gap: space.xs }}>
-        <Text color="onAccent" style={styles.callNumber} numberOfLines={1} adjustsFontSizeToFit>
-          {number}
-        </Text>
-        <Text variant="headline" color="onAccent" numberOfLines={2}>
-          {label}
-        </Text>
-      </View>
-      <View style={styles.callGo}>
-        <ChamferFill color={colors.onAccent} cut={chamfer.sm} />
-        <Phone size={20} color={colors.accent} strokeWidth={2.2} />
-      </View>
+    <PressableScale
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      style={[styles.tile, { backgroundColor: background }, style]}>
+      {children}
     </PressableScale>
   );
 }
+
+/** A small tile: icon on top, a two-line title at the bottom. */
+function SmallTile({ icon: Icon, title, onPress, testID }: { icon: LucideIcon; title: string; onPress: () => void; testID: string }) {
+  const { colors } = useTheme();
+  return (
+    <Tile testID={testID} accessibilityLabel={title} onPress={onPress} background={colors.surface} style={styles.small}>
+      <Icon size={22} color={colors.text} strokeWidth={1.9} />
+      <Text variant="footnote" weight="600" numberOfLines={2}>
+        {title}
+      </Text>
+    </Tile>
+  );
+}
+
+/** The map tile: a drawn preview (contours, a road, you) with what the map covers and an Open map pill. */
+function MapTile({ title, detail }: { title: string; detail: string }) {
+  const { t } = useTranslation('home');
+  const { colors } = useTheme();
+  return (
+    <Tile
+      testID="home-map"
+      accessibilityLabel={`${t('tiles.openMap')}. ${title}`}
+      onPress={() => router.navigate('/maps')}
+      background={colors.mapBg}
+      style={styles.map}>
+      <Svg width="100%" height="100%" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill} pointerEvents="none">
+        {MAP_LINES.map((d) => (
+          <Path key={d} d={d} fill="none" stroke={colors.outline} strokeWidth={1.2} />
+        ))}
+        <Path d="M-10 118 C80 96 140 128 220 92 S330 60 380 70" fill="none" stroke={colors.paper} strokeWidth={7} strokeLinecap="round" />
+        <Circle cx={212} cy={95} r={11} fill={colors.location} fillOpacity={0.18} />
+        <Circle cx={212} cy={95} r={6} fill={colors.location} stroke={colors.paper} strokeWidth={2.5} />
+      </Svg>
+      <View style={{ gap: 2, maxWidth: '72%' }}>
+        <Text variant="headline" numberOfLines={1}>
+          {title}
+        </Text>
+        <Text variant="caption" color="textSecondary" numberOfLines={2}>
+          {detail}
+        </Text>
+      </View>
+      <View style={[styles.mapPill, { backgroundColor: colors.ink }]}>
+        <Text variant="caption" weight="600" tint={colors.onInk}>
+          {t('tiles.openMap')}
+        </Text>
+        <ChevronRight size={14} color={colors.onInk} />
+      </View>
+    </Tile>
+  );
+}
+
+/** Contour lines and a river behind the map tile. */
+const MAP_LINES = [
+  'M-10 40 C60 20 120 60 200 30 S320 0 380 20',
+  'M-10 62 C70 44 130 80 210 52 S320 26 380 44',
+  'M120 -10 C140 40 100 80 130 160',
+  'M300 -10 C280 50 330 90 300 160',
+];
 
 export default function HomeScreen() {
   const { t, i18n } = useTranslation('home');
@@ -138,16 +184,26 @@ export default function HomeScreen() {
   // Same total as Settings: the map search index counts too.
   const used = all.reduce((sum, i) => sum + i.sizeBytes, 0) + searchIndexBytes();
   const missing = items.filter((i) => !i.done && i.progress === null);
+  const mapItem = items.find((i) => i.key === 'map');
+  const callLabel =
+    emergency.for === 'ambulance' ? t('crisis.callLabelAmbulance') : emergency.for === 'police' ? t('crisis.callLabelPolice') : t('crisis.callLabel');
+  const callA11y =
+    emergency.for === 'ambulance'
+      ? t('crisis.callAmbulance', { number })
+      : emergency.for === 'police'
+        ? t('crisis.callPolice', { number })
+        : t('crisis.call', { number });
 
   return (
-    // iOS native tabs already inset the screen below the status bar.
-    <Screen contentStyle={{ paddingTop: (Platform.OS === 'ios' ? 0 : insets.top) + space.lg }} contentInsetAdjustmentBehavior="never">
+    <Screen contentStyle={{ paddingTop: insets.top + space.lg }} contentInsetAdjustmentBehavior="never">
       <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <View style={{ flex: 1, gap: space.sm }}>
-          <Text variant="display">{tc('appName')}</Text>
+          <Text variant="display" accessibilityLabel={tc('appName')}>
+            offgrid<Text variant="display" color="accent">.</Text>
+          </Text>
           <Row gap={6}>
-            <View style={[styles.netMark, { backgroundColor: online ? colors.textSecondary : colors.accent }]} />
-            <Text variant="overline" color={online ? 'textSecondary' : 'accent'} testID="home-network">
+            <View style={[styles.netMark, { backgroundColor: online ? colors.textSecondary : colors.success }]} />
+            <Text variant="overline" color="textSecondary" testID="home-network" style={{ flexShrink: 1 }}>
               {online ? t('network.online') : t('network.offline')}
             </Text>
           </Row>
@@ -159,34 +215,6 @@ export default function HomeScreen() {
       </Row>
 
       <AlertsHomeCard style={{ marginTop: space.xl }} />
-
-      <SectionHeader title={t('crisis.title')} style={{ marginTop: space.xl }} />
-      <CallBlock
-        number={number}
-        label={emergency.for === 'ambulance' ? t('crisis.callLabelAmbulance') : emergency.for === 'police' ? t('crisis.callLabelPolice') : t('crisis.callLabel')}
-        accessibilityLabel={
-          emergency.for === 'ambulance'
-            ? t('crisis.callAmbulance', { number })
-            : emergency.for === 'police'
-              ? t('crisis.callPolice', { number })
-              : t('crisis.call', { number })
-        }
-        onPress={() => callPhones(number)}
-      />
-      <View style={styles.grid}>
-        <QuickAction testID="home-emergency" icon={Siren} title={t('crisis.nearby')} onPress={() => router.navigate('/maps/emergency')} />
-        {HEALTH_FEATURES ? (
-          <QuickAction testID="home-first-aid" icon={HeartPulse} title={t('crisis.firstAid')} onPress={() => router.push('/guide')} />
-        ) : (
-          <QuickAction
-            testID="home-guides"
-            icon={Tent}
-            title={t('crisis.guides')}
-            onPress={() => router.push('/guide')}
-          />
-        )}
-        <QuickAction testID="home-plan" icon={Users} title={t('crisis.plan')} onPress={() => router.push('/prepare/plan')} />
-      </View>
 
       {downloads.length > 0 || preparing.length > 0 ? (
         <Card style={{ marginTop: space.md }} onPress={() => router.push('/downloads')} testID="home-downloads">
@@ -226,28 +254,78 @@ export default function HomeScreen() {
         </Card>
       ) : null}
 
-      <SectionHeader title={t('ready.title')} />
-      <Card style={{ gap: space.md, marginBottom: space.md }} testID="home-readiness">
-        <Row style={{ justifyContent: 'space-between' }}>
-          <Row gap={space.sm} align="baseline" style={{ flexShrink: 1 }}>
-            <Text style={styles.readyFigure} accessibilityLabel={t('ready.count', { done, total: items.length })} tabular>
-              {done}
-              <Text style={styles.readyFigure} color="faint">
-                /
+      <View style={styles.board}>
+        <MapTile title={mapItem?.title ?? t('ready.mapAny')} detail={mapItem?.detail ?? ''} />
+
+        <View style={styles.row}>
+          <Tile testID="home-call" accessibilityLabel={callA11y} onPress={() => callPhones(number)} background={colors.accent} style={styles.call}>
+            <Text variant="overline" tint={colors.onAccent} style={{ opacity: 0.85 }} numberOfLines={2}>
+              {callLabel}
+            </Text>
+            <View style={{ gap: space.sm }}>
+              <Text tint={colors.onAccent} style={styles.callNumber} numberOfLines={1} adjustsFontSizeToFit>
+                {number}
               </Text>
-              {items.length}
-            </Text>
-            <Text variant="overline" color="textSecondary" numberOfLines={1} style={{ flexShrink: 1 }}>
-              {t('ready.label')}
-            </Text>
-          </Row>
-          {missing.length && online ? <Button title={t('ready.complete')} size="sm" onPress={() => router.push('/onboarding')} /> : null}
-        </Row>
-        <ProgressBar value={done / items.length} segments={items.length} />
-        <Text variant="footnote" color="textSecondary">
-          {done === items.length ? t('ready.allDone') : online ? t('ready.hintOnline') : t('ready.hintOffline')}
-        </Text>
-      </Card>
+              <Row gap={6}>
+                <Phone size={16} color={colors.onAccent} strokeWidth={2.2} />
+                <Text variant="headline" color="onAccent">
+                  {t('crisis.callPill')}
+                </Text>
+              </Row>
+            </View>
+          </Tile>
+          <View style={styles.stack}>
+            <SmallTile testID="home-emergency" icon={Siren} title={t('crisis.nearby')} onPress={() => router.navigate('/maps/emergency')} />
+            {HEALTH_FEATURES ? (
+              <SmallTile testID="home-first-aid" icon={HeartPulse} title={t('crisis.firstAid')} onPress={() => router.push('/guide')} />
+            ) : (
+              <SmallTile testID="home-guides" icon={Tent} title={t('crisis.guides')} onPress={() => router.push('/guide')} />
+            )}
+          </View>
+        </View>
+
+        <View style={styles.row}>
+          <Card style={styles.ready} testID="home-readiness">
+            <Row gap={space.md}>
+              <ProgressRing value={done / items.length} size={56} stroke={6} color={colors.success}>
+                <Text weight="700" tabular accessibilityLabel={t('ready.count', { done, total: items.length })}>
+                  {done}/{items.length}
+                </Text>
+              </ProgressRing>
+              <Text variant="overline" color="textSecondary" numberOfLines={2} style={{ flex: 1 }}>
+                {t('ready.label')}
+              </Text>
+            </Row>
+            {missing.length && online ? (
+              <Button title={t('ready.complete')} size="sm" onPress={() => router.push('/onboarding')} />
+            ) : (
+              <Text variant="caption" color="textSecondary" numberOfLines={2}>
+                {done === items.length ? t('ready.allDone') : online ? t('ready.hintOnline') : t('ready.hintOffline')}
+              </Text>
+            )}
+          </Card>
+          <View style={styles.stack}>
+            <SmallTile testID="home-plan" icon={Users} title={t('crisis.plan')} onPress={() => router.push('/prepare/plan')} />
+          </View>
+        </View>
+
+        <Tile
+          testID="home-ask"
+          accessibilityLabel={t('tiles.ask')}
+          onPress={() => router.navigate('/assistant')}
+          background={colors.surfaceAlt}
+          style={[styles.ask, { borderColor: colors.outline }]}>
+          <MessageSquareText size={20} color={colors.textSecondary} strokeWidth={1.9} />
+          <Text variant="callout" color="textSecondary" style={{ flex: 1 }} numberOfLines={1}>
+            {t('tiles.ask')}
+          </Text>
+          <View style={[styles.askGo, { backgroundColor: colors.ink }]}>
+            <ArrowUp size={18} color={colors.onInk} strokeWidth={2.4} />
+          </View>
+        </Tile>
+      </View>
+
+      <SectionHeader title={t('ready.title')} />
       <ListGroup>
         {items.map((i) => {
           const meta = READY_ICONS[i.key];
@@ -264,8 +342,8 @@ export default function HomeScreen() {
                 ) : i.warning ? (
                   <AlertTriangle size={18} color={colors.warning} />
                 ) : i.done ? (
-                  <View style={[styles.check, { backgroundColor: colors.accent }]}>
-                    <Check size={13} color={colors.onAccent} strokeWidth={3} />
+                  <View style={[styles.check, { backgroundColor: colors.success }]}>
+                    <Check size={13} color={colors.onInk} strokeWidth={3} />
                   </View>
                 ) : (
                   <ChevronRight size={18} color={colors.textTertiary} />
@@ -287,13 +365,18 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  netMark: { width: 6, height: 6 },
-  call: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md, padding: space.lg, minHeight: 112, overflow: 'hidden' },
-  hatch: { position: 'absolute', top: 0, right: 0, bottom: 0, width: '42%' },
-  callNumber: { fontFamily: displayFamily, fontWeight: '700', fontSize: 48, lineHeight: 50 },
-  callGo: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  grid: { flexDirection: 'row', gap: space.sm, marginTop: space.sm },
-  quick: { flex: 1, minHeight: 96, padding: space.md, gap: space.md, justifyContent: 'space-between' },
-  readyFigure: { fontFamily: displayFamily, fontWeight: '700', fontSize: 30, lineHeight: 34 },
-  check: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center' },
+  netMark: { width: 7, height: 7, borderRadius: 4 },
+  board: { gap: space.sm, marginTop: space.lg },
+  row: { flexDirection: 'row', gap: space.sm },
+  stack: { flex: 1, gap: space.sm },
+  tile: { borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' },
+  small: { flex: 1, minHeight: 84, justifyContent: 'space-between', gap: space.sm },
+  map: { height: 150, justifyContent: 'space-between' },
+  mapPill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 2, height: 30, paddingHorizontal: space.md, borderRadius: radius.pill },
+  call: { flex: 1, minHeight: 176, justifyContent: 'space-between' },
+  callNumber: { fontFamily: displayFamily, fontWeight: '700', fontSize: 56, lineHeight: 60, letterSpacing: -2.2 },
+  ready: { flex: 1, gap: space.md, justifyContent: 'space-between', borderRadius: radius.xl },
+  ask: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingRight: space.sm, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.pill },
+  askGo: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  check: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
 });

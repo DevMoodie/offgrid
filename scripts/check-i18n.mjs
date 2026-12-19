@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// i18n key check for Nomad Pocket.
+// i18n key check for Offgrid.
 // Lists keys referenced via t('...') / i18n.t('...') that are missing from es or en.
 //
 // Rules:

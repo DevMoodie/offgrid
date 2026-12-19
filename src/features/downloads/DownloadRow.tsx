@@ -2,9 +2,9 @@ import { AlertCircle, Check, Pause, Play, RotateCw, X } from 'lucide-react-nativ
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, IconButton, ProgressBar, Row, Text } from '@/components/ui';
+import { Button, IconButton, ProgressRing, Row, Text } from '@/components/ui';
 import { formatBytes, formatDuration } from '@/lib/format';
-import { space, useTheme } from '@/theme';
+import { radius, space, useTheme } from '@/theme';
 
 import { downloadErrorKind } from './errors';
 import type { DownloadEntry } from './groups';
@@ -36,17 +36,27 @@ export function DownloadRow({ entry, waiting }: { entry: DownloadEntry<DownloadR
   }
 
   return (
-    <View style={styles.row}>
-      <View style={{ flex: 1, gap: 6 }}>
+    <View style={[styles.row, { backgroundColor: colors.surface }]}>
+      <ProgressRing
+        value={status === 'done' ? 1 : progress}
+        size={52}
+        stroke={5}
+        trackColor={colors.surfacePressed}
+        color={status === 'failed' ? colors.danger : status === 'done' ? colors.success : status === 'paused' ? colors.textTertiary : colors.accent}>
+        {status === 'done' ? (
+          <Check size={20} color={colors.success} strokeWidth={2.6} />
+        ) : status === 'failed' ? (
+          <AlertCircle size={20} color={colors.danger} strokeWidth={2.2} />
+        ) : (
+          <Text variant="caption" weight="700" tabular>
+            {Math.floor(progress * 100)}%
+          </Text>
+        )}
+      </ProgressRing>
+      <View style={{ flex: 1, gap: 4 }}>
         <Text variant="headline" numberOfLines={1}>
           {entry.title}
         </Text>
-        <ProgressBar
-          value={status === 'done' ? 1 : progress}
-          color={
-            status === 'failed' ? colors.danger : status === 'done' ? colors.success : status === 'paused' ? colors.textTertiary : undefined
-          }
-        />
         <View>
           <Text variant="caption" color={status === 'failed' ? 'danger' : 'textSecondary'} numberOfLines={timeLeft === null ? 2 : 1} tabular>
             {detail}
@@ -79,7 +89,6 @@ export function DownloadRow({ entry, waiting }: { entry: DownloadEntry<DownloadR
         {status === 'failed' && retryable ? (
           <IconButton icon={RotateCw} size={36} accessibilityLabel={t('actions.retry')} onPress={() => resumeDownloads(records)} />
         ) : null}
-        {status === 'done' ? <IconButton icon={Check} size={36} variant="plain" color={colors.success} accessibilityLabel={t('status.done')} /> : null}
         {status === 'failed' && !retryable ? (
           <IconButton icon={AlertCircle} size={36} accessibilityLabel={t('actions.close')} onPress={() => cancelDownloads(records)} />
         ) : null}
@@ -92,5 +101,5 @@ export function DownloadRow({ entry, waiting }: { entry: DownloadEntry<DownloadR
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, paddingRight: space.sm, borderRadius: radius.xl, borderCurve: 'continuous' },
 });

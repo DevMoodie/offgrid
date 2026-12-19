@@ -1,5 +1,5 @@
 # AI-05 — a chat is listed under Today in Conversations and can be deleted with confirmation.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [nightly, assistant, ios-only]
 ---
 - runFlow: ../../subflows/launch.yaml

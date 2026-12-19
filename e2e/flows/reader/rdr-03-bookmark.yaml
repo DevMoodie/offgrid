@@ -1,5 +1,5 @@
 # RDR-03 — bookmarking toggles the button and lists the page under Bookmarks; removing clears it.
-appId: com.fjlinde.nomadpocket
+appId: com.deenod.offgrid
 tags: [smoke, reader, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

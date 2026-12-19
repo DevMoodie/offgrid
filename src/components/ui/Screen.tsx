@@ -33,16 +33,15 @@ export function Screen({ children, static: isStatic, padded = true, contentStyle
       </View>
     );
   }
-  // iOS native tabs already inset their screens below the status bar.
-  const titleTop = (Platform.OS === 'ios' ? 0 : insets.top) + space.md;
-  // Native tabs already end the screen above the tab bar (iOS still reports the bar in
-  // insets.bottom: 83 pt, so adding it left a ~180 pt gap), and outside tabs iOS' automatic
+  // A titled screen opts out of the automatic content inset, so it clears the status bar itself.
+  const titleTop = insets.top + space.md;
+  // Screens in the tabs end above the tab bar (their bottom inset is 0), and outside tabs iOS' automatic
   // content inset clears the home indicator. Android modals draw under the gesture bar.
   const bottom = (Platform.OS === 'android' ? insets.bottom : 0) + space.xxxl;
-  // Behind a transparent header Android draws the content from the top of the window: clear the status bar and the
-  // 56 dp header by hand. iOS' automatic content inset already does (in native tabs the screen even starts below the
-  // header, so adding the header's height there too left a ~120 pt gap above the content).
-  const underHeader = transparentHeader && Platform.OS === 'android' ? insets.top + 56 : 0;
+  // Behind a transparent header the content starts at the top of the window. Without a title iOS' automatic content
+  // inset clears the header; with one (inset 'never') or on Android, clear the status bar and the header by hand.
+  const headerHeight = Platform.OS === 'ios' ? 44 : 56;
+  const underHeader = transparentHeader && (Platform.OS === 'android' || title) ? insets.top + headerHeight : 0;
   const top = underHeader ? underHeader + (title ? space.sm : 0) : title ? titleTop : space.sm;
   return (
     <ScrollView

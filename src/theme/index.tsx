@@ -9,12 +9,12 @@ export type Theme = {
 };
 
 const THEME: Theme = {
-  scheme: 'dark',
-  colors: palette.dark,
+  scheme: 'light',
+  colors: palette.light,
   hue: (h) => ({ fg: hues[h], bg: tint(hues[h]) }),
 };
 
-/** The app is dark only: one fixed theme (kept as a hook so screens don't care). */
+/** The app is light only: one fixed theme (kept as a hook so screens don't care). */
 export function useTheme(): Theme {
   return THEME;
 }
