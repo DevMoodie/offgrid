@@ -1,5 +1,5 @@
 # LIB-06 — Kiwix catalog search (network).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [nightly, library, network]
 ---
 - runFlow: ../../subflows/launch.yaml

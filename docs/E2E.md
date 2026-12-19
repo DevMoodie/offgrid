@@ -59,8 +59,8 @@ The suite runs by hand: no CI (a macOS runner or EAS builds cost money), and it 
 slow for a git hook. The pre-commit hook (`.githooks/pre-commit`, enabled by `npm install`)
 runs the fast checks instead: typecheck, lint, unit tests and i18n keys (~5–10 s). Flows match Spanish texts; `onb-02` and `set-01` check English.
 
-The iPhone flows don't run on iPad: there the tabs are a text bar at the top instead of
-icons. The iPad tour taps them by name (`tapOn: { text: "Mapas", index: 0 }`).
+The tab bar is the app's own floating bar on every device (`components/TabBar.tsx`), so iPad taps the tabs by id
+like iPhone does.
 
 **Android runs the same suite** (since 2026-11-15), with `scripts/e2e-android.sh` on the `Pixel_API_36` emulator:
 `npm run e2e:android:smoke`, `e2e:android:full` (smoke + full), `e2e:android:all` (the Android tour + smoke + full +
@@ -71,10 +71,10 @@ when another one runs (e.g. the Android Auto session's Automotive emulator).
 
 How the shared flows work on both platforms:
 
-- **Tabs and back** go through `e2e/subflows/tab-{home,maps,library,assistant}.yaml` and `back.yaml`: iOS taps the
-  tab's SF Symbol id and the navigation bar's `BackButton`; Android's tabs show only the active label (and the labels
-  repeat on Home's cards), so they are tapped by position (Inicio 12 %, Mapas 37 %, Biblioteca 63 %, Asistente 88 %),
-  and back is the system back. Never write `tapOn: { id: "map" }` or `BackButton` in a shared flow.
+- **Tabs and back** go through `e2e/subflows/tab-{home,maps,library,assistant}.yaml` and `back.yaml`: the tabs are
+  tapped by testID on both platforms (`house`, `map`, `books.vertical`, `text.bubble`, the native bar's old SF Symbol
+  names); back is the navigation bar's `BackButton` on iOS and the system back on Android. Never write `BackButton` in
+  a shared flow.
 - **Platform differences** inside a flow: `runFlow: { when: { platform: iOS | Android }, commands: [...] }`, or a value
   from `maestro.platform` in an `evalScript` (lib-03 picks its collection that way). The recurring ones:
   - Health features (first aid, medicine, people's health data in the plan): iOS asserts them, Android asserts they
@@ -431,7 +431,7 @@ it); **ALR-03**, someone updating from a version without alerts (`seeded-onboard
 from it; **ANDROID-07** turns alerts on in Madrid from onboarding and checks Home's card, the
 list, the detail and the run log on the emulator (served always on Android). Not automated: the background task (BGTaskScheduler doesn't run on the simulator; on a
 device, a debug build's `triggerTaskWorkerForTestingAsync`, or on Android
-`adb shell cmd jobscheduler run -f com.devmoodie.offgrid <job id>`), a raise (orange → red) notifying again, and the
+`adb shell cmd jobscheduler run -f com.deenod.offgrid <job id>`), a raise (orange → red) notifying again, and the
 Time Sensitive level breaking through a Focus (checked by hand on a phone).
 
 ### Content updates (UPD, ANDROID-06)
@@ -492,7 +492,7 @@ The Preparedness hub (`/prepare`, PDF export) opens from Home's plan row (`ready
 
 ```yaml
 # RDR-11 — what the flow checks, in one line.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
 ---
 - runFlow: ../../subflows/launch.yaml
@@ -571,7 +571,8 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `region-all`, `region-<id>`, `region-delete-<id>` | country sheet and onboarding kit of a country in regions (the USA: `region-us-west`…; Canada, Russia: `region-ca-ontario`…): whole-country shortcut, tick a region, delete a region on the phone |
   | `home-emergency`, `home-first-aid` (`home-guides` on Android: no health features), `home-plan`, `home-call` | Home: "En una emergencia" actions (`home-first-aid`, and `home-guides` on Android, open the emergency guide) |
   | `guide-search`, `guide-card-<id>` (e.g. `guide-card-cpr-adult`), `guide-notes`, `guide-more-library` | Emergency guide: search field, a card's row, the card's Nomad notes, the link to the Library's survival archives at the end |
-  | `home-readiness`, `ready-<map\|guides\|wikipedia\|assistant\|plan\|kit>`, `home-downloads`, `home-network` | Home: "Tu preparación" card and rows, downloads card (also while a country is being prepared), connection line |
+  | `home-readiness`, `ready-<map\|guides\|wikipedia\|assistant\|plan\|kit>`, `home-downloads`, `home-network`, `home-map`, `home-ask` | Home: the readiness ring tile and the "Tu preparación" rows, downloads card (also while a country is being prepared), connection line, the map tile, the assistant tile |
+  | `downloads-summary` | Downloads: the overall progress card (while something is downloading) |
   | `onboarding-start`, `onboarding-next`, `onboarding-download`, `onboarding-finish`, `onboarding-plan`, `onboarding-close` | setup wizard buttons (`onboarding-close` only on a second run) |
   | `download-allow-cellular`, `downloads-waiting-wifi`, `downloads-allow-cellular-all` | download row: "use mobile data" for this download; Downloads sheet: the "waiting for Wi-Fi" card and its "use mobile data for all" button |
   | `home-updates`, `downloads-updates`, `updates-check`, `updates-checked`, `update-row`, `updates-all`, `updates-blocked` | Content updates: Home's card (urgent ones, online), the Downloads sheet's row to `/updates`; in `/updates`: "Buscar ahora", the last-check line, each update's row, "Actualizar todo", the "doesn't fit" note |
@@ -595,7 +596,7 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `meeting-place`, `meeting-details`, `meeting-pin-<id>`, `meeting-save` | meeting point sheet |
   | `adults-plus`/`-minus`/`-value` (also `children-`, `pets-`), `kit-progress`, `kit-<item>`, `kit-<item>-details`, `kit-add` | kit screen |
   | `item-name`, `item-add-expiry`, `expiry-month`, `item-save` | kit item sheet |
-  | `house`, `map`, `books.vertical`, `text.bubble` | tabs (SF Symbol ids, set by iOS); Courses is a collection of the Library (`subflows/open-courses.yaml`) |
+  | `house`, `map`, `books.vertical`, `text.bubble` | tabs (testIDs of the floating tab bar, both platforms); Courses is a collection of the Library (`subflows/open-courses.yaml`) |
   | `onboarding-alerts-enable`, `onboarding-alerts-decline` | setup wizard's official alerts step (after the kit, before "Todo listo"; skipped when alerts are already on): "Activar avisos", "Ahora no". Every flow through the wizard answers it (`subflows/finish-onboarding.yaml` says "Ahora no") |
   | `home-alert`, `home-alerts-status`, `home-alerts-offer`, `home-alerts-offer-enable`, `home-alerts-offer-decline` | Home: an orange/red warning where the person is; the quiet line while alerts are on and nothing serious applies; the once-only offer (installs from before the feature) and its buttons |
   | `settings-alerts`, `alerts-settings-switch` | Settings: the Avisos oficiales row; the on/off switch in its screen |

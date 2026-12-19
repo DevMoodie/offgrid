@@ -1,5 +1,5 @@
 # RDR-10 — the reader dark (the default) and on optional paper (visual check of the screenshots).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [full, reader, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

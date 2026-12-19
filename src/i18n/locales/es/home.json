@@ -52,14 +52,15 @@
     "planTitle": "Mientras tanto: tu plan familiar",
     "planBody": "Punto de encuentro, contactos y datos médicos, para tenerlos a mano aunque no haya red.",
     "planBodyNoHealth": "Punto de encuentro, contactos y números importantes, para tenerlos a mano aunque no haya red.",
-    "finish": "Ir a Offgrid"
+    "finish": "Ir a Offgrid",
+    "stepOf": "Paso {{n}} de {{total}}",
+    "tagline": "Kit de supervivencia sin conexión"
   },
   "network": {
     "online": "Con conexión",
     "offline": "Sin conexión · todo lo descargado sigue funcionando"
   },
   "crisis": {
-    "title": "En una emergencia",
     "nearby": "Emergencias cerca",
     "firstAid": "Primeros auxilios",
     "guides": "Guías de supervivencia",
@@ -86,8 +87,8 @@
     "mapDoneNoRouting": "Calles y puntos de emergencia (navegación aún no disponible)",
     "mapStale": "Tiene más de 6 meses: actualízalo mientras tengas conexión",
     "mapTodo": "Descárgalo: calles, rutas y hospitales sin conexión",
-    "downloading": "Descargando… {{pct}}\u00a0%",
-    "preparing": "Preparando búsqueda y puntos… {{pct}}\u00a0%",
+    "downloading": "Descargando… {{pct}} %",
+    "preparing": "Preparando búsqueda y puntos… {{pct}} %",
     "guides": "Guías esenciales",
     "guidesDone": "{{count}} de {{total}} guías",
     "guidesTodo": "Primeros auxilios, supervivencia, huerto y reparaciones",
@@ -115,5 +116,9 @@
     "planContacts_other": "{{count}} contactos · falta el punto de encuentro",
     "label": "listos"
   },
-  "storageLine": "Usas {{used}} · {{free}} libres"
+  "storageLine": "Usas {{used}} · {{free}} libres",
+  "tiles": {
+    "openMap": "Abrir mapa",
+    "ask": "Pregunta lo que quieras, sin conexión"
+  }
 }

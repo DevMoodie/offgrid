@@ -1,7 +1,7 @@
 # AI-13 — the assistant's map answers, phase 3 (docs/ASSISTANT_MAP_PLAN.md), with no model, Andorra seeded and the
 # phone in Andorra la Vella: petrol stations on the way to Encamp and the last one within a range, alerts on the
 # route and getting out of an alert area while alerts are off, and a trip to a country whose map isn't installed.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [nightly, assistant, maps, seeded-country]
 ---
 - setLocation:

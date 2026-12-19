@@ -2,7 +2,7 @@
 # edition from the stand-in catalog that scripts/e2e-android.sh serves through `adb reverse`
 # ("Buscar ahora" in the Updates sheet, opened by link: nothing points to it while there are no
 # updates); updating it downloads the new edition and replaces the old one.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [android, network, updates-server]
 ---
 - runFlow: ../../subflows/launch.yaml

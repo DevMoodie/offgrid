@@ -1,6 +1,6 @@
 # Launches the app as left by scripts/e2e.sh (fresh install + seeded fixtures)
 # and gets past the setup wizard.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 ---
 - launchApp:
     stopApp: true

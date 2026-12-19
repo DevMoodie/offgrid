@@ -103,13 +103,16 @@ Space Grotesk 700, sentence case. Numbers that change use `fontVariant: ['tabula
 
 - UI icons: **Lucide** (`lucide-react-native`), stroke width 2 (1.75–1.9 at ≥ 22 px),
   sizes 16 / 20 / 24. The assistant is a message icon (`MessageSquareText`), never sparkles.
-- Tab bar: native icons (SF Symbols on iOS, Material Symbols on Android) via Expo
-  Router `NativeTabs`, tinted blaze; the bar keeps Liquid Glass / Material 3.
-- **App icon and splash** (Trail): three topographic contour rings in paper around a blaze summit dot, on ink
-  green. `scripts/brand/make-icons.py` (Pillow only) writes the iOS 26 Icon Composer layers
-  (`assets/expo.icon/Assets/{contours,summit}.svg`; the fill colour is in `icon.json`), `icon.png`, the Android
-  adaptive layers (artwork shrunk into the safe circle) and monochrome, the notification icon and the splash glyph
-  (ink rings on the paper splash). Rerun it after changing the design or the colours, then prebuild.
+- **Tab bar** (`components/TabBar.tsx`, headless `expo-router/ui` tabs): a floating ink capsule on a paper strip
+  under the screens. Inactive tabs are Lucide icons in `faint`; the active one grows into a blaze pill with its label
+  in mono capitals (spring layout transition, selection haptic). It sits in the layout, not over the content, so
+  screens end above it and get a bottom safe-area inset of 0 inside the tabs. Hidden on Android while the keyboard is
+  up. The buttons keep the native bar's SF Symbol names as testIDs for E2E.
+- **App icon and splash**: an ink tent with a blaze door on a short ground line, on paper (`components/TentMark.tsx`
+  draws the same shapes in the app, e.g. the welcome step). `scripts/brand/make-icons.py` (Pillow only) writes the
+  iOS 26 Icon Composer layers (`assets/expo.icon/Assets/{tent,door}.svg`; the paper fill is in `icon.json`),
+  `icon.png`, the Android adaptive layers (artwork shrunk into the safe circle) and monochrome (door cut out), the
+  notification icon and the splash glyph. Rerun it after changing the tent or the colours, then prebuild.
 - Category icons sit in an **IconBadge**: a 40×40 rounded square, `bg` fill, 1 px `outline`, the icon stroked
   in the category hue.
 
@@ -120,7 +123,7 @@ All exported from `@/components/ui` (`src/components/ui/index.ts`).
 | Component | Notes |
 |---|---|
 | `Text` | Only way to render text. `variant`, `color` (token), `tabular` (tabular numbers), `numberOfLines`. |
-| `Screen` | Scroll container: gutter, 720 pt column, room for the tab bar. `title` (+ `headerRight`) draws the in-content large title used by tab roots (the native large title renders blank inside native tabs on iOS 26). `static` for non-scrolling screens. |
+| `Screen` | Scroll container: gutter, 720 pt column. `title` (+ `headerRight`) draws the in-content large title used by tab roots (it clears the status bar itself). `static` for non-scrolling screens. |
 | `Button` | `primary` (blaze pill; `accent` is the same), `secondary` (tile pill), `ghost`, `danger`. Sizes `sm`/`md`/`lg`, optional icon, `fullWidth`. Label in Space Grotesk 700, sentence case. Haptic on press. |
 | `IconButton` | Rounded icon control (default 40×40, `radius.md`; variants `filled` (tile), `plain`, `ink`). Needs `accessibilityLabel`. |
 | `Card` | Tile: `surface` fill, `radius.lg`, no outline (`background` overrides the fill); optional `onPress` with scale-down press feedback (0.98). |
@@ -137,7 +140,9 @@ All exported from `@/components/ui` (`src/components/ui/index.ts`).
 | `Divider`, `Row` | Hairline separator; horizontal flex row with `gap`/`align`. |
 | `PressableScale`, `triggerHaptic` | Base pressable with press scale + haptic; haptic helper. `restOpacity` dims a row at rest (a disabled-looking action that still explains itself when tapped). |
 
-Outside the kit: `components/Toast.tsx` (`showToast`, e.g. "download finished"; announced to VoiceOver on iOS, a live region on Android) and
+Outside the kit: `components/Toast.tsx` (`showToast`, e.g. "download finished": an ink snackbar with a blaze check
+that springs up from the bottom and sits just above the tab bar, 3.2 s; announced to VoiceOver on iOS, a live region
+on Android), `components/TabBar.tsx` (above), `components/TentMark.tsx` (the brand mark) and
 `components/navigation.ts` (`useStackOptions`, `largeTitle`). Feature-specific pieces live
 in their feature (`features/catalog/DownloadButton`, `features/courses/CourseCard`,
 `features/library/components/*`, `features/assistant/ui/*`, `features/maps/MapFab`).

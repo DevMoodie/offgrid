@@ -1,11 +1,11 @@
 # ANDROID-03 — map search, place card, straight-line guidance and Emergencias on Android:
 # downloads a small country (Andorra: map extracted on the phone while the country maps
 # catalog has none; its routing pack and emergency points from the published catalog).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - runFlow: ../../subflows/launch.yaml
-- tapOn: { point: "37%,93%" }   # Mapas
+- tapOn: { id: "map" }   # Mapas
 - extendedWaitUntil:
     visible: "Tus mapas"
     timeout: 20000

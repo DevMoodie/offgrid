@@ -1,6 +1,6 @@
 # MAP-12 — Emergencias from Home with no maps: emergency call button, the user's position
 # (decimal + UTM, simulated Madrid) and a prompt to download the country's map first.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, maps]
 ---
 - runFlow: ../../subflows/launch.yaml

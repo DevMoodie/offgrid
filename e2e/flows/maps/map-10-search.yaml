@@ -1,7 +1,7 @@
 # MAP-10 + MAP-11 offline — search finds a place in an installed map (Melilla, indexed at
 # startup), the card shows it, "Llévame" starts straight-line guidance; pasted coordinates
 # open a card that saves a place.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, maps, seeded-map]
 ---
 - runFlow: ../../subflows/launch.yaml

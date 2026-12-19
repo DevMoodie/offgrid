@@ -2,7 +2,7 @@
 # the app being killed: it continues from the saved progress instead of starting over, and ends
 # as one installed map. Needs the app built with PLANET_PORT (scripts/e2e.sh: the extraction
 # reads scripts/dev-planet-server.ts, slowed down so there is time to kill the app mid-way).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [planet, maps, maps-server, planet-server]
 ---
 - runFlow: ../../subflows/launch.yaml

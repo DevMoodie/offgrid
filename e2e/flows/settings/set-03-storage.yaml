@@ -1,5 +1,5 @@
 # SET-03 + SET-04 — storage lists installed items and deletes with confirmation; clearing reading history.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [full, settings, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

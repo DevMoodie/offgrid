@@ -1,7 +1,7 @@
 # AI-12 — the assistant's map answers, phase 2 (docs/ASSISTANT_MAP_PLAN.md), with no model, Andorra seeded and the
 # phone in Andorra la Vella: save the spot as the car and find it again, today's light, "estoy perdido" (the guide's
 # advice first), a town's coordinates, official alerts while they are off, and a route from elsewhere drawn on the map.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [nightly, assistant, maps, seeded-country]
 ---
 # Android: the keyboard stays up after "Enviar" and covers the answer's lower half (its buttons, "Guardado"): each

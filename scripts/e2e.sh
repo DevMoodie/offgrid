@@ -19,7 +19,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BUNDLE=com.devmoodie.offgrid
+BUNDLE=com.deenod.offgrid
 DEVICE="${DEVICE:-NP-e2e}"
 DERIVED="${DERIVED:-$ROOT/ios/build/sim}"
 APP="${APP:-$DERIVED/Build/Products/Release-iphonesimulator/Offgrid.app}"

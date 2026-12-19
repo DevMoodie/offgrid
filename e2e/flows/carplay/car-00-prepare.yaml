@@ -2,7 +2,7 @@
 # Andorra downloaded from the local catalogs (map + routing pack with its emergency points), the way
 # map-15 does it, so the car has a map, routes and "Emergencias cerca" to show. Runs on the iOS 26.5
 # simulator with the CarPlay screen (NP-carplay-26), never in the phone suites (only tagged `carplay`).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [carplay, routing-server, maps-server]
 ---
 - setLocation:

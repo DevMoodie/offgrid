@@ -1,5 +1,5 @@
 # SET-05 — Settings › Créditos y licencias: the GPL notice, source links, native libraries and a JS package's licence text.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [full, settings]
 ---
 - runFlow: ../../subflows/launch.yaml

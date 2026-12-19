@@ -47,7 +47,7 @@ import { buildMapStyle } from '@/features/maps/style';
 import { nearestStreet, tappedPlace, type TapFeature } from '@/features/maps/tap-core';
 import { mapFileVersion, useMapItems } from '@/features/maps/useMapSources';
 import { useSettings } from '@/stores/settings';
-import { hues, space, useTheme } from '@/theme';
+import { hues, radius, space, useTheme } from '@/theme';
 
 /** Emergency points are drawn from this zoom on (fewer would be a cloud of dots). */
 const POI_MIN_ZOOM = 11;
@@ -768,7 +768,7 @@ export default function MapScreen() {
           onPress={() => router.push('/maps/search')}
           haptic="selection"
           pressedScale={0.98}
-          style={[styles.search, { top, backgroundColor: colors.surface, shadowColor: colors.shadow, borderColor: colors.border }]}>
+          style={[styles.search, { top, backgroundColor: colors.surfaceAlt, shadowColor: colors.shadow, borderColor: colors.border }]}>
           {/* The map's main action: white label and a yellow magnifier, not a faint placeholder. */}
           <Search size={18} color={colors.accent} strokeWidth={2.2} />
           <Text variant="callout" numberOfLines={1} style={{ flex: 1 }}>
@@ -946,7 +946,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.sm,
     paddingHorizontal: space.lg,
-    borderWidth: 1,
+    borderRadius: radius.pill,
     shadowOpacity: 1,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
@@ -962,7 +962,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.sm,
     paddingHorizontal: space.lg,
-    borderWidth: 1,
+    borderRadius: radius.pill,
     shadowOpacity: 1,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },

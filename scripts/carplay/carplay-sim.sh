@@ -110,7 +110,7 @@ case "${1:-}" in
   shim) shim ;;
   install)
     xcrun simctl install "$(udid)" "$APP"
-    xcrun simctl privacy "$(udid)" grant location com.devmoodie.offgrid || true
+    xcrun simctl privacy "$(udid)" grant location com.deenod.offgrid || true
     sleep 3
     # A reinstall closes the app on the car screen: the home grid, then the app (second row, first).
     tap 53 427; sleep 2; tap 202 282; sleep 5

@@ -1,7 +1,7 @@
 # MAP-09 offline — a region map copied into content/maps (Melilla, as older versions
 # downloaded) is registered at startup, listed under "Otros mapas", shown on the map and
 # deleted with confirmation.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, maps, seeded-map]
 ---
 - runFlow: ../../subflows/launch.yaml

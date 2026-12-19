@@ -41,7 +41,7 @@ English. User-facing strings are Spanish + English (i18n).
   Compiler on, typed routes on. TypeScript 6, strict.
 - **Expo has breaking changes every SDK: don't trust memory.** Before touching an Expo/RN
   API, read `https://docs.expo.dev/versions/v58.0.0/` (or `https://docs.expo.dev/llms.txt`).
-- Expo Router (`src/app/`), native tabs (`expo-router/native-tabs`), native stacks and
+- Expo Router (`src/app/`), headless tabs (`expo-router/ui`) with our own bar (`components/TabBar.tsx`), native stacks and
   form sheets. State: zustand. Persistence: expo-sqlite (+ `expo-sqlite/kv-store`).
   Files: expo-file-system 58 (`File`, `Directory`, `DownloadTask`). i18n: i18next.
 - Native: local Expo modules `modules/nomad-zim` (libkiwix/libzim),
@@ -115,8 +115,8 @@ docs/               the docs above + screenshots/ + store/
 - **UI.** Use `src/components/ui` and theme tokens; never hard-code colors, sizes or radii.
   The app is **light only** with one palette (the "Trail" look: paper ground, ink green, one blaze-orange accent,
   rounded tiles, Space Grotesk + uppercase IBM Plex Mono labels; `docs/STYLE_GUIDE.md`). Don't add dark-mode branches.
-  Tab roots draw their title with `<Screen title=…>` + `largeTitle()` (native large titles
-  render blank inside native tabs on iOS 26). Screens with their own `ScrollView`/`FlatList`
+  Tab roots draw their title with `<Screen title=…>` + `largeTitle()` and clear the status bar themselves (the
+  tab screens start at the window top and end above the floating tab bar). Screens with their own `ScrollView`/`FlatList`
   spread `layout.column` into the content style (720 pt centred column on iPad).
 - **i18n.** Every user-facing string goes through i18next, in **both** `es` and `en`
   (`src/i18n/locales/<lang>/<namespace>.json`; new namespaces must be registered in
@@ -157,7 +157,8 @@ docs/               the docs above + screenshots/ + store/
 
 ## Platform pitfalls already paid for
 
-- iOS 26: native large title blank in native tabs → in-content titles (above).
+- iOS 26: native large title blank in native tabs → in-content titles (above); the native tabs are gone since,
+  the in-content titles stayed.
 - Android R8 strips libkiwix JNI fields → `modules/nomad-zim/android/consumer-rules.pro`.
 - Android R8 strips the constructor of WorkManager's Room database (`WorkDatabase_Impl`, built by reflection; WorkManager
   comes with expo-background-task for official alerts): the release APK crashed at startup → keep rule in `app.json`

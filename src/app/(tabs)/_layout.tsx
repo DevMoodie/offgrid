@@ -1,36 +1,35 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { Platform } from 'react-native';
+import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
+import { BookOpen, House, Map as MapIcon, MessageCircle } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
-import { displayFamily, useTheme } from '@/theme';
+import { TabBar, TabButton, TabsSafeArea } from '@/components/TabBar';
+import { useTheme } from '@/theme';
 
+// testIDs keep the SF Symbol names the native tab bar exposed, which the E2E tab subflows tap.
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    <NativeTabs
-      tintColor={colors.accent}
-      labelStyle={{ fontFamily: displayFamily, fontWeight: '500' }}
-      // iOS gets Liquid Glass for free; on Android match the app palette instead of Material defaults.
-      {...(Platform.OS === 'android'
-        ? { backgroundColor: colors.bg, indicatorColor: colors.accentSoft, rippleColor: colors.surfacePressed, iconColor: colors.textSecondary }
-        : {})}>
-      <NativeTabs.Trigger name="(home)">
-        <NativeTabs.Trigger.Label>{t('tabs.home')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="maps">
-        <NativeTabs.Trigger.Label>{t('tabs.maps')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} md="map" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="library">
-        <NativeTabs.Trigger.Label>{t('tabs.library')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'books.vertical', selected: 'books.vertical.fill' }} md="local_library" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="assistant">
-        <NativeTabs.Trigger.Label>{t('tabs.assistant')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'text.bubble', selected: 'text.bubble.fill' }} md="chat" />
-      </NativeTabs.Trigger>
-    </NativeTabs>
+    <Tabs style={{ flex: 1, backgroundColor: colors.bg }}>
+      <TabsSafeArea>
+        <TabSlot />
+      </TabsSafeArea>
+      <TabList asChild>
+        <TabBar>
+          <TabTrigger name="(home)" href="/" asChild>
+            <TabButton icon={House} label={t('tabs.home')} testID="house" />
+          </TabTrigger>
+          <TabTrigger name="maps" href="/maps" asChild>
+            <TabButton icon={MapIcon} label={t('tabs.maps')} testID="map" />
+          </TabTrigger>
+          <TabTrigger name="library" href="/library" asChild>
+            <TabButton icon={BookOpen} label={t('tabs.library')} testID="books.vertical" />
+          </TabTrigger>
+          <TabTrigger name="assistant" href="/assistant" asChild>
+            <TabButton icon={MessageCircle} label={t('tabs.assistant')} testID="text.bubble" />
+          </TabTrigger>
+        </TabBar>
+      </TabList>
+    </Tabs>
   );
 }

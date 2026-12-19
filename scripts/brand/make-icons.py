@@ -1,17 +1,16 @@
-"""Draws the Offgrid icon and splash (the "Trail" look): three topographic contour rings in paper around a blaze
-summit dot, on ink green. Writes:
+"""Draws the Offgrid icon and splash: an ink-green tent with a blaze door on a short ground line, on paper (the same
+shapes as src/components/TentMark.tsx). Writes:
 
-  assets/expo.icon/Assets/{contours,summit}.svg + icon.json   iOS 26 Icon Composer layers and fill
+  assets/expo.icon/Assets/{tent,door}.svg + icon.json   iOS 26 Icon Composer layers and fill
   assets/images/icon.png                      1024 px, opaque (App Store, fallbacks)
   assets/images/android-icon-{foreground,background,monochrome}.png   adaptive icon layers
-  assets/images/notification-icon.png         96 px white silhouette
-  assets/images/splash-icon.png               ink rings and blaze dot on transparent (the splash is paper)
+  assets/images/notification-icon.png         96 px white silhouette, door cut out
+  assets/images/splash-icon.png               the tent on transparent (the splash is paper)
 
-Colours: ink, paper and accent of src/theme/tokens.ts. Rerun after changing them. Needs Pillow only.
+Colours: ink, paper and accent of src/theme/tokens.ts. Rerun after changing them or the tent. Needs Pillow only.
 Usage: python3 scripts/brand/make-icons.py
 """
 import json
-import math
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -20,71 +19,63 @@ IMG = ROOT / 'assets/images'
 ICON = ROOT / 'assets/expo.icon'
 INK, PAPER, BLAZE = '#1D2B22', '#EEEFE8', '#C2410C'
 
-# Three nested contour loops in a 1024 box, summit slightly up-right of centre.
-CX, CY = 540, 492
-RINGS = [(330, 0.07, 0.05, 0.3), (232, 0.09, 0.06, 0.9), (138, 0.11, 0.07, 1.6)]
-DOT = (CX + 14, CY - 8, 50)
+# TentMark's shapes, in its 512 box.
+BODY = [(256, 112), (424, 318), (424, 362), (88, 362), (88, 318)]
+DOOR = [(256, 222), (344, 362), (168, 362)]
+GROUND = (160, 380, 352, 396)
+CENTER = (256, 254)
+# The tent spans this much of the 1024 icon's width.
+SCALE = 0.62 * 1024 / (424 - 88)
 
 
-def ring_points(r, a, b, phi, n=360, scale=1.0, ox=0.0, oy=0.0):
-    pts = []
-    for i in range(n):
-        t = 2 * math.pi * i / n
-        rr = r * (1 + a * math.sin(2 * t + phi) + b * math.cos(3 * t - phi))
-        x = CX + rr * math.cos(t)
-        y = CY + rr * math.sin(t) * 0.92
-        pts.append((ox + x * scale, oy + y * scale))
-    return pts
+def to_icon(pts, box=1.0):
+    """512-box points to a 1024 canvas, centred; box < 1 shrinks the artwork (Android safe zone)."""
+    s = SCALE * box
+    return [(512 + (x - CENTER[0]) * s, 512 + (y - CENTER[1]) * s) for x, y in pts]
 
 
-def svg_path(pts):
-    return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + ' Z'
+def ground(box=1.0):
+    x0, y0, x1, y1 = GROUND
+    return to_icon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], box)
 
 
-def draw(size, bg, ring_color, dot_color, stroke=22, scale_box=1.0):
-    """Renders at 4x and downsamples. scale_box shrinks the 1024 artwork into the centre (Android safe zone)."""
+def draw(size, bg, body, door, box=1.0, cut_door=False):
+    """Renders at 4x and downsamples. cut_door leaves the door transparent (silhouettes)."""
     S = size * 4
-    k = S / 1024 * scale_box
-    off = (S - 1024 * k) / 2
-    # Each ring is a filled band (outer loop on, inner loop off) on a mask: no stroke-join artefacts.
-    mask = Image.new('L', (S, S), 0)
-    m = ImageDraw.Draw(mask)
-    for r, a, b, phi in RINGS:
-        m.polygon(ring_points(r + stroke / 2, a, b, phi, scale=k, ox=off, oy=off), fill=255)
-        m.polygon(ring_points(r - stroke / 2, a, b, phi, scale=k, ox=off, oy=off), fill=0)
+    k = S / 1024
+    sc = lambda pts: [(x * k, y * k) for x, y in pts]
     im = Image.new('RGBA', (S, S), bg)
-    im.paste(Image.new('RGBA', (S, S), ring_color), (0, 0), mask)
     d = ImageDraw.Draw(im)
-    x, y, rad = DOT
-    x, y, rad = off + x * k, off + y * k, rad * k
-    d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=dot_color)
+    d.polygon(sc(to_icon(BODY, box)), fill=body)
+    d.polygon(sc(ground(box)), fill=body)
+    d.polygon(sc(to_icon(DOOR, box)), fill=(0, 0, 0, 0) if cut_door else door)
     return im.resize((size, size), Image.LANCZOS)
 
 
 # iOS / generic icon
-draw(1024, INK, PAPER, BLAZE).convert('RGB').save(IMG / 'icon.png')
-# Android adaptive: solid ink background, artwork inside the 66% safe zone.
-Image.new('RGB', (512, 512), INK).save(IMG / 'android-icon-background.png')
-draw(512, (0, 0, 0, 0), PAPER, BLAZE, scale_box=0.62).save(IMG / 'android-icon-foreground.png')
-draw(432, (0, 0, 0, 0), 'white', 'white', scale_box=0.62).save(IMG / 'android-icon-monochrome.png')
-# Splash on paper: ink rings, blaze dot.
-draw(456, (0, 0, 0, 0), INK, BLAZE, stroke=26).save(IMG / 'splash-icon.png')
-# Android status-bar notification icon: white silhouette, thicker so it survives 24 dp.
-draw(96, (0, 0, 0, 0), 'white', 'white', stroke=60, scale_box=1.1).save(IMG / 'notification-icon.png')
+draw(1024, PAPER, INK, BLAZE).convert('RGB').save(IMG / 'icon.png')
+# Android adaptive: solid paper background, artwork inside the 66% safe zone.
+Image.new('RGB', (512, 512), PAPER).save(IMG / 'android-icon-background.png')
+draw(512, (0, 0, 0, 0), INK, BLAZE, box=0.62).save(IMG / 'android-icon-foreground.png')
+draw(432, (0, 0, 0, 0), 'white', None, box=0.62, cut_door=True).save(IMG / 'android-icon-monochrome.png')
+# Splash on paper.
+draw(456, (0, 0, 0, 0), INK, BLAZE, box=0.9).save(IMG / 'splash-icon.png')
+# Android status-bar notification icon: white silhouette, a little larger so it reads at 24 dp.
+draw(96, (0, 0, 0, 0), 'white', None, box=1.25, cut_door=True).save(IMG / 'notification-icon.png')
 
 # iOS 26 Icon Composer layers (assets/expo.icon).
 assets = ICON / 'Assets'
 for old in assets.glob('*.svg'):
     old.unlink()
-rings = ''.join(f'<path d="{svg_path(ring_points(r, a, b, phi))}" fill="none" stroke="{PAPER}" stroke-width="22" stroke-linejoin="round"/>' for r, a, b, phi in RINGS)
-(assets / 'contours.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{rings}</svg>\n')
-x, y, rad = DOT
-(assets / 'summit.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><circle cx="{x}" cy="{y}" r="{rad}" fill="{BLAZE}"/></svg>\n')
+path = lambda pts: 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + ' Z'
+svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>\n'
+(assets / 'tent.svg').write_text(svg(f'<path d="{path(to_icon(BODY))} {path(ground())}" fill="{INK}"/>'))
+(assets / 'door.svg').write_text(svg(f'<path d="{path(to_icon(DOOR))}" fill="{BLAZE}"/>'))
 icon = {
-    'fill': {'automatic-gradient': 'extended-srgb:0.11373,0.16863,0.13333,1.00000'},
+    'fill': {'automatic-gradient': 'extended-srgb:0.93333,0.93725,0.90980,1.00000'},
     'groups': [
-        {'layers': [{'image-name': 'summit.svg', 'name': 'summit'}], 'shadow': {'kind': 'neutral', 'opacity': 0.5}, 'translucency': {'enabled': True, 'value': 0.3}},
-        {'layers': [{'image-name': 'contours.svg', 'name': 'contours'}], 'shadow': {'kind': 'none', 'opacity': 0}},
+        {'layers': [{'image-name': 'door.svg', 'name': 'door'}], 'shadow': {'kind': 'neutral', 'opacity': 0.4}, 'translucency': {'enabled': True, 'value': 0.3}},
+        {'layers': [{'image-name': 'tent.svg', 'name': 'tent'}], 'shadow': {'kind': 'neutral', 'opacity': 0.3}},
     ],
     'supported-platforms': {'circles': ['watchOS'], 'squares': 'shared'},
 }

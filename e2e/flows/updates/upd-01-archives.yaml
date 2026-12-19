@@ -2,7 +2,7 @@
 # Home's card for old data, Library's badge and link, the Updates sheet; "Actualizar todo" replaces
 # what fits (the old file goes once the new one is in) and leaves what can't fit; that one's
 # delete-first is refused before anything is deleted (50 TB: no room even without the old copy).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [full, updates, seeded, updates-server]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -8,7 +8,7 @@ import { useContent } from '@/features/content/items';
 import { askMobileData, NotEnoughStorageError, pauseDownload, resumeDownload, useDownload, useWaitingReason } from '@/features/downloads/manager';
 import { formatBytes, formatMB } from '@/lib/format';
 import { freeBytes } from '@/lib/storage';
-import { space, useTheme } from '@/theme';
+import { radius, space, useTheme } from '@/theme';
 
 import { useCovering } from './editions';
 import { downloadResource, OfflineError } from './index';
@@ -153,6 +153,7 @@ const styles = StyleSheet.create({
     gap: 5,
     height: 32,
     paddingHorizontal: space.md,
+    borderRadius: radius.pill,
   },
-  lang: { borderWidth: 1, paddingHorizontal: 4, height: 18, justifyContent: 'center' },
+  lang: { borderWidth: 1, borderRadius: radius.sm, paddingHorizontal: 5, height: 18, justifyContent: 'center' },
 });

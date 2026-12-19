@@ -1,5 +1,5 @@
 # DL-02 — a running download can be paused, resumed and cancelled from the Downloads sheet (network).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [nightly, downloads, network]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -2,9 +2,9 @@ import { router } from 'expo-router';
 import { Download, RefreshCw, WifiOff } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Platform, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
-import { Button, Card, EmptyState, IconBadge, ListGroup, ListRow, Row, Screen, Text } from '@/components/ui';
+import { Button, Card, EmptyState, IconBadge, ListGroup, ListRow, ProgressBar, Row, Screen, Text } from '@/components/ui';
 import { DownloadRow } from '@/features/downloads/DownloadRow';
 import { groupDownloads } from '@/features/downloads/groups';
 import { keepsAwake } from '@/features/downloads/keep-awake';
@@ -13,7 +13,8 @@ import { usePreparingCountries } from '@/features/maps/countries';
 import { PreparingCountries } from '@/features/maps/PreparingCountries';
 import { useUpdates } from '@/features/updates/updates';
 import { useSettings } from '@/stores/settings';
-import { space, useTheme } from '@/theme';
+import { formatBytes } from '@/lib/format';
+import { displayFamily, radius, space, useTheme } from '@/theme';
 
 export default function DownloadsScreen() {
   const { t } = useTranslation();
@@ -28,6 +29,10 @@ export default function DownloadsScreen() {
   const preparing = usePreparingCountries();
   // Newer versions of what is installed: the sheet to update them (one level up the stack).
   const updates = useUpdates().filter((u) => !u.inFlight).length;
+  // The overview: everything still on its way, as one figure.
+  const pending = downloads.filter((d) => d.status !== 'done' && d.status !== 'failed');
+  const written = pending.reduce((s, d) => s + d.bytesWritten, 0);
+  const total = pending.reduce((s, d) => s + d.totalBytes, 0);
   return (
     <Screen contentStyle={{ paddingTop: space.lg }}>
       {/* Android form sheets have no native header. */}
@@ -71,11 +76,27 @@ export default function DownloadsScreen() {
       {downloads.length === 0 && preparing.length === 0 ? (
         <EmptyState icon={Download} hue="survival" title={t('downloads.empty')} body={t('downloads.emptyBody')} />
       ) : downloads.length ? (
-        <ListGroup>
+        <View style={{ gap: space.sm }}>
+          {pending.length && total > 0 ? (
+            <View style={[styles.summary, { backgroundColor: colors.ink }]} testID="downloads-summary">
+              <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                <Text tint={colors.onInk} style={styles.pct} tabular>
+                  {Math.floor((written / total) * 100)}%
+                </Text>
+                <Text variant="footnote" tint={colors.onInk} style={{ opacity: 0.75 }} tabular>
+                  {formatBytes(written)} / {formatBytes(total)}
+                </Text>
+              </Row>
+              <ProgressBar value={written / total} color={colors.accent} trackColor={colors.onInk + '33'} />
+              <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.75 }}>
+                {t('downloads.active', { count: pending.length })}
+              </Text>
+            </View>
+          ) : null}
           {rows.map(({ entry, waiting }) => (
             <DownloadRow key={entry.id} entry={entry} waiting={waiting} />
           ))}
-        </ListGroup>
+        </View>
       ) : null}
       <PreparingCountries countries={preparing} style={downloads.length ? { marginTop: space.md } : undefined} />
       {keepsAwake(records) ? (
@@ -86,3 +107,8 @@ export default function DownloadsScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  summary: { borderRadius: radius.xl, borderCurve: 'continuous', padding: space.lg, gap: space.md },
+  pct: { fontFamily: displayFamily, fontWeight: '700', fontSize: 44, lineHeight: 48, letterSpacing: -1.6 },
+});

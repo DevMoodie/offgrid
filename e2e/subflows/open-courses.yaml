@@ -1,5 +1,5 @@
 # Opens Courses, a section of the Library tab.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 ---
 - runFlow: tab-library.yaml
 - scrollUntilVisible:

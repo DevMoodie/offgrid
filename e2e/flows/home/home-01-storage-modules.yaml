@@ -1,6 +1,6 @@
 # HOME-01 — Home: emergency actions, the preparation checklist (the seeded Wikipedia counts,
 # the map of the chosen country is missing) and the storage line; the tabs open.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, home, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -16,7 +16,7 @@
       "entitlements": {
         "com.apple.developer.usernotifications.time-sensitive": true
       },
-      "bundleIdentifier": "com.devmoodie.offgrid",
+      "bundleIdentifier": "com.deenod.offgrid",
       "buildNumber": "52",
       "supportsTablet": true,
       "infoPlist": {
@@ -36,7 +36,7 @@
       }
     },
     "android": {
-      "package": "com.devmoodie.offgrid",
+      "package": "com.deenod.offgrid",
       "versionCode": 34,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",

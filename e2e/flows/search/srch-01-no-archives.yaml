@@ -1,5 +1,5 @@
 # SRCH-01 — with nothing installed, search says so and still finds what the catalog offers to download.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, search]
 ---
 - runFlow: ../../subflows/launch.yaml

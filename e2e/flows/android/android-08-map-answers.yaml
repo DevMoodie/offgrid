@@ -3,12 +3,12 @@
 # map card (no health gate on Android: places on the map are general utility), "¿Dónde estoy?" says the town with the
 # emergency button, and the nearest hospital opens the trip preview. The New chat button is hidden on a fresh chat and
 # shows once there is one.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - setLocation: { latitude: 42.5075, longitude: 1.5218 }
 - runFlow: ../../subflows/launch.yaml
-- tapOn: { point: "37%,93%" }   # Mapas
+- tapOn: { id: "map" }   # Mapas
 - extendedWaitUntil:
     visible: { id: "map-search" }
     timeout: 20000
@@ -36,7 +36,7 @@ tags: [android, network, routing-live, maps-live]
     visible: { id: "guidance-next" }
     timeout: 300000
 - tapOn: { id: "guidance-stop" }
-- tapOn: { point: "88%,93%" }   # Asistente
+- tapOn: { id: "text.bubble" }   # Asistente
 - assertNotVisible: { id: "assistant-new-chat" }   # a fresh chat has nothing to start: no New chat button
 - tapOn: "Pregunta .*"
 - inputText: "Búscame una farmacia cerca de Sant Julià de Lòria"

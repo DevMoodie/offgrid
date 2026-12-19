@@ -88,7 +88,7 @@ xcodebuild -workspace ios/Offgrid.xcworkspace -scheme Offgrid \
   -configuration Release -sdk iphonesimulator -derivedDataPath ios/build/sim \
   -packageAuthorizationProvider netrc build
 xcrun simctl install booted ios/build/sim/Build/Products/Release-iphonesimulator/Offgrid.app
-xcrun simctl launch booted com.devmoodie.offgrid
+xcrun simctl launch booted com.deenod.offgrid
 ```
 
 Release APK for the emulator (signed with the debug keystore; no Play signing yet):
@@ -100,7 +100,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
 On a physical iPhone you need your own Apple team *and your own bundle id*:
-`com.devmoodie.offgrid` is registered to the maintainer, so another team can't sign it. Locally
+`com.deenod.offgrid` is registered to the maintainer, so another team can't sign it. Locally
 change `ios.bundleIdentifier` in `app.json` (don't commit that), run `npx expo prebuild`, open
 `ios/Offgrid.xcworkspace` in Xcode and select your team with automatic signing, or build from
 the command line with `DEVELOPMENT_TEAM=<your team> CODE_SIGN_STYLE=Automatic
@@ -145,11 +145,11 @@ Unit tests import with `.ts` extensions and no `@/` aliases (Node loads them dir
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration` plus the App Store Connect key
   flags (`docs/RELEASE.md`), then `xcrun devicectl device install app --device <udid>
   ios/build/dd-device/Build/Products/Release-iphoneos/Offgrid.app` and `xcrun devicectl device
-  process launch --device <udid> com.devmoodie.offgrid`. Downloads write `[dltrace]` lines
+  process launch --device <udid> com.deenod.offgrid`. Downloads write `[dltrace]` lines
   (per-file phases, total speed every 10 s): `idevicesyslog -u <udid> -p Offgrid | grep
   dltrace`. CFNetwork's `summary for task` lines in the same log give each request's TCP
   connection and protocol (how the HTTP/2 multiplexing of GitHub ranges was found).
-- Simulator app data: `xcrun simctl get_app_container booted com.devmoodie.offgrid data`
+- Simulator app data: `xcrun simctl get_app_container booted com.deenod.offgrid data`
   → `Documents/content/…`; the databases are in `Library/Application Support/SQLite/nomad.db` (user data;
   open it with `sqlite3`) and `Documents/content/index/search.db` (map search index and emergency points). Drop a
   `.zim` into `Documents/content/zim/` or a `.pmtiles` (named after a region id) into

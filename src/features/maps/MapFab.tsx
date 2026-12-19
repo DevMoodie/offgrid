@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { PressableScale } from '@/components/ui';
-import { useTheme } from '@/theme';
+import { radius, useTheme } from '@/theme';
 
 const SIZE = 46;
 
-/** Floating square map control: surface fill, outline and the soft floating shadow. */
+/** Floating rounded map control: surface fill and the soft floating shadow. */
 export function MapFab({
   icon: Icon,
   onPress,
@@ -38,7 +38,7 @@ export function MapFab({
       onPress={onPress}
       haptic="selection"
       pressedScale={0.92}
-      style={[styles.fab, { backgroundColor: colors.surface, shadowColor: colors.shadow, borderColor: colors.outline }, style]}>
+      style={[styles.fab, { backgroundColor: colors.surfaceAlt, shadowColor: colors.shadow }, style]}>
       {children ?? (Icon ? <Icon size={21} color={active ? colors.accent : colors.text} strokeWidth={2} /> : null)}
     </PressableScale>
   );
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     height: SIZE,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
+    borderRadius: radius.md,
     shadowOpacity: 1,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },

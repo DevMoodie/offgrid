@@ -1,7 +1,7 @@
 # ANDROID-04 — Preparedness on Android (from Home's actions and checklist): plan entry from
 # the sheet's header Save, kit maths,
 # an expiry reminder (Android 13+ asks for notifications) and the PDF share sheet. Offline.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [android]
 ---
 - runFlow: ../../subflows/launch.yaml

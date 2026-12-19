@@ -1,5 +1,5 @@
 # CRS-01 — Courses (a section of the Library): no courses yet; subject chips filter the catalog.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, courses]
 ---
 - runFlow: ../../subflows/launch.yaml

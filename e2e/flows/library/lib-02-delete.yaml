@@ -2,7 +2,7 @@
 # first: Cancel keeps it, Delete removes it; the collections count it out. (The seeded course stays, so
 # the Library's empty state doesn't show: the courses collection still has it. It is freeCodeCamp, which
 # Computing lists too, so Computing still counts 1.)
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [smoke, library, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

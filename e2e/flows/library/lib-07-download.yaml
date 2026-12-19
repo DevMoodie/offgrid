@@ -1,5 +1,5 @@
 # LIB-07 — real download of the smallest catalog archive (1 MB): progress, ready, listed, opens.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [nightly, library, network]
 ---
 - runFlow: ../../subflows/launch.yaml

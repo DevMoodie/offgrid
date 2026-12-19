@@ -439,6 +439,29 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — Offgrid's own UI: tent icon, floating tab bar, bento Home, onboarding, downloads, snackbar
+
+So Offgrid stops looking like Nomad Pocket (owner's call):
+- **Icon**: an ink tent with a blaze door on paper (picked from Seedream takes, redrawn as vectors without the
+  star); `scripts/brand/make-icons.py` and `components/TentMark.tsx` draw the same shapes.
+- **Tab bar**: the native tabs are replaced by headless `expo-router/ui` tabs with a floating ink capsule
+  (`components/TabBar.tsx`); the active tab is a blaze pill with its label. The bar sits under the screens, so the
+  tab screens get a bottom inset of 0 and `Screen`/Home now clear the status bar themselves (native tabs used to).
+  E2E taps the tabs by testID on both platforms (the old SF Symbol names); Android's position taps and iPad's label
+  taps are gone.
+- **Home** is a bento board: map tile (`home-map`), the emergency number as the blaze tile (`home-call`), nearby and
+  first aid/guides, a readiness ring tile with Complete (`home-readiness`), the family plan, and an assistant tile
+  (`home-ask`); the readiness rows stay below.
+- **Onboarding**: "Step n of 5" with a segmented bar, an ink hero with the tent and wordmark, the welcome points as
+  tiles, kit pieces as selectable tiles with a check (still `accessibilityRole="switch"`), an ink total card.
+- **Downloads**: an ink overview card (`downloads-summary`) and each download as a tile with a progress ring.
+- **Snackbar** (`showToast`): an ink bar with a blaze check that rises from the bottom, above the tab bar.
+- Map controls, the map search bar and the catalog download buttons are rounded (no outlines).
+Re-tapping the active tab still pops its stack to the root. Not run: the Maestro suite and an Android build.
+- **App id** is now `com.deenod.offgrid` (owner's pick; the Firebase Android app and the alerts server's APNs topic
+  use it): `app.json`, E2E flows and scripts, DEVELOPMENT.md and E2E.md. The old `com.devmoodie.offgrid` install is a
+  different app on devices.
+
 ### 2026-12-19 — Rebrand to Offgrid, Trail theme
 
 - The fork is **Offgrid** (`com.devmoodie.offgrid`, slug and URL scheme `offgrid`, native project `Offgrid`): app name,

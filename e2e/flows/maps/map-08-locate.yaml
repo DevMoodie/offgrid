@@ -1,5 +1,5 @@
 # MAP-08 — "show my location" with permission granted (scripts/e2e.sh) and a simulated position (Madrid).
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 tags: [full, maps]
 ---
 - runFlow: ../../subflows/launch.yaml

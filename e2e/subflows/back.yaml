@@ -1,5 +1,5 @@
 # Goes back one screen on either platform: the navigation bar's back button on iOS, the system back on Android.
-appId: com.devmoodie.offgrid
+appId: com.deenod.offgrid
 ---
 - runFlow:
     when: { platform: iOS }
