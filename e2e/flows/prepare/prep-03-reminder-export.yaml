@@ -1,5 +1,5 @@
 # PREP-03 — an expiry a year ahead asks for notifications and schedules a reminder; the plan exports as a PDF.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, prepare]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -1,9 +1,9 @@
 # LIB-07 — real download of the smallest catalog archive (1 MB): progress, ready, listed, opens.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, library, network]
 ---
 - runFlow: ../../subflows/launch.yaml
-- openLink: nomadpocket:///library/resource/devdocs_en_bash
+- openLink: offgrid:///library/resource/devdocs_en_bash
 - tapOn:
     text: "Abrir"
     optional: true

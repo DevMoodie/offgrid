@@ -200,8 +200,8 @@ export default function MapScreen() {
 
   const style = useMemo(
     () =>
-      assets ? buildMapStyle({ scheme, lang: i18n.language, assets, sources: all.map((i) => ({ id: i.id, fileUri: i.fileUri, version: mapFileVersion(i) })) }) : null,
-    [assets, scheme, i18n.language, all],
+      assets ? buildMapStyle({ scheme, ground: colors.mapBg, lang: i18n.language, assets, sources: all.map((i) => ({ id: i.id, fileUri: i.fileUri, version: mapFileVersion(i) })) }) : null,
+    [assets, scheme, colors.mapBg, i18n.language, all],
   );
   const tapIds = useMemo(() => (style ? tapLayers(style) : null), [style]);
 

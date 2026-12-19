@@ -1,5 +1,5 @@
 # CRS-02 + CRS-03 + CRS-04 — seeded course: syllabus, start in the reader, mark a lesson done/undone, reset progress.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, courses, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

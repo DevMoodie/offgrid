@@ -1,5 +1,5 @@
 {
-  "name": "nomad-pocket",
+  "name": "offgrid",
   "version": "2.5.1",
   "main": "index.ts",
   "dependencies": {

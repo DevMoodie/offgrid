@@ -1,7 +1,7 @@
 # MAP-04 + MAP-09 — a country the maps catalog doesn't have (San Marino: the local
 # catalogs only list Andorra) is extracted on the phone from the Protomaps build: the sheet estimates it, the download
 # shows in "Tus mapas", installs as one row and is deleted with confirmation.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, maps, network]
 ---
 - runFlow: ../../subflows/launch.yaml

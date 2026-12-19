@@ -1,5 +1,5 @@
 # Turns off every switch of the setup wizard's kit that is still on ("Continuar sin descargar" afterwards).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 ---
 # Each switch that is still on, again until the button says so (at most 5 rounds): a tap can be lost while the rows re-render (the map's size arrives
 # late, seen on Android), so a plain tap per row sometimes left Wikipedia and the assistant on.

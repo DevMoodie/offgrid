@@ -2,7 +2,7 @@
 # "Android Auto"): on the Android Automotive emulator's own screen, the app's phone UI downloads Andorra from the
 # local catalogs (map + routing pack with its emergency points, as car-00 and android-05 do), so the car has a map,
 # routes and "Emergencias cerca" to show. Only tagged `androidauto`: never in the phone suites.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [androidauto, routing-server, maps-server]
 ---
 - runFlow: ../../subflows/launch.yaml

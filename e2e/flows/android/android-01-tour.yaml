@@ -2,7 +2,7 @@
 # rows, find bar and keyboard, bookmarks list, setup wizard). Real downloads (1 MB + 12 MB):
 # a release build can't be seeded. Run with npm run e2e:android.
 # Tabs are a text bar at the bottom whose labels repeat on Home's cards: tapped by position.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - runFlow: ../../subflows/launch.yaml
@@ -23,7 +23,7 @@ tags: [android, network, routing-live, maps-live]
 - back
 
 # Reader: a small archive, bookmarks list (B3), find bar over the keyboard (B2).
-- openLink: nomadpocket:///library/resource/devdocs_en_bash
+- openLink: offgrid:///library/resource/devdocs_en_bash
 - tapOn: "Descargar · .*"
 - tapOn:   # the emulator is on mobile data: "Descargas solo con Wi-Fi"
     text: "(?i)usar datos móviles"
@@ -87,7 +87,7 @@ tags: [android, network, routing-live, maps-live]
 - back
 
 # Course: the lesson check sits beside the lesson's button (B1).
-- openLink: nomadpocket:///library/resource/freecodecamp_es_all
+- openLink: offgrid:///library/resource/freecodecamp_es_all
 - tapOn: "Descargar · .*"
 - tapOn:   # the emulator is on mobile data: "Descargas solo con Wi-Fi"
     text: "(?i)usar datos móviles"

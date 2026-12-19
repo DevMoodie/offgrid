@@ -5,8 +5,8 @@ import { Search } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { CornerTicks, PressableScale, Text } from '@/components/ui';
-import { space, useTheme } from '@/theme';
+import { PressableScale, Text } from '@/components/ui';
+import { radius, space, useTheme } from '@/theme';
 
 export function SearchHero({ books, onPress }: { books: number; onPress: () => void }) {
   const { t } = useTranslation('library');
@@ -19,7 +19,7 @@ export function SearchHero({ books, onPress }: { books: number; onPress: () => v
       pressedScale={0.99}
       accessibilityRole="search"
       accessibilityLabel={`${t('searchTitle')}, ${scope}`}
-      style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.outline }]}>
+      style={[styles.box, { backgroundColor: colors.surfaceAlt, borderColor: colors.outline }]}>
       <Search size={24} color={colors.accent} strokeWidth={2.4} />
       <View style={styles.text}>
         <Text variant="headline" style={styles.title}>
@@ -29,13 +29,12 @@ export function SearchHero({ books, onPress }: { books: number; onPress: () => v
           {scope}
         </Text>
       </View>
-      <CornerTicks color={colors.accent} />
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  box: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 1, paddingHorizontal: space.lg, paddingVertical: space.lg + 2 },
+  box: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.lg, paddingVertical: space.lg + 2 },
   text: { flex: 1, gap: space.xs },
   title: { fontSize: 18, lineHeight: 23 },
 });

@@ -1,14 +1,14 @@
 Pod::Spec.new do |s|
   s.name           = 'NomadRoute'
   s.version        = '0.1.0'
-  s.summary        = 'Offline road routing (Valhalla) for Nomad Pocket'
+  s.summary        = 'Offline road routing (Valhalla) for Offgrid'
   s.description    = 'Routes, isochrones and matrices over Valhalla routing tiles stored on the device.'
   s.license        = 'GPL-3.0-or-later'
   s.author         = 'Nomad Pocket'
-  s.homepage       = 'https://github.com/franlindebl/nomad-pocket'
+  s.homepage       = 'https://github.com/DevMoodie/offgrid'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
-  s.source         = { git: 'https://github.com/franlindebl/nomad-pocket.git' }
+  s.source         = { git: 'https://github.com/DevMoodie/offgrid.git' }
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'

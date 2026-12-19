@@ -439,6 +439,22 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-19 — Rebrand to Offgrid, Trail theme
+
+- The fork is **Offgrid** (`com.devmoodie.offgrid`, slug and URL scheme `offgrid`, native project `Offgrid`): app name,
+  permission strings, every user-facing "Nomad Pocket" (en + es), the assistant's persona, Credits (Offgrid first,
+  Nomad Pocket's copyright kept, "a fork of Nomad Pocket by Fran Linde Blázquez" in Settings › About and the app
+  credit's note), source URL `github.com/DevMoodie/offgrid`, Overpass User-Agent, podspec homepages, E2E app id and
+  deep links. Kept on purpose: the emergency guide's "Written by / Translated by Nomad Pocket" lines (they credit who
+  wrote and translated those cards). Not touched here (other sessions): alerts server ids and UA, the routing/map
+  pack repo (`REPO` in `maps/{routing-packs,country-maps}.ts`), `site/`, workflows.
+- **Trail theme** (design canvas "Trail screens"): light only (paper `#EEEFE8`, tiles `#E1E4D9`, ink `#1D2B22`, blaze
+  `#C2410C`, sage `#5E7A5A`, map ground `#E4E7DC`), Space Grotesk 400/500/700 + IBM Plex Mono, rounded tiles and pill
+  buttons. `CornerTicks`/`ChamferFill` (Precisión's shapes) are gone. Home: "offgrid." wordmark, ink emergency card
+  with a 72 pt number and a blaze Call pill. Chat: ink user bubble, blaze send. Map: light basemap on the Trail ground.
+- New icon and splash (contour rings around a blaze summit), `scripts/brand/make-icons.py` now Pillow only.
+- Privacy URL in Settings points at `https://devmoodie.github.io/offgrid/privacy.html` until the site's home is final.
+
 ### 2026-12-07 — Country packages: Geofabrik's new folder layout, extracts with no ISO code
 
 - The monthly run of 2026-12-05 (47515723339) failed: 34 of 263 builds and the publish job, so neither catalog

@@ -22,12 +22,11 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, Line, Pattern, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import {
   Button,
   Card,
-  ChamferFill,
   IconBadge,
   IconButton,
   ListGroup,
@@ -53,7 +52,7 @@ import { useUpdates } from '@/features/updates/updates';
 import { formatBytes } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import { freeBytes } from '@/lib/storage';
-import { chamfer, displayFamily, space, useTheme, type Hue } from '@/theme';
+import { displayFamily, radius, space, useTheme, type Hue } from '@/theme';
 
 const READY_ICONS: Record<ReadinessKey, { icon: LucideIcon; hue: Hue }> = {
   map: { icon: Map, hue: 'maps' },
@@ -77,7 +76,7 @@ function QuickAction({ icon: Icon, title, onPress, testID }: { icon: LucideIcon;
   const { colors } = useTheme();
   return (
     <Card style={styles.quick} onPress={onPress} testID={testID} accessibilityLabel={title} padded={false}>
-      <Icon size={22} color={colors.accent} strokeWidth={1.9} />
+      <Icon size={22} color={colors.text} strokeWidth={1.9} />
       <Text variant="footnote" weight="600" numberOfLines={3}>
         {title}
       </Text>
@@ -85,37 +84,49 @@ function QuickAction({ icon: Icon, title, onPress, testID }: { icon: LucideIcon;
   );
 }
 
-/** The emergency number as the screen's one big signal-yellow block: cut corner, faint diagonal hatch. */
+/** The emergency number as the screen's one dark block: ink green, faint contour lines, the number big, a blaze Call pill. */
 function CallBlock({ number, label, accessibilityLabel, onPress }: { number: string; label: string; accessibilityLabel: string; onPress: () => void }) {
+  const { t } = useTranslation('home');
   const { colors } = useTheme();
   return (
-    <PressableScale testID="home-call" accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} haptic="medium" style={styles.call}>
-      <ChamferFill color={colors.accent} cut={chamfer.lg} />
-      <View style={styles.hatch} pointerEvents="none">
-        <Svg width="100%" height="100%">
-          <Defs>
-            <Pattern id="call-hatch" width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <Line x1={0} y1={0} x2={0} y2={7} stroke={colors.onAccent} strokeOpacity={0.12} strokeWidth={1} />
-            </Pattern>
-          </Defs>
-          <Rect width="100%" height="100%" fill="url(#call-hatch)" />
-        </Svg>
-      </View>
+    <PressableScale
+      testID="home-call"
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      haptic="medium"
+      style={[styles.call, { backgroundColor: colors.ink }]}>
+      <Svg width={390} height={200} viewBox="0 0 390 200" style={styles.contours} pointerEvents="none">
+        {CONTOURS.map((d) => (
+          <Path key={d} d={d} fill="none" stroke={colors.onInk} strokeOpacity={0.12} strokeWidth={1.2} />
+        ))}
+      </Svg>
       <View style={{ flex: 1, gap: space.xs }}>
-        <Text color="onAccent" style={styles.callNumber} numberOfLines={1} adjustsFontSizeToFit>
-          {number}
-        </Text>
-        <Text variant="headline" color="onAccent" numberOfLines={2}>
+        <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.78 }} numberOfLines={2}>
           {label}
         </Text>
+        <Text tint={colors.onInk} style={styles.callNumber} numberOfLines={1} adjustsFontSizeToFit>
+          {number}
+        </Text>
       </View>
-      <View style={styles.callGo}>
-        <ChamferFill color={colors.onAccent} cut={chamfer.sm} />
-        <Phone size={20} color={colors.accent} strokeWidth={2.2} />
+      <View style={[styles.callGo, { backgroundColor: colors.accent }]}>
+        <Phone size={20} color={colors.onAccent} strokeWidth={2} />
+        <Text variant="headline" color="onAccent">
+          {t('crisis.callPill')}
+        </Text>
       </View>
     </PressableScale>
   );
 }
+
+/** Topographic lines behind the emergency number (the Trail look's one decoration). */
+const CONTOURS = [
+  'M200 -10c40 30 120 20 150 60s30 90 60 110',
+  'M230 -10c30 30 90 30 110 70s20 70 50 90',
+  'M260 -10c20 25 60 30 75 60s15 50 40 70',
+  'M170 -10c50 40 140 30 170 80s40 110 70 140',
+  'M140 -10c60 50 160 40 190 100s50 120 80 120',
+];
 
 export default function HomeScreen() {
   const { t, i18n } = useTranslation('home');
@@ -144,10 +155,12 @@ export default function HomeScreen() {
     <Screen contentStyle={{ paddingTop: (Platform.OS === 'ios' ? 0 : insets.top) + space.lg }} contentInsetAdjustmentBehavior="never">
       <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <View style={{ flex: 1, gap: space.sm }}>
-          <Text variant="display">{tc('appName')}</Text>
+          <Text variant="display" accessibilityLabel={tc('appName')}>
+            offgrid<Text variant="display" color="accent">.</Text>
+          </Text>
           <Row gap={6}>
-            <View style={[styles.netMark, { backgroundColor: online ? colors.textSecondary : colors.accent }]} />
-            <Text variant="overline" color={online ? 'textSecondary' : 'accent'} testID="home-network">
+            <View style={[styles.netMark, { backgroundColor: online ? colors.textSecondary : colors.success }]} />
+            <Text variant="overline" color="textSecondary" testID="home-network">
               {online ? t('network.online') : t('network.offline')}
             </Text>
           </Row>
@@ -264,8 +277,8 @@ export default function HomeScreen() {
                 ) : i.warning ? (
                   <AlertTriangle size={18} color={colors.warning} />
                 ) : i.done ? (
-                  <View style={[styles.check, { backgroundColor: colors.accent }]}>
-                    <Check size={13} color={colors.onAccent} strokeWidth={3} />
+                  <View style={[styles.check, { backgroundColor: colors.success }]}>
+                    <Check size={13} color={colors.onInk} strokeWidth={3} />
                   </View>
                 ) : (
                   <ChevronRight size={18} color={colors.textTertiary} />
@@ -287,13 +300,13 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  netMark: { width: 6, height: 6 },
-  call: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md, padding: space.lg, minHeight: 112, overflow: 'hidden' },
-  hatch: { position: 'absolute', top: 0, right: 0, bottom: 0, width: '42%' },
-  callNumber: { fontFamily: displayFamily, fontWeight: '700', fontSize: 48, lineHeight: 50 },
-  callGo: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  netMark: { width: 7, height: 7, borderRadius: 4 },
+  call: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md, padding: space.xl, minHeight: 160, overflow: 'hidden', borderRadius: radius.xl },
+  contours: { position: 'absolute', left: 0, top: 0 },
+  callNumber: { fontFamily: displayFamily, fontWeight: '700', fontSize: 72, lineHeight: 74, letterSpacing: -2.9 },
+  callGo: { flexDirection: 'row', gap: space.sm, height: 48, paddingHorizontal: space.xl, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', gap: space.sm, marginTop: space.sm },
   quick: { flex: 1, minHeight: 96, padding: space.md, gap: space.md, justifyContent: 'space-between' },
   readyFigure: { fontFamily: displayFamily, fontWeight: '700', fontSize: 30, lineHeight: 34 },
-  check: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center' },
+  check: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
 });

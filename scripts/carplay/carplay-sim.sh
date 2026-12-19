@@ -18,7 +18,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 XCODE26="${XCODE26:-/Applications/Xcode-26.5.app}"
 DEVICE="${DEVICE:-NP-carplay-26}"
-APP="${APP:-$ROOT/ios/build/sim/Build/Products/Release-iphonesimulator/NomadPocket.app}"
+APP="${APP:-$ROOT/ios/build/sim/Build/Products/Release-iphonesimulator/Offgrid.app}"
 RUNTIME=com.apple.CoreSimulator.SimRuntime.iOS-26-5
 CACHE="$HOME/Library/Caches/nomad-carplay"
 WINDOW="$DEVICE – CarPlay"
@@ -110,7 +110,7 @@ case "${1:-}" in
   shim) shim ;;
   install)
     xcrun simctl install "$(udid)" "$APP"
-    xcrun simctl privacy "$(udid)" grant location com.fjlinde.nomadpocket || true
+    xcrun simctl privacy "$(udid)" grant location com.devmoodie.offgrid || true
     sleep 3
     # A reinstall closes the app on the car screen: the home grid, then the app (second row, first).
     tap 53 427; sleep 2; tap 202 282; sleep 5

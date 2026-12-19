@@ -178,7 +178,7 @@
     "prevMonth": "Mes anterior",
     "nextMonth": "Mes siguiente",
     "reminder": "Te avisaremos a principios de {{month}} para que lo repongas.",
-    "notificationsOff": "Las notificaciones están desactivadas: activa las de Nomad Pocket en Ajustes para recibir el aviso.",
+    "notificationsOff": "Las notificaciones están desactivadas: activa las de Offgrid en Ajustes para recibir el aviso.",
     "note": "Nota",
     "notePlaceholder": "Cantidad, dónde lo guardas…"
   },
@@ -192,6 +192,6 @@
     "fileName": "Plan de emergencia",
     "intro": "Guárdalo junto al kit y dale una copia a cada persona de la casa.",
     "generated": "Actualizado el {{date}}",
-    "footer": "Creado con Nomad Pocket. Revísalo cada 6 meses."
+    "footer": "Creado con Offgrid. Revísalo cada 6 meses."
   }
 }

@@ -2,10 +2,9 @@ import { ChevronRight } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type AccessibilityRole, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 
-import { space, useTheme } from '@/theme';
+import { radius, space, useTheme } from '@/theme';
 
 import { PressableScale } from './Pressable';
-import { CornerTicks } from './Shapes';
 import { Text } from './Text';
 
 type Props = {
@@ -98,19 +97,18 @@ export function ListRow({
   );
 }
 
-/** Groups rows into a square panel (outline + corner marks) with hairline separators. */
+/** Groups rows into one rounded tile with hairline separators. */
 export function ListGroup({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
   const items = (Array.isArray(children) ? children : [children]).flat().filter(Boolean);
   return (
-    <View style={[styles.group, { backgroundColor: colors.surface, borderColor: colors.border }, style]}>
+    <View style={[styles.group, { backgroundColor: colors.surface }, style]}>
       {items.map((child, i) => (
         <View key={i}>
           {i > 0 ? <View style={[styles.separator, { backgroundColor: colors.border }]} /> : null}
           {child}
         </View>
       ))}
-      <CornerTicks />
     </View>
   );
 }
@@ -130,7 +128,7 @@ const styles = StyleSheet.create({
   rowWithAction: { flex: 1, paddingRight: 0 },
   actionRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingRight: space.lg },
   group: {
-    borderWidth: 1,
+    borderRadius: radius.lg,
     overflow: 'hidden',
   },
   separator: { height: StyleSheet.hairlineWidth, marginLeft: space.lg },

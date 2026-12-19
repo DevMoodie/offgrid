@@ -2,7 +2,7 @@
 # onboarding's last step in Madrid (where the runner puts the emulator), they list the orange warning drawn over
 # the city and the M 4.8 quake 25 km away (not rung: turning on records what is in force); Home's card; an alert's
 # official text and actions; the run log in Settings.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [android]
 ---
 # The flows before this one leave the emulator's last fix in Andorra: Madrid, where the stand-in warning is drawn.

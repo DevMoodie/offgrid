@@ -1,5 +1,5 @@
 # SRCH-03 + SRCH-04 — full-text search returns hits with snippets; no-match and cleared states.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, search, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

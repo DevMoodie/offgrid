@@ -10,7 +10,7 @@ export default function TabsLayout() {
   return (
     <NativeTabs
       tintColor={colors.accent}
-      labelStyle={{ fontFamily: displayFamily, fontWeight: '600' }}
+      labelStyle={{ fontFamily: displayFamily, fontWeight: '500' }}
       // iOS gets Liquid Glass for free; on Android match the app palette instead of Material defaults.
       {...(Platform.OS === 'android'
         ? { backgroundColor: colors.bg, indicatorColor: colors.accentSoft, rippleColor: colors.surfacePressed, iconColor: colors.textSecondary }

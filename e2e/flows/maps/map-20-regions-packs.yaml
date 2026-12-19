@@ -3,7 +3,7 @@
 # pack, from the local catalogs scripts/e2e.sh serves; Andorra's files stand in for Alaska's
 # and Hawaii's), see it in "Tus mapas" with its region, add the other from the country's
 # sheet and delete one region at a time (the last one takes the country away).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, maps, routing-server, maps-server]
 ---
 # The country sheet is taller than the screen on Android with regions: scrollUntilVisible reaches its button (a no-op on iOS).

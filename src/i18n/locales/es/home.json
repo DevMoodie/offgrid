@@ -52,7 +52,7 @@
     "planTitle": "Mientras tanto: tu plan familiar",
     "planBody": "Punto de encuentro, contactos y datos médicos, para tenerlos a mano aunque no haya red.",
     "planBodyNoHealth": "Punto de encuentro, contactos y números importantes, para tenerlos a mano aunque no haya red.",
-    "finish": "Ir a Nomad"
+    "finish": "Ir a Offgrid"
   },
   "network": {
     "online": "Con conexión",
@@ -69,7 +69,8 @@
     "callPolice": "Llamar al {{number}} (policía)",
     "callLabel": "Llamar a emergencias",
     "callLabelAmbulance": "Llamar a una ambulancia",
-    "callLabelPolice": "Llamar a la policía"
+    "callLabelPolice": "Llamar a la policía",
+    "callPill": "Llamar"
   },
   "downloadsHint": "Déjalo con Wi‑Fi y cargando. Puedes seguir usando la app.",
   "ready": {

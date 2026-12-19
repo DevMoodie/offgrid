@@ -1,14 +1,14 @@
 Pod::Spec.new do |s|
   s.name           = 'NomadLlm'
   s.version        = '0.1.0'
-  s.summary        = 'System language model bridge (Apple Foundation Models) for Nomad Pocket'
+  s.summary        = 'System language model bridge (Apple Foundation Models) for Offgrid'
   s.description    = s.summary
   s.license        = 'GPL-3.0-or-later'
   s.author         = 'Nomad Pocket contributors'
-  s.homepage       = 'https://github.com/franlindebl/nomad-pocket'
+  s.homepage       = 'https://github.com/DevMoodie/offgrid'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
-  s.source         = { git: 'https://github.com/franlindebl/nomad-pocket.git' }
+  s.source         = { git: 'https://github.com/DevMoodie/offgrid.git' }
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'

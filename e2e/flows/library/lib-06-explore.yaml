@@ -1,5 +1,5 @@
 # LIB-06 — Kiwix catalog search (network).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, library, network]
 ---
 - runFlow: ../../subflows/launch.yaml

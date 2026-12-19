@@ -5,7 +5,7 @@ import { creditKey, creditSubtitle, filterCredits, findCredit, reflow, textBlock
 
 const c = (id: string, name: string, license = 'MIT'): Credit => ({ id, name, license, text: 0 });
 const data: CreditsData = {
-  app: c('nomad-pocket', 'Nomad Pocket', 'GPL-3.0-or-later'),
+  app: c('offgrid', 'Offgrid', 'GPL-3.0-or-later'),
   native: [c('libzim', 'libzim', 'GPL-2.0-or-later')],
   data: [c('openstreetmap', 'OpenStreetMap', 'ODbL-1.0')],
   js: [c('react@19.3.0', 'react'), c('@scope/pkg@1.0.0', '@scope/pkg', 'ISC')],
@@ -14,7 +14,7 @@ const data: CreditsData = {
 };
 
 test('creditKey and findCredit round-trip every kind', () => {
-  assert.equal(findCredit(data, creditKey('app', 'nomad-pocket')), data.app);
+  assert.equal(findCredit(data, creditKey('app', 'offgrid')), data.app);
   assert.equal(findCredit(data, creditKey('native', 'libzim')), data.native[0]);
   assert.equal(findCredit(data, creditKey('data', 'openstreetmap')), data.data[0]);
   // Scoped names hold a second "@" and ids a ":"-free version: split on the first ":" only.

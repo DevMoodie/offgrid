@@ -1,9 +1,9 @@
 # DL-02 — a running download can be paused, resumed and cancelled from the Downloads sheet (network).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, downloads, network]
 ---
 - runFlow: ../../subflows/launch.yaml
-- openLink: nomadpocket:///library/resource/gutenberg_es_all   # 1.8 GB: stays in progress long enough to pause
+- openLink: offgrid:///library/resource/gutenberg_es_all   # 1.8 GB: stays in progress long enough to pause
 - tapOn:
     text: "Abrir"
     optional: true

@@ -1,7 +1,7 @@
 # MAP-23 — an on-device map extraction that fails on the network (the stand-in planet answers 503
 # until the app's own retries give up) shows Retry in Downloads, and Retry continues it to an
 # installed map. Same build as map-22 (PLANET_PORT, scripts/e2e.sh).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [planet, maps, maps-server, planet-server]
 ---
 - runFlow: ../../subflows/launch.yaml
@@ -27,7 +27,7 @@ tags: [planet, maps, maps-server, planet-server]
     env:
       MS: "600000"
 # The country sheets stay stacked over the map: straight to Downloads.
-- openLink: nomadpocket:///downloads
+- openLink: offgrid:///downloads
 - tapOn:
     text: "Abrir"
     optional: true

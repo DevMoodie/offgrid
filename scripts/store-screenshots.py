@@ -29,9 +29,9 @@ INK = (12, 12, 12)
 SECONDARY = (58, 52, 20)  # the subtitle: near black, warm, on the yellow
 DEVICE = (14, 14, 14)  # the phone's frame around the capture
 SHADOW = (60, 50, 0, 110)
-TITLE_FONT = FONTS / 'ChakraPetch-Bold.ttf'
-SUB_FONT = FONTS / 'IBMPlexSans-Regular.ttf'
-CREDIT_FONT = FONTS / 'IBMPlexSans-Medium.ttf'
+TITLE_FONT = FONTS / 'SpaceGrotesk-Bold.ttf'
+SUB_FONT = FONTS / 'SpaceGrotesk-Regular.ttf'
+CREDIT_FONT = FONTS / 'SpaceGrotesk-Medium.ttf'
 
 # Matched against the capture's file name (first key contained in the name wins). Chosen by the owner
 # 2026-11-03 for 2.0.0.

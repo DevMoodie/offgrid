@@ -2,7 +2,7 @@
 # Andorra's country download, which brings the routing pack (3 MB, routing-manifest.json
 # and the pack from GitHub Releases) with the map; the engine routes on it and the pack's
 # emergency points reach Emergencias.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - setLocation: { latitude: 42.5075, longitude: 1.5218 }

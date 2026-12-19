@@ -1,5 +1,5 @@
 # LIB-01 + RDR-01 — seeded archive is listed on the device and opens in the reader with its toolbar.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, library, reader, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

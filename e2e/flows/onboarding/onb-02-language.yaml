@@ -1,6 +1,6 @@
 # ONB-02 — the wizard in English, back to Spanish; reopened from Settings ("Revisar
 # descargas recomendadas"). Content languages follow the app language (no choice in the wizard any more).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, onboarding]
 ---
 - launchApp

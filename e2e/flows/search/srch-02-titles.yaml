@@ -1,5 +1,5 @@
 # SRCH-02 — title search finds an article and opens it in the reader.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, search, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

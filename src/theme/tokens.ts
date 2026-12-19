@@ -1,79 +1,84 @@
-// Design tokens ("Precisión": dark only, black and signal yellow). See docs/STYLE_GUIDE.md —
-// never hard-code these values in screens.
+// Design tokens ("Trail": light only, topographic field kit: paper ground, ink green, one blaze-orange accent).
+// See docs/STYLE_GUIDE.md — never hard-code these values in screens.
 import { Platform, type TextStyle } from 'react-native';
 
-/** The app has one scheme: dark (app.json `userInterfaceStyle`, owner's decision 2026-11-02). */
+/** The app has one scheme: light (app.json `userInterfaceStyle`). */
 export const palette = {
-  dark: {
-    bg: '#0C0C0C',
-    surface: '#131313',
-    surfaceAlt: '#1B1B1B',
-    surfacePressed: '#242424',
-    /** Hairlines, dividers and panel outlines. */
-    border: '#232323',
-    /** Outlines of controls (icon buttons, chips, inputs): a step brighter than `border`. */
-    outline: '#2E2E2E',
-    /** The small corner marks of panels (`CornerTicks`). */
-    tick: '#5A5A5A',
-    text: '#F2F2EF',
+  light: {
+    /** Paper: the ground of every screen. */
+    bg: '#EEEFE8',
+    /** Tiles, cards and grouped lists. */
+    surface: '#E1E4D9',
+    /** Inputs and raised fills on a tile: a step lighter than the paper. */
+    surfaceAlt: '#F6F7F2',
+    surfacePressed: '#D5D9CC',
+    /** Hairlines, dividers. */
+    border: '#CDD1C4',
+    /** Outlines of controls (inputs, chips, secondary buttons). */
+    outline: '#B9BEB0',
+    tick: '#B9BEB0',
+    text: '#1D2B22',
     /** Greys are for secondary text only (subtitles, metadata, placeholders, chevrons). Titles, labels of
      *  actions and anything someone taps to act use `text` (or the accent): never grey. */
-    textSecondary: '#8F8F89',
-    textTertiary: '#5F5F5A',
+    textSecondary: '#3F4D43',
+    textTertiary: '#56635A',
     /** Decorative marks only (a separator, an "off" dot), never text someone has to read. */
-    faint: '#4A4A46',
-    /** Fill of the strongest controls (send, selected chip): signal yellow. */
-    ink: '#FFD60A',
-    onInk: '#0C0C0C',
-    /** Signal yellow: progress, active state, the one primary action. Works as fill and as text. */
-    accent: '#FFD60A',
-    accentSoft: '#2B2507',
-    onAccent: '#0C0C0C',
-    success: '#3DD68C',
-    successSoft: '#0E2A1D',
-    warning: '#FF9F0A',
-    warningSoft: '#33220A',
-    danger: '#FF453A',
-    dangerSoft: '#3A1513',
+    faint: '#A9AF9F',
+    /** Ink green: the dark blocks (emergency card, send, selected chip). Paper on it. */
+    ink: '#1D2B22',
+    onInk: '#EEEFE8',
+    /** Blaze orange: the one primary action, active tab, progress. Works as fill (white text) and as text on paper. */
+    accent: '#C2410C',
+    accentSoft: '#F4D9C2',
+    onAccent: '#FFFFFF',
+    /** Sage: ok / ready. */
+    success: '#5E7A5A',
+    successSoft: '#DCE4D5',
+    warning: '#A15C07',
+    warningSoft: '#F3E3C4',
+    danger: '#B42318',
+    dangerSoft: '#F4D5CF',
     /** Official warning levels (alerts): the meteorological yellow / orange / red. Fill a level mark or chip with the
-     *  colour and write on it in `onLevel`; the soft ones tint a row. Yellow is the signal yellow on purpose. */
-    levelYellow: '#FFD60A',
-    levelYellowSoft: '#2B2507',
-    levelOrange: '#FF9F0A',
-    levelOrangeSoft: '#33220A',
-    levelRed: '#FF453A',
-    levelRedSoft: '#3A1513',
-    onLevel: '#0C0C0C',
+     *  colour and write on it in `onLevel`; the soft ones tint a row. */
+    levelYellow: '#F5C518',
+    levelYellowSoft: '#F5EBC4',
+    levelOrange: '#F08A1C',
+    levelOrangeSoft: '#F6DFC4',
+    levelRed: '#EF5350',
+    levelRedSoft: '#F6D6D2',
+    onLevel: '#1D2B22',
     /** The user's position on the map (puck + compass beam: scripts/maps/make-beam.py). */
-    location: '#4C8DF6',
+    location: '#2563EB',
+    /** The map's ground behind the tiles. */
+    mapBg: '#E4E7DC',
     /** The reader's optional paper page (dark text on cream); the same cream is in ZimWebView's paper CSS. */
     paper: '#F2E6CE',
     /** A speed limit sign: white, red ring, black figures, like the real one. */
     signFace: '#FFFFFF',
     signRing: '#D93D42',
     signText: '#18171B',
-    overlay: 'rgba(0,0,0,0.6)',
-    shadow: 'rgba(0,0,0,0.5)',
+    overlay: 'rgba(29,43,34,0.45)',
+    shadow: 'rgba(29,43,34,0.18)',
   },
 } as const;
 
 export type ColorScheme = keyof typeof palette;
-export type ColorToken = keyof (typeof palette)['dark'];
+export type ColorToken = keyof (typeof palette)['light'];
 export type Colors = { [K in ColorToken]: string };
 
-/** Category hues: icon strokes and subtle tints only, never large fills. Tuned to read on black. */
+/** Category hues: icon strokes and subtle tints only, never large fills. Tuned to read on paper. */
 export const hues = {
-  medicine: '#FF6B6B',
-  survival: '#FFD60A',
-  education: '#8AA4FF',
-  diy: '#3DD6C3',
-  agriculture: '#86D96B',
-  computing: '#B992FF',
-  reference: '#5DB4FF',
-  maps: '#4FD1A5',
-  ai: '#F2F2EF',
-  courses: '#8AA4FF',
-  neutral: '#8F8F89',
+  medicine: '#B42318',
+  survival: '#A15C07',
+  education: '#3B5BDB',
+  diy: '#0F766E',
+  agriculture: '#4D7C0F',
+  computing: '#6D3FD6',
+  reference: '#1D6FB8',
+  maps: '#2F7D5B',
+  ai: '#1D2B22',
+  courses: '#3B5BDB',
+  neutral: '#56635A',
 } as const;
 
 export type Hue = keyof typeof hues;
@@ -96,38 +101,35 @@ export const space = {
   gutter: 20,
 } as const;
 
-/** Square by design: corners are 0 and the important ones are cut (`Chamfer`), not rounded. */
+/** Soft field-kit corners: chips and inputs (md), tiles and lists (lg), hero blocks (xl), pills for the primary action. */
 export const radius = {
-  sm: 2,
-  md: 2,
-  lg: 0,
-  xl: 0,
+  sm: 10,
+  md: 14,
+  lg: 18,
+  xl: 22,
   pill: 999,
 } as const;
 
-/** The diagonal cut of chamfered corners (`Chamfer`): small controls / big blocks. */
-export const chamfer = { sm: 7, md: 10, lg: 16 } as const;
-
-/** Text font (IBM Plex Sans). Display and labels use their own families through `typography`. */
-export const fontFamily = Platform.select({ web: "'IBM Plex Sans', system-ui, sans-serif", default: 'IBM Plex Sans' });
-/** Titles, figures and button labels: Chakra Petch (its letters already have cut corners). */
-export const displayFamily = Platform.select({ web: "'Chakra Petch', system-ui, sans-serif", default: 'Chakra Petch' });
+/** UI font (Space Grotesk): text, titles and figures. Uppercase labels use IBM Plex Mono through `typography`. */
+export const fontFamily = Platform.select({ web: "'Space Grotesk', system-ui, sans-serif", default: 'Space Grotesk' });
+/** Titles, figures and button labels: the same Space Grotesk, bold and tightly tracked. */
+export const displayFamily = fontFamily;
 /** Labels, sizes and code: IBM Plex Mono. */
 export const monoFamily = Platform.select({ web: "'IBM Plex Mono', ui-monospace, monospace", default: 'IBM Plex Mono' });
 
 type Variant = Pick<TextStyle, 'fontFamily' | 'fontSize' | 'lineHeight' | 'fontWeight' | 'letterSpacing' | 'textTransform'>;
 
 export const typography = {
-  display: { fontFamily: displayFamily, fontSize: 28, lineHeight: 32, fontWeight: '700', letterSpacing: 0.3, textTransform: 'uppercase' },
-  title1: { fontFamily: displayFamily, fontSize: 25, lineHeight: 30, fontWeight: '700', letterSpacing: 0 },
-  title2: { fontFamily: displayFamily, fontSize: 21, lineHeight: 26, fontWeight: '600', letterSpacing: 0 },
-  title3: { fontFamily: displayFamily, fontSize: 18, lineHeight: 23, fontWeight: '600', letterSpacing: 0 },
-  headline: { fontFamily, fontSize: 16, lineHeight: 22, fontWeight: '600', letterSpacing: -0.1 },
+  display: { fontFamily: displayFamily, fontSize: 30, lineHeight: 34, fontWeight: '700', letterSpacing: -0.9 },
+  title1: { fontFamily: displayFamily, fontSize: 26, lineHeight: 30, fontWeight: '700', letterSpacing: -0.7 },
+  title2: { fontFamily: displayFamily, fontSize: 21, lineHeight: 26, fontWeight: '700', letterSpacing: -0.4 },
+  title3: { fontFamily: displayFamily, fontSize: 18, lineHeight: 23, fontWeight: '700', letterSpacing: -0.2 },
+  headline: { fontFamily, fontSize: 16, lineHeight: 22, fontWeight: '700', letterSpacing: -0.1 },
   body: { fontFamily, fontSize: 16, lineHeight: 24, fontWeight: '400', letterSpacing: 0 },
   callout: { fontFamily, fontSize: 15, lineHeight: 21, fontWeight: '500', letterSpacing: 0 },
   footnote: { fontFamily, fontSize: 13, lineHeight: 18, fontWeight: '500', letterSpacing: 0 },
   caption: { fontFamily, fontSize: 12, lineHeight: 16, fontWeight: '500', letterSpacing: 0.1 },
-  overline: { fontFamily: monoFamily, fontSize: 11, lineHeight: 14, fontWeight: '500', letterSpacing: 1.3, textTransform: 'uppercase' },
+  overline: { fontFamily: monoFamily, fontSize: 11, lineHeight: 14, fontWeight: '500', letterSpacing: 0.7, textTransform: 'uppercase' },
 } satisfies Record<string, Variant>;
 
 export type TypographyVariant = keyof typeof typography;

@@ -3,7 +3,7 @@
 # Sant Julià de Lòria" lists pharmacies there (a card with "Llévame" per row), "¿Dónde estoy?" says the town with
 # the 112 button, and "Llévame al hospital más cercano" opens the trip preview on the map. The New chat button is
 # hidden on a fresh chat and shows once there is one.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, assistant, maps, seeded-country]
 ---
 - setLocation:

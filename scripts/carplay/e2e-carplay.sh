@@ -18,7 +18,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SIM="$ROOT/scripts/carplay/carplay-sim.sh"
-BUNDLE=com.fjlinde.nomadpocket
+BUNDLE=com.devmoodie.offgrid
 export DEVICE="${DEVICE:-NP-carplay-26}"
 MAESTRO="${MAESTRO:-maestro}"
 CACHE="$HOME/Library/Caches/nomad-carplay"

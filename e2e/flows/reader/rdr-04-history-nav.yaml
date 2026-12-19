@@ -1,5 +1,5 @@
 # RDR-04 + RDR-06 + RDR-08 — random article, main page, back/forward, history and table of contents.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, reader, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml

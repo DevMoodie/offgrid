@@ -1,6 +1,6 @@
 # ONB-01 — first launch shows the setup wizard (welcome → country → kit); with the kit
 # switched off it ends on Home: emergency actions and the preparation checklist.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, onboarding]
 ---
 - launchApp

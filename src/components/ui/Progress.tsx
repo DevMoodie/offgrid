@@ -15,14 +15,14 @@ type BarProps = {
   height?: number;
   color?: string;
   trackColor?: string;
-  /** Draw the bar as this many slanted segments (a count out of a few, e.g. the kit's 6 pieces). */
+  /** Draw the bar as this many segments (a count out of a few, e.g. the kit's 6 pieces). */
   segments?: number;
   /** Space between segments (many segments in a narrow bar want less). */
   gap?: number;
   style?: StyleProp<ViewStyle>;
 };
 
-/** Flat square bar (signal-yellow fill), or slanted segments for a small count. */
+/** Rounded bar (blaze fill), or separate segments for a small count. */
 export function ProgressBar({ value, height, color, trackColor, segments, gap, style }: BarProps) {
   const { colors } = useTheme();
   const progress = useSharedValue(clamp(value));
@@ -35,7 +35,7 @@ export function ProgressBar({ value, height, color, trackColor, segments, gap, s
     const on = Math.round(clamp(value) * segments);
     const h = height ?? 9;
     return (
-      <View {...a11y} style={[styles.segments, { height: h, paddingHorizontal: h / 2 }, gap !== undefined && { gap }, style]}>
+      <View {...a11y} style={[styles.segments, { height: h }, gap !== undefined && { gap }, style]}>
         {Array.from({ length: segments }, (_, i) => (
           <View
             key={i}
@@ -107,7 +107,7 @@ export function ProgressRing({ value, size = 44, stroke = 4, color, trackColor, 
 }
 
 const styles = StyleSheet.create({
-  track: { overflow: 'hidden', width: '100%' },
+  track: { overflow: 'hidden', width: '100%', borderRadius: 999 },
   segments: { flexDirection: 'row', gap: 5, width: '100%' },
-  segment: { flex: 1, transform: [{ skewX: '-28deg' }] },
+  segment: { flex: 1, borderRadius: 999 },
 });

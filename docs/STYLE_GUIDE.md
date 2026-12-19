@@ -1,16 +1,15 @@
-# Nomad Pocket — Style Guide
+# Offgrid — Style Guide
 
-> "El conocimiento que nunca se desconecta." / "Knowledge that never goes offline."
+Offgrid is field gear, not a toy. The look is called **Trail** (owner's choice, 2026-12): a topographic field
+kit — light paper ground, ink green, one blaze-orange accent, soft rounded tiles, uppercase mono labels and the
+odd contour line. Design source: the "Trail screens" page of the design canvas
+(https://claude.ai/artifact/Gm9xoMoc9HDYhV8BGa3Equ). It replaced Nomad Pocket's dark "Precisión" look (black,
+signal yellow, corner marks and cut corners), which this fork no longer uses.
 
-Nomad Pocket is field gear, not a toy. The look is called **Precisión** (owner's choice, 2026-11-02):
-black and signal yellow, square shapes finished with fine detail — 1 px lines, small corner marks on
-panels and a diagonal cut on the corner of the few things that matter. Think "the panel of a field
-instrument" or "a technical drawing", never a construction-site sign (thick borders, everything in
-capitals) and never the cream-and-orange look of AI-generated apps it replaced.
-
-**The app is dark only.** `app.json` fixes `userInterfaceStyle: "dark"`, there is no appearance setting,
-and the theme has one palette (`useTheme()` returns it; `scheme` is always `'dark'`). The reader shows
-archives with its dark CSS (invert, media re-inverted) unless the person turns on **paper** (below).
+**The app is light only.** `app.json` fixes `userInterfaceStyle: "light"`, there is no appearance setting,
+and the theme has one palette (`useTheme()` returns it; `scheme` is always `'light'`, so the map uses the light
+basemap flavor on the `mapBg` ground). CarPlay keeps its own dark map. The reader shows archives with its dark CSS
+(invert, media re-inverted) unless the person turns on **paper** (below).
 
 All tokens live in `src/theme/tokens.ts`. Never hard-code a color, size or radius in
 a screen — use the theme.
@@ -20,10 +19,10 @@ a screen — use the theme.
 ## 1. Principles
 
 1. **Content first.** Chrome recedes; articles, maps and answers take the screen.
-2. **One accent.** *Signal yellow* is reserved for progress, active state and the single most
-   important action on a screen (on Home: the emergency number). Everything else is light ink on black.
-3. **Detail where it counts.** Corner marks and cut corners are the signature: only on panels and on
-   the one or two key controls of a screen. On everything, they become noise again.
+2. **One accent.** *Blaze orange* is reserved for the single most important action on a screen (on Home: the
+   Call pill), the active tab and progress. Dark blocks are *ink green* (the emergency card, the user's message,
+   a selected chip). Everything else is ink on paper and tiles.
+3. **Quiet decoration.** Contour lines only behind the one hero block of a screen (Home's emergency card).
 4. **Honest about size.** Every downloadable thing shows its size and what it costs
    in free storage *before* the user commits.
 5. **Offline is the normal state.** No spinners waiting on a network that isn't there;
@@ -32,84 +31,71 @@ a screen — use the theme.
 
 ## 2. Color
 
-Very dark grey (not pure black: OLED smears pure black while scrolling), light ink and one yellow.
-
 | Token | Value | Use |
 |---|---|---|
-| `bg` | `#0C0C0C` | Screen background; also the inside of icon badges |
-| `surface` | `#131313` | Cards, panels, rows, sheets |
-| `surfaceAlt` | `#1B1B1B` | Secondary buttons, inactive controls, skeletons |
-| `surfacePressed` | `#242424` | Pressed rows, progress tracks, Android tab ripple |
-| `border` | `#232323` | Hairlines, dividers, panel outlines |
-| `outline` | `#2E2E2E` | Outlines of controls: icon buttons, chips, inputs, the composer, icon badges |
-| `tick` | `#5A5A5A` | The corner marks of panels (`CornerTicks`) |
-| `text` | `#F2F2EF` | Primary text |
-| `textSecondary` | `#8F8F89` | Secondary text: subtitles, metadata, mono labels, placeholders |
-| `textTertiary` | `#5F5F5A` | Small notes, chevrons, disabled |
-| `faint` | `#4A4A46` | Decorative marks only (the "/" of "5/6", a hidden category's dot); never text to read |
-| `accent` | `#FFD60A` | Signal yellow: primary buttons, progress, active state, links. Reads both as fill and as text on black |
-| `onAccent` | `#0C0C0C` | Text/icons on yellow |
-| `accentSoft` | `#2B2507` | Yellow-tinted backgrounds (a switched-on toggle, citations) with `accent` text |
-| `ink` / `onInk` | `#FFD60A` / `#0C0C0C` | Fill of the strongest small controls (the composer's stop button, `IconButton variant="ink"`) |
-| `success` / `successSoft` | `#3DD68C` / `#0E2A1D` | Installed, done |
-| `warning` / `warningSoft` | `#FF9F0A` / `#33220A` | Low storage, metered network (orange, so it never reads as the brand yellow) |
-| `danger` / `dangerSoft` | `#FF453A` / `#3A1513` | Delete, errors |
-| `levelYellow`, `levelOrange`, `levelRed` (+ `…Soft`) / `onLevel` | `#FFD60A`, `#FF9F0A`, `#FF453A` (soft `#2B2507`, `#33220A`, `#3A1513`) / `#0C0C0C` | Official warning levels (alerts): the meteorological colours. The level chip (`LevelChip`) is filled with the colour and always says the level in words (the colour never alone); an alert's mark is the hazard icon in the colour on the soft tint with a 3 px bar; Home's warning card takes the colour as its outline. Yellow is the signal yellow on purpose (it is the yellow of the warnings) |
-| `location` | `#4C8DF6` | The user's position on the map: the puck (map `tintColor`) and the compass beam (baked into `assets/maps/beam/*.png` by `scripts/maps/make-beam.py`: rerun it after changing this) |
-| `signFace`, `signRing`, `signText` | `#FFFFFF`, `#D93D42`, `#18171B` | The speed limit sign while navigating (`SpeedBadge`): a real sign's colours |
-| `overlay` | `rgba(0,0,0,.6)` | Scrims behind popovers |
-| `shadow` | `rgba(0,0,0,.5)` | Floating elements |
+| `bg` | `#EEEFE8` | Paper: every screen's ground |
+| `surface` | `#E1E4D9` | Tiles: cards, grouped lists, quick actions, secondary buttons |
+| `surfaceAlt` | `#F6F7F2` | Inputs and raised fills (search, the composer) |
+| `surfacePressed` | `#D5D9CC` | Pressed rows, progress tracks, Android tab ripple |
+| `border` | `#CDD1C4` | Hairlines and dividers |
+| `outline` | `#B9BEB0` | Outlines of controls: inputs, chips, the composer, icon badges |
+| `text` | `#1D2B22` | Primary text (ink green) |
+| `textSecondary` | `#3F4D43` | Secondary text: subtitles, metadata, mono labels, placeholders |
+| `textTertiary` | `#56635A` | Small notes, chevrons, disabled |
+| `faint` | `#A9AF9F` | Decorative marks only; never text to read |
+| `ink` / `onInk` | `#1D2B22` / `#EEEFE8` | Dark blocks: Home's emergency card, the user's message, the composer's stop button and selected toggle |
+| `accent` / `onAccent` | `#C2410C` / `#FFFFFF` | Blaze: primary buttons (pills), the Call pill, send, active tab, progress, links. White on it; blaze text on paper passes 4.5:1 |
+| `accentSoft` | `#F4D9C2` | Blaze-tinted backgrounds (citations, a warning banner) |
+| `success` / `successSoft` | `#5E7A5A` / `#DCE4D5` | Sage: ready, installed, done, the "offline" dot |
+| `warning` / `warningSoft` | `#A15C07` / `#F3E3C4` | Low storage, metered network |
+| `danger` / `dangerSoft` | `#B42318` / `#F4D5CF` | Delete, errors |
+| `levelYellow`, `levelOrange`, `levelRed` (+ `…Soft`) / `onLevel` | `#F5C518`, `#F08A1C`, `#EF5350` / `#1D2B22` | Official warning levels (alerts): the meteorological colours, filled with ink text; the level is always also said in words |
+| `location` | `#2563EB` | The user's position on the map (puck; the compass beam PNGs come from `scripts/maps/make-beam.py`) |
+| `mapBg` | `#E4E7DC` | The map's land and background (passed to `buildMapStyle` as `ground`) |
+| `signFace`, `signRing`, `signText` | `#FFFFFF`, `#D93D42`, `#18171B` | The speed limit sign while navigating |
+| `overlay` / `shadow` | ink at 45 % / 18 % | Scrims; floating elements |
 
-**Category hues** (icon strokes and subtle tints only — never large fills), tuned to read on black:
-medicine `#FF6B6B`, survival `#FFD60A`, education `#8AA4FF`, diy `#3DD6C3`, agriculture `#86D96B`,
-computing `#B992FF`, reference `#5DB4FF`, maps `#4FD1A5`, ai `#F2F2EF` (white: no AI purple),
-courses `#8AA4FF`, neutral `#8F8F89` (`hues` in `tokens.ts`). `tint(hex)` is the hue at 16 %.
+**Category hues** (icon strokes and subtle tints only — never large fills), tuned to read on paper:
+medicine `#B42318`, survival `#A15C07`, education `#3B5BDB`, diy `#0F766E`, agriculture `#4D7C0F`,
+computing `#6D3FD6`, reference `#1D6FB8`, maps `#2F7D5B`, ai `#1D2B22`, courses `#3B5BDB`, neutral `#56635A`.
+`tint(hex)` is the hue at 16 %.
 
-Yellow carries dark text, never white; yellow text is fine on the dark surfaces.
-
-**Grey is for secondary text only** (subtitles, metadata, notes, chevrons). Titles and every label of an action — a
-search bar, an option of a segmented control, a toggle, a placeholder that invites the screen's main action — are
-`text` white or the accent, never grey: a grey action reads as disabled.
+**Grey is for secondary text only.** Titles and every label of an action are `text` or the accent, never grey: a
+grey action reads as disabled.
 
 ## 3. Typography
 
-Three bundled OFL families (they work offline; static files per weight in `assets/fonts`, wired in
+Two bundled OFL families (they work offline; static files per weight in `assets/fonts`, wired in
 `app.json` › expo-font):
 
-- **Chakra Petch** (`displayFamily`): titles, figures, button labels, tab and header titles. Its letters
-  already have cut corners, the same gesture as the shapes.
-- **IBM Plex Sans** (`fontFamily`): all running text, rows, inputs.
-- **IBM Plex Mono** (`monoFamily`): overline labels, badges, the composer toggle, code in answers.
+- **Space Grotesk** (`fontFamily`, `displayFamily`): everything — titles, figures, running text, buttons, tabs.
+  Titles are bold with tight negative tracking.
+- **IBM Plex Mono** (`monoFamily`): uppercase overline labels, badges, the composer toggle, code in answers.
 
 | Variant | Family | Size / line | Weight | Tracking |
 |---|---|---|---|---|
-| `display` | Chakra Petch | 28 / 32 | 700 | 0.3, UPPERCASE |
-| `title1` | Chakra Petch | 25 / 30 | 700 | 0 |
-| `title2` | Chakra Petch | 21 / 26 | 600 | 0 |
-| `title3` | Chakra Petch | 18 / 23 | 600 | 0 |
-| `headline` | Plex Sans | 16 / 22 | 600 | -0.1 |
-| `body` | Plex Sans | 16 / 24 | 400 | 0 |
-| `callout` | Plex Sans | 15 / 21 | 500 | 0 |
-| `footnote` | Plex Sans | 13 / 18 | 500 | 0 |
-| `caption` | Plex Sans | 12 / 16 | 500 | 0.1 |
-| `overline` | Plex Mono | 11 / 14 | 500 | 1.3, UPPERCASE |
+| `display` | Space Grotesk | 30 / 34 | 700 | -0.9 |
+| `title1` | Space Grotesk | 26 / 30 | 700 | -0.7 |
+| `title2` | Space Grotesk | 21 / 26 | 700 | -0.4 |
+| `title3` | Space Grotesk | 18 / 23 | 700 | -0.2 |
+| `headline` | Space Grotesk | 16 / 22 | 700 | -0.1 |
+| `body` | Space Grotesk | 16 / 24 | 400 | 0 |
+| `callout` | Space Grotesk | 15 / 21 | 500 | 0 |
+| `footnote` | Space Grotesk | 13 / 18 | 500 | 0 |
+| `caption` | Space Grotesk | 12 / 16 | 500 | 0.1 |
+| `overline` | Plex Mono | 11 / 14 | 500 | 0.7, UPPERCASE |
 
-Loaded weights: Chakra Petch 500/600/700, Plex Sans 400/500/600/700, Plex Mono 400/500 (a missing
-weight falls back to the nearest one). Buttons use Chakra Petch 600 in capitals with 0.9 tracking.
-Numbers that change (sizes, percentages, progress) use `fontVariant: ['tabular-nums']`.
+Loaded weights: Space Grotesk 400/500/700, Plex Mono 400/500 (600 falls back to the nearest one). Buttons use
+Space Grotesk 700, sentence case. Numbers that change use `fontVariant: ['tabular-nums']`. Home's wordmark is
+"offgrid" in lowercase with a blaze period.
 
 ## 4. Space, shape, depth
 
 - **4-pt grid.** Spacing tokens: `xxs 2, xs 4, sm 8, md 12, lg 16, xl 20, xxl 24, xxxl 32, huge 48`.
 - **Screen gutter:** 20 (`space.gutter`). **Card padding:** 16. **Gap between cards:** 8–12.
-- **Square.** Corners are 0 (`radius.lg`/`xl` are 0, `sm`/`md` are 2 for tiny details); `radius.pill`
-  stays for real circles (dots, the user's location).
-- **Panels** (`Card`, `ListGroup`): `surface`, a 1 px `border` outline and `CornerTicks` — two small L
-  marks (9 pt, 1.5 pt thick, `tick` colour) at the top-left and bottom-right corners.
-- **Cut corners** (`ChamferFill`): the top-right corner of the key controls is cut on the diagonal
-  (`chamfer` tokens: `sm 7` small controls, `md 10` buttons and the user's message, `lg 16` the Home
-  emergency block). Used by primary buttons, the send button, the user's message (bottom-right) and
-  Home's emergency block. Nothing else.
+- **Rounded.** `radius.sm 10` (small badges), `md 14` (inputs, chips, icon buttons), `lg 18` (tiles: `Card`,
+  `ListGroup`), `xl 22` (hero blocks: Home's emergency card), `pill` (primary buttons, the Call pill, toggles).
+- **Tiles** (`Card`, `ListGroup`): `surface` fill, no outline; rows inside a group are split by `border` hairlines.
 - **Depth:** flat. Only floating elements (map buttons, toasts, popovers) get a soft shadow in the
   `shadow` token. No glows, no gradients.
 
@@ -118,14 +104,13 @@ Numbers that change (sizes, percentages, progress) use `fontVariant: ['tabular-n
 - UI icons: **Lucide** (`lucide-react-native`), stroke width 2 (1.75–1.9 at ≥ 22 px),
   sizes 16 / 20 / 24. The assistant is a message icon (`MessageSquareText`), never sparkles.
 - Tab bar: native icons (SF Symbols on iOS, Material Symbols on Android) via Expo
-  Router `NativeTabs`, tinted yellow; the bar keeps Liquid Glass / Material 3.
-- **App icon and splash** ("B · Brújula", owner's pick 2026-11-02): a graduated grey bezel, the north half of the
-  needle in signal yellow, the south half in outline, on `#0C0C0C`. One vector source,
-  `scripts/brand/make-icons.py` (cairosvg + Pillow), writes the iOS 26 Icon Composer layers
-  (`assets/expo.icon/Assets/{ring,needle}.svg`; the fill colour is in `icon.json`), `icon.png`, the Android adaptive
-  layers (foreground shrunk into the safe circle) and monochrome, the notification icon (no ticks), the splash glyph
-  and the site's icon/favicon. Rerun it after changing the design or the colours, then prebuild.
-- Category icons sit in an **IconBadge**: a 40×40 square, `bg` fill, 1 px `outline`, the icon stroked
+  Router `NativeTabs`, tinted blaze; the bar keeps Liquid Glass / Material 3.
+- **App icon and splash** (Trail): three topographic contour rings in paper around a blaze summit dot, on ink
+  green. `scripts/brand/make-icons.py` (Pillow only) writes the iOS 26 Icon Composer layers
+  (`assets/expo.icon/Assets/{contours,summit}.svg`; the fill colour is in `icon.json`), `icon.png`, the Android
+  adaptive layers (artwork shrunk into the safe circle) and monochrome, the notification icon and the splash glyph
+  (ink rings on the paper splash). Rerun it after changing the design or the colours, then prebuild.
+- Category icons sit in an **IconBadge**: a 40×40 rounded square, `bg` fill, 1 px `outline`, the icon stroked
   in the category hue.
 
 ## 6. Components (src/components/ui)
@@ -136,21 +121,20 @@ All exported from `@/components/ui` (`src/components/ui/index.ts`).
 |---|---|
 | `Text` | Only way to render text. `variant`, `color` (token), `tabular` (tabular numbers), `numberOfLines`. |
 | `Screen` | Scroll container: gutter, 720 pt column, room for the tab bar. `title` (+ `headerRight`) draws the in-content large title used by tab roots (the native large title renders blank inside native tabs on iOS 26). `static` for non-scrolling screens. |
-| `Button` | `primary` (signal yellow, cut corner; `accent` is the same), `secondary` (surfaceAlt + outline), `ghost`, `danger`. Sizes `sm`/`md`/`lg`, optional icon, `fullWidth`. Square, label in Chakra Petch capitals. Haptic on press. |
-| `IconButton` | Square icon control (default 40×40; variants `filled` (surface + outline), `plain`, `ink` (yellow)). Needs `accessibilityLabel`. |
-| `Card` | Square panel: surface, 1 px border, `CornerTicks` (`ticks={false}` to drop them; a `background` card has neither); optional `onPress` with scale-down press feedback (0.98). |
+| `Button` | `primary` (blaze pill; `accent` is the same), `secondary` (tile pill), `ghost`, `danger`. Sizes `sm`/`md`/`lg`, optional icon, `fullWidth`. Label in Space Grotesk 700, sentence case. Haptic on press. |
+| `IconButton` | Rounded icon control (default 40×40, `radius.md`; variants `filled` (tile), `plain`, `ink`). Needs `accessibilityLabel`. |
+| `Card` | Tile: `surface` fill, `radius.lg`, no outline (`background` overrides the fill); optional `onPress` with scale-down press feedback (0.98). |
 | `ListRow` / `ListGroup` | Row with leading IconBadge/icon, title, subtitle, `trailing` accessory (chevron, size, switch). `trailingAction` puts a separate button beside the row (a button inside the row's pressable would be unreachable by VoiceOver). A row that toggles (kit checklist) passes `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`. A row whose action its title doesn't say (a trash row in Settings that deletes) passes `accessibilityHint`. `ListGroup` groups rows in one card; a long list (`FlatList`, e.g. `settings/packages.tsx`) can't be wrapped in one, so its rows draw the inset card piecewise. |
-| `SectionHeader` | Mono `overline` label, a hairline running to the edge, optional action link (yellow). |
-| `Chip` | Filter/segment chip with optional icon, square with an outline; selected = yellow fill. |
-| `Segmented`, `Switch` | Segmented control (language, text size…; it doesn't fire for the already selected option; selected = yellow) and themed switch (yellow track). |
-| `ProgressBar` | 6-px square bar (surfacePressed track, yellow fill), animated. `segments={n}` draws n slanted segments instead (Home's readiness: one per piece of the kit). |
+| `SectionHeader` | Mono `overline` label, a hairline running to the edge, optional action link (blaze). |
+| `Chip` | Filter/segment chip with optional icon, rounded with an outline; selected = accent fill. |
+| `Segmented`, `Switch` | Segmented control (language, text size…; it doesn't fire for the already selected option; selected = accent) and themed switch (accent track). |
+| `ProgressBar` | 6-px bar (surfacePressed track, blaze fill), animated. `segments={n}` draws n slanted segments instead (Home's readiness: one per piece of the kit). |
 | `ProgressRing` | Course and download progress in compact spots (butt line caps). |
-| `IconBadge` | Category icon in a square outline (`hue`, `size`). |
-| `SearchField` | surface fill, 1 px outline, square, leading magnifier, clear button. |
+| `IconBadge` | Category icon in a rounded outline (`hue`, `size`). |
+| `SearchField` | surface fill, 1 px outline, rounded, leading magnifier, clear button. |
 | `EmptyState` | Large soft icon badge, title, body, primary action. |
-| `Badge` | Small square tag in mono capitals: "Installed", "Update". |
+| `Badge` | Small rounded tag in mono capitals: "Installed", "Update". |
 | `Divider`, `Row` | Hairline separator; horizontal flex row with `gap`/`align`. |
-| `CornerTicks`, `ChamferFill` | The two signature shapes (`Shapes.tsx`): corner marks over a 1 px outline (render last), and a fill with one corner cut on the diagonal (render first in a transparent box; it measures itself, drawing a plain rectangle until the first layout). |
 | `PressableScale`, `triggerHaptic` | Base pressable with press scale + haptic; haptic helper. `restOpacity` dims a row at rest (a disabled-looking action that still explains itself when tapped). |
 
 Outside the kit: `components/Toast.tsx` (`showToast`, e.g. "download finished"; announced to VoiceOver on iOS, a live region on Android) and
@@ -169,18 +153,17 @@ in their feature (`features/catalog/DownloadButton`, `features/courses/CourseCar
 
 ## 8. Layout patterns
 
-- **Home** (the survival-kit layout, `docs/UX_SURVIVAL_PLAN.md`): app name with the network
-  line (a small square, yellow when offline, and a mono label) and the downloads / settings icon
-  buttons; under "En una emergencia" the emergency number as one big yellow block with a cut corner
-  and a faint diagonal hatch (`home-call`), then a row of three panels (emergency services nearby,
-  first aid or survival guides, family plan); a downloads card while something downloads; the
-  "Tu preparación" card (the figure "5/6" in Chakra Petch, slanted segments, a status row per piece),
-  the continue list and a storage line.
-- **Map:** the search bar is the map's main action: white label and a yellow magnifier, never a faint
+- **Home** (the survival-kit layout, `docs/UX_SURVIVAL_PLAN.md`): the "offgrid." wordmark with the network
+  line (a dot, sage when offline, and a mono label) and the downloads / settings icon buttons; under
+  "En una emergencia" the emergency card (`home-call`): ink green, faint contour lines, a mono label, the number
+  at 72 pt and a blaze Call pill; then a row of three tiles (emergency services nearby, first aid or survival
+  guides, family plan); a downloads card while something downloads; the "Tu preparación" card (the figure
+  "5/6", segments, a status row per piece), the continue list and a storage line.
+- **Map:** the search bar is the map's main action: ink label and a blaze magnifier, never a faint
   placeholder. The "© OpenStreetMap contributors" credit shows when the map first appears and fades
   after about five seconds or the first gesture; store screenshots of the map must show it.
-- **Library:** search first, as the tab's main action: a big block with a yellow magnifier and corner
-  marks, a white question ("¿Qué necesitas saber?") and a mono line saying what it searches ("dentro de
+- **Library:** search first, as the tab's main action: a big rounded input block with a blaze
+  magnifier, an ink question ("¿Qué necesitas saber?") and a mono line saying what it searches ("dentro de
   tus 7 libros · sin conexión"), so it never reads as a filter of the list below. Then suggested
   searches (chips), "Seguir leyendo", the collections (one list, one row each: icon, name, what of it is
   on the device, slanted segments and a mono "4/18") and "Fuera del catálogo". Everything is grouped by

@@ -3,8 +3,8 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { ChamferFill, CornerTicks, PressableScale, Text } from '@/components/ui';
-import { chamfer, fontFamily, monoFamily, space, typography, useTheme } from '@/theme';
+import { PressableScale, Text } from '@/components/ui';
+import { fontFamily, monoFamily, radius, space, typography, useTheme } from '@/theme';
 
 import { joinDictation } from '../dictation-core';
 import { useDictation } from '../dictation';
@@ -57,7 +57,7 @@ export function Composer({ busy, disabled, blocked, useLibrary, onToggleLibrary,
   };
 
   return (
-    <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.outline }]}>
+    <View style={[styles.box, { backgroundColor: colors.surfaceAlt, borderColor: colors.outline }]}>
       <TextInput
         value={text}
         onChangeText={edit}
@@ -81,10 +81,10 @@ export function Composer({ busy, disabled, blocked, useLibrary, onToggleLibrary,
           onPress={() => onToggleLibrary(!useLibrary)}
           style={[
             styles.toggle,
-            useLibrary ? { backgroundColor: colors.accentSoft, borderColor: colors.accent } : { backgroundColor: 'transparent', borderColor: colors.outline },
+            useLibrary ? { backgroundColor: colors.ink, borderColor: colors.ink } : { backgroundColor: 'transparent', borderColor: colors.outline },
           ]}>
-          <Library size={14} color={useLibrary ? colors.accent : colors.text} strokeWidth={2.2} />
-          <Text variant="caption" tint={useLibrary ? colors.accent : colors.text} style={styles.toggleLabel}>
+          <Library size={14} color={useLibrary ? colors.onInk : colors.text} strokeWidth={2.2} />
+          <Text variant="caption" tint={useLibrary ? colors.onInk : colors.text} style={styles.toggleLabel}>
             {t('composer.useLibrary')}
           </Text>
         </PressableScale>
@@ -105,7 +105,7 @@ export function Composer({ busy, disabled, blocked, useLibrary, onToggleLibrary,
                   style={[styles.halo, { backgroundColor: colors.accentSoft, transform: [{ scale: 1 + dictation.level * 0.45 }] }]}
                 />
               ) : null}
-              <View style={[styles.send, { backgroundColor: dictation.listening ? colors.accent : colors.surfaceAlt }]}>
+              <View style={[styles.send, { backgroundColor: dictation.listening ? colors.accent : 'transparent' }]}>
                 <Mic size={18} color={dictation.listening ? colors.onAccent : colors.text} strokeWidth={2.2} />
               </View>
             </PressableScale>
@@ -128,14 +128,12 @@ export function Composer({ busy, disabled, blocked, useLibrary, onToggleLibrary,
               accessibilityState={{ disabled: !canSend }}
               onPress={send}
               pressedScale={0.9}
-              style={[styles.send, { backgroundColor: canSend ? 'transparent' : colors.surfaceAlt }]}>
-              {canSend ? <ChamferFill color={colors.accent} cut={chamfer.sm} /> : null}
+              style={[styles.send, { backgroundColor: canSend ? colors.accent : colors.surface }]}>
               <ArrowUp size={18} color={canSend ? colors.onAccent : colors.textTertiary} strokeWidth={2.5} />
             </PressableScale>
           )}
         </View>
       </View>
-      <CornerTicks color={colors.accent} />
     </View>
   );
 }
@@ -143,6 +141,7 @@ export function Composer({ busy, disabled, blocked, useLibrary, onToggleLibrary,
 const styles = StyleSheet.create({
   box: {
     borderWidth: 1,
+    borderRadius: 20,
     paddingTop: space.md,
     paddingHorizontal: space.md,
     paddingBottom: space.sm,
@@ -158,10 +157,10 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  toggle: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 32, paddingHorizontal: space.md, borderWidth: 1 },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 32, paddingHorizontal: space.md, borderWidth: 1, borderRadius: radius.pill },
   toggleLabel: { fontFamily: monoFamily, fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase' },
   actions: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  send: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  mic: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  halo: { position: 'absolute', width: 36, height: 36 },
+  send: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  mic: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  halo: { position: 'absolute', width: 40, height: 40, borderRadius: 12 },
 });

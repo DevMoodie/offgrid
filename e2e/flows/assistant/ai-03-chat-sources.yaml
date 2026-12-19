@@ -1,6 +1,6 @@
 # AI-03 + AI-04 — system model (Apple Intelligence, iOS 27 simulator) answers from the library with
 # source chips that open the reader. Asserts structure only: the answer text is not deterministic.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, assistant, seeded, ios-only]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -1,7 +1,7 @@
 # Walks the setup wizard without downloading anything: keeps the suggested country,
 # switches every piece of the kit off ("Continuar sin descargar"). Rows already on the
 # phone ("Instalado", "Incluido") ignore the tap.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 ---
 - extendedWaitUntil:
     visible: { id: "onboarding-start" }

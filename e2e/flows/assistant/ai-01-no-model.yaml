@@ -1,7 +1,7 @@
 # AI-01 + AI-02 — the setup wizard picks the phone's own model when there is one (Apple
 # Intelligence on the iOS 27 simulator): the chat is ready; the model pill opens the models
 # screen with the device, the system model and the downloadable GGUF models.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, assistant]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -3,7 +3,7 @@
 # in for them): the region the person is in comes ticked from the location, the national
 # pack (navigation, points, streets) comes with the first region only, the second region
 # costs just its map, and deleting the last region takes the pack away.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, maps, routing-server, maps-server]
 ---
 # The country sheet is taller than the screen on Android with regions: scrollUntilVisible reaches its button (a no-op on iOS).

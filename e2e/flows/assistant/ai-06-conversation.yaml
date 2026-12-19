@@ -2,7 +2,7 @@
 # greeting is answered without searching the library (no sources, "Buscar en mi biblioteca"
 # offered); a question is answered from the library, and so is a follow-up that leaves its
 # topic out. Asserts structure only: the answer text is not deterministic.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, assistant, seeded, ios-only]
 ---
 - runFlow: ../../subflows/launch.yaml

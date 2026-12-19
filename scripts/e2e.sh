@@ -19,10 +19,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BUNDLE=com.fjlinde.nomadpocket
+BUNDLE=com.devmoodie.offgrid
 DEVICE="${DEVICE:-NP-e2e}"
 DERIVED="${DERIVED:-$ROOT/ios/build/sim}"
-APP="${APP:-$DERIVED/Build/Products/Release-iphonesimulator/NomadPocket.app}"
+APP="${APP:-$DERIVED/Build/Products/Release-iphonesimulator/Offgrid.app}"
 MAESTRO="${MAESTRO:-maestro}"
 TAGS=smoke
 TARGETS=()
@@ -82,7 +82,7 @@ fi
 
 if [[ $BUILD -eq 1 || ! -d "$APP" ]]; then
   echo "Building ${APP}…"
-  xcodebuild -workspace "$ROOT/ios/NomadPocket.xcworkspace" -scheme NomadPocket \
+  xcodebuild -workspace "$ROOT/ios/Offgrid.xcworkspace" -scheme Offgrid \
     -configuration Release -sdk iphonesimulator -derivedDataPath "$DERIVED" \
     -packageAuthorizationProvider netrc build | tail -3
 fi

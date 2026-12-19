@@ -7,11 +7,11 @@ import Constants from 'expo-constants';
 import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { showToast } from '@/components/Toast';
-import { Button, ChamferFill, IconButton, PressableScale, Text } from '@/components/ui';
+import { Button, IconButton, PressableScale, Text } from '@/components/ui';
 import { GUIDE_SOURCE } from '@/features/guide/guide-core';
 import { PLAN_SOURCE } from '@/features/prepare/passages';
 import { formatPercent } from '../format';
-import { chamfer, monoFamily, space, useTheme } from '@/theme';
+import { monoFamily, radius, space, useTheme } from '@/theme';
 
 import type { ChatMessage, MessageSource, Phase } from '../chats';
 import type { MapCard } from '../map-answer';
@@ -40,9 +40,8 @@ export const UserMessage = memo(function UserMessage({ message }: { message: Cha
   const { colors } = useTheme();
   return (
     <View style={styles.userRow}>
-      <View style={styles.userBubble}>
-        <ChamferFill color={colors.accent} cut={chamfer.md} corner="bottomRight" />
-        <Text selectable color="onAccent">
+      <View style={[styles.userBubble, { backgroundColor: colors.ink }]}>
+        <Text selectable color="onInk">
           {message.content}
         </Text>
       </View>
@@ -216,10 +215,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
     maxWidth: '100%',
+    borderRadius: 20,
+    borderBottomRightRadius: 6,
   },
   assistantRow: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   assistantBody: { flex: 1, gap: space.md, paddingTop: 2 },
-  avatar: { width: 28, height: 28, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginTop: 0 },
+  avatar: { width: 28, height: 28, borderWidth: 1, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', marginTop: 0 },
   status: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 24 },
   actions: { flexDirection: 'row', gap: space.xs, marginLeft: -space.sm, marginTop: -space.sm },
   searchLibrary: { alignSelf: 'flex-start' },

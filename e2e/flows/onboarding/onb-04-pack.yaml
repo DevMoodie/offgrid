@@ -1,7 +1,7 @@
 # ONB-04 — a kit for another country (Andorra, from the local catalogs) with the survival
 # guides starts real downloads; the last step reports them and Home shows the progress.
 # Cancels them after.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, onboarding, network, routing-server, maps-server]
 ---
 - launchApp

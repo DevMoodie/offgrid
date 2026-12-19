@@ -19,7 +19,7 @@ import { freeBytes, totalBytes } from '@/lib/storage';
 import { useSettings } from '@/stores/settings';
 import { space, useTheme } from '@/theme';
 
-const PRIVACY_URL = 'https://nomad-pocket.app/privacy.html';
+const PRIVACY_URL = 'https://devmoodie.github.io/offgrid/privacy.html';
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation('settings');
@@ -125,7 +125,7 @@ export default function SettingsScreen() {
             ]}
           />
           <Row style={{ flexWrap: 'wrap', columnGap: space.lg, rowGap: space.xs }}>
-            <Legend color={colors.accent} label={`Nomad · ${formatBytes(used, undefined, lang)}`} />
+            <Legend color={colors.accent} label={`Offgrid · ${formatBytes(used, undefined, lang)}`} />
             <Legend color={colors.textTertiary} label={`${t('storageOther')} · ${formatBytes(other, undefined, lang)}`} />
             <Legend color={colors.surfacePressed} label={`${t('storageFreeShort')} · ${formatBytes(free, undefined, lang)}`} />
           </Row>

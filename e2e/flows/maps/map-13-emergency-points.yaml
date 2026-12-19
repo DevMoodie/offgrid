@@ -2,7 +2,7 @@
 # older version): a few from its own tiles at first (offline fallback); opening
 # Emergencias online fetches the full set from OpenStreetMap (Overpass) by itself, with
 # no button. Lists by category and distance, opens on the map and starts guidance.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, maps, network, seeded-map]
 ---
 - runFlow: ../../subflows/launch.yaml

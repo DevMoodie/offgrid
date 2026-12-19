@@ -3,7 +3,7 @@
 # map card (no health gate on Android: places on the map are general utility), "¿Dónde estoy?" says the town with the
 # emergency button, and the nearest hospital opens the trip preview. The New chat button is hidden on a fresh chat and
 # shows once there is one.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - setLocation: { latitude: 42.5075, longitude: 1.5218 }

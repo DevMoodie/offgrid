@@ -1,7 +1,7 @@
 # AI-08 — the composer offers dictation where the phone recognises the language on the device
 # (Spanish on the iOS 27 simulator). Presence only: on the simulator AVAudioEngine's input
 # deadlocks CoreAudio and the app is aborted, so the microphone is tested on a real phone.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [nightly, assistant]
 ---
 - runFlow: ../../subflows/launch.yaml

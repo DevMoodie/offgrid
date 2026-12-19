@@ -1,7 +1,7 @@
 # ANDROID-03 — map search, place card, straight-line guidance and Emergencias on Android:
 # downloads a small country (Andorra: map extracted on the phone while the country maps
 # catalog has none; its routing pack and emergency points from the published catalog).
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [android, network, routing-live, maps-live]
 ---
 - runFlow: ../../subflows/launch.yaml

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 
-import { fontFamily, monoFamily, space, typography, useTheme, type Hue } from '@/theme';
+import { fontFamily, monoFamily, radius, space, typography, useTheme, type Hue } from '@/theme';
 
 import { Button } from './Button';
 import { IconBadge } from './IconBadge';
@@ -101,7 +101,7 @@ export function SearchField({ style, onClear, value, ...rest }: TextInputProps &
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    <View style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.outline }, style]}>
+    <View style={[styles.search, { backgroundColor: colors.surfaceAlt, borderColor: colors.outline }, style]}>
       <Search size={18} color={colors.text} />
       <TextInput
         {...rest}
@@ -180,6 +180,7 @@ const styles = StyleSheet.create({
     height: 34,
     paddingHorizontal: 14,
     borderWidth: 1,
+    borderRadius: radius.pill,
   },
   badge: {
     flexDirection: 'row',
@@ -187,6 +188,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 8,
     height: 22,
+    borderRadius: radius.pill,
     alignSelf: 'flex-start',
   },
   badgeLabel: { fontFamily: monoFamily, fontSize: 10.5, letterSpacing: 0.6, textTransform: 'uppercase' },
@@ -194,9 +196,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
-    height: 44,
+    height: 48,
     paddingHorizontal: space.md,
     borderWidth: 1,
+    borderRadius: radius.md,
   },
   searchInput: { flex: 1, fontSize: typography.body.fontSize, paddingVertical: 0 },
   empty: { alignItems: 'center', justifyContent: 'center', gap: space.md, paddingVertical: space.huge, paddingHorizontal: space.xxl },

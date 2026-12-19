@@ -66,8 +66,8 @@
   "channelBody": "Avisos meteorológicos y terremotos publicados por servicios oficiales donde estás",
   "notifyMore_one": "{{count}} aviso oficial más",
   "notifyMore_other": "{{count}} avisos oficiales más",
-  "notifyMoreBody": "Ábrelos en Nomad Pocket.",
-  "disclaimer": "Nomad Pocket no emite avisos: muestra los que publican servicios oficiales y pueden retrasarse o no llegar. En una emergencia, sigue siempre las alertas de Protección Civil en el móvil (ES-Alert) y llama al {{number}}.",
+  "notifyMoreBody": "Ábrelos en Offgrid.",
+  "disclaimer": "Offgrid no emite avisos: muestra los que publican servicios oficiales y pueden retrasarse o no llegar. En una emergencia, sigue siempre las alertas de Protección Civil en el móvil (ES-Alert) y llama al {{number}}.",
   "offer": {
     "badge": "Nuevo",
     "title": "Avisos oficiales donde estés",
@@ -144,7 +144,7 @@
     "position": "Ubicación usada",
     "positionNone": "Ninguna todavía",
     "positionAt": "Aproximada (unos 100 m) · {{ago}}",
-    "positionBody": "Se guarda solo en el móvil y se actualiza cuando abres la app. Para avisarte al momento, al servidor de avisos de Nomad Pocket solo le llega la cuadrícula de unos 10 km en la que estás. En EE. UU. también se envía al NWS, redondeada a unos 5 km, para pedir los avisos de ese punto.",
+    "positionBody": "Se guarda solo en el móvil y se actualiza cuando abres la app. Para avisarte al momento, al servidor de avisos de Offgrid solo le llega la cuadrícula de unos 10 km en la que estás. En EE. UU. también se envía al NWS, redondeada a unos 5 km, para pedir los avisos de ese punto.",
     "sources": "Fuentes consultadas",
     "backgroundBody": "El sistema decide cuándo comprobar: pueden pasar horas entre comprobaciones, sobre todo en iPhone o si cierras la app del todo. Abrir la app comprueba siempre.",
     "runs": "Comprobaciones recientes",
@@ -165,7 +165,7 @@
     "runNotified_other": "{{count}} notificaciones",
     "push": "Avisos al momento",
     "pushOn": "Activados",
-    "pushOnBody": "El servidor de avisos de Nomad Pocket consulta las fuentes cada minuto y te avisa en cuanto se publica un aviso para tu zona. Solo conoce tu cuadrícula de unos 10 km, tu idioma y tus preferencias.",
+    "pushOnBody": "El servidor de avisos de Offgrid consulta las fuentes cada minuto y te avisa en cuanto se publica un aviso para tu zona. Solo conoce tu cuadrícula de unos 10 km, tu idioma y tus preferencias.",
     "pushOff": "No disponibles ahora"
   }
 }

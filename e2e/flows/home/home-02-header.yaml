@@ -1,5 +1,5 @@
 # HOME-02 + DL-01 — header buttons open Downloads (empty) and Settings.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, home, downloads]
 ---
 - runFlow: ../../subflows/launch.yaml

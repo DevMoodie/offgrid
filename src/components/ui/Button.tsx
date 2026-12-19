@@ -1,10 +1,9 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { chamfer, displayFamily, space, useTheme, type ColorToken } from '@/theme';
+import { displayFamily, radius, space, useTheme, type ColorToken } from '@/theme';
 
 import { PressableScale } from './Pressable';
-import { ChamferFill } from './Shapes';
 import { Text } from './Text';
 
 export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'danger';
@@ -26,9 +25,9 @@ type Props = {
 };
 
 const SIZES = {
-  sm: { height: 34, px: space.md, icon: 16, font: 12, cut: chamfer.sm },
-  md: { height: 44, px: space.lg, icon: 18, font: 14, cut: chamfer.md },
-  lg: { height: 54, px: space.xl, icon: 20, font: 15, cut: chamfer.md },
+  sm: { height: 36, px: space.lg, icon: 16, font: 14 },
+  md: { height: 44, px: space.xl, icon: 18, font: 15 },
+  lg: { height: 52, px: space.xxl, icon: 20, font: 16 },
 };
 
 export function Button({
@@ -47,15 +46,15 @@ export function Button({
 }: Props) {
   const { colors } = useTheme();
   const s = SIZES[size];
-  // Primary (and accent, its alias) is the signal-yellow block with a cut corner; the rest are square.
-  const looks: Record<ButtonVariant, { bg: string; fg: ColorToken; cut?: boolean; border?: string }> = {
-    primary: { bg: colors.accent, fg: 'onAccent', cut: true },
-    accent: { bg: colors.accent, fg: 'onAccent', cut: true },
-    secondary: { bg: colors.surfaceAlt, fg: 'text', border: colors.outline },
+  // Primary (and accent, its alias) is the blaze pill; the rest are tiles or bare text.
+  const looks: Record<ButtonVariant, { bg: string; fg: ColorToken; border?: string }> = {
+    primary: { bg: colors.accent, fg: 'onAccent' },
+    accent: { bg: colors.accent, fg: 'onAccent' },
+    secondary: { bg: colors.surface, fg: 'text' },
     ghost: { bg: 'transparent', fg: 'text' },
     danger: { bg: colors.dangerSoft, fg: 'danger' },
   };
-  const { bg, fg, cut, border } = looks[variant];
+  const { bg, fg, border } = looks[variant];
   const fgColor = colors[fg];
 
   return (
@@ -69,12 +68,11 @@ export function Button({
       haptic={variant === 'ghost' ? 'selection' : 'light'}
       style={[
         styles.base,
-        { backgroundColor: cut ? 'transparent' : bg, height: s.height, paddingHorizontal: s.px },
+        { backgroundColor: bg, height: s.height, paddingHorizontal: s.px },
         border && { borderWidth: 1, borderColor: border },
         fullWidth && styles.full,
         style,
       ]}>
-      {cut ? <ChamferFill color={bg} cut={s.cut} /> : null}
       {loading ? (
         <ActivityIndicator color={fgColor} />
       ) : (
@@ -106,7 +104,6 @@ export function IconButton({ icon: Icon, onPress, accessibilityLabel, size = 40,
   const { colors } = useTheme();
   const bg = variant === 'filled' ? colors.surface : variant === 'ink' ? colors.ink : 'transparent';
   const fg = color ?? (variant === 'ink' ? colors.onInk : colors.text);
-  const outline = variant === 'filled' ? { borderWidth: 1, borderColor: colors.outline } : null;
   return (
     <PressableScale
       testID={testID}
@@ -117,7 +114,7 @@ export function IconButton({ icon: Icon, onPress, accessibilityLabel, size = 40,
       haptic="selection"
       pressedScale={0.92}
       hitSlop={6}
-      style={[{ width: size, height: size, backgroundColor: bg }, outline, styles.center, style]}>
+      style={[{ width: size, height: size, backgroundColor: bg, borderRadius: radius.md }, styles.center, style]}>
       <Icon size={Math.round(size * 0.48)} color={fg} strokeWidth={2} />
     </PressableScale>
   );
@@ -127,8 +124,9 @@ const styles = StyleSheet.create({
   base: {
     alignItems: 'center',
     justifyContent: 'center',
+    borderRadius: radius.pill,
   },
-  label: { fontFamily: displayFamily, fontWeight: '600', letterSpacing: 0.9, textTransform: 'uppercase' },
+  label: { fontFamily: displayFamily, fontWeight: '700', letterSpacing: -0.1 },
   full: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   center: { alignItems: 'center', justifyContent: 'center' },

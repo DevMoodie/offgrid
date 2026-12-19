@@ -77,8 +77,8 @@
   "regenerate": "Volver a generar la respuesta",
   "report": {
     "label": "Reportar respuesta",
-    "subject": "Nomad Pocket: respuesta del asistente reportada",
-    "body": "Cuéntanos qué está mal en esta respuesta (ofensiva, peligrosa, falsa…):\n\n\n— Respuesta —\n{{answer}}\n\n— Nomad Pocket {{version}} · {{platform}} —",
+    "subject": "Offgrid: respuesta del asistente reportada",
+    "body": "Cuéntanos qué está mal en esta respuesta (ofensiva, peligrosa, falsa…):\n\n\n— Respuesta —\n{{answer}}\n\n— Offgrid {{version}} · {{platform}} —",
     "noMail": "No hay ninguna app de correo. Escríbenos a {{email}}"
   },
   "searchLibrary": "Buscar en mi biblioteca",

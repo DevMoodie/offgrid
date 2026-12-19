@@ -140,7 +140,7 @@ npm run e2e -- e2e/flows/maps --build                  # options also work throu
 | `--list` | print the selected flows and exit |
 | `DEVICE=…` | simulator name (default `NP-e2e`) |
 | `DERIVED=…` | xcodebuild derived data for `--build` (default `ios/build/sim`): use another one (`ios/build/e2e`) to keep the suite's build apart from a dev build |
-| `APP=…` | another simulator `.app` (default `$DERIVED/…/NomadPocket.app`) |
+| `APP=…` | another simulator `.app` (default `$DERIVED/…/Offgrid.app`) |
 | `ROUTING_PORT=…` | port of the local catalog server (default 8765). It is baked into the app at build time: change it when another checkout runs its suite at the same time, and rebuild |
 | `MAESTRO=…` | Maestro binary (default `maestro` on `PATH`) |
 
@@ -244,7 +244,7 @@ By hand:
   xcrun simctl spawn $U defaults write "Apple Global Domain" AppleLocale -string es_ES
   xcrun simctl shutdown $U
   ```
-- **App**: the runner builds `ios/build/sim/…/NomadPocket.app` with `xcodebuild` when it is
+- **App**: the runner builds `ios/build/sim/…/Offgrid.app` with `xcodebuild` when it is
   missing (needs `ios/`, from `npx expo prebuild`).
 - **Fixtures** in `e2e/fixtures/`, from `download.kiwix.org`. The assertions depend on these
   exact files (article names, item counts), so they are pinned:
@@ -431,7 +431,7 @@ it); **ALR-03**, someone updating from a version without alerts (`seeded-onboard
 from it; **ANDROID-07** turns alerts on in Madrid from onboarding and checks Home's card, the
 list, the detail and the run log on the emulator (served always on Android). Not automated: the background task (BGTaskScheduler doesn't run on the simulator; on a
 device, a debug build's `triggerTaskWorkerForTestingAsync`, or on Android
-`adb shell cmd jobscheduler run -f com.fjlinde.nomadpocket <job id>`), a raise (orange → red) notifying again, and the
+`adb shell cmd jobscheduler run -f com.devmoodie.offgrid <job id>`), a raise (orange → red) notifying again, and the
 Time Sensitive level breaking through a Focus (checked by hand on a phone).
 
 ### Content updates (UPD, ANDROID-06)
@@ -492,7 +492,7 @@ The Preparedness hub (`/prepare`, PDF export) opens from Home's plan row (`ready
 
 ```yaml
 # RDR-11 — what the flow checks, in one line.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
 ---
 - runFlow: ../../subflows/launch.yaml
@@ -589,7 +589,7 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `emergency-region`, `emergency-fetch` | per-map rows and their retry/refresh button (points come with the country; Overpass runs by itself for maps without them) |
   | `marker-guide` | Llévame in a saved place's sheet |
   | `search-library` | "Buscar en mi biblioteca" under an answer given without the library |
-  | `prepare-plan`, `prepare-kit`, `prepare-export` | Preparedness hub (`nomadpocket:///prepare`) |
+  | `prepare-plan`, `prepare-kit`, `prepare-export` | Preparedness hub (`offgrid:///prepare`) |
   | `meeting-primary`, `meeting-secondary`, `add-contact`, `add-number`, `add-person`, `call-contact-<n>`, `home-notes` | family plan (n 0-based) |
   | `entry-<field>`, `entry-save` | plan entry sheet (`entry-name`, `entry-phone`…) |
   | `meeting-place`, `meeting-details`, `meeting-pin-<id>`, `meeting-save` | meeting point sheet |
@@ -606,7 +606,7 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
 - A control inside another button is invisible to VoiceOver and to Maestro (iOS merges it
   into the outer button). Put it beside the button instead: `ListRow` has
   `trailingAction` for that.
-- Any screen opens directly with a deep link: `- openLink: nomadpocket:///library/resource/<id>`.
+- Any screen opens directly with a deep link: `- openLink: offgrid:///library/resource/<id>`.
 - iOS alerts keep the screen behind them in the hierarchy: if the alert's button has the
   same text as a control on screen, pick it by position relative to that control
   (`tapOn: { text: "Eliminar", above: { id: "marker-delete" } }`), or between the alert's

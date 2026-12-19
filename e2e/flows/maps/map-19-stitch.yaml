@@ -2,7 +2,7 @@
 # built on its own as neighbouring countries are, seeded with their border crossings
 # (e2e/fixtures/routing-stitch). From Andorra la Vella (west half) to Canillo (east half) the
 # route follows the roads across the cut as one route, by car and on foot.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, maps, seeded-stitch]
 ---
 - setLocation:

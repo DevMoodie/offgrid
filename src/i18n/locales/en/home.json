@@ -52,7 +52,7 @@
     "planTitle": "Meanwhile: your family plan",
     "planBody": "Meeting point, contacts and medical details, at hand even with no network.",
     "planBodyNoHealth": "Meeting point, contacts and important numbers, at hand even with no network.",
-    "finish": "Go to Nomad"
+    "finish": "Go to Offgrid"
   },
   "network": {
     "online": "Online",
@@ -69,7 +69,8 @@
     "callPolice": "Call {{number}} (police)",
     "callLabel": "Call emergency services",
     "callLabelAmbulance": "Call an ambulance",
-    "callLabelPolice": "Call the police"
+    "callLabelPolice": "Call the police",
+    "callPill": "Call"
   },
   "downloadsHint": "Leave it on Wi‑Fi and charging. You can keep using the app.",
   "ready": {

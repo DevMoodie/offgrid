@@ -1,7 +1,7 @@
 # UPD-02 — a country whose map and routing pack are older than the catalog's (Andorra seeded as a
 # January build, the local catalog's from October): Home's card, the update from the Updates
 # sheet (map and pack downloaded and swapped in), and "Tus mapas" with the new build's date.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [full, updates, seeded-old-country, routing-server, maps-server]
 ---
 - runFlow: ../../subflows/launch.yaml

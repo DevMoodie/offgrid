@@ -1,5 +1,5 @@
 # PREP-02 — from Home's checklist, the kit scales water with the household and days, ticks items, tracks an expiry and adds own items.
-appId: com.fjlinde.nomadpocket
+appId: com.devmoodie.offgrid
 tags: [smoke, prepare]
 ---
 - runFlow: ../../subflows/launch.yaml
