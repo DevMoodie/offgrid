@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = join(ROOT, 'site');
-// Placeholders until Offgrid has its own domain, contact address and store listings.
-const ORIGIN = 'https://[YOUR DOMAIN]';
+// Served by Firebase Hosting (site/firebase.json). Placeholders until Offgrid has a contact address and store listings.
+const ORIGIN = 'https://offgrid-58547.web.app';
 const EMAIL = '[CONTACT EMAIL]';
 const OPERATOR = '[OPERATOR NAME]';
 // Flip to the store URLs once the listings are public: the "coming soon" badges become links.
@@ -801,7 +801,7 @@ function sitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entry(`${ORIGIN}/`, true)}
 ${entry(`${ORIGIN}/en/`, true)}
-${entry(`${ORIGIN}/privacy.html`, false)}
+${entry(`${ORIGIN}/privacy`, false)}
 </urlset>
 `;
 }

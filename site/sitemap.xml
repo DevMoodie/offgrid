@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://[YOUR DOMAIN]/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://[YOUR DOMAIN]/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://[YOUR DOMAIN]/en/"/>
+    <loc>https://offgrid-58547.web.app/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/en/"/>
   </url>
   <url>
-    <loc>https://[YOUR DOMAIN]/en/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://[YOUR DOMAIN]/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://[YOUR DOMAIN]/en/"/>
+    <loc>https://offgrid-58547.web.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/en/"/>
   </url>
   <url>
-    <loc>https://[YOUR DOMAIN]/privacy.html</loc>
+    <loc>https://offgrid-58547.web.app/privacy</loc>
   </url>
 </urlset>
