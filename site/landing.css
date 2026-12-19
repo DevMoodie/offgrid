@@ -241,6 +241,8 @@
 .site-footer { margin-top: clamp(72px, 10vw, 120px); border-top: 1px solid var(--line); padding: 48px 0 56px; }
 .site-footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
 .tagline { margin: 10px 0 0; color: var(--text-2); }
+.site-footer .made { margin: 6px 0 0; color: var(--text-2); font-size: 14px; }
+.site-footer .made a { color: var(--ink); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .site-footer nav a { color: var(--ink); text-decoration: none; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
 .site-footer nav a:hover { color: var(--blaze); }

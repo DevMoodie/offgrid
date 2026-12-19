@@ -2,15 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://offgrid-58547.web.app/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/"/>
   </url>
   <url>
-    <loc>https://offgrid-58547.web.app/en/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/en/"/>
+    <loc>https://offgrid-58547.web.app/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/"/>
   </url>
   <url>
     <loc>https://offgrid-58547.web.app/privacy</loc>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/help</loc>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/terms</loc>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/copyright</loc>
   </url>
 </urlset>

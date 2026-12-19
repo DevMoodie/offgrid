@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Builds the landing page in both languages from one template: site/index.html (es, the root) and
-// site/en/index.html, plus site/sitemap.xml. The copy lives here, side by side, so the two pages never
+// Builds the landing page in both languages from one template: site/index.html (en, the root) and
+// site/es/index.html, the help and legal pages (site/help.html, terms.html, copyright.html, English only),
+// plus site/sitemap.xml. site/privacy.html is written by hand. The copy lives here, side by side, so the two pages never
 // drift apart. Phone screens come from site/img/screens/<lang>/<key>.webp (scripts/site/images.py);
 // a missing screen is replaced by a contour plate, so rerun this after new captures.
 // Run from the repo root: node scripts/site/build.mjs [--check]   (--check fails if the output is stale)
@@ -67,7 +68,7 @@ const HUE = { maps: '#5E7A5A', medicine: '#C2410C', survival: '#C2410C', ai: '#1
 
 const COPY = {
   es: {
-    path: '/',
+    path: '/es/',
     title: 'Offgrid: Offline Survival Kit · la app de emergencia que funciona en un apagón y sin internet',
     description:
       'Navegador GPS con CarPlay, guías de supervivencia, hospitales cercanos, avisos oficiales, Wikipedia, cursos e IA en tu móvil, aunque haya un apagón o se caiga internet. 3,99 $ una sola vez, sin anuncios ni suscripciones, y de código abierto.',
@@ -76,9 +77,9 @@ const COPY = {
     skip: 'Saltar al contenido',
     nav: [['#escenarios', 'Por qué'], ['#funciones', 'Funciones'], ['#como-funciona', 'Cómo funciona'], ['#privacidad', 'Privacidad'], ['#preguntas', 'Preguntas']],
     ids: { scenarios: 'escenarios', features: 'funciones', how: 'como-funciona', privacy: 'privacidad', faq: 'preguntas', download: 'descargar', support: 'soporte' },
-    langSwitch: { href: 'en/', label: 'EN', title: 'Read in English', hreflang: 'en' },
+    langSwitch: { href: '../', label: 'EN', title: 'Read in English', hreflang: 'en' },
     langHint: { test: '!es', text: 'This page is also in English.', link: 'Read in English →' },
-    download: 'Descargar',
+    download: 'Descargar la app',
     appStoreAlt: 'Descargar en el App Store',
     googlePlayAlt: 'Disponible en Google Play',
     soon: 'Próximamente en las tiendas',
@@ -242,18 +243,19 @@ const COPY = {
     footer: {
       tagline: 'El conocimiento que nunca se desconecta',
       credits: `Código fuente: <a href="${GITHUB}">github.com/DevMoodie/offgrid</a> · Basado en <a href="${UPSTREAM}">Nomad Pocket</a>, de Fran Linde Blázquez y colaboradores, e inspirado en <a href="${NOMAD}">Project N.O.M.A.D.</a>`,
-      links: [['{privacy}', 'Privacidad'], [GITHUB, 'GitHub'], ['#soporte', 'Soporte'], ['en/', 'English']],
+      made: 'Hecho con cuidado en Toronto.',
+      links: [['/help', 'Ayuda'], [`${GITHUB}/issues`, 'Comentarios'], ['{privacy}', 'Privacidad'], ['/terms', 'Términos'], ['/copyright', 'Copyright'], [GITHUB, 'GitHub'], ['/', 'English']],
       legal: [
         `© 2026 ${OPERATOR} · Basado en Nomad Pocket, © 2026 Fran Linde Blázquez y colaboradores · Código abierto bajo licencia GPL‑3.0 o posterior.`,
         'La IA puede equivocarse y la información médica no sustituye a un profesional. Offgrid no emite avisos: los avisos oficiales son los que publican los servicios oficiales y pueden llegar tarde o no llegar. En una emergencia, llama siempre a los servicios de emergencia si puedes.',
         'Apple, el logotipo de Apple, iPhone, iPad y CarPlay son marcas comerciales de Apple Inc., registradas en EE. UU. y otros países. App Store es una marca de servicio de Apple Inc. Google Play es una marca de Google LLC.',
       ],
     },
-    privacyHref: 'privacy.html',
+    privacyHref: '/privacy#es',
   },
 
   en: {
-    path: '/en/',
+    path: '/',
     title: 'Offgrid: Offline Survival Kit · the emergency app that works in a blackout',
     description:
       'GPS navigation with CarPlay, survival guides, nearby hospitals, official alerts, Wikipedia, courses and AI on your phone, even in a blackout or an internet outage. $3.99 once, no ads, no subscriptions, and open source.',
@@ -262,9 +264,9 @@ const COPY = {
     skip: 'Skip to content',
     nav: [['#scenarios', 'Why'], ['#features', 'Features'], ['#how-it-works', 'How it works'], ['#privacy', 'Privacy'], ['#faq', 'FAQ']],
     ids: { scenarios: 'scenarios', features: 'features', how: 'how-it-works', privacy: 'privacy', faq: 'faq', download: 'download', support: 'support' },
-    langSwitch: { href: '../', label: 'ES', title: 'Leer en español', hreflang: 'es' },
+    langSwitch: { href: 'es/', label: 'ES', title: 'Leer en español', hreflang: 'es' },
     langHint: { test: 'es', text: 'Esta página también está en español.', link: 'Leer en español →' },
-    download: 'Download',
+    download: 'Get the app',
     appStoreAlt: 'Download on the App Store',
     googlePlayAlt: 'Get it on Google Play',
     soon: 'Coming soon to the stores',
@@ -428,14 +430,15 @@ const COPY = {
     footer: {
       tagline: 'Knowledge that never goes offline',
       credits: `Source code: <a href="${GITHUB}">github.com/DevMoodie/offgrid</a> · Based on <a href="${UPSTREAM}">Nomad Pocket</a> by Fran Linde Blázquez and contributors, and inspired by <a href="${NOMAD}">Project N.O.M.A.D.</a>`,
-      links: [['{privacy}', 'Privacy'], [GITHUB, 'GitHub'], ['#support', 'Support'], ['../', 'Español']],
+      made: 'Built with care in Toronto.',
+      links: [['/help', 'Help'], [`${GITHUB}/issues`, 'Feedback'], ['{privacy}', 'Privacy'], ['/terms', 'Terms'], ['/copyright', 'Copyright'], [GITHUB, 'GitHub'], ['/es/', 'Español']],
       legal: [
         `© 2026 ${OPERATOR} · Based on Nomad Pocket, © 2026 Fran Linde Blázquez and contributors · Open source under the GPL‑3.0-or-later licence.`,
         'The AI can make mistakes and medical information is no substitute for a professional. Offgrid doesn’t issue alerts: official alerts are the ones official services publish and can arrive late or not at all. In an emergency, always call the emergency services if you can.',
         'Apple, the Apple logo, iPhone, iPad and CarPlay are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.',
       ],
     },
-    privacyHref: '../privacy.html#en',
+    privacyHref: '/privacy',
   },
 };
 
@@ -459,7 +462,7 @@ const wordmark = (cls = '') => `<span class="wordmark${cls}">offgrid<b>.</b></sp
 
 function page(lang) {
   const t = COPY[lang];
-  const base = lang === 'es' ? '' : '../';
+  const base = lang === 'en' ? '' : '../';
   const url = ORIGIN + t.path;
   const priv = t.privacyHref;
   const screenPath = (key) => `img/screens/${lang}/${key}.webp`;
@@ -489,7 +492,7 @@ function page(lang) {
   const overline = ([n, label]) => `<p class="overline"><b>${n}</b><span>${label}</span></p>`;
   const fixLinks = (s) => s.replaceAll('{privacy}', priv);
 
-  const alternates = ['es', 'en']
+  const alternates = ['en', 'es']
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + COPY[l].path}">`)
     .concat(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`)
     .join('\n  ');
@@ -507,7 +510,7 @@ function page(lang) {
         image: `${ORIGIN}/img/icon-512.png`,
         operatingSystem: 'iOS 16.4, iPadOS 16.4, Android 8.0',
         applicationCategory: 'UtilitiesApplication',
-        inLanguage: ['es', 'en'],
+        inLanguage: ['en', 'es'],
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
         offers: { '@type': 'Offer', price: '3.99', priceCurrency: 'USD' },
         isBasedOn: UPSTREAM,
@@ -735,6 +738,7 @@ function page(lang) {
       <div>
         <a class="logo" href="./" aria-label="Offgrid">${wordmark()}</a>
         <p class="tagline">${t.footer.tagline}</p>
+        <p class="made">${t.footer.made} <a href="mailto:${EMAIL}">${EMAIL}</a></p>
       </div>
       <nav aria-label="Footer">
         ${t.footer.links.map(([h, l]) => `<a href="${fixLinks(h)}">${l}</a>`).join('\n        ')}
@@ -793,19 +797,202 @@ function page(lang) {
 `;
 }
 
+// Help and legal pages, in English like deenod.com's: one shell, the same pills on top, privacy.html's footer.
+const DOC_NAV = [['/help', 'Help'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/copyright', 'Copyright']];
+const REPORT = `<a href="mailto:${EMAIL}?subject=Copyright%20report%3A%20Offgrid">${EMAIL}</a> with the subject “Copyright report: Offgrid”`;
+
+const DOCS = {
+  help: {
+    title: 'Help',
+    description: 'Help for Offgrid: buying the app, refunds, reporting a bug and getting in touch.',
+    h1: 'How the app works.',
+    intro: `Short, honest answers about Offgrid. Anything these pages don’t cover: <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+    body: `
+  <h2>Buying Offgrid</h2>
+  <p>Offgrid costs $3.99 once (or the store’s price in your currency), bought in the App Store or Google Play. There is no
+    subscription, no ads and no account to make. The app is yours on every device signed in to the same Apple ID or Google
+    account: install it again from the store’s list of your purchases.</p>
+
+  <h2>Refunds</h2>
+  <p>The store takes the payment, so the store handles refunds; we never see your card. On iPhone and iPad, ask Apple at
+    <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. On Android, ask from your order history in Google
+    Play (<a href="https://support.google.com/googleplay/answer/2479637">Google’s refund guide</a>).</p>
+
+  <h2>Downloads, space and how it works offline</h2>
+  <p>The home page answers the common questions: how much space a country takes, what works with no connection, and what
+    the app does on Android. See the <a href="/#faq">FAQ</a>.</p>
+
+  <h2>Official alerts and your data</h2>
+  <p>Official alerts are optional. What the alerts server keeps while they’re on, and how turning them off deletes it, is in
+    the <a href="/privacy">privacy policy</a>.</p>
+
+  <h2>Something’s broken</h2>
+  <p>Open an issue on <a href="${GITHUB}/issues">GitHub</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>. Tell us your
+    device, its iOS or Android version, the app version (in the app’s settings) and what you did before it went wrong; a
+    screenshot helps.</p>`,
+  },
+
+  terms: {
+    title: 'Terms',
+    description: 'Terms and conditions for the Offgrid app and its website.',
+    h1: 'Terms &amp; conditions.',
+    updated: 'Effective December 19, 2026',
+    intro: 'These terms cover the Offgrid app and this website.',
+    body: `
+  <h2>Acceptance</h2>
+  <p>By using the Offgrid app or this site, you agree to these terms. If you do not agree, do not use them. We may update
+    these terms over time; the effective date above always reflects the current version.</p>
+
+  <h2>What we offer</h2>
+  <p>Offgrid is an app for iPhone, iPad and Android that downloads maps, guides, reference archives and a local AI model
+    while you are online, so you can use them with no connection. It costs $3.99 once, bought through the App Store or
+    Google Play; the purchase and any refund are governed by that store’s terms. This site is the app’s public site, with
+    information about it and its policies.</p>
+
+  <h2>Not an emergency service</h2>
+  <div class="card"><p>Offgrid helps when there is no network, but it does not replace the emergency services, a doctor, or
+    the alerts your authorities send to your phone. In an emergency, call your local emergency number if you can.</p></div>
+  <ul>
+    <li>The AI assistant runs on your phone and can be wrong.</li>
+    <li>Medical and first-aid information is general guidance, not professional advice.</li>
+    <li>Maps, routes and points of interest come from open data and can be incomplete or out of date.</li>
+    <li>Offgrid does not issue alerts. Official alerts are relayed from public services and can arrive late or not at all.</li>
+  </ul>
+
+  <h2>Open source</h2>
+  <p>The app’s source code is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public
+    License, version 3 or later</a>, published at <a href="${GITHUB}">github.com/DevMoodie/offgrid</a>. It is based on
+    <a href="${UPSTREAM}">Nomad Pocket</a> by Fran Linde Blázquez and contributors. Nothing in these terms limits your rights
+    under that licence. The licence covers the code, not the Offgrid name, logo and wordmark.</p>
+
+  <h2>Content from others</h2>
+  <p>What the app downloads (Wikipedia and the other Kiwix archives, OpenStreetMap maps and routing data, official alerts and
+    registers) belongs to its authors and comes under their own licences, such as CC BY-SA and ODbL. The app’s Credits
+    screen lists them. We don’t control those sources and are not responsible for their content.</p>
+
+  <h2>Acceptable use</h2>
+  <ul>
+    <li>Do not attempt to disrupt, overload or exploit this site or the alerts server.</li>
+    <li>Do not submit automated or false registrations to the alerts server.</li>
+    <li>Do not impersonate Offgrid, or use its name to defame, harass or threaten any person or group.</li>
+  </ul>
+
+  <h2>Intellectual property</h2>
+  <p>The Offgrid name, logo and wordmark belong to ${OPERATOR}. You may refer to the app by name and link to it. Using the name
+    or logo for another app, or in a way that suggests we endorse something, needs written permission.</p>
+
+  <h2>Disclaimers</h2>
+  <p>The app and the site are provided as-is and as-available, without warranties of any kind, as the GPL also states. To the
+    maximum extent permitted by law, ${OPERATOR} is not liable for any indirect, incidental, special, consequential, or
+    punitive damages arising from use of the app or the site.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada. Disputes will be resolved
+    in the courts of Toronto, Ontario.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+
+  <p class="muted">These terms are our own writing. Before the app goes on sale, they are reviewed by a lawyer.</p>`,
+  },
+
+  copyright: {
+    title: 'Copyright',
+    description: 'How rights holders can report a copyright or trademark problem in Offgrid.',
+    h1: 'Copyright &amp; trademarks.',
+    updated: 'Last updated December 19, 2026',
+    intro: `This page is for rights holders and anyone acting for them. To report a problem, email ${REPORT}.`,
+    body: `
+  <h2>What Offgrid is</h2>
+  <p>Offgrid is an offline app for iPhone, iPad and Android. It has no accounts and no way for people to upload or share
+    anything with each other: what someone saves in the app stays on their phone. What it shows comes from:</p>
+  <ul>
+    <li>archives listed in the app for download from Kiwix’s mirrors: Wikipedia, Wikivoyage, guides, books and courses;</li>
+    <li>map and routing packs built from OpenStreetMap, which we publish on <a href="${GITHUB}">GitHub</a>;</li>
+    <li>official alerts and health registers from public services;</li>
+    <li>the emergency guide and the texts we write ourselves.</li>
+  </ul>
+
+  <h2>What to send</h2>
+  <ul>
+    <li>Your name, your email address, and the rights holder you act for.</li>
+    <li>The work or trademark it is about. For a registered trademark, add the registration number and country.</li>
+    <li>Where you saw it: the link to the page or store listing, or the screen in the app with the archive’s name, the device
+      and the app version. A screenshot helps.</li>
+    <li>A statement that you believe in good faith that the use is not authorized by the rights holder or the law, that your
+      report is accurate, and that you are allowed to act for the rights holder.</li>
+    <li>Your signature. Your typed full name is fine.</li>
+  </ul>
+
+  <h2>What we can do</h2>
+  <ul>
+    <li>Change or remove what we publish: the app, its store listings, this site, our map and routing packs, and the texts we
+      write.</li>
+    <li>Stop offering an archive in the app’s catalog. Changes inside the app reach people with the next update from the App
+      Store or Google Play.</li>
+  </ul>
+
+  <h2>What we can’t do</h2>
+  <ul>
+    <li>Remove a file from Kiwix, Wikipedia or OpenStreetMap. We don’t run them; their own reporting processes can act on it.</li>
+    <li>Erase a copy someone already downloaded to their phone.</li>
+  </ul>
+
+  <h2>Where to send it</h2>
+  <p>Email ${REPORT}. For anything else, write to the same address.</p>`,
+  },
+};
+
+function doc(slug, d) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${d.title} · Offgrid</title>
+  <meta name="description" content="${attr(d.description)}">
+  <link rel="canonical" href="${ORIGIN}/${slug}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="48x48">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div><a href="/" class="wordmark">offgrid<b>.</b></a><div class="tag">${d.title}</div></div>
+    <nav class="lang" aria-label="Help and legal">${DOC_NAV.map(([h, l]) => `<a href="${h}"${h === `/${slug}` ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  </header>
+  <h1>${d.h1}</h1>
+  ${d.updated ? `<p class="muted">${d.updated}</p>\n  ` : ''}<p class="lead">${d.intro}</p>
+${d.body}
+
+  <footer>© 2026 ${OPERATOR} · <a href="/">Offgrid</a> · Based on <a href="${UPSTREAM}">Nomad Pocket</a>, © 2026 Fran Linde Blázquez and contributors · GPL‑3.0-or-later</footer>
+</main>
+</body>
+</html>
+`;
+}
+
 function sitemap() {
-  const alt = ['es', 'en'].map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN + COPY[l].path}"/>`).join('\n');
+  const alt = ['en', 'es'].map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN + COPY[l].path}"/>`).join('\n');
   const entry = (loc, withAlt) => `  <url>\n    <loc>${loc}</loc>\n${withAlt ? alt + '\n' : ''}  </url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entry(`${ORIGIN}/`, true)}
-${entry(`${ORIGIN}/en/`, true)}
-${entry(`${ORIGIN}/privacy`, false)}
+${entry(`${ORIGIN}/es/`, true)}
+${['privacy', 'help', 'terms', 'copyright'].map((p) => entry(`${ORIGIN}/${p}`, false)).join('\n')}
 </urlset>
 `;
 }
 
-const outputs = { 'index.html': page('es'), 'en/index.html': page('en'), 'sitemap.xml': sitemap() };
+const outputs = {
+  'index.html': page('en'),
+  'es/index.html': page('es'),
+  'help.html': doc('help', DOCS.help),
+  'terms.html': doc('terms', DOCS.terms),
+  'copyright.html': doc('copyright', DOCS.copyright),
+  'sitemap.xml': sitemap(),
+};
 const check = process.argv.includes('--check');
 let stale = 0;
 for (const [rel, content] of Object.entries(outputs)) {

@@ -220,14 +220,16 @@ External Displays menu can reach the wrong one.
 
 ## Website (landing, privacy, support)
 
-`site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page (`index.html` in Spanish at the root, `en/index.html`),
-`privacy.html` (both languages, also the support/privacy URL of both stores), `404.html`, `sitemap.xml`,
+`site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page (`index.html` in English at the root, `es/index.html`),
+`privacy.html` (both languages, English first, also the support/privacy URL of both stores), `help.html`, `terms.html` and
+`copyright.html` (English, modelled on deenod.com's), `404.html`, `sitemap.xml`,
 `robots.txt` and `site.webmanifest`. "Trail" look (paper, ink green, blaze orange, contour lines): `style.css` (tokens,
 self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages) and `landing.css`. No analytics and no third-party requests.
 
 - **The landing page is generated:** edit the copy (es and en side by side) in `scripts/site/build.mjs`, then
   `node scripts/site/build.mjs` (`--check` fails if `site/` is stale). Don't hand-edit `site/index.html`,
-  `site/en/index.html` or `site/sitemap.xml`.
+  `site/es/index.html`, `site/{help,terms,copyright}.html` or `site/sitemap.xml`. Old `/en/` URLs redirect to `/`
+  (`site/firebase.json`).
 - **Images:** `python3 scripts/site/images.py [--extra DIR]` turns the raw store captures
   (`docs/store/screenshots/<lang>/iphone/NN-name.png`, matched by name: home, navigation|route, emergency,
   firstaid|guide, assistant, library, kit, carplay; the car's screen from `NN-carplay.car.png` as `carplay-car`), then
