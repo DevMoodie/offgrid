@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Offgrid, sizi çevrimdışı haritalarda göstermek, mesafeleri ölçmek ve sizi yerlere ve acil durum noktalarına yönlendirmek için konumunuzu kullanır; navigasyon sırasında ekran kilitliyken de.",
+    "NSMicrophoneUsageDescription": "Offgrid mikrofonu yalnızca asistandaki dikte düğmesine dokunduğunuzda, sorunuzu sesle yazmak için kullanır. Ses cihazınızda işlenir; asla saklanmaz veya gönderilmez.",
+    "NSSpeechRecognitionUsageDescription": "Asistana bir soru dikte ettiğinizde Offgrid sesinizi cihazınızda, çevrimdışı olarak yazıya dönüştürür.",
+    "NSPhotoLibraryUsageDescription": "Offgrid fotoğraflarınıza erişmez. Uygulamadaki bazı kütüphaneler fotoğraf arşivinden görsel okuyabilir, ancak uygulama bu izni asla istemez."
+  }
+}

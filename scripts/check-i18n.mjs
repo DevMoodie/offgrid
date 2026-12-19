@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // i18n key check for Offgrid.
-// Lists keys referenced via t('...') / i18n.t('...') that are missing from es or en.
+// Lists keys referenced via t('...') / i18n.t('...') that are missing from any app language.
 //
 // Rules:
 //  - namespaces = file names in src/i18n/locales/<lang>/*.json; default namespace "common"
@@ -10,7 +10,8 @@
 //  - function parameters named like a t-function (`t: (k: string ...) => string`) default to common
 //  - plural keys: `key` is satisfied by key, key_one, key_other, key_zero, ... (i18next v21+ JSON v4)
 //  - template keys (`status.${s}`) are checked as patterns: at least one match per language,
-//    and the set of matches must be identical in es and en
+//    and the set of matches must be identical in every language
+//  - every language has the keys English has (plural keys in exactly that language's CLDR plural forms)
 //  - unused keys are listed for information only (never fail): a key counts as used when a
 //    t() call or template matches it, or its text appears as a string literal ('ns:key' or
 //    'key') somewhere in src (keys kept in data, e.g. `{ labelKey: 'x.y' }`)
@@ -21,7 +22,8 @@ import path from 'node:path';
 
 const root = path.resolve(process.argv[2] ?? process.cwd());
 const localesDir = path.join(root, 'src/i18n/locales');
-const LANGS = ['es', 'en'];
+// English first: the reference every other language is compared with.
+const LANGS = fs.readdirSync(localesDir).filter((d) => fs.statSync(path.join(localesDir, d)).isDirectory()).sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : a.localeCompare(b)));
 const DEFAULT_NS = 'common';
 const PLURAL_SUFFIXES = ['', '_zero', '_one', '_two', '_few', '_many', '_other'];
 
@@ -122,15 +124,18 @@ for (const file of walk(path.join(root, 'src'))) {
       const re = new RegExp('^' + raw.split(/\$\{[^}]*\}/).map((p) => p.replace(/[.*+?^()|[\]\\{}]/g, '\\$&')).join('[^.]+') + '$');
       usedPatterns.push({ ns: keyNs, re });
       const per = Object.fromEntries(LANGS.map((l) => [l, [...new Set(matches(l, keyNs, re))].sort()]));
-      const [a, b] = LANGS;
-      const onlyA = per[a].filter((k) => !per[b].includes(k));
-      const onlyB = per[b].filter((k) => !per[a].includes(k));
-      const problem = !per[a].length || !per[b].length || onlyA.length || onlyB.length;
+      const ref = per[LANGS[0]];
+      const notes = LANGS.slice(1).flatMap((l) => {
+        const only = per[l].filter((k) => !ref.includes(k));
+        const lacks = ref.filter((k) => !per[l].includes(k));
+        return [...(only.length ? [`only in ${l}: ${only.join(', ')}`] : []), ...(lacks.length ? [`${l} lacks: ${lacks.join(', ')}`] : [])];
+      });
+      const empty = LANGS.filter((l) => !per[l].length);
+      const problem = empty.length || notes.length;
       dynamic.push(
-        `${problem ? '!!' : 'ok'} ${rel}:${line}  ${keyNs}:${raw}  →  ${per[a].length} match(es)` +
-          (onlyA.length ? `; only in ${a}: ${onlyA.join(', ')}` : '') +
-          (onlyB.length ? `; only in ${b}: ${onlyB.join(', ')}` : '') +
-          (!per[a].length || !per[b].length ? '; NO MATCH in ' + LANGS.filter((l) => !per[l].length).join('/') : ''),
+        `${problem ? '!!' : 'ok'} ${rel}:${line}  ${keyNs}:${raw}  →  ${ref.length} match(es)` +
+          (notes.length ? '; ' + notes.join('; ') : '') +
+          (empty.length ? '; NO MATCH in ' + empty.join('/') : ''),
       );
       continue;
     }
@@ -140,21 +145,30 @@ for (const file of walk(path.join(root, 'src'))) {
   }
 }
 
-// Keys present in one language only (whole catalog).
+// Every language against English (whole catalog): same keys, and plural keys in exactly the language's plural forms.
+const SUFFIX = /_(zero|one|two|few|many|other)$/;
 const asymmetric = [];
 for (const ns of namespaces) {
-  const [a, b] = LANGS;
-  const A = keys[a][ns] ?? new Set();
-  const B = keys[b][ns] ?? new Set();
-  for (const k of A) if (!B.has(k)) asymmetric.push(`${ns}:${k} only in ${a}`);
-  for (const k of B) if (!A.has(k)) asymmetric.push(`${ns}:${k} only in ${b}`);
+  const en = keys.en[ns] ?? new Set();
+  const enPlural = new Set([...en].filter((k) => SUFFIX.test(k)).map((k) => k.replace(SUFFIX, '')));
+  const enPlain = new Set([...en].filter((k) => !SUFFIX.test(k)));
+  for (const lang of LANGS.slice(1)) {
+    const set = keys[lang][ns] ?? new Set();
+    const forms = new Intl.PluralRules(lang).resolvedOptions().pluralCategories;
+    for (const k of enPlain) if (!set.has(k)) asymmetric.push(`${ns}:${k} missing in ${lang}`);
+    for (const b of enPlural) for (const f of forms) if (!set.has(`${b}_${f}`)) asymmetric.push(`${ns}:${b}_${f} missing in ${lang}`);
+    for (const k of set) {
+      const plural = SUFFIX.test(k) && enPlural.has(k.replace(SUFFIX, ''));
+      if (plural ? !forms.includes(k.match(SUFFIX)[1]) : !enPlain.has(k)) asymmetric.push(`${ns}:${k} in ${lang} only`);
+    }
+  }
 }
 
 // Keys nothing seems to use (informational: dynamic lookups the patterns above can't see).
 const literals = new Set([...allSource.matchAll(/'([^'\n]+)'|"([^"\n]+)"|`([^`$\n]+)`/g)].map((m) => m[1] ?? m[2] ?? m[3]));
 const unused = [];
 for (const ns of namespaces) {
-  for (const full of keys[LANGS[1]][ns] ?? []) {
+  for (const full of keys.en[ns] ?? []) {
     const k = full.replace(/_(zero|one|two|few|many|other)$/, '');
     const hit =
       used.has(`${ns}:${k}`) ||
@@ -173,6 +187,6 @@ console.log(`checked ${checked} t() calls`);
 section("Static keys missing", missing);
 section('Dynamic (template) keys', dynamic);
 section('Calls with unresolved t binding (check manually)', unknownBinding);
-section('Keys defined in only one language', asymmetric);
+section('Keys that differ from English', asymmetric);
 section('Keys no t() call or string literal uses (informational)', unused);
-process.exitCode = missing.length || dynamic.some((d) => d.startsWith('!!')) ? 1 : 0;
+process.exitCode = missing.length || asymmetric.length || dynamic.some((d) => d.startsWith('!!')) ? 1 : 0;

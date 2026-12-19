@@ -338,9 +338,12 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
   and health centres and add them (`scripts/official/<cc>.py`; what each country publishes:
   [docs/OFFICIAL_POINTS_WORLD.md](docs/OFFICIAL_POINTS_WORLD.md)). The big gaps: India, China,
   Indonesia, Pakistan, Nigeria and Brazil.
-- **Translations**: the app speaks Spanish and English. A new language means the interface
-  (`src/i18n/locales`), the catalog texts (`src/data/catalog.json`), the system strings
-  (`locales/`) and the emergency guide's cards (`src/data/guide/`).
+- **Translations**: the interface speaks English, Spanish, French, German, Turkish, Russian, Arabic,
+  Urdu, Hindi, Japanese and Korean. The nine newest need native speakers to check them: start from
+  [docs/i18n-review](docs/i18n-review/README.md). A new language means the interface
+  (`src/i18n/locales`, registered in `src/i18n/resources.ts` and `src/i18n/index.ts`), the catalog
+  texts (`src/data/catalog.json`), the system strings (`locales/`, listed in `app.json`) and the
+  emergency guide's cards (`src/data/guide/`, Spanish and English only for now).
 - **Content**: suggest collections for the catalog (`src/data/catalog.json`).
 
 ## Status

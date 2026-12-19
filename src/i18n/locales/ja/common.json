@@ -1,0 +1,95 @@
+{
+  "appName": "Offgrid",
+  "tabs": {
+    "home": "ホーム",
+    "library": "ライブラリ",
+    "maps": "マップ",
+    "courses": "コース",
+    "assistant": "アシスタント"
+  },
+  "actions": {
+    "download": "ダウンロード",
+    "downloadSize": "ダウンロード · {{size}}",
+    "open": "開く",
+    "cancel": "キャンセル",
+    "pause": "一時停止",
+    "resume": "再開",
+    "retry": "再試行",
+    "delete": "削除",
+    "done": "完了",
+    "close": "閉じる",
+    "continue": "続ける",
+    "clear": "消去",
+    "save": "保存",
+    "back": "戻る"
+  },
+  "status": {
+    "installed": "インストール済み",
+    "queued": "待機中",
+    "running": "ダウンロード中",
+    "paused": "一時停止中",
+    "processing": "準備中",
+    "failed": "失敗",
+    "done": "完了",
+    "cancelled": "キャンセル済み",
+    "notInstalled": "未インストール"
+  },
+  "storage": {
+    "notEnough": "空き容量が足りません。{{needed}}の空きが必要です（待機中のダウンロードとシステム用の余裕を含む）が、空きは{{free}}です。",
+    "notEnoughShort": "ストレージ不足"
+  },
+  "downloads": {
+    "title": "ダウンロード",
+    "empty": "実行中のダウンロードはありません",
+    "emptyBody": "ダウンロードしたものは、ここに進行状況とともに表示されます。",
+    "eta": "残り{{time}}",
+    "active_other": "{{count}}件をダウンロード中",
+    "queuedCount_other": "{{count}}件が待機中",
+    "finished": "{{title}}をオフラインで使えるようになりました",
+    "preparing": "検索と緊急地点を準備中",
+    "percent": "{{pct}}%",
+    "preparingTitle": "{{name}}を準備中",
+    "missing_other": "{{count}}件のダウンロードがこのデバイスにありません。オンラインのうちにもう一度ダウンロードしてください。",
+    "needsConnection": "ダウンロードにはインターネット接続が必要です。",
+    "keepAwake": "ダウンロード中は画面がオンのままになります。アプリを離れると、ダウンロードが遅くなったり一時停止したりすることがあります。",
+    "waiting": {
+      "wifi": "Wi‑Fiを待機中",
+      "offline": "接続を待機中"
+    },
+    "wifi": {
+      "title": "Wi‑Fiのみでダウンロード",
+      "bodyOne": "モバイルデータ通信を使用中です。「{{title}}」はWi‑Fiに接続するとダウンロードされます。",
+      "bodyMany_other": "モバイルデータ通信を使用中です。{{count}}件のダウンロードはWi‑Fiに接続すると始まります。",
+      "wait": "Wi‑Fiを待つ",
+      "useMobileData": "モバイルデータ通信を使用",
+      "useMobileDataAll": "すべてモバイルデータ通信で"
+    },
+    "error": {
+      "secure": "安全に接続できませんでした。このネットワークがブロックしている可能性があります。別のWi‑Fiかモバイルデータ通信をお試しください。",
+      "offline": "接続がありません。オンラインになったら再試行してください。",
+      "server": "サーバーが応答しませんでした（エラー {{status}}）。後で再試行してください。",
+      "integrity": "ファイルが破損していたため破棄しました。再試行してください。",
+      "restored": "このダウンロードはバックアップから復元されませんでした。再試行してもう一度ダウンロードしてください。",
+      "other": "ダウンロードが停止しました。再試行してください。"
+    }
+  },
+  "errors": {
+    "generic": "問題が発生しました",
+    "screenFailed": "この画面を表示できませんでした。ダウンロードしたものはスマートフォンに残っています。"
+  },
+  "health": {
+    "disclaimer": "参考情報であり、医学的な助言ではありません。緊急時は専門家の助けを求めてください。"
+  },
+  "language": {
+    "es": "スペイン語",
+    "en": "英語",
+    "mul": "多言語"
+  },
+  "included": {
+    "label": "収録済み",
+    "in": "「{{name}}」にすでに含まれています。",
+    "open": "{{name}}に収録。開く",
+    "hint": "このバージョンだけを残すには、先に「{{name}}」を削除してください。",
+    "openIncluding": "「{{name}}」を開く"
+  }
+}

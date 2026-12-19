@@ -43,6 +43,11 @@ export default function GuideScreen() {
         )
       ) : (
         <View>
+          {i18n.language !== lang ? (
+            <Text variant="footnote" color="warning" style={{ marginTop: space.md }}>
+              {t('untranslated')}
+            </Text>
+          ) : null}
           <Text variant="footnote" color="textSecondary" style={{ marginTop: space.md }}>
             {t('intro')}
           </Text>

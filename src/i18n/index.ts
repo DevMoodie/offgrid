@@ -1,16 +1,43 @@
 // i18n setup. Strings are split into one namespace per feature
 // (src/i18n/locales/<lang>/<namespace>.json) so features can evolve independently.
+import { reloadAppAsync } from 'expo';
 import { getLocales } from 'expo-localization';
 import i18n, { changeLanguage, use as addPlugin } from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { I18nManager } from 'react-native';
+
+import Storage from '@/db/kv';
 
 import { resources, type Namespace } from './resources';
 
-export const SUPPORTED_LANGUAGES = ['es', 'en'] as const;
+/** In the order the language pickers show them. */
+export const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'tr', 'ru', 'ar', 'ur', 'hi', 'ja', 'ko'] as const;
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number];
+
+/** Each language in its own name, for the pickers (never translated). */
+export const LANGUAGE_NAMES: Record<AppLanguage, string> = {
+  en: 'English',
+  es: 'Español',
+  fr: 'Français',
+  de: 'Deutsch',
+  tr: 'Türkçe',
+  ru: 'Русский',
+  ar: 'العربية',
+  ur: 'اردو',
+  hi: 'हिन्दी',
+  ja: '日本語',
+  ko: '한국어',
+};
+
+/** Scripts the theme picks fonts and text rules for (theme/tokens.ts). */
+export type Script = 'latin' | 'cyrillic' | 'arabic' | 'urdu' | 'devanagari' | 'japanese' | 'korean';
+const SCRIPTS: Partial<Record<AppLanguage, Script>> = { ru: 'cyrillic', ar: 'arabic', ur: 'urdu', hi: 'devanagari', ja: 'japanese', ko: 'korean' };
+export const scriptOf = (lang: string): Script => SCRIPTS[lang as AppLanguage] ?? 'latin';
+export const isRTL = (lang: string) => lang === 'ar' || lang === 'ur';
 
 /** Spain's other official languages: whoever has their phone in one of them reads Spanish. */
 const READS_SPANISH = new Set(['ca', 'gl', 'eu', 'oc', 'ast']);
+const isSupported = (l: unknown): l is AppLanguage => (SUPPORTED_LANGUAGES as readonly unknown[]).includes(l);
 
 /**
  * The app language from the device's preferred languages, in order: the first the app has, a Spanish co-official
@@ -19,17 +46,44 @@ const READS_SPANISH = new Set(['ca', 'gl', 'eu', 'oc', 'ast']);
 export function deviceLanguage(): AppLanguage {
   for (const { languageCode } of getLocales()) {
     if (!languageCode) continue;
-    if ((SUPPORTED_LANGUAGES as readonly string[]).includes(languageCode)) return languageCode as AppLanguage;
+    if (isSupported(languageCode)) return languageCode;
     if (READS_SPANISH.has(languageCode)) return 'es';
   }
   return 'en';
 }
 
-const namespaces = Object.keys(resources.es) as Namespace[];
+/** The language saved by the settings store (stores/settings.ts persists `{ state: { language } }`), read before it exists. */
+function savedLanguage(): AppLanguage | null {
+  try {
+    const language = JSON.parse(Storage.getItemSync('settings') ?? 'null')?.state?.language;
+    return isSupported(language) ? language : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The language this launch started in. Fonts (theme/tokens.ts) and the layout direction are fixed to it: a change
+ * to a language with another script or direction reloads the app (setLanguage).
+ */
+export const bootLanguage: AppLanguage = savedLanguage() ?? deviceLanguage();
+
+// React Native reads the direction when the app starts; forcing it applies from the next start. Arabic and Urdu lay
+// out right to left whatever the phone's language, the rest left to right. One reload when they disagree (first
+// launch, or the language just changed); the stored marker stops a loop if a reload ever came back unchanged.
+const rtl = isRTL(bootLanguage);
+I18nManager.allowRTL(rtl);
+I18nManager.forceRTL(rtl);
+if (I18nManager.isRTL !== rtl && Storage.getItemSync('rtlReload') !== bootLanguage) {
+  Storage.setItemSync('rtlReload', bootLanguage);
+  void reloadAppAsync('Layout direction changed');
+}
+
+const namespaces = Object.keys(resources.en) as Namespace[];
 
 addPlugin(initReactI18next).init({
   resources,
-  lng: deviceLanguage(),
+  lng: bootLanguage,
   fallbackLng: 'en',
   ns: namespaces,
   defaultNS: 'common',
@@ -37,8 +91,13 @@ addPlugin(initReactI18next).init({
   returnNull: false,
 });
 
-export function setLanguage(lang: AppLanguage) {
+/** Switches the language now. Returns true when the app must reload to apply it (another script or direction). */
+export function setLanguage(lang: AppLanguage): boolean {
   changeLanguage(lang);
+  const reload = scriptOf(lang) !== scriptOf(bootLanguage) || isRTL(lang) !== rtl;
+  I18nManager.allowRTL(isRTL(lang));
+  I18nManager.forceRTL(isRTL(lang));
+  return reload;
 }
 
 export default i18n;

@@ -1,0 +1,23 @@
+{
+  "myCourses": "マイコース",
+  "myCoursesEmpty": "コースはまだありません",
+  "myCoursesEmptyBody": "コースをダウンロードして、オフラインで学習しましょう。進み具合はレッスンごとに記録します。",
+  "explore": "コースを探す",
+  "all": "すべて",
+  "lessons_other": "{{count}}レッスン",
+  "percent": "{{value}}%完了",
+  "continue": "続ける",
+  "start": "コースを始める",
+  "next": "次：{{title}}",
+  "syllabus": "シラバス",
+  "syllabusEmpty": "このコースには構成されたシラバスがありません。開いて自由に学習してください。閲覧履歴が進み具合として記録されます。",
+  "openCourse": "コースを開く",
+  "markDone": "完了にする",
+  "markUndone": "未完了にする",
+  "reset": "進み具合をリセット",
+  "resetConfirm": "このコースの進み具合が消去されます。",
+  "downloadToStart": "ダウンロードしてオフラインで学習できます。",
+  "lastOpened": "最後に開いた日：{{when}}",
+  "completed": "コース修了！",
+  "building": "シラバスを準備中…"
+}

@@ -1,0 +1,284 @@
+{
+  "title": "Hazırlık",
+  "hub": {
+    "intro": "Bir gün internet veya şebeke olmazsa, gerçekten önemli olanı elinizin altında tutun: birbirinizi nasıl bulacağınızı, kimi arayacağınızı ve evde ne bulunduracağınızı.",
+    "planTitle": "Aile planı",
+    "planEmpty": "Buluşma noktaları, kişiler, önemli numaralar ve sağlık",
+    "planEmptyNoHealth": "Buluşma noktaları, kişiler ve önemli numaralar",
+    "kitTitle": "Acil durum çantası",
+    "kitEmpty": "Haneniz için gereken su ve gıdayı hesaplayın, elinizde olanları işaretleyin",
+    "export": "Yazdırmak için PDF olarak dışa aktar",
+    "exportBody": "Kâğıt üzerinde, telefonun şarjı bittiğinde bile işe yarar.",
+    "exportFailed": "PDF oluşturulamadı",
+    "guides": "Çevrimdışı rehberler",
+    "guidesBody": "Şimdi indirin: internet olmadan indiremezsiniz.",
+    "privacy": "Buraya yazdığınız her şey yalnızca bu cihazda saklanır.",
+    "reset": "Planı ve çantayı sil",
+    "resetTitle": "Her şey silinsin mi?",
+    "resetBody": "Kişileriniz, buluşma noktalarınız, notlarınız, çantanız ve hatırlatıcıları silinecek. Bu işlem geri alınamaz."
+  },
+  "home": {
+    "attention_one": "{{count}} öğenin süresi yaklaşıyor",
+    "attention_other": "{{count}} öğenin süresi yaklaşıyor",
+    "expired_one": "{{count}} öğenin süresi doldu",
+    "expired_other": "{{count}} öğenin süresi doldu",
+    "contacts_one": "{{count}} kişi",
+    "contacts_other": "{{count}} kişi"
+  },
+  "plan": {
+    "title": "Aile planı",
+    "intro": "Birlikte kararlaştırın ve herkese basılı bir kopya verin.",
+    "meeting": "Buluşma noktaları",
+    "contacts": "Kişiler",
+    "numbers": "Önemli numaralar",
+    "numbersFooter": "Banka, kartlar, sigorta, apartman yöneticisi… Asla şifre veya PIN kaydetmeyin.",
+    "people": "Sağlık",
+    "peopleFooter": "Evdeki herkesin ilaçları, alerjileri ve kan grubu.",
+    "homeNotes": "Ev notları",
+    "homeNotesEmpty": "Garaj veya kilit elle nasıl açılır, su ve gaz vanaları, bina kuralları…",
+    "addContact": "Kişi ekle",
+    "addNumber": "Numara ekle",
+    "addPerson": "Aile üyesi ekle",
+    "call": "Ara: {{name}}"
+  },
+  "meeting": {
+    "primary": "Ana",
+    "secondary": "Yedek",
+    "primaryHint": "Eve yakın; eve dönemezseniz veya birbirinize ulaşamazsanız",
+    "secondaryHint": "Mahalle dışında; ana noktaya ulaşılamazsa",
+    "notSet": "Belirlenmedi",
+    "place": "Yer",
+    "placePlaceholder": "Ör. Okul kapısı",
+    "details": "Ne zaman ve ne yapılacak",
+    "detailsPlaceholder": "Ör. Birbirimize ulaşamazsak saat 18.00'de orada buluşalım. 1 saat bekleyelim.",
+    "pin": "Harita raptiyesi",
+    "noPin": "Yok",
+    "noMarkers": "Haritaya yerleştirmek için Haritalar'da haritaya uzun basarak bir raptiye bırakın, ardından burada seçin.",
+    "showOnMap": "Haritada göster",
+    "remove": "Buluşma noktasını kaldır"
+  },
+  "entry": {
+    "newContact": "Yeni kişi",
+    "editContact": "Kişiyi düzenle",
+    "newNumber": "Yeni numara",
+    "editNumber": "Numarayı düzenle",
+    "newPerson": "Yeni aile üyesi",
+    "editPerson": "Aile üyesini düzenle",
+    "required": "Kaydetmek için ilk alanı doldurun."
+  },
+  "fields": {
+    "contact": {
+      "name": "Ad",
+      "namePlaceholder": "Ör. Ayşe Yılmaz",
+      "relation": "Yakınlık",
+      "relationPlaceholder": "Ör. Kardeş, komşu, çocuk doktoru",
+      "phone": "Telefon",
+      "phonePlaceholder": "Ör. 0532 123 45 67",
+      "note": "Not",
+      "notePlaceholder": "Adres, çalışma saatleri…"
+    },
+    "number": {
+      "label": "Ne olduğu",
+      "labelPlaceholder": "Ör. Konut sigortası",
+      "value": "Numara veya referans",
+      "valuePlaceholder": "Ör. Poliçe 1234567 · 0850 123 45 67",
+      "note": "Not",
+      "notePlaceholder": "Ör. Su hasarını kapsıyor"
+    },
+    "person": {
+      "name": "Ad",
+      "namePlaceholder": "Ör. Emre",
+      "medications": "İlaçlar",
+      "medicationsPlaceholder": "Ör. Ventolin, kriz anında 2 puf",
+      "allergies": "Alerjiler",
+      "allergiesPlaceholder": "Ör. Penisilin",
+      "bloodType": "Kan grubu",
+      "bloodTypePlaceholder": "Ör. A+",
+      "note": "Not",
+      "notePlaceholder": "Ör. Tip 1 diyabet"
+    }
+  },
+  "kit": {
+    "title": "Acil durum çantası",
+    "intro": "Elektrik, şebeke suyu ve market olmadan en az 72 saat idare etmek için temel malzemeler.",
+    "household": "Haneniz",
+    "adults": "Yetişkinler",
+    "children": "Çocuklar",
+    "pets": "Evcil hayvanlar",
+    "days": {
+      "3": "72 sa",
+      "7": "1 hafta",
+      "14": "2 hafta"
+    },
+    "water": "Su",
+    "food": "Gıda",
+    "medication": "İlaçlar",
+    "progress": "{{done}}/{{total}} hazır",
+    "sources": "Yaklaşık miktarlar: Ready.gov ve İspanya Sivil Koruma'nın önerdiği gibi kişi başı günde 4 L (yaklaşık 1 galon) su.",
+    "addItem": "Malzeme ekle",
+    "details": "Ayrıntılar: {{item}}",
+    "expires": "Son kullanma: {{month}}",
+    "soon": "Süresi yaklaşıyor · {{month}}",
+    "expired": "Süresi doldu · {{month}}",
+    "quantity": {
+      "food": "{{days}} gün · {{kcal}} kcal",
+      "medication": "{{days}} günlük"
+    },
+    "categories": {
+      "water": "Su",
+      "food": "Gıda",
+      "light": "Işık ve enerji",
+      "comms": "İletişim",
+      "health": "Sağlık ve hijyen",
+      "documents": "Para ve belgeler",
+      "tools": "Aletler ve ısınma",
+      "family": "Çocuklar ve evcil hayvanlar",
+      "custom": "Malzemelerim"
+    },
+    "items": {
+      "water": {
+        "title": "İçme suyu",
+        "hint": "Şişelenmiş, serin ve karanlık bir yerde"
+      },
+      "waterPurification": {
+        "title": "Su arıtma tableti veya filtre",
+        "hint": "Şişe su biterse diye"
+      },
+      "food": {
+        "title": "Pişirme gerektirmeyen gıda",
+        "hint": "Konserveler, hazır baklagiller, kuruyemiş, kraker"
+      },
+      "canOpener": {
+        "title": "Manuel konserve açacağı",
+        "hint": "Açacak olmadan konserveler işe yaramaz"
+      },
+      "stove": {
+        "title": "Kamp ocağı ve yakıt",
+        "hint": "Yalnızca açık havada veya iyi havalandırılan yerde"
+      },
+      "flashlight": {
+        "title": "El feneri veya kafa lambası",
+        "hint": "Kişi başı bir tane"
+      },
+      "batteries": {
+        "title": "Yedek piller",
+        "hint": "El fenerinizin ve radyonuzun kullandığı boyutlarda"
+      },
+      "powerBank": {
+        "title": "Dolu powerbank",
+        "hint": "Birkaç ayda bir şarj edin"
+      },
+      "candles": {
+        "title": "Mum veya ışık çubukları",
+        "hint": "Yanan mumu asla gözetimsiz bırakmayın"
+      },
+      "radio": {
+        "title": "Pilli veya kurmalı radyo",
+        "hint": "İnternet yokken haber kaynağınız"
+      },
+      "whistle": {
+        "title": "Düdük",
+        "hint": "Sesinizi tüketmeden yardım çağırmak için"
+      },
+      "printedPlan": {
+        "title": "Bu planın basılı hali",
+        "hint": "Hazırlık bölümünden PDF olarak dışa aktarın"
+      },
+      "firstAid": {
+        "title": "İlk yardım çantası",
+        "hint": "Bandaj, gazlı bez, antiseptik, makas"
+      },
+      "medication": {
+        "title": "Düzenli kullanılan ilaçlar",
+        "hint": "Reçetelerin kopyalarıyla birlikte"
+      },
+      "painRelief": {
+        "title": "Ağrı kesici ve ateş düşürücüler",
+        "hint": "Evde çocuk varsa çocuk dozlarında da"
+      },
+      "hygiene": {
+        "title": "Sabun, ıslak mendil ve tuvalet kâğıdı",
+        "hint": "Ve hijyenik ped gibi ürünler"
+      },
+      "masks": {
+        "title": "Yüz maskeleri",
+        "hint": "Toz, duman veya enfeksiyonlara karşı"
+      },
+      "cash": {
+        "title": "Nakit para",
+        "hint": "Küçük banknotlarla: kart makineleri çalışmaz"
+      },
+      "documentCopies": {
+        "title": "Belge kopyaları",
+        "hint": "Kimlik, pasaport, sigorta ve reçeteler, su geçirmez bir poşette"
+      },
+      "spareKeys": {
+        "title": "Yedek anahtarlar",
+        "hint": "Ev ve araba için"
+      },
+      "multitool": {
+        "title": "Çok amaçlı alet",
+        "hint": "Makaslı ve tornavidalı"
+      },
+      "lighter": {
+        "title": "Çakmak ve kibrit",
+        "hint": "Su geçirmez bir poşette"
+      },
+      "blanket": {
+        "title": "Battaniye veya acil durum (termal) battaniyesi",
+        "hint": "Kişi başı bir tane"
+      },
+      "clothes": {
+        "title": "Sıcak giysiler ve sağlam ayakkabılar",
+        "hint": "Ve bir yağmurluk"
+      },
+      "tape": {
+        "title": "Tamir bandı ve çöp poşetleri",
+        "hint": "Örtmek, sabitlemek ve saklamak için"
+      },
+      "kidsFood": {
+        "title": "Çocukların gerçekten yiyeceği yiyecekler",
+        "hint": "Gerekirse bebek maması da"
+      },
+      "kidsEntertainment": {
+        "title": "Oyunlar, kitaplar ve kalemler",
+        "hint": "Kitaplık'tan masal da indirin"
+      },
+      "babySupplies": {
+        "title": "Bebek bezi ve ıslak mendil",
+        "hint": "Evde bebek varsa"
+      },
+      "petSupplies": {
+        "title": "Evcil hayvan maması ve suyu",
+        "hint": "Ayrıca tasma, taşıma çantası ve ilaçları"
+      }
+    }
+  },
+  "item": {
+    "new": "Yeni malzeme",
+    "name": "Ad",
+    "namePlaceholder": "Ör. Yedek gözlük",
+    "have": "Bende var",
+    "expiry": "Son kullanma tarihi",
+    "addExpiry": "Son kullanma tarihi ekle",
+    "removeExpiry": "Tarihi kaldır",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "reminder": "Yenileyebilmeniz için {{month}} başında size hatırlatacağız.",
+    "notificationsOff": "Bildirimler kapalı: hatırlatmayı almak için Ayarlar'da Offgrid bildirimlerini açın.",
+    "note": "Not",
+    "notePlaceholder": "Miktar, nerede sakladığınız…"
+  },
+  "reminders": {
+    "channel": "Çanta hatırlatmaları",
+    "title": "Acil durum çantanızı kontrol edin",
+    "body": "Son kullanma tarihi yaklaşıyor: {{item}} ({{month}}). Yenilemek için iyi bir zaman."
+  },
+  "doc": {
+    "title": "Acil durum planı",
+    "fileName": "Acil durum planı",
+    "intro": "Çantayla birlikte saklayın ve evdeki herkese bir kopya verin.",
+    "generated": "Güncelleme: {{date}}",
+    "footer": "Offgrid ile hazırlandı. 6 ayda bir gözden geçirin."
+  }
+}

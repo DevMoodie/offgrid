@@ -4,8 +4,6 @@ import {
   BookOpen,
   Bookmark,
   BookmarkCheck,
-  ChevronLeft,
-  ChevronRight,
   Ellipsis,
   History,
   House,
@@ -18,7 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, BackHandler, Linking, Platform, StyleSheet, View } from 'react-native';
 
-import { EmptyState, Text, triggerHaptic } from '@/components/ui';
+import { ChevronBack, ChevronForward, EmptyState, Text, triggerHaptic } from '@/components/ui';
 import Storage from '@/db/kv';
 import { categoryHue } from '@/features/catalog/icons';
 import { useItems } from '@/features/content/items';
@@ -332,8 +330,8 @@ export default function ReaderScreen() {
       </View>
       <ReaderToolbar
         actions={[
-          { key: 'back', icon: ChevronLeft, label: t('back'), onPress: () => web.current?.goBack(), disabled: !nav?.canGoBack },
-          { key: 'forward', icon: ChevronRight, label: t('forward'), onPress: () => web.current?.goForward(), disabled: !nav?.canGoForward },
+          { key: 'back', icon: ChevronBack, label: t('back'), onPress: () => web.current?.goBack(), disabled: !nav?.canGoBack },
+          { key: 'forward', icon: ChevronForward, label: t('forward'), onPress: () => web.current?.goForward(), disabled: !nav?.canGoForward },
           { key: 'search', icon: Search, label: t('searchArchive'), onPress: () => setSheet('search') },
           {
             key: 'bookmark',

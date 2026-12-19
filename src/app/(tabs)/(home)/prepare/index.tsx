@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
-import { Backpack, ChevronRight, FileDown, Users, type LucideIcon } from 'lucide-react-native';
+import { Backpack, FileDown, Users, type LucideIcon } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
-import { Badge, Button, Card, IconBadge, ListGroup, ProgressBar, Row, Screen, SectionHeader, Text } from '@/components/ui';
+import { Badge, Button, Card, ChevronForward, IconBadge, ListGroup, ProgressBar, Row, Screen, SectionHeader, Text } from '@/components/ui';
 import { getResource, matchesLanguages } from '@/features/catalog';
 import { ResourceRow } from '@/features/catalog/ResourceRow';
 import { resetPrepare } from '@/features/prepare/reminders';
@@ -53,7 +53,7 @@ function HubCard({
             {body}
           </Text>
         </View>
-        <ChevronRight size={18} color={colors.textTertiary} />
+        <ChevronForward size={18} color={colors.textTertiary} />
       </Row>
       {children}
     </Card>

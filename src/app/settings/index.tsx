@@ -5,18 +5,17 @@ import { Database, GraduationCap, Map, Scale, ShieldCheck, MessageSquareText, Tr
 import { Alert, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Chip, IconBadge, ListGroup, ListRow, Row, Screen, SectionHeader, Segmented, StackedBar, Switch, Text } from '@/components/ui';
+import { Chip, IconBadge, LanguagePicker, ListGroup, ListRow, Row, Screen, SectionHeader, Segmented, StackedBar, Switch, Text } from '@/components/ui';
 import { searchIndexBytes } from '@/db';
 import { useAlertsState } from '@/features/alerts/state';
 import { removeItem, useItems, type InstalledItem } from '@/features/content/items';
 import { clearHistory } from '@/features/library/history';
 import { removeCountry, useCountries, type CountryState } from '@/features/maps/countries';
 import { getRegion, regionName } from '@/features/maps/regions';
-import type { AppLanguage } from '@/i18n';
 import { formatBytes, useMeasurementSystem } from '@/lib/format';
 import type { UnitsPreference } from '@/lib/units';
 import { freeBytes, totalBytes } from '@/lib/storage';
-import { useSettings } from '@/stores/settings';
+import { useSettings, type CatalogLanguage } from '@/stores/settings';
 import { space, useTheme } from '@/theme';
 
 const PRIVACY_URL = 'https://offgrid-58547.web.app/privacy.html';
@@ -42,7 +41,7 @@ export default function SettingsScreen() {
   const zims = items.filter((i) => i.kind === 'zim');
   const models = items.filter((i) => i.kind === 'model');
 
-  const toggleContentLang = (l: AppLanguage) => {
+  const toggleContentLang = (l: CatalogLanguage) => {
     const next = s.contentLanguages.includes(l) ? s.contentLanguages.filter((x) => x !== l) : [...s.contentLanguages, l];
     if (next.length) s.setContentLanguages(next);
   };
@@ -62,14 +61,7 @@ export default function SettingsScreen() {
       <ListGroup>
         <View style={{ padding: space.lg, gap: space.md }}>
           <Text variant="headline">{t('language')}</Text>
-          <Segmented<AppLanguage>
-            value={s.language}
-            onChange={s.setLanguage}
-            options={[
-              { value: 'es', label: 'Español' },
-              { value: 'en', label: 'English' },
-            ]}
-          />
+          <LanguagePicker value={s.language} onChange={s.setLanguage} />
         </View>
         <View style={{ padding: space.lg, gap: space.md }}>
           <Text variant="headline">{t('units')}</Text>
@@ -168,7 +160,7 @@ export default function SettingsScreen() {
             {t('contentLanguagesBody')}
           </Text>
           <Row style={{ marginTop: space.xs }}>
-            {(['es', 'en'] as AppLanguage[]).map((l) => (
+            {(['es', 'en'] as const).map((l) => (
               <Chip key={l} label={tc(`language.${l}`)} selected={s.contentLanguages.includes(l)} onPress={() => toggleContentLang(l)} />
             ))}
           </Row>

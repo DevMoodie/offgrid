@@ -20,10 +20,13 @@
   "home": {
     "attention_one": "{{count}} caduca pronto",
     "attention_other": "{{count}} caducan pronto",
+    "attention_many": "{{count}} caducan pronto",
     "expired_one": "{{count}} ha caducado",
     "expired_other": "{{count}} han caducado",
+    "expired_many": "{{count}} han caducado",
     "contacts_one": "{{count}} contacto",
-    "contacts_other": "{{count}} contactos"
+    "contacts_other": "{{count}} contactos",
+    "contacts_many": "{{count}} contactos"
   },
   "plan": {
     "title": "Plan familiar",
@@ -136,35 +139,122 @@
       "custom": "Mis artículos"
     },
     "items": {
-      "water": { "title": "Agua potable", "hint": "Embotellada, en lugar fresco y oscuro" },
-      "waterPurification": { "title": "Pastillas potabilizadoras o filtro", "hint": "Por si se acaba el agua embotellada" },
-      "food": { "title": "Comida que no haya que cocinar", "hint": "Latas, legumbre cocida, frutos secos, galletas" },
-      "canOpener": { "title": "Abrelatas manual", "hint": "Sin él, las latas no sirven" },
-      "stove": { "title": "Hornillo de camping y combustible", "hint": "Solo al aire libre o con buena ventilación" },
-      "flashlight": { "title": "Linterna o frontal", "hint": "Una por persona" },
-      "batteries": { "title": "Pilas de repuesto", "hint": "Del tamaño de tu linterna y tu radio" },
-      "powerBank": { "title": "Batería externa cargada", "hint": "Recárgala cada pocos meses" },
-      "candles": { "title": "Velas o luces químicas", "hint": "Nunca dejes una vela sin vigilar" },
-      "radio": { "title": "Radio a pilas o de manivela", "hint": "Tu fuente de noticias si no hay internet" },
-      "whistle": { "title": "Silbato", "hint": "Para pedir ayuda sin gastar voz" },
-      "printedPlan": { "title": "Este plan impreso", "hint": "Expórtalo en PDF desde Preparación" },
-      "firstAid": { "title": "Botiquín de primeros auxilios", "hint": "Vendas, gasas, antiséptico, tijeras" },
-      "medication": { "title": "Medicación habitual", "hint": "Con copia de las recetas" },
-      "painRelief": { "title": "Analgésicos y antitérmicos", "hint": "También en dosis infantiles si hay niños" },
-      "hygiene": { "title": "Jabón, toallitas y papel higiénico", "hint": "Y productos de higiene íntima" },
-      "masks": { "title": "Mascarillas", "hint": "Para polvo, humo o contagios" },
-      "cash": { "title": "Dinero en efectivo", "hint": "En billetes pequeños: los datáfonos no funcionarán" },
-      "documentCopies": { "title": "Copias de documentos", "hint": "DNI, pasaporte, seguros y recetas, en bolsa estanca" },
-      "spareKeys": { "title": "Llaves de repuesto", "hint": "De casa y del coche" },
-      "multitool": { "title": "Navaja multiusos", "hint": "Con tijeras y destornillador" },
-      "lighter": { "title": "Mechero y cerillas", "hint": "En una bolsa estanca" },
-      "blanket": { "title": "Mantas o mantas térmicas", "hint": "Una por persona" },
-      "clothes": { "title": "Ropa de abrigo y calzado cómodo", "hint": "Y un chubasquero" },
-      "tape": { "title": "Cinta americana y bolsas de basura", "hint": "Para tapar, reparar y guardar" },
-      "kidsFood": { "title": "Comida que los niños coman de verdad", "hint": "Y leche infantil si hace falta" },
-      "kidsEntertainment": { "title": "Juegos, libros y lápices", "hint": "Descarga también cuentos en la Biblioteca" },
-      "babySupplies": { "title": "Pañales y toallitas", "hint": "Si hay bebés en casa" },
-      "petSupplies": { "title": "Comida y agua para mascotas", "hint": "Y correa, transportín y su medicación" }
+      "water": {
+        "title": "Agua potable",
+        "hint": "Embotellada, en lugar fresco y oscuro"
+      },
+      "waterPurification": {
+        "title": "Pastillas potabilizadoras o filtro",
+        "hint": "Por si se acaba el agua embotellada"
+      },
+      "food": {
+        "title": "Comida que no haya que cocinar",
+        "hint": "Latas, legumbre cocida, frutos secos, galletas"
+      },
+      "canOpener": {
+        "title": "Abrelatas manual",
+        "hint": "Sin él, las latas no sirven"
+      },
+      "stove": {
+        "title": "Hornillo de camping y combustible",
+        "hint": "Solo al aire libre o con buena ventilación"
+      },
+      "flashlight": {
+        "title": "Linterna o frontal",
+        "hint": "Una por persona"
+      },
+      "batteries": {
+        "title": "Pilas de repuesto",
+        "hint": "Del tamaño de tu linterna y tu radio"
+      },
+      "powerBank": {
+        "title": "Batería externa cargada",
+        "hint": "Recárgala cada pocos meses"
+      },
+      "candles": {
+        "title": "Velas o luces químicas",
+        "hint": "Nunca dejes una vela sin vigilar"
+      },
+      "radio": {
+        "title": "Radio a pilas o de manivela",
+        "hint": "Tu fuente de noticias si no hay internet"
+      },
+      "whistle": {
+        "title": "Silbato",
+        "hint": "Para pedir ayuda sin gastar voz"
+      },
+      "printedPlan": {
+        "title": "Este plan impreso",
+        "hint": "Expórtalo en PDF desde Preparación"
+      },
+      "firstAid": {
+        "title": "Botiquín de primeros auxilios",
+        "hint": "Vendas, gasas, antiséptico, tijeras"
+      },
+      "medication": {
+        "title": "Medicación habitual",
+        "hint": "Con copia de las recetas"
+      },
+      "painRelief": {
+        "title": "Analgésicos y antitérmicos",
+        "hint": "También en dosis infantiles si hay niños"
+      },
+      "hygiene": {
+        "title": "Jabón, toallitas y papel higiénico",
+        "hint": "Y productos de higiene íntima"
+      },
+      "masks": {
+        "title": "Mascarillas",
+        "hint": "Para polvo, humo o contagios"
+      },
+      "cash": {
+        "title": "Dinero en efectivo",
+        "hint": "En billetes pequeños: los datáfonos no funcionarán"
+      },
+      "documentCopies": {
+        "title": "Copias de documentos",
+        "hint": "DNI, pasaporte, seguros y recetas, en bolsa estanca"
+      },
+      "spareKeys": {
+        "title": "Llaves de repuesto",
+        "hint": "De casa y del coche"
+      },
+      "multitool": {
+        "title": "Navaja multiusos",
+        "hint": "Con tijeras y destornillador"
+      },
+      "lighter": {
+        "title": "Mechero y cerillas",
+        "hint": "En una bolsa estanca"
+      },
+      "blanket": {
+        "title": "Mantas o mantas térmicas",
+        "hint": "Una por persona"
+      },
+      "clothes": {
+        "title": "Ropa de abrigo y calzado cómodo",
+        "hint": "Y un chubasquero"
+      },
+      "tape": {
+        "title": "Cinta americana y bolsas de basura",
+        "hint": "Para tapar, reparar y guardar"
+      },
+      "kidsFood": {
+        "title": "Comida que los niños coman de verdad",
+        "hint": "Y leche infantil si hace falta"
+      },
+      "kidsEntertainment": {
+        "title": "Juegos, libros y lápices",
+        "hint": "Descarga también cuentos en la Biblioteca"
+      },
+      "babySupplies": {
+        "title": "Pañales y toallitas",
+        "hint": "Si hay bebés en casa"
+      },
+      "petSupplies": {
+        "title": "Comida y agua para mascotas",
+        "hint": "Y correa, transportín y su medicación"
+      }
     }
   },
   "item": {

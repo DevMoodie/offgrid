@@ -1,0 +1,99 @@
+{
+  "appName": "Offgrid",
+  "tabs": {
+    "home": "Start",
+    "library": "Bibliothek",
+    "maps": "Karten",
+    "courses": "Kurse",
+    "assistant": "Assistent"
+  },
+  "actions": {
+    "download": "Laden",
+    "downloadSize": "Laden · {{size}}",
+    "open": "Öffnen",
+    "cancel": "Abbrechen",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "retry": "Erneut versuchen",
+    "delete": "Löschen",
+    "done": "Fertig",
+    "close": "Schließen",
+    "continue": "Weiter",
+    "clear": "Leeren",
+    "save": "Speichern",
+    "back": "Zurück"
+  },
+  "status": {
+    "installed": "Installiert",
+    "queued": "In Warteschlange",
+    "running": "Wird geladen",
+    "paused": "Pausiert",
+    "processing": "Wird vorbereitet",
+    "failed": "Fehlgeschlagen",
+    "done": "Fertig",
+    "cancelled": "Abgebrochen",
+    "notInstalled": "Nicht installiert"
+  },
+  "storage": {
+    "notEnough": "Nicht genug Speicher: Das braucht {{needed}} frei (inklusive bereits wartender Downloads und einer Reserve für das System), und du hast {{free}}.",
+    "notEnoughShort": "Nicht genug Speicher"
+  },
+  "downloads": {
+    "title": "Downloads",
+    "empty": "Keine aktiven Downloads",
+    "emptyBody": "Alles, was du lädst, erscheint hier mit seinem Fortschritt.",
+    "eta": "Noch {{time}}",
+    "active_one": "{{count}} aktiver Download",
+    "active_other": "{{count}} aktive Downloads",
+    "queuedCount_one": "{{count}} wartet",
+    "queuedCount_other": "{{count}} warten",
+    "finished": "{{title}} ist offline bereit",
+    "preparing": "Suche und Notfallpunkte werden vorbereitet",
+    "percent": "{{pct}} %",
+    "preparingTitle": "{{name}} wird vorbereitet",
+    "missing_one": "Ein Download fehlt auf diesem Gerät. Lade ihn erneut, solange du online bist.",
+    "missing_other": "{{count}} Downloads fehlen auf diesem Gerät. Lade sie erneut, solange du online bist.",
+    "needsConnection": "Zum Laden brauchst du eine Internetverbindung.",
+    "keepAwake": "Der Bildschirm bleibt während des Downloads an. Wenn du die App verlässt, kann der Download langsamer werden oder pausieren.",
+    "waiting": {
+      "wifi": "Warte auf WLAN",
+      "offline": "Warte auf Verbindung"
+    },
+    "wifi": {
+      "title": "Downloads nur über WLAN",
+      "bodyOne": "Du nutzt mobile Daten. „{{title}}“ wird geladen, sobald du in einem WLAN bist.",
+      "bodyMany_one": "Du nutzt mobile Daten. {{count}} Download startet, sobald du in einem WLAN bist.",
+      "bodyMany_other": "Du nutzt mobile Daten. {{count}} Downloads starten, sobald du in einem WLAN bist.",
+      "wait": "Auf WLAN warten",
+      "useMobileData": "Mobile Daten nutzen",
+      "useMobileDataAll": "Mobile Daten für alle nutzen"
+    },
+    "error": {
+      "secure": "Keine sichere Verbindung möglich. Dieses Netz blockiert sie vielleicht: Versuch ein anderes WLAN oder mobile Daten.",
+      "offline": "Keine Verbindung. Versuch es erneut, sobald du online bist.",
+      "server": "Der Server hat nicht geantwortet (Fehler {{status}}). Versuch es später erneut.",
+      "integrity": "Die Datei kam beschädigt an und wurde verworfen. Versuch es erneut.",
+      "restored": "Der Download wurde mit deinem Backup nicht wiederhergestellt. Lade ihn erneut.",
+      "other": "Der Download wurde unterbrochen. Versuch es erneut."
+    }
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen",
+    "screenFailed": "Dieser Bildschirm konnte nicht angezeigt werden. Was du geladen hast, ist weiterhin auf deinem Telefon."
+  },
+  "health": {
+    "disclaimer": "Informationen zum Nachschlagen, keine medizinische Beratung. Hol dir im Notfall professionelle Hilfe."
+  },
+  "language": {
+    "es": "Spanisch",
+    "en": "Englisch",
+    "mul": "Mehrere Sprachen"
+  },
+  "included": {
+    "label": "Enthalten",
+    "in": "Bereits in „{{name}}“ enthalten.",
+    "open": "In {{name}} enthalten. Öffnen",
+    "hint": "Um nur diese Version zu behalten, lösche zuerst „{{name}}“.",
+    "openIncluding": "„{{name}}“ öffnen"
+  }
+}

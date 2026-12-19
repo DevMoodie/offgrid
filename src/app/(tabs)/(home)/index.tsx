@@ -8,7 +8,6 @@ import {
   Backpack,
   BookOpen,
   Check,
-  ChevronRight,
   Download,
   HeartPulse,
   Map,
@@ -31,6 +30,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import {
   Button,
   Card,
+  ChevronForward,
   IconBadge,
   IconButton,
   ListGroup,
@@ -149,7 +149,7 @@ function MapTile({ title, detail }: { title: string; detail: string }) {
         <Text variant="caption" weight="600" tint={colors.onInk}>
           {t('tiles.openMap')}
         </Text>
-        <ChevronRight size={14} color={colors.onInk} />
+        <ChevronForward size={14} color={colors.onInk} />
       </View>
     </Tile>
   );
@@ -249,7 +249,7 @@ export default function HomeScreen() {
                 {tc('updates:homeBody')}
               </Text>
             </View>
-            <ChevronRight size={18} color={colors.textTertiary} />
+            <ChevronForward size={18} color={colors.textTertiary} />
           </Row>
         </Card>
       ) : null}
@@ -346,7 +346,7 @@ export default function HomeScreen() {
                     <Check size={13} color={colors.onInk} strokeWidth={3} />
                   </View>
                 ) : (
-                  <ChevronRight size={18} color={colors.textTertiary} />
+                  <ChevronForward size={18} color={colors.textTertiary} />
                 )
               }
               onPress={() => router.push(i.href as Href)}

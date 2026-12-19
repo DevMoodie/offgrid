@@ -1,9 +1,10 @@
-import { ChevronRight } from 'lucide-react-native';
+
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type AccessibilityRole, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 
 import { radius, space, useTheme } from '@/theme';
 
+import { ChevronForward } from './Misc';
 import { PressableScale } from './Pressable';
 import { Text } from './Text';
 
@@ -63,7 +64,7 @@ export function ListRow({
         ) : null}
       </View>
       {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
-      {chevron ? <ChevronRight size={18} color={colors.textTertiary} /> : null}
+      {chevron ? <ChevronForward size={18} color={colors.textTertiary} /> : null}
     </>
   );
   const action = trailingAction ? <View style={styles.trailing}>{trailingAction}</View> : null;

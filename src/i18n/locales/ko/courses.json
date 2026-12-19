@@ -1,0 +1,23 @@
+{
+  "myCourses": "내 강좌",
+  "myCoursesEmpty": "아직 강좌가 없어요",
+  "myCoursesEmptyBody": "강좌를 다운로드해 오프라인으로 공부하세요. 진도는 강의별로 저장돼요.",
+  "explore": "강좌 둘러보기",
+  "all": "전체",
+  "lessons_other": "강의 {{count}}개",
+  "percent": "{{value}}% 완료",
+  "continue": "계속하기",
+  "start": "강좌 시작",
+  "next": "다음: {{title}}",
+  "syllabus": "강의 계획",
+  "syllabusEmpty": "이 강좌에는 정해진 강의 계획이 없어요. 열어서 자유롭게 둘러보세요. 열어본 기록이 진도로 저장돼요.",
+  "openCourse": "강좌 열기",
+  "markDone": "완료로 표시",
+  "markUndone": "미완료로 표시",
+  "reset": "진도 초기화",
+  "resetConfirm": "이 강좌의 진도가 지워져요.",
+  "downloadToStart": "다운로드하면 오프라인으로 공부할 수 있어요.",
+  "lastOpened": "마지막으로 연 날짜: {{when}}",
+  "completed": "강좌를 완료했어요!",
+  "building": "강의 계획 준비 중…"
+}

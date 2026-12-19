@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Offgrid nutzt deinen Standort, um dich auf den Offline-Karten anzuzeigen, Entfernungen zu messen und dich zu Orten und Notfallpunkten zu führen, auch bei gesperrtem Bildschirm während der Navigation.",
+    "NSMicrophoneUsageDescription": "Offgrid nutzt das Mikrofon nur, wenn du im Assistenten auf die Diktiertaste tippst, um deine Frage per Sprache einzugeben. Der Ton wird auf deinem Gerät verarbeitet und nie gespeichert oder gesendet.",
+    "NSSpeechRecognitionUsageDescription": "Offgrid wandelt deine Stimme offline auf deinem Gerät in Text um, wenn du dem Assistenten eine Frage diktierst.",
+    "NSPhotoLibraryUsageDescription": "Offgrid greift nicht auf deine Fotos zu. Einige mitgelieferte Bibliotheken können Bilder aus der Fotomediathek lesen, aber die App fragt nie danach."
+  }
+}

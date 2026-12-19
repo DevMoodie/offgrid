@@ -2,6 +2,8 @@
 // See docs/STYLE_GUIDE.md — never hard-code these values in screens.
 import { Platform, type TextStyle } from 'react-native';
 
+import { bootLanguage, scriptOf, type Script } from '@/i18n';
+
 /** The app has one scheme: light (app.json `userInterfaceStyle`). */
 export const palette = {
   light: {
@@ -110,12 +112,44 @@ export const radius = {
   pill: 999,
 } as const;
 
-/** UI font (Space Grotesk): text, titles and figures. Uppercase labels use IBM Plex Mono through `typography`. */
-export const fontFamily = Platform.select({ web: "'Space Grotesk', system-ui, sans-serif", default: 'Space Grotesk' });
-/** Titles, figures and button labels: the same Space Grotesk, bold and tightly tracked. */
+/** The script of this launch's language: fonts and text rules follow it (a change of script reloads the app). */
+export const script: Script = scriptOf(bootLanguage);
+
+/**
+ * Fonts per script. Space Grotesk covers Latin (Turkish included) but not Cyrillic, CJK, Devanagari or Arabic:
+ * Russian gets IBM Plex Sans (Plex Mono has Cyrillic too); Japanese, Korean, Hindi and Arabic the system font, which
+ * on Android is Noto (Sans CJK, Devanagari, Naskh Arabic) and on iOS Apple's (Hiragino named so Kanji take Japanese
+ * forms on a phone in another language); Urdu Noto Nastaliq Urdu (bundled on Android, built into iOS).
+ * ponytail: Noto Sans JP/KR not bundled (~10 MB each); bundle Noto Sans JP if Android shows Chinese glyph forms.
+ */
+const FONTS: Record<Script, { ui?: string; mono?: string }> = {
+  latin: {
+    ui: Platform.select({ web: "'Space Grotesk', system-ui, sans-serif", default: 'Space Grotesk' }),
+    mono: Platform.select({ web: "'IBM Plex Mono', ui-monospace, monospace", default: 'IBM Plex Mono' }),
+  },
+  cyrillic: { ui: 'IBM Plex Sans', mono: 'IBM Plex Mono' },
+  japanese: { ui: Platform.OS === 'ios' ? 'Hiragino Sans' : undefined },
+  korean: {},
+  devanagari: {},
+  arabic: {},
+  urdu: { ui: 'Noto Nastaliq Urdu' },
+};
+
+/** Scripts with upper and lower case: only these get the uppercase mono labels and tracked (letter-spaced) text. */
+export const scriptHasCase = script === 'latin' || script === 'cyrillic';
+
+/**
+ * Line height relative to the Latin design: Devanagari's marks above and below, Arabic's, and Nastaliq's steep
+ * diagonal stacks need taller lines or they clip. Applied by <Text> to every line height it renders.
+ */
+export const lineHeightScale = { latin: 1, cyrillic: 1, japanese: 1.1, korean: 1.1, devanagari: 1.25, arabic: 1.2, urdu: 1.8 }[script];
+
+/** UI font: text, titles and figures (Space Grotesk in Latin). Uppercase labels use `monoFamily` through `typography`. */
+export const fontFamily = FONTS[script].ui;
+/** Titles, figures and button labels: the same font, bold and tightly tracked. */
 export const displayFamily = fontFamily;
-/** Labels, sizes and code: IBM Plex Mono. */
-export const monoFamily = Platform.select({ web: "'IBM Plex Mono', ui-monospace, monospace", default: 'IBM Plex Mono' });
+/** Labels, sizes and code: IBM Plex Mono; scripts without it use the UI font. */
+export const monoFamily = FONTS[script].mono ?? fontFamily;
 
 type Variant = Pick<TextStyle, 'fontFamily' | 'fontSize' | 'lineHeight' | 'fontWeight' | 'letterSpacing' | 'textTransform'>;
 
@@ -129,7 +163,9 @@ export const typography = {
   callout: { fontFamily, fontSize: 15, lineHeight: 21, fontWeight: '500', letterSpacing: 0 },
   footnote: { fontFamily, fontSize: 13, lineHeight: 18, fontWeight: '500', letterSpacing: 0 },
   caption: { fontFamily, fontSize: 12, lineHeight: 16, fontWeight: '500', letterSpacing: 0.1 },
-  overline: { fontFamily: monoFamily, fontSize: 11, lineHeight: 14, fontWeight: '500', letterSpacing: 0.7, textTransform: 'uppercase' },
+  overline: scriptHasCase
+    ? { fontFamily: monoFamily, fontSize: 11, lineHeight: 14, fontWeight: '500', letterSpacing: 0.7, textTransform: 'uppercase' }
+    : { fontFamily: monoFamily, fontSize: 12, lineHeight: 16, fontWeight: '500', letterSpacing: 0 },
 } satisfies Record<string, Variant>;
 
 export type TypographyVariant = keyof typeof typography;

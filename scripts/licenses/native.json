@@ -782,6 +782,14 @@
       "text": "texts/noto-sans-OFL.txt"
     },
     {
+      "id": "noto-nastaliq-urdu",
+      "name": "Noto Nastaliq Urdu (app font, Urdu on Android)",
+      "license": "OFL-1.1",
+      "copyright": ["Copyright 2022 The Noto Project Authors"],
+      "url": "https://github.com/notofonts/nastaliq",
+      "text": "texts/noto-nastaliq-urdu-OFL.txt"
+    },
+    {
       "id": "space-grotesk",
       "name": "Space Grotesk (app font)",
       "license": "OFL-1.1",
@@ -791,7 +799,7 @@
     },
     {
       "id": "ibm-plex",
-      "name": "IBM Plex Mono (app font)",
+      "name": "IBM Plex Mono and IBM Plex Sans (app fonts)",
       "license": "OFL-1.1",
       "copyright": ["Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\""],
       "url": "https://github.com/IBM/plex",

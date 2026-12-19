@@ -23,6 +23,7 @@
   "packConfirmTitle": "¿Descargar {{name}}?",
   "packConfirmBody_one": "Se descargará {{count}} recurso ({{size}}). Tienes {{free}} libres.",
   "packConfirmBody_other": "Se descargarán {{count}} recursos ({{size}}). Tienes {{free}} libres.",
+  "packConfirmBody_many": "Se descargarán {{count}} recursos ({{size}}). Tienes {{free}} libres.",
   "version": "Versión {{version}}",
   "noResultsLang": "No hay recursos en los idiomas seleccionados. Cámbialos en Ajustes.",
   "explorePlaceholder": "Busca en el catálogo de Kiwix",
@@ -34,6 +35,7 @@
   "searchTitle": "¿Qué necesitas saber?",
   "searchScope_one": "En tu libro · sin conexión",
   "searchScope_other": "En tus {{count}} libros · sin conexión",
+  "searchScope_many": "En tus {{count}} libros · sin conexión",
   "searchScopeEmpty": "Busca qué descargar",
   "starters": {
     "water": "Agua",
@@ -65,8 +67,10 @@
   "redundant": {
     "title_one": "Ya no necesitas «{{name}}»",
     "title_other": "Ya no necesitas {{count}} archivos",
+    "title_many": "Ya no necesitas {{count}} archivos",
     "body_one": "Todo su contenido ya está en «{{holder}}», que acabas de descargar. ¿Borrar el archivo? Liberas {{size}}.",
     "body_other": "{{names}}\n\nTodo su contenido ya está en «{{holder}}», que acabas de descargar. ¿Borrar los archivos? Liberas {{size}}.",
+    "body_many": "{{names}}\n\nTodo su contenido ya está en «{{holder}}», que acabas de descargar. ¿Borrar los archivos? Liberas {{size}}.",
     "keep": "Mantener"
   }
 }
