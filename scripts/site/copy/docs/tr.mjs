@@ -99,7 +99,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>İletişim</h2>
   <p>Bu koşullarla ilgili sorular: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 
-  <p class="muted">Bu koşulları kendimiz yazdık. Uygulama satışa çıkmadan önce bir avukat tarafından incelenir.</p>`,
+  <p class="muted">Bu koşulları kendimiz yazdık.</p>`,
   },
 
   copyright: {

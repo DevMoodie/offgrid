@@ -1,5 +1,6 @@
-import '@/i18n';
+import { needsDirectionReload } from '@/i18n';
 
+import { reloadAppAsync } from 'expo';
 import { DefaultTheme, router, Stack, ThemeProvider, useNavigationContainerRef, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -42,6 +43,11 @@ export default function RootLayout() {
   const navigation = useNavigationContainerRef();
 
   useEffect(() => {
+    // Still behind the splash screen: the app comes back laid out the right way.
+    if (needsDirectionReload()) {
+      void reloadAppAsync('Layout direction changed');
+      return;
+    }
     setNavigatorReadyCheck(() => navigation.isReady());
     bootstrap().finally(() => {
       SplashScreen.hideAsync();

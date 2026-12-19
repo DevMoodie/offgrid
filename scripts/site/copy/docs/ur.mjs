@@ -104,7 +104,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>رابطہ</h2>
   <p>ان شرائط کے بارے میں سوالات: <a href="mailto:${EMAIL}">${EMAIL}</a>۔</p>
 
-  <p class="muted">یہ شرائط ہماری اپنی تحریر ہیں۔ ایپ کی فروخت شروع ہونے سے پہلے ان کا جائزہ ایک وکیل لیتا ہے۔</p>`,
+  <p class="muted">یہ شرائط ہماری اپنی تحریر ہیں۔</p>`,
   },
 
   copyright: {

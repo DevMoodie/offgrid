@@ -100,7 +100,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>Контакты</h2>
   <p>Вопросы об этих условиях: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 
-  <p class="muted">Эти условия написаны нами самостоятельно. До начала продаж приложения их проверяет юрист.</p>`,
+  <p class="muted">Эти условия написаны нами самостоятельно.</p>`,
   },
 
   copyright: {

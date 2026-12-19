@@ -77,7 +77,7 @@
   "ready": {
     "title": "Hazırlığınız",
     "count": "{{done}}/{{total}} hazır",
-    "complete": "Tamamlandı",
+    "complete": "Tamamla",
     "allDone": "İnternetsiz çalışmaya tamamen hazır.",
     "hintOnline": "Çevrimiçiyken eksikleri tamamlayın.",
     "hintOffline": "Çevrimdışıyken hiçbir şey indirilemez: elinizdekini kullanın.",

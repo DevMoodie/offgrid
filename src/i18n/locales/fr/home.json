@@ -78,7 +78,7 @@
   "ready": {
     "title": "Votre préparation",
     "count": "{{done}} sur {{total}} prêts",
-    "complete": "Terminé",
+    "complete": "Compléter",
     "allDone": "Tout est prêt pour fonctionner sans Internet.",
     "hintOnline": "Complétez ce qui manque pendant que vous êtes en ligne.",
     "hintOffline": "Rien ne peut être téléchargé hors ligne : utilisez ce que vous avez.",

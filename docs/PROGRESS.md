@@ -454,6 +454,20 @@ The cards ship without waiting for a native speaker's review (owner's decision);
 assistant answers from the es/en cards only. Found on the way: eight sentences of the English `winter-storm`,
 `shelter-in-place` and `wildfire-smoke-ash` cards (and a few in other es/en cards) no longer match their source pages.
 
+### 2026-12-19 — Languages: "Complete" button, launch in the wrong direction
+
+- Home's readiness button said "Completed" in fr, de, tr, ar, ur and ja: "Complete" was read as a state. It's the
+  action now. Hindi's map tile uses मैप on its button too, as everywhere else.
+- A launch whose layout direction didn't match the language reloaded while the app was still loading, and closed it
+  (seen once, with the saved language edited by hand). The root layout reloads once mounted instead, once per
+  mismatch (`src/i18n/direction.ts`, tested). Not yet checked on a device.
+
+### 2026-12-19 — Split floating tab bar
+
+The ink pill with icon-only tabs hid where you were and what the other tabs were. The bar is now split: a light
+capsule with Home, Maps and Library, always labelled (active in blaze), and a round ink button for the assistant
+beside it. Same height (60 pt), so the snackbar offset holds; same testIDs, so the E2E subflows still tap them.
+
 ### 2026-12-19 — README in Offgrid's own style
 
 The READMEs (en, es) open with art in the app's Trail look instead of the icon and shields: a paper hero with
@@ -462,6 +476,14 @@ store buttons (ink tiles, no Apple or Google badges), and a strip of five screen
 the headings. `scripts/brand/make-readme.py` draws it all with the repo's fonts from `docs/readme/src` (rerun
 after new screenshots); the buttons point to the site until the store listings exist. The GitHub repo left
 Nomad Pocket's fork network (credits and GPL notices stay).
+
+### 2026-12-19 — Country packages: first full build published
+
+Every country is on DevMoodie/offgrid's releases: 237 routing packs and 258 maps (249 GB), each catalog file checked
+against its release. 34 of the 261 country jobs failed at first because Geofabrik refused connections from some GitHub
+runners for longer than the scripts' 12 minutes of retries; three reruns with only the failed ids (`countries=`) filled
+them in. Expect the same on the monthly run: rerun the failed ids. Missing official points until their sources answer:
+Australia's NHSD, Nova Scotia's hospitals, Castilla-La Mancha, Czechia's NRPZS.
 
 ### 2026-12-19 — Offgrid: country packages built and hosted on DevMoodie/offgrid
 

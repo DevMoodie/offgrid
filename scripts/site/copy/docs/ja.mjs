@@ -77,7 +77,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>お問い合わせ</h2>
   <p>本規約に関するご質問：<a href="mailto:${EMAIL}">${EMAIL}</a>。</p>
 
-  <p class="muted">本規約は私たちが自ら作成したものです。アプリの販売開始前に、弁護士による確認を受けます。</p>`,
+  <p class="muted">本規約は私たちが自ら作成したものです。</p>`,
   },
 
   copyright: {

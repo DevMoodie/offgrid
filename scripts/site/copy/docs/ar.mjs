@@ -98,7 +98,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>التواصل</h2>
   <p>للأسئلة المتعلقة بهذه الشروط: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 
-  <p class="muted">هذه الشروط من صياغتنا. وقبل طرح التطبيق للبيع، يراجعها محامٍ.</p>`,
+  <p class="muted">هذه الشروط من صياغتنا.</p>`,
   },
 
   copyright: {

@@ -1,6 +1,5 @@
 // i18n setup. Strings are split into one namespace per feature
 // (src/i18n/locales/<lang>/<namespace>.json) so features can evolve independently.
-import { reloadAppAsync } from 'expo';
 import { getLocales } from 'expo-localization';
 import i18n, { changeLanguage, use as addPlugin } from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -8,6 +7,7 @@ import { I18nManager } from 'react-native';
 
 import Storage from '@/db/kv';
 
+import { directionStep } from './direction';
 import { resources, type Namespace } from './resources';
 
 /** In the order the language pickers show them. */
@@ -69,14 +69,20 @@ function savedLanguage(): AppLanguage | null {
 export const bootLanguage: AppLanguage = savedLanguage() ?? deviceLanguage();
 
 // React Native reads the direction when the app starts; forcing it applies from the next start. Arabic and Urdu lay
-// out right to left whatever the phone's language, the rest left to right. One reload when they disagree (first
-// launch, or the language just changed); the stored marker stops a loop if a reload ever came back unchanged.
+// out right to left whatever the phone's language, the rest left to right.
 const rtl = isRTL(bootLanguage);
 I18nManager.allowRTL(rtl);
 I18nManager.forceRTL(rtl);
-if (I18nManager.isRTL !== rtl && Storage.getItemSync('rtlReload') !== bootLanguage) {
-  Storage.setItemSync('rtlReload', bootLanguage);
-  void reloadAppAsync('Layout direction changed');
+
+/**
+ * Whether this launch came up in the wrong direction and has to reload. The root layout asks once it is mounted and
+ * reloads: reloading from here, while the app is still loading, closes it (Reanimated has no surface to install on).
+ */
+export function needsDirectionReload(): boolean {
+  const step = directionStep(rtl, I18nManager.isRTL, Storage.getItemSync('rtlReload') !== null);
+  if (step === 'reload') Storage.setItemSync('rtlReload', '1');
+  if (step === 'settled') Storage.removeItemSync('rtlReload');
+  return step === 'reload';
 }
 
 const namespaces = Object.keys(resources.en) as Namespace[];

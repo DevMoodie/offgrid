@@ -106,7 +106,7 @@ export default ({ GITHUB, UPSTREAM, OPERATOR, EMAIL }) => {
   <h2>Kontak</h2>
   <p>Pertanyaan tentang ketentuan ini: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 
-  <p class="muted">Ketentuan ini kami tulis sendiri. Sebelum aplikasi mulai dijual, ketentuan ini ditinjau oleh pengacara.</p>`,
+  <p class="muted">Ketentuan ini kami tulis sendiri.</p>`,
   },
 
   copyright: {
