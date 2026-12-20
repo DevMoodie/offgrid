@@ -564,8 +564,15 @@ deploy setup script (repo `DevMoodie/offgrid`), the app's default `ALERTS_API`
 `Offgrid/<version>`, contact the repo) and the local secrets folder (`~/.offgrid/secrets/`). Region stays
 `europe-west1`. `alerts-health.yml` now waits for `GCP_DEPLOY_SA` like the deploy, so the fork doesn't fail twice an
 hour before the server exists. Checked: `npm run check` (13 tests), and the functions + Firestore emulators under
-`demo-offgrid-alerts` (health 503 with no poll, register 200/400, alerts 200, test-push 401, unregister 200). Not
-deployed: the owner created the project; Blaze, Firestore EU, APNs key, secrets and the first deploy are theirs.
+`demo-offgrid-alerts` (health 503 with no poll, register 200/400, alerts 200, test-push 401, unregister 200).
+**Deployed** by the owner on 2026-12-19 and healthy since 22:13 UTC: `api` and `poll` in `europe-west1`, Firestore
+`(default)` in `europe-west1` (first created in the US by mistake, recreated while empty), secrets `APNS` and
+`TEST_PUSH_SECRET` at version 1, polling every minute with AEMET, USGS, EMSC and GDACS read (one GDACS
+request failed on 2026-12-20 and the next one worked); test-push without the secret gives 401. App ID
+`com.deenod.offgrid` registered with Push and Time Sensitive Notifications. The APNs key is an existing
+team-wide one (sandbox + production) shared with another app: revoking it stops Offgrid's iOS pushes too.
+Still to do: a real push on a phone (no registrations yet; NWS and MeteoAlarm are only read once someone there
+registers) and, optionally, deploys from GitHub (`GCP_WIF_PROVIDER` and `GCP_DEPLOY_SA` unset, so `alerts-health.yml` is off).
 `BUNDLE_ID` (the APNs topic) is `com.deenod.offgrid`, the app id the owner chose (the Firebase Android app too); `fcm-env.mjs` reads the console's
 `google-services.json` as is.
 
