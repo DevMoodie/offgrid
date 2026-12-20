@@ -16,7 +16,7 @@ keywords: earthquake, quake, tremor, the ground is shaking, the building is shak
 - If you are inside, stay and do not run outside; avoid doorways.
 - If you are in bed, turn face down and cover your head and neck with a pillow.
 - If you are in a car, pull over and stop. Set your parking brake.
-- If you're outside, stay there. Move to an open area away from buildings, trees, streetlights and power lines. Drop and coveruntil shaking stops to protect yourself from flying debris.
+- If you're outside, stay there. Move to an open area away from buildings, trees, streetlights and power lines. Drop and cover until shaking stops to protect yourself from flying debris.
 
 ## Protect Yourself During Earthquakes
 

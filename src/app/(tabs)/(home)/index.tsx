@@ -205,7 +205,7 @@ export default function HomeScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { rail, columns, split, roomy, pane } = useWindowLayout();
-  const { height } = useWindowDimensions();
+  const { height, fontScale } = useWindowDimensions();
   const here = usePadPosition();
   const all = useItems();
   // A country's files count as one download.
@@ -414,7 +414,8 @@ export default function HomeScreen() {
 
   if (columns) {
     // Two columns, each scrolling on its own so the emergency tiles stay put. On an open folding phone the gap between
-    // them is the fold (lib/window-core.ts), and the map moves to the right half to leave room for the tiles.
+    // them is the fold (lib/window-core.ts), and the map moves to the right half to leave room for the tiles. The tiles
+    // fill a short window and stop growing on a tall one (an iPad upright).
     const column = { paddingTop: insets.top + space.lg, paddingBottom: Math.max(insets.bottom, space.lg) };
     return (
       <View style={{ flex: 1, flexDirection: 'row', backgroundColor: colors.bg }}>
@@ -424,7 +425,7 @@ export default function HomeScreen() {
             {notices}
             <View style={[styles.board, { flexGrow: 1 }]}>
               {roomy ? map({ flexGrow: 1, minHeight: 240 }) : null}
-              <View style={[styles.row, roomy ? { height: 216 } : { flexGrow: 2, minHeight: 176 }]}>
+              <View style={[styles.row, roomy ? { height: 216 } : { flexGrow: 2, minHeight: 176, maxHeight: 360 * fontScale }]}>
                 {call}
                 <View style={styles.stack}>
                   {nearby}
@@ -439,7 +440,7 @@ export default function HomeScreen() {
               </View>
               {roomy ? null : (
                 <>
-                  <View style={[styles.row, { flexGrow: 1, minHeight: 84 }]}>
+                  <View style={[styles.row, { flexGrow: 1, minHeight: 84, maxHeight: 170 * fontScale }]}>
                     {plan}
                     {bag}
                   </View>
