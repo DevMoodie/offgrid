@@ -31,7 +31,7 @@ export function SectionHeader({
   title: string;
   action?: string;
   onAction?: () => void;
-  /** Grey instead of signal yellow: for a housekeeping action (clearing a list), not one the section leads to. */
+  /** Grey instead of the accent: for a housekeeping action (clearing a list), not one the section leads to. */
   quietAction?: boolean;
   actionTestID?: string;
   style?: StyleProp<ViewStyle>;

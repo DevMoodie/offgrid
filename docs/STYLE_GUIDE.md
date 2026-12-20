@@ -3,8 +3,7 @@
 Offgrid is field gear, not a toy. The look is called **Trail** (owner's choice, 2026-12): a topographic field
 kit — light paper ground, ink green, one blaze-orange accent, soft rounded tiles, uppercase mono labels and the
 odd contour line. Design source: the "Trail screens" page of the design canvas
-(https://claude.ai/artifact/Gm9xoMoc9HDYhV8BGa3Equ). It replaced Nomad Pocket's dark "Precisión" look (black,
-signal yellow, corner marks and cut corners), which this fork no longer uses.
+(https://claude.ai/artifact/Gm9xoMoc9HDYhV8BGa3Equ).
 
 **The app is light only.** `app.json` fixes `userInterfaceStyle: "light"`, there is no appearance setting,
 and the theme has one palette (`useTheme()` returns it; `scheme` is always `'light'`, so the map uses the light

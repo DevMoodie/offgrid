@@ -112,22 +112,6 @@ export function moveDb(env: Env, from: string, to: string, replace = false) {
   env.rename(from, to);
 }
 
-/**
- * Installs from before the app's files were renamed keep the user's database as nomad.db:
- * it becomes `user`, unless a database is already there.
- */
-export function adoptOldName(env: Env, old: string, user: string) {
-  if (!env.exists(old) || env.exists(user)) return;
-  // Fold the journal into the main file first, so a kill while moving loses nothing.
-  const db = env.open(old);
-  try {
-    db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
-  } finally {
-    db.close();
-  }
-  moveDb(env, old, user);
-}
-
 // --- Splitting offgrid.db --------------------------------------------------------
 
 export type SplitPaths = {

@@ -124,7 +124,7 @@ Out, on purpose:
 6. **Actions per warning**: download or update the map of that area (if missing or old), open the family plan,
    check the kit, open the relevant guide card (flood, heat, storm, earthquake, tsunami), call the local
    emergency number (`emergency-numbers.json`). On Android no first-aid content is attached
-   (`HEALTH_FEATURES`, `docs/ANDROID_PLAY.md` section 4); weather and quakes are not health features.
+   (`HEALTH_FEATURES`, `docs/ANDROID_PLAY.md` section 2); weather and quakes are not health features.
 7. **Honest disclaimer** in the opt-in and on the alerts screen: "Offgrid no emite avisos: muestra los
    publicados por AEMET, MeteoAlarm… y puede retrasarse o no llegar. En una emergencia, sigue siempre las alertas
    de Protección Civil en el móvil (ES-Alert) y llama al 112." (and the English equivalent, with the local number;
@@ -173,8 +173,8 @@ Built as planned, with these changes (each written into ARCHITECTURE.md, "Offici
 - The check that turns alerts on records what is in force without ringing it (the list shows it at once).
 - Settings shows the last checks (`alerts.runs`), so the background measurement needs no debug build.
 - Credits list AEMET, NWS, USGS, EMSC and GDACS (`scripts/licenses/native.json`, data).
-- expo-task-manager's config plugin also adds the `fetch` background mode on iOS (unused by us; App Review notes
-  in `docs/store/listing-2.3.0.md` explain both modes).
+- expo-task-manager's config plugin also adds the `fetch` background mode on iOS (unused by us; the App Review notes
+  in `docs/store/listing-1.0.0.md` explain the background modes).
 
 Still to do in phase 1:
 - ~~Android~~ **done 2026-11-05**: no `com.google.android.gms` / Firebase in `releaseRuntimeClasspath`
@@ -184,8 +184,7 @@ Still to do in phase 1:
   com.deenod.offgrid 0`; the run log said "En segundo plano · 3 fuentes").
 - **Measure** the background runs on the owner's iPhone and an Android phone for a few days: Settings › Avisos
   oficiales › Comprobaciones recientes. That is phase 2's baseline.
-- **Owner**: review the store texts (`docs/store/listing-2.3.0.md`), the privacy policy changes (`site/privacy.html`,
-  not published until pushed), and check on a real iPhone that signing picks up the Time Sensitive entitlement
+- **Owner**: check on a real iPhone that signing picks up the Time Sensitive entitlement
   (automatic signing should add the capability to the App ID).
 - Not verified by hand yet: a raise (orange → red) ringing again, and Time Sensitive breaking through a Focus.
 
@@ -215,7 +214,7 @@ Still to do in phase 1:
 4. **UI**: `src/app/alerts/index.tsx` (list, disclaimer, "actualizado hace X") and `src/app/alerts/[id].tsx`
    (official text + actions); a Home card while an orange/red warning is active; the opt-in (onboarding last
    step, the once-only Home sheet, Settings section with thresholds); es + en strings; `testID`s for E2E. Warning
-   colours as theme tokens (yellow/orange/red next to the signal yellow, contrast-checked; `docs/STYLE_GUIDE.md`).
+   colours as theme tokens (yellow/orange/red next to the accent, contrast-checked; `docs/STYLE_GUIDE.md`).
 5. **Background**: `npx expo install expo-background-task expo-task-manager`; `background.ts` defines the task at
    module scope, imported from the entry, headless (nothing from React; i18n initialised before building text);
    `register.ts` (`registerInit`: register the task when enabled, foreground check). Check that the APK still has

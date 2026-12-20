@@ -343,8 +343,7 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
 ## Status
 
 Not in the stores yet: coming soon to the App Store (iPhone and iPad) and Google Play (Android), at
-$3.99 as a one-time purchase. Offgrid builds on Nomad Pocket's released app (2.5); progress, backlog
-and known limits: [docs/PROGRESS.md](docs/PROGRESS.md).
+$3.99 as a one-time purchase. Progress, backlog and known limits: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## For developers
 

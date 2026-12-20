@@ -14,7 +14,6 @@ import { Platform } from 'react-native';
 
 import {
   ADOPT_INDEX_STATE,
-  adoptOldName,
   applyLadder,
   cleanRetiredIndex,
   dirOf,
@@ -89,14 +88,6 @@ let indexPath = '';
 export function db(): SQLiteDatabase {
   if (instance) return instance;
   const paths = dbPaths();
-  const old = `${paths.userDir}/nomad.db`;
-  try {
-    adoptOldName(migrationEnv, old, paths.user);
-  } catch (e) {
-    // Nothing is lost: the old file is used this session and the move is retried next launch.
-    console.warn('[db] cannot rename the old database yet', e);
-    if (migrationEnv.exists(old) && !migrationEnv.exists(paths.user)) paths.user = old;
-  }
   try {
     splitDatabase(migrationEnv, paths, MIGRATIONS);
   } catch (e) {

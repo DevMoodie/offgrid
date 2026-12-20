@@ -1,10 +1,10 @@
 # Offgrid 1.0.0: both store pages
 
-What goes into App Store Connect and Play Console for the first release (2026-12-20). English (U.S.) only: the artwork
-is in English; the Spanish draft in `listing-next.md` waits for Spanish images. Images: `docs/store/artwork/a-paper/`
+What goes into App Store Connect and Play Console for the first release (2026-12-20). Written in English (U.S.); the
+other 11 languages are in `docs/store/locales/`. Images: `docs/store/artwork/a-paper/`
 (App Store) and `docs/store/artwork/play/` (Google Play).
 
-Not claimed, because our builds don't have it: CarPlay (Apple granted that entitlement to Nomad Pocket's team, not ours).
+Not claimed, because our builds don't have it: CarPlay (our team has no CarPlay entitlement).
 
 ## Shared
 
@@ -119,8 +119,8 @@ answered from the guide even with no model" (no Apple Intelligence) and one more
 | App access | Everything is available without sign-in |
 | Ads | None |
 | Health apps | **Emergency and First Aid**, **Medical Reference and Education** |
-| Content rating | Answered for what the app carries with first aid in: medical archives with photographs of injuries (real, medical context), articles that mention drugs and quote strong language, an on-device AI. Nomad Pocket's first Android build answered the same and got PEGI 18 / ESRB Everyone 10+ |
+| Content rating | Answered for what the app carries with first aid in: medical archives with photographs of injuries (real, medical context), articles that mention drugs and quote strong language, an on-device AI. |
 | Target audience | 18 and over while the rating is 18 |
-| Data safety | As in `play-2.5.0.md`: phone number, approximate location, device IDs; collected, optional, not shared, app functionality, encrypted in transit |
+| Data safety | Phone number (the family plan's contacts leave the phone in the shared PDF and in Auto Backup), approximate location (the 0.1° cell the alerts server keeps while official alerts are on: `site/privacy.html`), device IDs (the FCM token that delivers alerts); collected, optional, not shared, app functionality, encrypted in transit |
 | Foreground service | Location: turn-by-turn navigation the person starts; needs a short video |
 | News, government, financial, COVID | No |
