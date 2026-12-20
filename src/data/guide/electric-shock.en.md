@@ -10,7 +10,7 @@ source: MedlinePlus, US National Library of Medicine (A.D.A.M.) | Electrical inj
 source: St John Ambulance | Electrocution (What to do) | https://www.sja.org.uk/first-aid-advice/electrocution/ | reviewed 28/04/2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: First Aid (First aid: what to do first; scene safety) | https://doi.org/10.1016/j.resuscitation.2025.110752 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Adult Basic Life Support (Recognition of cardiac arrest; Using an AED) | https://doi.org/10.1016/j.resuscitation.2025.110771 | 2025
-licence: Written by Nomad Pocket following MedlinePlus "Electrical injury" (2025), St John Ambulance "Electrocution" (2025) and ERC Guidelines 2025; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following MedlinePlus "Electrical injury" (2025), St John Ambulance "Electrocution" (2025) and ERC Guidelines 2025; our own text, GPL-3.0-or-later like the app.
 see: cpr-adult, cpr-child, burns
 keywords: electric shock, electrocuted, electrocution, got a shock, socket, plug, bare wire, live wire, downed power line, high voltage, power line, pylon, electrical burn, turn off the power, fuse box, breaker, consumer unit, not breathing, unconscious, child and socket, stuck to the wire, power line on the car
 ---

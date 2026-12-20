@@ -6,7 +6,7 @@
 import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
-export const ALERTS_TASK = 'nomad-alerts-check';
+export const ALERTS_TASK = 'offgrid-alerts-check';
 const INTERVAL_MIN = 30;
 
 TaskManager.defineTask(ALERTS_TASK, async () => {

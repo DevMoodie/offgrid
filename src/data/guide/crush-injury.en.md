@@ -11,7 +11,7 @@ source: Centers for Disease Control and Prevention (CDC) | Blast injuries: fact 
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Explosions (If you are outside) | https://www.ready.gov/explosions | 17/07/2025
 source: Dirección General de Tráfico (DGT, Spain) | Qué hacer ante un accidente de tráfico (PAS) | https://www.dgt.es/muevete-con-seguridad/que-hacer-ante-un-accidente-de-trafico/index.html | 30/11/2022
 source: Instituto Nacional de Seguridad y Salud en el Trabajo (INSST, Spain) | NTP 546: Primeros auxilios: fracturas, luxaciones y esguinces (Lesión de columna vertebral) | https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/16-serie-ntp-numeros-541-a-575-ano-2001/ntp-546-primeros-auxilios-fracturas-luxaciones-y-esguinces. | 2001
-licence: Written by Nomad Pocket following the Faculty of Pre-Hospital Care (2025), the CDC, Ready.gov, the DGT and the INSST; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Faculty of Pre-Hospital Care (2025), the CDC, Ready.gov, the DGT and the INSST; our own text, GPL-3.0-or-later like the app.
 see: bleeding, shock, cpr-adult, fractures, earthquake, explosion, signalling-rescue, calling-112
 keywords: trapped, person trapped, trapped under rubble, trapped under debris, trapped for hours, buried, pinned, pinned under, crushed, crush injury, crush syndrome, should we pull him out, get them out of the rubble, tractor overturned, tractor rolled over, leg trapped, crushed leg, trapped under a tractor, caught in a machine, car on top of him, wall fell on him, building collapse, lift the tractor, can I give water, tourniquet
 ---

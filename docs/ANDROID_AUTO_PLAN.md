@@ -9,21 +9,21 @@ separate product and is left for later.
 
 - **JS: all of it.** `src/features/carplay/` talks to the native module through calls with nothing Apple in them
   (`setStrings`, `setStyles`, `setRoute`, `update`, `alert`, `answer`; events `onConnect`, `onDisconnect`,
-  `onRequest`, `onPick`, `onStart`, `onEnd`). The Android side of `modules/nomad-carplay` implements the same
-  module (`NomadCarPlay`), so the same JS drives both cars: no new data paths.
-- **Voice** (`modules/nomad-voice`, navigation-guidance audio with transient ducking: the car lowers its audio for
-  the prompts) and **background guidance** (`modules/nomad-location`'s foreground service) already ship on Android.
+  `onRequest`, `onPick`, `onStart`, `onEnd`). The Android side of `modules/offgrid-carplay` implements the same
+  module (`OffgridCarPlay`), so the same JS drives both cars: no new data paths.
+- **Voice** (`modules/offgrid-voice`, navigation-guidance audio with transient ducking: the car lowers its audio for
+  the prompts) and **background guidance** (`modules/offgrid-location`'s foreground service) already ship on Android.
 - **Rules:** the Car App Library (`androidx.car.app`) is AndroidX, Apache-2.0, with no Google Play services in it,
   so it doesn't break the no-GMS rule next to libkiwix. The Android Auto app is Google's, but on the user's phone,
   not in our APK. The health gate keeps applying: `HEALTH_FEATURES` already drops the health category from
   Emergencias cerca on Android (`carplay.ts`), and hospitals and pharmacies are general utility for Play
   (`docs/ANDROID_PLAY.md`).
 
-## Design (Android side of `modules/nomad-carplay`)
+## Design (Android side of `modules/offgrid-carplay`)
 
 | iOS (CarPlay) | Android (Android Auto) |
 |---|---|
-| `CarPlaySceneDelegate` | `NomadCarAppService` (category `androidx.car.app.category.NAVIGATION`) + `NomadCarSession` |
+| `CarPlaySceneDelegate` | `OffgridCarAppService` (category `androidx.car.app.category.NAVIGATION`) + `OffgridCarSession` |
 | `CarPlayHub` | `CarHub`: keeps what JS sent, replays it when the car connects, request/answer for lists |
 | `CarMapViewController` (`MLNMapView` in the `CPWindow`) | `CarMap`: the host gives a **Surface**, not a view. A `VirtualDisplay` on it shows a `Presentation` holding a MapLibre `MapView` (same style JSON, route, destination and user layers, same camera rules; the visible area the host reports instead of the safe area) |
 | `CPMapTemplate` + `CPNavigationSession` | `NavigationTemplate` (action strip: Destinos, or Ir / Terminar; map strip: pan, zoom, recentre), `RoutingInfo` (step, distance, next step), `TravelEstimate`, `NavigationManager.navigationStarted/Ended` (the cluster and the host's audio follow it) |
@@ -62,7 +62,7 @@ library's allowlist (Android Auto, Android Automotive).
    - The map frames the whole route beside the preview and keeps it framed when the host recreates the surface
      (it did on a new intent); when the trip ends it follows the driver again.
 3. **Opened from the car with the app closed** (2026-11-05, **done**):
-   - `CarJs`: the session starts the React host if needed and a headless JS task "NomadCar"
+   - `CarJs`: the session starts the React host if needed and a headless JS task "OffgridCar"
      (`src/features/carplay/headless.ts`, registered in `index.ts`) that runs the app's `bootstrap()` without UI
      and lasts while the car is connected (it also keeps JS timers running with the phone's activity paused). The
      phone's activity opened later reuses the same JS (same process; checked).
@@ -93,14 +93,14 @@ library's allowlist (Android Auto, Android Automotive).
   - Build: `ANDROID_AUTOMOTIVE=1 npx expo prebuild --platform android` (`with-android-auto.js`: the
     `app-automotive` artifact, `CarAppActivity` as a launcher entry, minSdk override), then the release APK. For
     `run-as` (to seed fixtures) mark the generated release build type `debuggable true` locally (never committed).
-  - The driver is Android **user 10**: `pm grant --user 10 com.fjlinde.nomadpocket android.permission.ACCESS_FINE_LOCATION`,
-    `cmd location set-location-enabled true --user 10` (off on a new image), `run-as com.fjlinde.nomadpocket --user 10 …`.
+  - The driver is Android **user 10**: `pm grant --user 10 com.deenod.offgrid android.permission.ACCESS_FINE_LOCATION`,
+    `cmd location set-location-enabled true --user 10` (off on a new image), `run-as com.deenod.offgrid --user 10 …`.
   - Seeding Andorra: copy `e2e/fixtures/maps/ad.pmtiles` to `files/content/maps/` and the routing fixtures to
     `files/content/routing/`. Loose files register the map and pack, but the pack's emergency points and places
     are not imported (only a download does that), so the emergency lists come out empty and search finds only the
     tiles' towns; the phone suite downloads from the local catalogs for that reason (`car-00-prepare`).
   - Open `MainActivity` first (React Native starts; opening from the car with the app closed is phase 3), then
-    `am start -n com.fjlinde.nomadpocket/androidx.car.app.activity.CarAppActivity`. GPS: `adb emu geo fix <lon> <lat>`.
+    `am start -n com.deenod.offgrid/androidx.car.app.activity.CarAppActivity`. GPS: `adb emu geo fix <lon> <lat>`.
     Screenshots: `adb exec-out screencap -p -d <id>` with the main display's id (`dumpsys SurfaceFlinger --display-id`);
     taps with `adb shell input tap` in that display's pixels (1024×768).
   - Don't `force-stop` the app while the car shows it: Google's templates host crashes ("Accessed the car host
@@ -112,7 +112,7 @@ library's allowlist (Android Auto, Android Automotive).
 
 ## Not decided yet
 
-- Rename `nomad-carplay` / `NomadCarPlay` to a neutral name (`nomad-car`) once both platforms work: cosmetic, it
+- Rename `offgrid-carplay` / `OffgridCarPlay` to a neutral name (`offgrid-car`) once both platforms work: cosmetic, it
   touches the iOS plugin's autolinking exclusion, so not during the spike.
 - Android Automotive (built-in): its own distribution and the templates host the car must have.
 

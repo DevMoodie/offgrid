@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: en
 source: Agencia de Protección Ambiental de EE. UU. (EPA) | Protect Your Large Animals and Livestock From Wildfire Smoke (Prepare Before a Wildfire: Recordkeeping; Preparing for Evacuations; Evacuation Kit; If You Must Leave Your Animals Behind) | https://www.epa.gov/wildfires/protect-your-large-animals-and-livestock-wildfire-smoke | 24/07/2026
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Agencia de Protección Ambiental de EE. UU. (EPA). Traducción de Nomad Pocket, sin respaldo de la EPA.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Agencia de Protección Ambiental de EE. UU. (EPA). Traducción de Offgrid, sin respaldo de la EPA.
 see: wildfire, evacuation, pets, wildfire-smoke-ash
 keywords: ganado, animales de granja, vacas, cabras, ovejas, cerdos, caballos, rebaño, las cabras y las vacas en el monte, viene el incendio y tengo el ganado fuera, las suelto, soltar el ganado, soltar las vacas, abrir las cercas, abrir las puertas del corral, cortar la alambrada, evacuar el ganado, remolque para el ganado, pienso y agua para los animales, crotales, incendio en el monte, fuego cerca de la granja, dejar los animales, puedo volver a por los animales, explotación ganadera
 ---

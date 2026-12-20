@@ -31,7 +31,7 @@ The treatment of anaphylactic shock is urgent and time sensitive. Immediate acti
 
 - Be aware of nausea, vomiting, abdominal pain, or a feeling of impending doom.
 
-If anaphylactic shock is suspected, immediate medical assistance is crucial. The primary treatment involves administering epinephrine (adrenaline). If an epinephrine auto-injector is available, assist the affected individual in using it, or administer it yourself if you are allowed and trained. Dosage guidelines are typically provided with the injector—0.15 milligrams (mg) for children and 0.3 mg for adults weighing more than 66 pounds [≈ 30 kg, Nomad note].
+If anaphylactic shock is suspected, immediate medical assistance is crucial. The primary treatment involves administering epinephrine (adrenaline). If an epinephrine auto-injector is available, assist the affected individual in using it, or administer it yourself if you are allowed and trained. Dosage guidelines are typically provided with the injector—0.15 milligrams (mg) for children and 0.3 mg for adults weighing more than 66 pounds [≈ 30 kg, Offgrid note].
 
 Further doses of epinephrine may be necessary, administered every 5 to 10 minutes if prescribed and symptoms persist. Additionally, provide supportive measures for treating shock, respiratory failure, circulatory collapse, or cardiac arrest:
 

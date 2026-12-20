@@ -56,7 +56,7 @@ Register and conventions chosen: polite "siz" throughout (sentences use imperati
 | maps:kind.town / maps:kind.hamlet | Town / Hamlet | Kasaba / Mezra | No exact match to Turkish administrative units |
 | library:starters.fire / library:starters.fever | Fire / Fever | Ateş yakma / Yüksek ateş | "Ateş" means both fire and fever, so both are expanded. These are search starters, so check they still find the right articles |
 | guide:sections.13 | Coping | Stresle başa çıkma | Psychological coping; "Psikolojik dayanıklılık" is an alternative |
-| guide:noteBy | Nomad Pocket's note | Nomad Pocket notu | Dropped the genitive to avoid "Pocket'ın/'in" |
+| guide:noteBy | Offgrid's note | Offgrid notu | Dropped the genitive to avoid "Pocket'ın/'in" |
 | prepare:fields.contact.phonePlaceholder | E.g. 600 123 456 | Ör. 0532 123 45 67 | Example phone changed to a Turkish format (also valuePlaceholder "0850 123 45 67", names "Ayşe Yılmaz", "Emre"). Revert if examples should stay literal |
 | prepare:meeting.detailsPlaceholder | E.g. If we can't reach each other, meet there at 6 pm. Wait 1 hour. | Ör. Birbirimize ulaşamazsak saat 18.00'de orada buluşalım. 1 saat bekleyelim. | Changed to 24-hour time and kept "we" forms throughout |
 | prepare:kit.sources | …4 L (about 1 gallon) of water per person per day, as Ready.gov and Spain's Civil Protection advise. | …Ready.gov ve İspanya Sivil Koruma'nın önerdiği gibi kişi başı günde 4 L (yaklaşık 1 galon) su. | Kept faithful; AFAD gives similar guidance but isn't cited in the source |

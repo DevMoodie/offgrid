@@ -32,7 +32,7 @@ Clean and sanitize dishes, utensils, and other surfaces that touch food (like re
 
 1. Wash with hot, soapy water.
 2. Rinse with clean, safe water.
-3. Make a solution of 1 cup (8 oz/240 mL) of unscented household chlorine bleach in 5 gallons [≈ 19 L, Nomad note] of clean water. Soak items for 1 minute in the beach solution (solution should completely cover the items). For items that you can't put in the solution (like countertops), apply solution with a cloth.
+3. Make a solution of 1 cup (8 oz/240 mL) of unscented household chlorine bleach in 5 gallons [≈ 19 L, Offgrid note] of clean water. Soak items for 1 minute in the beach solution (solution should completely cover the items). For items that you can't put in the solution (like countertops), apply solution with a cloth.
 4. Allow to air dry.
 
 ### How to save commercially prepared food
@@ -43,5 +43,5 @@ This includes food in cans, plastic, or metal pouches (like flexible, shelf stab
 2. Brush or wipe away dirt or silt.
 3. Wash cans and pouches with hot, soapy water.
 4. Rinse cans and pouches with clean, safe water.
-5. Sanitize cans and pouches in one of two ways: Place them in a solution of 1 cup (8 oz/240 mL) of unscented household bleach in 5 gallons [≈ 19 L, Nomad note] of water for 15 minutes, OR put them in a pot of water, bring to a boil, and continue boiling for 2 minutes.
+5. Sanitize cans and pouches in one of two ways: Place them in a solution of 1 cup (8 oz/240 mL) of unscented household bleach in 5 gallons [≈ 19 L, Offgrid note] of water for 15 minutes, OR put them in a pot of water, bring to a boil, and continue boiling for 2 minutes.
 6. Use food in cans or pouches as soon as possible.

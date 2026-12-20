@@ -1,4 +1,4 @@
-# Offline-bench libzim server: mirrors modules/nomad-zim's search / suggest / getContent
+# Offline-bench libzim server: mirrors modules/offgrid-zim's search / suggest / getContent
 # over HTTP so a Node script can run the app's retrieval (rag.ts) on the host.
 # Usage: venv/bin/python -I zimserver.py <port> id=/path/a.zim id2=/path/b.zim ...
 import json, sys, threading

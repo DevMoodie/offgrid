@@ -12,7 +12,7 @@ keywords: heat stroke, heatstroke, sunstroke, heat exhaustion, too hot, overheat
 ---
 ## Heat stroke
 
-Heat stroke is the most serious heat-related illness. It occurs when the body can no longer control its temperature: the body's temperature rises rapidly, the sweating mechanism fails, and the body is unable to cool down. When heat stroke occurs, the body temperature can rise to 106°F [≈ 41 °C, Nomad note] or higher within 10 to 15 minutes. Heat stroke can cause permanent disability or death if the person does not receive emergency treatment.
+Heat stroke is the most serious heat-related illness. It occurs when the body can no longer control its temperature: the body's temperature rises rapidly, the sweating mechanism fails, and the body is unable to cool down. When heat stroke occurs, the body temperature can rise to 106°F [≈ 41 °C, Offgrid note] or higher within 10 to 15 minutes. Heat stroke can cause permanent disability or death if the person does not receive emergency treatment.
 
 ### Symptoms
 

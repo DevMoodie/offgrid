@@ -11,7 +11,7 @@ source: Centers for Disease Control and Prevention (CDC, US) | Keeping Children 
 source: Centers for Disease Control and Prevention (CDC, US) | Reunification with Children After a Disaster or Emergency (For families) | https://www.cdc.gov/children-and-school-preparedness/before-during-after/reunification.html | 25/10/2024
 source: Junta de Comunidades de Castilla-La Mancha, 112 (Spain) | Riesgo químico (Confinamiento) | https://112.castillalamancha.es/proteccion-civil/consejos/riesgo-quimico | undated (accessed 31/10/2026)
 source: National Emergency Management Agency (New Zealand) | Get Ready: Make a plan (Make a school emergency plan) | https://getready.govt.nz/assets/Uploads/documents/alternate-formats/large-print/docx/23-make-a-plan-lp-en-aug26.docx | 08/2026
-licence: Written by Nomad Pocket following CDC, 112 Castilla-La Mancha and NEMA New Zealand (Get Ready); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following CDC, 112 Castilla-La Mancha and NEMA New Zealand (Get Ready); our own text, GPL-3.0-or-later like the app.
 see: shelter-in-place, evacuation, family-plan, texts-not-calls, cant-reach-relative, radio-alerts, lost-child, children-after-disaster
 keywords: my son is at school, my daughter is at school, kids at school, children at school, should I go and get him, pick up the kids, collect the children, told to shelter in place, school lockdown, school is locked down, school evacuated, where do I pick up my child, how do we meet up, everything went down while she was at school, blackout with the kids at school, can't call the school, who can collect my child, authorised pick-up, school emergency plan, nursery, secondary school, card in the school bag, meeting point with the kids
 ---

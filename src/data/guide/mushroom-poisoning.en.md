@@ -9,7 +9,7 @@ basis: CDC, MMWR 66(21): Amanita phalloides Mushroom Poisonings — Northern Cal
 source: Centers for Disease Control and Prevention (CDC) | MMWR 66(21): Amanita phalloides Mushroom Poisonings — Northern California, December 2016 (Summary; Household cluster; Discussion) | https://www.cdc.gov/mmwr/volumes/66/wr/mm6621a1.htm | 02/06/2017
 source: SUMMA 112, Comunidad de Madrid (Spain) | El SUMMA 112 informa de los síntomas por intoxicación derivados del consumo de setas | https://www.comunidad.madrid/hospital/summa112/noticia/54017 | 18/11/2017
 source: Instituto Nacional de Toxicología y Ciencias Forenses (Spain) | Servicio de Información Toxicológica (the phone number only, as a fact) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | accessed 31/10/2026
-licence: Written by Nomad Pocket following CDC MMWR 66(21) (2017) and SUMMA 112 (Comunidad de Madrid, 2017); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following CDC MMWR 66(21) (2017) and SUMMA 112 (Comunidad de Madrid, 2017); our own text, GPL-3.0-or-later like the app.
 see: wild-foods, poisoning, dehydration
 keywords: mushroom poisoning, poisoned by mushrooms, ate mushrooms and feel ill, sick after eating mushrooms, vomiting after eating mushrooms, diarrhoea after mushrooms, stomach pain after mushrooms, poisonous mushrooms, deadly mushroom, death cap, amanita, amanita phalloides, we ate wild mushrooms yesterday, foraged mushrooms, mushrooms we picked, child ate a mushroom, everyone ate the mushrooms, keep the mushrooms, leftover mushrooms, how long until symptoms mushrooms, feels better after mushrooms, liver mushrooms, poison centre mushrooms
 ---

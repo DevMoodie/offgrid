@@ -14,7 +14,7 @@ source: Dirección General de Protección Civil y Emergencias | Riesgo químico 
 source: Gobierno Vasco, Departamento de Seguridad | Recomendaciones ante el riesgo químico | https://www.euskadi.eus/recomendaciones-riesgo-quimico/web01-a2larri/es/ | sin fecha (consultada 31/10/2026)
 source: 112 Castilla-La Mancha | Riesgo químico (consejos de protección civil) | https://112.castillalamancha.es/proteccion-civil/consejos/riesgo-quimico | sin fecha (consultada 31/10/2026)
 source: National Weather Service (NOAA, EE. UU.) | Beaufort Wind Scale | https://www.weather.gov/mfl/beaufort | sin fecha (consultada 31/10/2026)
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA), CDC, Protección Civil, Gobierno Vasco, 112 Castilla-La Mancha y NWS; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA), CDC, Protección Civil, Gobierno Vasco, 112 Castilla-La Mancha y NWS; texto propio, GPL-3.0-or-later como la app.
 see: chemical-release, shelter-in-place, chemical-burns, explosion, wounds, bleeding, radio-alerts
 keywords: hacia dónde huir, hacia dónde corro si hay una fuga, a favor del viento, en contra del viento, contra el viento, dirección del viento, de dónde viene el viento, perpendicular al viento, nube tóxica, nube química, ataque químico, gas de guerra, gas mostaza, sarín, cloro, huele a ajo, olor a ajo, huele a mostaza, me refugio en el sótano, subo a un piso alto, el gas pesa más que el aire, la fuga es dentro del edificio, ventanas rotas por la explosión, explosión en la planta química, salgo o me quedo
 ---

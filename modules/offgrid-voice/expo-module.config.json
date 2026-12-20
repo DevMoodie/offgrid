@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["OffgridVoiceModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.offgridvoice.OffgridVoiceModule"]
+  }
+}

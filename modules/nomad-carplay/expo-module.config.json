@@ -1,9 +1,0 @@
-{
-  "platforms": ["apple", "android"],
-  "apple": {
-    "modules": ["NomadCarPlayModule"]
-  },
-  "android": {
-    "modules": ["expo.modules.nomadcarplay.NomadCarPlayModule"]
-  }
-}

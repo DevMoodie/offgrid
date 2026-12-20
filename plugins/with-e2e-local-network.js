@@ -1,4 +1,4 @@
-// Lets the Android E2E build talk plain http to localhost when NOMAD_E2E=1 (`scripts/e2e-android.sh
+// Lets the Android E2E build talk plain http to localhost when OFFGRID_E2E=1 (`scripts/e2e-android.sh
 // --build` prebuilds with it): the content updates flow reads a stand-in Kiwix catalog that the
 // script serves on the Mac and forwards with `adb reverse` (docs/E2E.md). Android refuses
 // cleartext by default; this allows it for localhost only, through a network security config.
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { withAndroidManifest, withDangerousMod } = require('expo/config-plugins');
 
-const NAME = 'nomad_e2e_network';
+const NAME = 'offgrid_e2e_network';
 const XML = `<?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
   <domain-config cleartextTrafficPermitted="true">
@@ -20,7 +20,7 @@ const XML = `<?xml version="1.0" encoding="utf-8"?>
 </network-security-config>
 `;
 
-const isE2E = () => process.env.NOMAD_E2E === '1' && process.env.NOMAD_STORE_BUILD !== '1';
+const isE2E = () => process.env.OFFGRID_E2E === '1' && process.env.OFFGRID_STORE_BUILD !== '1';
 
 function withManifest(config) {
   return withAndroidManifest(config, (config) => {

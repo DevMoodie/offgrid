@@ -1,11 +1,11 @@
 // Offline road routing: routing packs (Valhalla tile extracts, content/routing/*.tar)
-// registered as 'route' items, and routes computed on the device by modules/nomad-route.
+// registered as 'route' items, and routes computed on the device by modules/offgrid-route.
 import { File, FileMode } from 'expo-file-system';
 
 import i18n from '@/i18n';
 import { listItems, upsertItem, type InstalledItem } from '@/features/content/items';
 import { contentFile, toNativePath } from '@/lib/storage';
-import { isNomadRouteAvailable, NomadRoute } from '../../../modules/nomad-route';
+import { isOffgridRouteAvailable, OffgridRoute } from '../../../modules/offgrid-route';
 
 import { distanceMeters, type LatLon } from './geo';
 import { getRegion, regionName } from './regions';
@@ -132,7 +132,7 @@ export class RoutingError extends Error {
 
 /** Installed packs that can route between two points, smallest first. */
 export function packsFor(from: LatLon, to: LatLon): RoutePackItem[] {
-  if (!isNomadRouteAvailable()) return [];
+  if (!isOffgridRouteAvailable()) return [];
   const packs = listRoutePacks();
   const fit = packsForCoverage(
     packs.map((p) => ({ id: p.id, bbox: p.meta.bbox, cells: p.meta.cells, sizeBytes: p.sizeBytes })),
@@ -178,7 +178,7 @@ function stitchablePacks(): Stitchable[] {
 
 /** Whether roads can take the trip: one pack covers both ends, or installed packs join them. */
 export function canRoute(from: LatLon, to: LatLon, costing: Costing): boolean {
-  if (!isNomadRouteAvailable()) return false;
+  if (!isOffgridRouteAvailable()) return false;
   return !!packFor(from, to) || packChains(stitchablePacks(), from, to, costing).length > 0;
 }
 
@@ -199,17 +199,17 @@ const failureOf = (e: unknown) => {
 };
 
 async function openPack(pack: RoutePackItem) {
-  await NomadRoute.open(valhallaConfig(defaults, toNativePath(resolvePackFile(pack))));
+  await OffgridRoute.open(valhallaConfig(defaults, toNativePath(resolvePackFile(pack))));
 }
 
 async function routeIn(pack: RoutePackItem, input: Omit<RouteRequestInput, 'language'>): Promise<Route> {
   await openPack(pack);
-  const route = parseRoute(await NomadRoute.route(routeRequest({ ...input, language: i18n.language })), input.costing, i18n.language);
+  const route = parseRoute(await OffgridRoute.route(routeRequest({ ...input, language: i18n.language })), input.costing, i18n.language);
   // By car, the posted limits along it, from the same pack while it's open (the speed sign while
   // driving). Without them the trip goes on; no sign is shown.
   if (input.costing !== 'auto' || route.shape.length < 2) return route;
   try {
-    const limits = parseSpeedLimits(await NomadRoute.traceAttributes(speedLimitRequest(route.shape, input.costing)));
+    const limits = parseSpeedLimits(await OffgridRoute.traceAttributes(speedLimitRequest(route.shape, input.costing)));
     return { ...route, limits: bridgeLimitGaps(limits, cumulativeDistances(route.shape)) };
   } catch (e) {
     console.warn('[maps] speed limits', e);
@@ -252,7 +252,7 @@ async function stitchChain(chain: Stitchable[], from: LatLon, to: LatLon, costin
     const targets = i === chain.length - 1 ? [{ lat: to.lat, lon: to.lon }] : borders[i].map(seamLocation);
     await openPack(pack.item);
     layers.push(
-      await robustMatrix(async (s, t) => parseMatrix(await NomadRoute.matrix(matrixRequest(s, t, costing))), sources, targets),
+      await robustMatrix(async (s, t) => parseMatrix(await OffgridRoute.matrix(matrixRequest(s, t, costing))), sources, targets),
     );
   }
   const best = bestPath(layers);
@@ -326,7 +326,7 @@ async function rerouteStitch(from: LatLon, to: LatLon, costing: Costing, heading
 }
 
 export function computeRoute(from: LatLon, to: LatLon, costing: Costing, heading?: number | null, rerouting = false): Promise<Route> {
-  if (!isNomadRouteAvailable()) return Promise.reject(new RoutingError('unavailable', 'nomad-route is not in this build'));
+  if (!isOffgridRouteAvailable()) return Promise.reject(new RoutingError('unavailable', 'offgrid-route is not in this build'));
   const packs = packsFor(from, to);
   // An end inside another pack's margin (near a border) may route better across it than on the one pack covering both.
   const nearBorder = listRoutePacks().some((p) => !packs.includes(p) && [from, to].some((x) => covers({ bbox: p.meta.bbox, cells: p.meta.cells }, x)));
@@ -377,7 +377,7 @@ export function computeRoute(from: LatLon, to: LatLon, costing: Costing, heading
  * stitched routes across packs don't take exclusions. Valhalla needs both ends outside the areas.
  */
 export function computeRouteAvoiding(from: LatLon, to: LatLon, costing: Costing, avoid: [number, number][][]): Promise<Route> {
-  if (!isNomadRouteAvailable()) return Promise.reject(new RoutingError('unavailable', 'nomad-route is not in this build'));
+  if (!isOffgridRouteAvailable()) return Promise.reject(new RoutingError('unavailable', 'offgrid-route is not in this build'));
   const pack = packFor(from, to);
   if (!pack) return Promise.reject(new RoutingError('noPack', 'no single routing pack covers both points'));
   return serialized(() => routeIn(pack, { from, to, costing, avoid }));
@@ -386,6 +386,6 @@ export function computeRouteAvoiding(from: LatLon, to: LatLon, costing: Costing,
 /** Releases the open pack (before deleting its file). */
 export function closeRouter(): Promise<void> {
   lastStitch = null;
-  if (!isNomadRouteAvailable()) return Promise.resolve();
-  return serialized(() => NomadRoute.close());
+  if (!isOffgridRouteAvailable()) return Promise.resolve();
+  return serialized(() => OffgridRoute.close());
 }

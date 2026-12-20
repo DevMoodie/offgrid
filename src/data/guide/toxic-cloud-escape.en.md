@@ -14,7 +14,7 @@ source: Dirección General de Protección Civil y Emergencias (Spain) | Riesgo q
 source: Basque Government, Department of Security | Recomendaciones ante el riesgo químico | https://www.euskadi.eus/recomendaciones-riesgo-quimico/web01-a2larri/es/ | undated (accessed 31/10/2026)
 source: 112 Castilla-La Mancha | Riesgo químico (civil protection advice) | https://112.castillalamancha.es/proteccion-civil/consejos/riesgo-quimico | undated (accessed 31/10/2026)
 source: National Weather Service (NOAA, US) | Beaufort Wind Scale | https://www.weather.gov/mfl/beaufort | undated (accessed 31/10/2026)
-licence: Written by Nomad Pocket following Ready.gov (FEMA), CDC, Spain's civil protection, the Basque Government, 112 Castilla-La Mancha and the NWS; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Ready.gov (FEMA), CDC, Spain's civil protection, the Basque Government, 112 Castilla-La Mancha and the NWS; our own text, GPL-3.0-or-later like the app.
 see: chemical-release, shelter-in-place, chemical-burns, explosion, wounds, bleeding, radio-alerts
 keywords: which way to run, which way to go in a gas leak, downwind, upwind, crosswind, wind direction, where is the wind coming from, toxic cloud, chemical cloud, chemical attack, war gas, mustard gas, sarin, chlorine, smells like garlic, garlic smell, mustard smell, shelter in the basement, go upstairs, gas heavier than air, leak inside the building, windows blown out by the explosion, explosion at the chemical plant, stay or leave
 ---

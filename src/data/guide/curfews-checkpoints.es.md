@@ -10,7 +10,7 @@ source: Agencia Estatal Boletín Oficial del Estado | Ley Orgánica 4/1981, de 1
 source: Agencia Estatal Boletín Oficial del Estado | Real Decreto 926/2020, de 25 de octubre, por el que se declara el estado de alarma para contener la propagación de infecciones causadas por el SARS-CoV-2 (art. 5) | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-12898 | 25/10/2020
 source: Agencia Estatal Boletín Oficial del Estado | Ley Orgánica 4/2015, de 30 de marzo, de protección de la seguridad ciudadana (arts. 9, 13, 16 y 36) | https://www.boe.es/buscar/act.php?id=BOE-A-2015-3442 | 23/02/2021
 source: Ready.gov, FEMA (EE. UU.) | Mass Gathering Incidents (When Law Enforcement Arrives) | https://www.ready.gov/mass-gatherings-incidents | 13/05/2026
-licence: Redactado por Nomad Pocket según la Ley Orgánica 4/1981, el Real Decreto 926/2020 y la Ley Orgánica 4/2015 (BOE), y Ready.gov (FEMA); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Ley Orgánica 4/1981, el Real Decreto 926/2020 y la Ley Orgánica 4/2015 (BOE), y Ready.gov (FEMA); texto propio, GPL-3.0-or-later como la app.
 see: calling-112, radio-alerts, documents-money, evacuation
 keywords: toque de queda, estado de alarma, estado de excepción, estado de sitio, restricciones de movimiento, no se puede salir, puedo salir, salir de noche, tengo que salir por una urgencia, urgencia, ir al hospital, comprar medicinas, control policial, control de carretera, me para la policía, guardia civil, militares en la calle, ejército, multa, justificante, salvoconducto, DNI, NIE, documentación, prohibido circular
 ---

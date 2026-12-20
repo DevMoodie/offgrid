@@ -9,7 +9,7 @@ basis: OMS, The treatment of diarrhoea: a manual for physicians and other senior
 source: Organización Mundial de la Salud (OMS) | The treatment of diarrhoea: a manual for physicians and other senior health workers (4.2 Treatment Plan A; 4.3 Treatment Plan B) | https://iris.who.int/handle/10665/43209 | 2005
 source: Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) | Prospecto: Sueroral Casen polvo para solución oral (3. Cómo tomar Sueroral; 5. Conservación) | https://cima.aemps.es/cima/pdfs/p/55838/P_55838.pdf | 06/1999
 source: NHS | Dehydration | https://www.nhs.uk/conditions/dehydration/ | 01/05/2026
-licence: Redactado por Nomad Pocket según la OMS (The treatment of diarrhoea, 2005), el prospecto de Sueroral (AEMPS) y el NHS (Dehydration); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la OMS (The treatment of diarrhoea, 2005), el prospecto de Sueroral (AEMPS) y el NHS (Dehydration); texto propio, GPL-3.0-or-later como la app.
 see: dehydration, diarrhoea-vomiting, feeding-babies, boiling-water, water-bleach
 keywords: suero oral, suero casero, suero oral casero, hacer suero, cómo se prepara el suero, receta suero, sal y azúcar, agua con sal y azúcar, limonada alcalina, no hay suero en la farmacia, sobres de suero, sales de rehidratación, rehidratación oral, cuánto suero le doy, cada cuánto, vomita el suero, bebé deshidratado, fontanela hundida, no quiere las tomas, no come ni bebe, cuándo ir a urgencias, diarrea niño, cuánto dura el suero preparado, sueroral
 ---

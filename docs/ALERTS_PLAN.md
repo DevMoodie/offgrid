@@ -21,7 +21,7 @@ before phase 2: "Phase 1 — status" below.
 
 ## The idea in one paragraph
 
-Nomad Pocket does not issue alerts and does not compete with the government's own channel. Spain's ES-Alert
+Offgrid does not issue alerts and does not compete with the government's own channel. Spain's ES-Alert
 (EU-Alert elsewhere in Europe, WEA in the US) reaches every phone by cell broadcast: no app, no internet, top
 priority, sent only by Protección Civil. That is the channel for "leave now". What no official channel does is
 say **"prepare while you still have a connection"**: AEMET issues its warnings up to 72 h ahead, so an orange
@@ -125,7 +125,7 @@ Out, on purpose:
    check the kit, open the relevant guide card (flood, heat, storm, earthquake, tsunami), call the local
    emergency number (`emergency-numbers.json`). On Android no first-aid content is attached
    (`HEALTH_FEATURES`, `docs/ANDROID_PLAY.md` section 4); weather and quakes are not health features.
-7. **Honest disclaimer** in the opt-in and on the alerts screen: "Nomad Pocket no emite avisos: muestra los
+7. **Honest disclaimer** in the opt-in and on the alerts screen: "Offgrid no emite avisos: muestra los
    publicados por AEMET, MeteoAlarm… y puede retrasarse o no llegar. En una emergencia, sigue siempre las alertas
    de Protección Civil en el móvil (ES-Alert) y llama al 112." (and the English equivalent, with the local number;
    reworded 2026-11-05: "son los que valen" read as if the app's own warnings were worthless).
@@ -181,7 +181,7 @@ Still to do in phase 1:
   (expo-background-task brings `androidx.work` and Room only), `scripts/licenses/android.json` regenerated, R8 keep
   rule for WorkManager's Room database (the release APK crashed at startup without it), ANDROID-07 passes, and the
   background task ran headless on the emulator (`cmd jobscheduler run -f -n androidx.work.systemjobscheduler
-  com.fjlinde.nomadpocket 0`; the run log said "En segundo plano · 3 fuentes").
+  com.deenod.offgrid 0`; the run log said "En segundo plano · 3 fuentes").
 - **Measure** the background runs on the owner's iPhone and an Android phone for a few days: Settings › Avisos
   oficiales › Comprobaciones recientes. That is phase 2's baseline.
 - **Owner**: review the store texts (`docs/store/listing-2.3.0.md`), the privacy policy changes (`site/privacy.html`,
@@ -205,8 +205,8 @@ Still to do in phase 1:
    - `alerts-core.ts`: levels (CAP severity / AEMET nivel / MeteoAlarm awareness_level / GDACS alertlevel), point in
      polygon, distance rule for quakes, USGS/EMSC dedup, the notify policy (new / raised / update / cancel), expiry,
      which sources apply to a country.
-2. **Fetch + state**: `sources.ts` (fetch with timeouts, `User-Agent: NomadPocket/<version>
-   (github.com/franlindebl/nomad-pocket)`, `If-Modified-Since`; base URLs overridable with `EXPO_PUBLIC_ALERTS_*`
+2. **Fetch + state**: `sources.ts` (fetch with timeouts, `User-Agent: Offgrid/<version>
+   (github.com/DevMoodie/offgrid)`, `If-Modified-Since`; base URLs overridable with `EXPO_PUBLIC_ALERTS_*`
    for E2E), `check.ts` (one check: sources → normalised → matched → persisted → notifications), kv keys
    `alerts.enabled`, `alerts.offered`, `alerts.position`, `alerts.cache` (list + fetch time + Last-Modified per
    source), `alerts.notified`, `alerts.runs` (last 50 check times and triggers, for measuring).
@@ -228,7 +228,7 @@ Still to do in phase 1:
 8. **Verify**: unit tests; E2E on the iOS simulator and the Android emulator with a `scripts/e2e-alerts-feed.py`
    serving the fixtures (a warning over the simulator's location: list, detail, Home card, local notification);
    the background task on real phones (`triggerTaskWorkerForTestingAsync` in a debug build; Android
-   `adb shell cmd jobscheduler run -f com.fjlinde.nomadpocket <id>`); then **measure** `alerts.runs` on the owner's
+   `adb shell cmd jobscheduler run -f com.deenod.offgrid <id>`); then **measure** `alerts.runs` on the owner's
    iPhone and an Android phone for a few days. That measurement is phase 2's baseline.
 9. Europe (MeteoAlarm) as soon as its terms and token arrive; it can ship after the rest.
 
@@ -324,18 +324,18 @@ so the registration intent can't change overnight; mirroring the current `GmsRpc
 8. The Mac's corporate TLS proxy may block the emulator's connection to Google (`mtalk.google.com:5228`): spike on a
    real Android phone or another network.
 
-**Spike (about a day, after the owner creates a free Firebase project, Android app `com.fjlinde.nomadpocket`, and a
+**Spike (about a day, after the owner creates a free Firebase project, Android app `com.deenod.offgrid`, and a
 service account key kept out of the repo):**
-- `modules/nomad-push` (Kotlin, Android only): `register(senderId, appId, apiKey, projectId)` → FIS REST → REGISTER
+- `modules/offgrid-push` (Kotlin, Android only): `register(senderId, appId, apiKey, projectId)` → FIS REST → REGISTER
   intent → token; the RECEIVE receiver → a local notification. No Firebase/GMS dependency (the
   `releaseRuntimeClasspath` check in `docs/ANDROID_PLAY.md` stays empty).
 - `scripts/alerts/fcm-send.mjs`: one FCM HTTP v1 message to a token (the service account from the environment).
 - Measure on a real phone: token obtained; delivery with the app in the foreground, in the background, swiped away,
-  after a night in Doze, after `adb shell am set-standby-bucket com.fjlinde.nomadpocket rare`; delivery latency.
+  after a night in Doze, after `adb shell am set-standby-bucket com.deenod.offgrid rare`; delivery latency.
 - Go/no-go written here. Go → Android registers with the server like iPhones (`platform: 'android'`); no-go → the
   fallback above.
 
-**Result (2026-11-12, Xiaomi Mi 9, MIUI on Android 11, Play services 26.42): GO.** `modules/nomad-push` (only our
+**Result (2026-11-12, Xiaomi Mi 9, MIUI on Android 11, Play services 26.42): GO.** `modules/offgrid-push` (only our
 Kotlin, no dependency) and `scripts/alerts/fcm-send.mjs` (FCM v1 with an OAuth JWT from `node:crypto`):
 - FIS REST answered with a FID and auth token (the Firebase-made API key needed no extra headers).
 - The legacy REGISTER intent works. Play services first answers `registration_id = "|ID|1|:MESSENGER"` with its own
@@ -362,8 +362,8 @@ around April 2027 (https://deno.com/blog/cloudflare; the console shows the banne
 among Firebase/Google Cloud (~0 €, nothing to maintain), Cloudflare Workers paid (5 $/month fixed, HTTP/2 to APNs
 unproven) and a Hetzner VPS (~4–5 €/month, patching): **Firebase**, the project the FCM spike already uses.
 
-- Project `nomad-pocket` (owner's personal Google account, created 2026-11-12; Gemini and Google Analytics off),
-  Android app `com.fjlinde.nomadpocket`, FCM HTTP v1 on. Blaze (pay as you go) is needed for Cloud Functions; the
+- Project `offgrid` (owner's personal Google account, created 2026-11-12; Gemini and Google Analytics off),
+  Android app `com.deenod.offgrid`, FCM HTTP v1 on. Blaze (pay as you go) is needed for Cloud Functions; the
   owner adds the billing account and a **1 € budget alert** (alerts don't cap spending: optional later, a function
   that unlinks billing when the budget's Pub/Sub topic fires).
 - Cloud Functions for Firebase (2nd gen, Node 22, TypeScript bundled with esbuild so it can import the app's pure
@@ -460,7 +460,7 @@ Not chosen:
    reads: registrations kept in memory and refreshed by `changedAt` (a warm poll reads ~1 doc a minute plus what
    changed, instead of every row on every source change), `/health` reads one document.
 3. App: registration, push tap → detail, dedup with phase 1, opt-in copy for iPhone ("al momento") vs Android
-   ("cada media hora aprox."). **Done 2026-11-12** (`push-register.ts`, `modules/nomad-push` tap handling, Settings ›
+   ("cada media hora aprox."). **Done 2026-11-12** (`push-register.ts`, `modules/offgrid-push` tap handling, Settings ›
    "Avisos al momento"); the owner's iPhone registered itself (Madrid cell, sandbox). Android end to end **seen
    2026-11-12** on the Pixel_API_36 emulator (Play image) with the corporate VPN off: the IPC handshake gave an FCM
    token, the app registered (`platform: android`, Madrid cell), and `/v1/test-push` reached our receiver through FCM

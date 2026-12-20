@@ -15,7 +15,7 @@ Candles are a part of many celebrations, but open flames make them dangerous if 
 
 - Consider using battery-operated flameless candles, which can look, smell and feel like real candles.
 - If you do use lit candles, make sure they are in stable holders and place them where they cannot be knocked down easily.
-- Keep candles at least 12 inches [≈ 30 cm, Nomad note] away from anything that burns.
+- Keep candles at least 12 inches [≈ 30 cm, Offgrid note] away from anything that burns.
 - Blow out candles when you leave a room or home, or when you go to bed.
 - Don't use lit candles in bedrooms, bathrooms and sleeping areas.
 - Use flashlights, not candles, if you have a power outage.

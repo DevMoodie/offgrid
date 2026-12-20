@@ -12,7 +12,7 @@ keywords: golpe de calor, insolación, agotamiento por calor, mucho calor, se ha
 ---
 ## Golpe de calor
 
-El golpe de calor es la más grave de las enfermedades relacionadas con el calor. Se produce cuando el cuerpo ya no puede controlar su temperatura: la temperatura corporal aumenta rápidamente, el mecanismo de sudoración falla y el cuerpo no logra enfriarse. Cuando ocurre un golpe de calor, la temperatura corporal puede aumentar a 106 °F [≈ 41 °C, nota de Nomad] o más en un periodo de 10 a 15 minutos. El golpe de calor puede causar discapacidad permanente o la muerte si la persona no recibe tratamiento de emergencia.
+El golpe de calor es la más grave de las enfermedades relacionadas con el calor. Se produce cuando el cuerpo ya no puede controlar su temperatura: la temperatura corporal aumenta rápidamente, el mecanismo de sudoración falla y el cuerpo no logra enfriarse. Cuando ocurre un golpe de calor, la temperatura corporal puede aumentar a 106 °F [≈ 41 °C, nota de Offgrid] o más en un periodo de 10 a 15 minutos. El golpe de calor puede causar discapacidad permanente o la muerte si la persona no recibe tratamiento de emergencia.
 
 ### Síntomas del golpe de calor
 

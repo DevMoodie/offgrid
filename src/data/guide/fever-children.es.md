@@ -16,8 +16,8 @@ No todos los resfriados o tipos de tos requieren una visita a la consulta del m�
 
 Algunos síntomas pueden indicar que su hijo puede tener algo más grave que un resfriado. Para todos los niños, llame al médico si observa alguno de estos síntomas:
 
-- Fiebre de 100.4 grados Fahrenheit [≈ 38 °C, nota de Nomad] o superior en un bebé de 2 meses o menos.
-- A Fiebre de 102 grados Fahrenheit [≈ 38,9 °C, nota de Nomad] o superior en niños de cualquier edad.
+- Fiebre de 100.4 grados Fahrenheit [≈ 38 °C, nota de Offgrid] o superior en un bebé de 2 meses o menos.
+- A Fiebre de 102 grados Fahrenheit [≈ 38,9 °C, nota de Offgrid] o superior en niños de cualquier edad.
 - Labios azules.
 - Respiración dificultosa, incluyendo el ensanchamiento de las fosas nasales con cada respiración; sibilancias, respiración rápida, las costillas se muestran con cada respiración o falta de aire.
 - Dolor de cabeza intenso.

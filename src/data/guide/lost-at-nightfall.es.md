@@ -10,7 +10,7 @@ source: Guardia Civil, Servicio de Montaña (Ministerio del Interior) | Rescate 
 source: U.S. National Park Service (NPS) | Outdoor Emergency Plan (What to do if you get lost) | https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf | sin fecha (PDF del 21/06/2023)
 source: US Army | ATP 3-50.21, Survival (ch. 6: ¶6-14, 6-16) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
 source: Federal Aviation Administration (FAA) | Aeronautical Information Manual, 6-2-7 Search and Rescue (Body Signal Illustrations) | https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según la Guardia Civil (Servicio de Montaña), el NPS, el ATP 3-50.21 del Ejército de EE. UU. y la FAA; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Guardia Civil (Servicio de Montaña), el NPS, el ATP 3-50.21 del Ejército de EE. UU. y la FAA; texto propio, GPL-3.0-or-later como la app.
 see: distress-signals, signalling-rescue, improvised-shelter, shelter-lean-to-debris-hut, hypothermia, making-fire, calling-112
 keywords: perdido de noche, se está haciendo de noche, anochece, me quedo quieto o sigo andando, perdido en el monte, perdido en la montaña, pasar la noche en el monte, noche a la intemperie, frío de noche, aislarse del suelo, ahorrar batería, helicóptero de rescate, señales al helicóptero, que me vea el helicóptero, brazos en Y, necesito ayuda, no necesito ayuda, hacerme visible, silbato, linterna, chaleco reflectante, 062, rescate en montaña, esperar al rescate
 ---

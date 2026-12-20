@@ -8,7 +8,7 @@ kind: own
 basis: ERC Guidelines 2021: Cardiac arrest in special circumstances (avalanche); ICAR (International Commission for Alpine Rescue) recommendations on companion rescue in avalanches; AEMET, avalanche danger bulletin
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2021: Cardiac arrest in special circumstances (Avalanche) | https://doi.org/10.1016/j.resuscitation.2021.02.017 | 2021
 source: AEMET | Boletín de peligro de aludes | https://www.aemet.es/es/eltiempo/prediccion/montana?w=2&p=nieve | accessed 01/11/2026
-licence: Written by Nomad Pocket following ERC Guidelines 2021, ICAR and AEMET; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2021, ICAR and AEMET; our own text, GPL-3.0-or-later like the app.
 see: calling-112, cpr-adult, hypothermia, recovery-position, signalling-rescue, altitude-sickness
 keywords: avalanche, snow slide, my friend is buried, buried under the snow, buried by an avalanche, an avalanche came down, what do we do now, avalanche rescue, dig someone out of snow, transceiver, beacon, avalanche probe, snow shovel, under the snow, we can't see him, where is he buried, how long can someone survive under snow, avalanche danger, avalanche bulletin
 ---

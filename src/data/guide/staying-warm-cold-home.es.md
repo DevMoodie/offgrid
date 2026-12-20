@@ -11,7 +11,7 @@ source: National Institute on Aging (NIH, EE. UU.) | Cold Weather Safety for Old
 source: UK Health Security Agency (Reino Unido) | Keeping warm and well: staying safe in cold weather | https://www.gov.uk/government/publications/keeping-warm-and-well-staying-safe-in-cold-weather/top-tips-for-keeping-warm-and-well-this-winter | 28/04/2026
 source: CDC (EE. UU.) | Safety Guidelines: During & After a Winter Storm | https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html | 25/08/2026
 source: FEMA, Ready.gov (EE. UU.) | Power Outages | https://www.ready.gov/power-outages | 06/04/2026
-licence: Redactado por Nomad Pocket según el Ministerio de Sanidad (Plan de bajas temperaturas 2025-2026), NIA, UKHSA, CDC y Ready.gov; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Ministerio de Sanidad (Plan de bajas temperaturas 2025-2026), NIA, UKHSA, CDC y Ready.gov; texto propio, GPL-3.0-or-later como la app.
 see: heating-without-power, hypothermia, carbon-monoxide, butane-heater, power-outage, disabilities-older, babies-cold
 keywords: frío en casa, casa fría, piso frío, sin calefacción, no tengo calefacción, mantener el piso caliente, por la noche sin calefacción, cómo no pasar frío, hace un frío que pela, muerto de frío en casa, abrigarse en casa, capas de ropa, dormir con frío, mantas, gorro para dormir, bebidas calientes, abuela sola con frío, abuelo con frío, persona mayor sola, evitar la hipotermia, vecina mayor, ola de frío, apagón en invierno, no puedo pagar la calefacción, dónde ir si hace frío
 ---

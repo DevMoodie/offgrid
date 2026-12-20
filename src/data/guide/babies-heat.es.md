@@ -12,7 +12,7 @@ source: NHS (Reino Unido) | Dehydration | https://www.nhs.uk/conditions/dehydrat
 source: The Lullaby Trust (Reino Unido) | Safer sleep in hot weather | https://www.lullabytrust.org.uk/baby-safety/travel-and-weather/hot-weather/ | 27/08/2026
 source: CDC (EE. UU.) | Infants and Children and Heat | https://www.cdc.gov/heat-health/risk-factors/infants-and-children.html | 25/06/2024
 source: Ministerio de Sanidad | Plan Nacional de Actuaciones Preventivas de los Efectos del Exceso de Temperaturas sobre la Salud 2026 (Anexo III) | https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/publicaciones/docs/planNacionalExcesoTemperaturas_2026.pdf | 28/04/2026
-licence: Redactado por Nomad Pocket según NSW Health, el NHS, The Lullaby Trust, los CDC y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NSW Health, el NHS, The Lullaby Trust, los CDC y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: heat-stroke, dehydration, extreme-heat, feeding-babies, fever-children, recovery-position, cpr-child
 keywords: bebé con calor, mi bebé está muy caliente, el bebé no quiere comer, no quiere el pecho, no quiere el biberón, bebé deshidratado, ola de calor bebé, sin aire acondicionado, calor en agosto, cómo refrescar al bebé, baño de agua tibia, ventilador bebé, darle agua al bebé, cuánta agua bebé, lactancia con calor, pañal seco, moja menos pañales, fontanela hundida, bebé flojo, bebé adormilado, golpe de calor bebé, niño en el coche, tapar el carrito, niño pequeño con calor
 ---

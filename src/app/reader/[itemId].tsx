@@ -38,7 +38,7 @@ import {
   type ZimLoadEndEvent,
   type ZimNavigationEvent,
   type ZimWebViewRef,
-} from '../../../modules/nomad-zim';
+} from '../../../modules/offgrid-zim';
 
 type Panel = null | 'text' | 'more';
 type SheetKind = null | 'search' | 'library' | 'toc';

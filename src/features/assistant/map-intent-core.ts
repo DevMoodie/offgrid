@@ -644,7 +644,7 @@ export const MAP_TOOL_RULE: Record<'es' | 'en', string> = {
   en: 'If the user asks to find a kind of place (pharmacy, hospital, petrol station, water, shelter, police…) near somewhere, directions or travel time to a place, or where they are, call search_map, not search_library.',
 };
 
-/** Added to the router's instructions when maps are installed (the router's map fields, nomad-llm SearchDecision). */
+/** Added to the router's instructions when maps are installed (the router's map fields, offgrid-llm SearchDecision). */
 export const MAP_ROUTER_RULES = [
   'The assistant can also search the offline maps. Set map to true when the latest message asks to find a kind of place near somewhere (pharmacy, hospital, health centre, petrol station, drinking water, shelter, police, supermarket, hardware shop, town hall, embassy, defibrillator), how to get to a place or how long it takes, or where the user is. Then set search to false.',
   'mapAction: nearby (places of a kind near somewhere), go_nearest (take me to the nearest one), route (directions or travel time to a destination), where_am_i. mapCategory: the kind of place in the user\'s words. mapPlace: the town, address or landmark, or the origin of a route; empty for the user\'s position. mapDestination: only for route.',
@@ -830,7 +830,7 @@ const NOT_PLACES = new Set(
     'atención', 'llama', 'llamar', 'después', 'antes', 'primero', 'segundo', 'luego', 'este', 'esta', 'estos', 'estas', 'su', 'sus',
     'the', 'a', 'an', 'if', 'in', 'on', 'of', 'and', 'or', 'but', 'also', 'note', 'source', 'sources', 'step', 'steps', 'call', 'then',
     'first', 'this', 'these', 'it', 'its', 'you', 'your', 'we', 'i', 'he', 'she', 'they',
-    'wikipedia', 'nomad', 'pocket', 'internet', 'gps', 'utm', 'osm', 'openstreetmap', 'cruz', 'roja', 'guardia', 'civil', 'protección',
+    'wikipedia', 'offgrid', 'internet', 'gps', 'utm', 'osm', 'openstreetmap', 'cruz', 'roja', 'guardia', 'civil', 'protección',
     'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
     'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
     'saturday', 'sunday', 'january', 'february', 'march', 'april', 'june', 'july', 'august', 'september', 'october', 'november',

@@ -23,7 +23,7 @@ Antes de comenzar la RCP, evalúe a la persona. Tóquele el hombro y grite ¿Est
 
 - Coloque la base de una de sus manos en el centro del pecho de la persona y fije su otra mano encima
 - Ponga sus hombros por encima de sus manos y mantenga los codos rectos
-- Empuje hacia abajo, con fuerza y rápido, hasta unas dos pulgadas de profundidad [≈ 5 cm, nota de Nomad]
+- Empuje hacia abajo, con fuerza y rápido, hasta unas dos pulgadas de profundidad [≈ 5 cm, nota de Offgrid]
 - Mantenga un ritmo constante de alrededor de 100 a 120 compresiones por minuto
 - Permita que el pecho vuelva a elevarse completamente antes de cada compresión
 

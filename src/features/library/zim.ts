@@ -1,10 +1,10 @@
-// JS facade over the native ZIM module (modules/nomad-zim).
+// JS facade over the native ZIM module (modules/offgrid-zim).
 // CONTRACT: other features (assistant RAG, courses, home) import only from here.
 // The signatures below are stable.
 import { getItem } from '@/features/content/items';
 import { toNativePath } from '@/lib/storage';
 
-import { NomadZim, isNomadZimAvailable, type NativeZimHit, type NativeZimInfo } from '../../../modules/nomad-zim';
+import { OffgridZim, isOffgridZimAvailable, type NativeZimHit, type NativeZimInfo } from '../../../modules/offgrid-zim';
 
 import { parseCollection, type CollectionDoc } from './collection';
 import { decodeEntities, extractHeadings, extractLinks, htmlToText, metaRefreshTarget, stripTags, type Heading } from './html';
@@ -74,15 +74,15 @@ function toInfo(n: NativeZimInfo): ZimInfo {
 /** Open (or return already-open) archive for an installed item. */
 export async function openArchive(itemId: string, fileUri: string): Promise<ZimInfo> {
   const cached = infos.get(itemId);
-  if (cached && NomadZim.isOpen(itemId)) return cached;
+  if (cached && OffgridZim.isOpen(itemId)) return cached;
   const pending = opening.get(itemId);
   if (pending) return pending;
   const gen = generation.get(itemId) ?? 0;
-  const p = NomadZim.openArchive(itemId, toNativePath(fileUri))
+  const p = OffgridZim.openArchive(itemId, toNativePath(fileUri))
     .then((n) => {
       // Closed (e.g. deleted) while it was opening: don't leave it open behind our back.
       if ((generation.get(itemId) ?? 0) !== gen) {
-        NomadZim.closeArchive(itemId);
+        OffgridZim.closeArchive(itemId);
         throw new Error('ARCHIVE_CLOSED');
       }
       const info = toInfo(n);
@@ -101,14 +101,14 @@ export function closeArchive(itemId: string): void {
   collections.delete(itemId);
   opening.delete(itemId);
   infos.delete(itemId);
-  if (isNomadZimAvailable()) NomadZim.closeArchive(itemId);
+  if (isOffgridZimAvailable()) OffgridZim.closeArchive(itemId);
 }
 
 /** Opens an installed item's archive on demand. Null when not installed / unreadable. */
 async function ensureOpen(itemId: string): Promise<ZimInfo | null> {
-  if (!isNomadZimAvailable()) return null;
+  if (!isOffgridZimAvailable()) return null;
   const cached = infos.get(itemId);
-  if (cached && NomadZim.isOpen(itemId)) return cached;
+  if (cached && OffgridZim.isOpen(itemId)) return cached;
   const item = getItem(itemId);
   if (!item || item.kind !== 'zim') return null;
   try {
@@ -156,7 +156,7 @@ export async function suggest(itemIds: string[], query: string, limit = 20): Pro
     itemIds.map(async (id) => {
       if (!(await ensureOpen(id))) return [];
       try {
-        return (await NomadZim.suggest(id, q, limit)).map((h) => toHit(id, h, false));
+        return (await OffgridZim.suggest(id, q, limit)).map((h) => toHit(id, h, false));
       } catch {
         return [];
       }
@@ -178,9 +178,9 @@ export async function search(itemIds: string[], query: string, limit = 20, perAr
       const info = await ensureOpen(id);
       if (!info) return [];
       try {
-        const hits = info.hasFulltextIndex ? await NomadZim.search(id, q, perArchive) : [];
+        const hits = info.hasFulltextIndex ? await OffgridZim.search(id, q, perArchive) : [];
         if (hits.length) return hits.map((h) => toHit(id, h));
-        return (await NomadZim.suggest(id, q, perArchive)).map((h) => toHit(id, h, false));
+        return (await OffgridZim.suggest(id, q, perArchive)).map((h) => toHit(id, h, false));
       } catch {
         return [];
       }
@@ -204,7 +204,7 @@ export async function getArticleHtml(itemId: string, path: string): Promise<{ ti
   try {
     let target = path;
     for (let hop = 0; hop < 4; hop++) {
-      const c = await NomadZim.getContent(itemId, target);
+      const c = await OffgridZim.getContent(itemId, target);
       if (!c || !c.mimeType.startsWith('text/html')) return null;
       const next = metaRefreshTarget(c.content, c.path);
       if (!next || next === c.path || hop === 3) return { title: c.title, html: c.content, path: c.path };
@@ -225,7 +225,7 @@ export type ZimEntry = { path: string; title: string; mimeType: string; size: nu
 export async function listEntries(itemId: string, mimePrefix: string, maxScan: number): Promise<{ entries: ZimEntry[]; complete: boolean } | null> {
   if (!(await ensureOpen(itemId))) return null;
   try {
-    const r = await NomadZim.listEntries(itemId, mimePrefix, maxScan);
+    const r = await OffgridZim.listEntries(itemId, mimePrefix, maxScan);
     return { entries: r.entries.map((e) => ({ ...e, size: Number(e.size) || 0 })), complete: !!r.complete };
   } catch {
     return null;
@@ -236,7 +236,7 @@ export async function listEntries(itemId: string, mimePrefix: string, maxScan: n
 export async function getPdfText(itemId: string, path: string, maxPages: number): Promise<{ pages: string[]; title: string | null; locked: boolean } | null> {
   if (!(await ensureOpen(itemId))) return null;
   try {
-    const r = await NomadZim.getPdfText(itemId, path, maxPages);
+    const r = await OffgridZim.getPdfText(itemId, path, maxPages);
     return r ? { pages: r.pages ?? [], title: r.title ?? null, locked: !!r.locked } : null;
   } catch {
     return null;
@@ -254,7 +254,7 @@ export async function getLinks(itemId: string, path: string): Promise<ZimLink[]>
 export async function listArticles(itemId: string, limit: number): Promise<ZimLink[]> {
   if (!(await ensureOpen(itemId))) return [];
   try {
-    return (await NomadZim.listArticles(itemId, limit)).map((h) => ({ path: h.path, title: h.title }));
+    return (await OffgridZim.listArticles(itemId, limit)).map((h) => ({ path: h.path, title: h.title }));
   } catch {
     return [];
   }
@@ -264,7 +264,7 @@ export async function listArticles(itemId: string, limit: number): Promise<ZimLi
 export async function getJson<T>(itemId: string, path: string): Promise<T | null> {
   if (!(await ensureOpen(itemId))) return null;
   try {
-    const c = await NomadZim.getContent(itemId, path);
+    const c = await OffgridZim.getContent(itemId, path);
     return c ? (JSON.parse(c.content) as T) : null;
   } catch {
     return null;
@@ -281,7 +281,7 @@ export async function getMainPath(itemId: string): Promise<string | null> {
   const info = await ensureOpen(itemId);
   if (!info) return null;
   try {
-    return (await NomadZim.getMainPath(itemId)) ?? info.mainPath;
+    return (await OffgridZim.getMainPath(itemId)) ?? info.mainPath;
   } catch {
     return info.mainPath;
   }
@@ -290,7 +290,7 @@ export async function getMainPath(itemId: string): Promise<string | null> {
 export async function randomPath(itemId: string): Promise<string | null> {
   if (!(await ensureOpen(itemId))) return null;
   try {
-    return await NomadZim.randomPath(itemId);
+    return await OffgridZim.randomPath(itemId);
   } catch {
     return null;
   }
@@ -302,7 +302,7 @@ export async function getCollection(itemId: string): Promise<CollectionDoc[] | n
   if (!(await ensureOpen(itemId))) return null;
   let docs: CollectionDoc[] | null = null;
   try {
-    const db = await NomadZim.getContent(itemId, 'database.js');
+    const db = await OffgridZim.getContent(itemId, 'database.js');
     docs = db ? parseCollection(db.content) : null;
   } catch {
     docs = null;
@@ -315,7 +315,7 @@ export async function getCollection(itemId: string): Promise<CollectionDoc[] | n
 export async function openExternally(itemId: string, path: string): Promise<boolean> {
   if (!(await ensureOpen(itemId))) return false;
   try {
-    return await NomadZim.openExternally(itemId, path);
+    return await OffgridZim.openExternally(itemId, path);
   } catch {
     return false;
   }
@@ -328,9 +328,9 @@ export function getOpenInfo(itemId: string): ZimInfo | null {
 
 /** iOS: excludes a file or directory from iCloud backup. No-op elsewhere. */
 export async function excludeFromBackup(fileUri: string): Promise<boolean> {
-  if (!isNomadZimAvailable()) return false;
+  if (!isOffgridZimAvailable()) return false;
   try {
-    return await NomadZim.excludeFromBackup(toNativePath(fileUri));
+    return await OffgridZim.excludeFromBackup(toNativePath(fileUri));
   } catch {
     return false;
   }

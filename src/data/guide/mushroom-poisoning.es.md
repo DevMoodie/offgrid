@@ -9,7 +9,7 @@ basis: CDC, MMWR 66(21): Amanita phalloides Mushroom Poisonings — Northern Cal
 source: Centers for Disease Control and Prevention (CDC) | MMWR 66(21): Amanita phalloides Mushroom Poisonings — Northern California, December 2016 (Summary; Household cluster; Discussion) | https://www.cdc.gov/mmwr/volumes/66/wr/mm6621a1.htm | 02/06/2017
 source: SUMMA 112, Comunidad de Madrid | El SUMMA 112 informa de los síntomas por intoxicación derivados del consumo de setas | https://www.comunidad.madrid/hospital/summa112/noticia/54017 | 18/11/2017
 source: Instituto Nacional de Toxicología y Ciencias Forenses | Servicio de Información Toxicológica (solo el teléfono, como dato) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según CDC MMWR 66(21) (2017) y SUMMA 112 (Comunidad de Madrid, 2017); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según CDC MMWR 66(21) (2017) y SUMMA 112 (Comunidad de Madrid, 2017); texto propio, GPL-3.0-or-later como la app.
 see: wild-foods, poisoning, dehydration
 keywords: intoxicación por setas, envenenamiento por setas, he comido setas y me encuentro mal, nos hemos intoxicado con setas, vómitos después de comer setas, diarrea después de comer setas, dolor de tripa por setas, setas venenosas, seta mortal, amanita, amanita phalloides, oronja verde, cicuta verde, comimos setas ayer, setas del monte, setas que cogimos, el niño ha comido una seta, todos comieron setas, guardar las setas, restos de setas, cuánto tardan los síntomas de las setas, ya se encuentra mejor después de las setas, hígado y setas, toxicología setas
 ---

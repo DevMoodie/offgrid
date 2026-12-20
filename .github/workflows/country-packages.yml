@@ -40,7 +40,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Must match the engine the app embeds (modules/nomad-route: valhalla-mobile 0.6.4).
+  # Must match the engine the app embeds (modules/offgrid-route: valhalla-mobile 0.6.4).
   # Pinned by digest: the job runs it with the repo mounted, so a re-pushed tag must not get in.
   VALHALLA_IMAGE: ghcr.io/valhalla/valhalla:3.9.1@sha256:4fd114eb1d26b8fc2f43bcb3df234c1b63a0bf13c277405e5943d5361dc575de
   PARTS: ${{ github.event.inputs.parts || 'all' }}

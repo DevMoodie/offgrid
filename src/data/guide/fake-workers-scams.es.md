@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: Alertas y consejos contra estafas de la Policía Nacional y la Guardia Civil (Ministerio del Interior); consejos contra estafas tras desastres de la FTC de EE. UU.
 source: Ministerio del Interior (Policía Nacional y Guardia Civil) | Alertas y consejos contra estafas y robos con engaño | https://www.policia.es | 2026
-licence: Redactado por Nomad Pocket según consejos de la Policía Nacional, la Guardia Civil y la FTC; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según consejos de la Policía Nacional, la Guardia Civil y la FTC; texto propio, GPL-3.0-or-later como la app.
 see: calling-112, insurance-claims-aid, intruder, texts-not-calls, flood-return-home
 keywords: ha venido un hombre de la compañía de la luz, falso técnico, dice que es del gas, dice que es del ayuntamiento, quiere entrar en casa, le abro, estafa, estafas tras inundación, timo, falso fontanero, falso revisor, revisión del gas, personas que llaman a la puerta, me piden dinero, pagar en efectivo, donaciones falsas, ayudas falsas, mensaje sospechoso, sms falso, personas mayores estafadas, vecinos mayores, no abrir la puerta
 ---

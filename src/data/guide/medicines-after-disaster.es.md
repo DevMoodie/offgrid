@@ -8,7 +8,7 @@ kind: translation
 translatedFrom: en
 source: US Food and Drug Administration (FDA) | Safe Drug Use After a Natural Disaster (After a Natural Disaster; Drugs Exposed to Excessive Heat or Unsafe Water; Exception for Lifesaving Drugs; Drugs that Need to Be Reconstituted; Drugs that Need Refrigeration) | https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster | 01/09/2026
 source: US Food and Drug Administration (FDA) | Don't Be Tempted to Use Expired Medicines (Expired medicines can be risky) | https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines | 31/10/2024
-licence: Dominio público (obras del Gobierno de EE. UU.). Fuente: Administración de Alimentos y Medicamentos de EE. UU. (FDA). Traducción de Nomad Pocket, sin respaldo de la FDA.
+licence: Dominio público (obras del Gobierno de EE. UU.). Fuente: Administración de Alimentos y Medicamentos de EE. UU. (FDA). Traducción de Offgrid, sin respaldo de la FDA.
 see: insulin-no-power, first-aid-kit, pain-relievers, water-after-flood, power-outage
 keywords: medicamentos tras una inundación, se me han mojado las medicinas, pastillas mojadas, agua de la riada, medicinas con calor, medicinas de un incendio, medicamento caducado, pastillas caducadas, puedo tomar un medicamento caducado, fecha de caducidad, CAD, EXP, medicamento de nevera sin luz, se ha ido la luz y tengo medicinas en la nevera, insulina sin nevera, antibiótico en suspensión, preparar el antibiótico con agua, agua embotellada, no hay farmacia, reponer medicamentos
 ---

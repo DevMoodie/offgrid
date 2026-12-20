@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: en
 source: Centers for Disease Control and Prevention (CDC) | Home-Canned Foods (Key points; Foodborne botulism; Safe canning methods; When in doubt, throw it out!) | https://www.cdc.gov/botulism/prevention/home-canned-foods.html | 25/04/2024
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Nomad Pocket, sin respaldo de los CDC.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Offgrid, sin respaldo de los CDC.
 see: food-after-flood, emergency-food, poisoning
 keywords: conservas caseras, conserva casera, botes de cristal, tarros, frascos, esterilizar botes, botulismo, tapa abombada, bote hinchado, lata hinchada, el bote pierde líquido, sale espuma al abrir, olla a presión, baño maría, alimentos poco ácidos, cuánto tiempo hervir, es seguro comerlo, tomate casero, pimientos en conserva, setas en conserva, encurtidos
 ---
@@ -36,7 +36,7 @@ Las temperaturas altas pueden destruir la toxina que causa el botulismo. Hierva 
 - Alimentos que contengan tomates en conserva casera
 - Todas las conservas caseras de alimentos poco ácidos
 
-A altitudes inferiores a 1000 pies [≈ 300 m, nota de Nomad], hierva los alimentos durante 10 minutos. Añada 1 minuto por cada 1000 pies [≈ 300 m, nota de Nomad] adicionales de altitud.
+A altitudes inferiores a 1000 pies [≈ 300 m, nota de Offgrid], hierva los alimentos durante 10 minutos. Añada 1 minuto por cada 1000 pies [≈ 300 m, nota de Offgrid] adicionales de altitud.
 
 ## Si tiene dudas, ¡deséchelo!
 

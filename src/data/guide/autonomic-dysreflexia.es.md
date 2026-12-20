@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: US Department of Veterans Affairs (VA) | Autonomic Dysreflexia (AD), SCI patient handout (What is autonomic dysreflexia?; Signs & symptoms; Take it seriously!; What you need to do) | https://www.va.gov/files/2023-04/edu-autonomic-dysreflexia_0.pdf | sin fecha (archivo de 09/04/2019, publicado 04/2023)
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Departamento de Asuntos de Veteranos de EE. UU. (VA). Traducción de Nomad Pocket, sin respaldo del VA.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Departamento de Asuntos de Veteranos de EE. UU. (VA). Traducción de Offgrid, sin respaldo del VA.
 note: En España, si los síntomas continúan llame al 112 y diga que es una disreflexia autonómica por lesión medular. Si es otra persona quien los tiene, siéntela, afloje la ropa que apriete y llame al 112.
 see: stroke, heart-attack, disabilities-older, wheelchair-users
 keywords: disreflexia, disrreflexia, disreflexia autonómica, lesión medular, lesionado medular, tetrapléjico, parapléjico, tetraplejia, lesión por encima de T6, me duele mucho la cabeza de golpe, dolor de cabeza fuerte de repente, me sube la tensión, tensión muy alta, la tensión por las nubes, sudo y me pongo rojo, piel de gallina, nariz taponada, pulso lento, vejiga llena, sonda doblada, sonda atascada, bolsa de orina llena, estreñimiento, ropa apretada, qué hago

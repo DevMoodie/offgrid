@@ -2,7 +2,7 @@
 import { AppState, Platform } from 'react-native';
 import { create } from 'zustand';
 
-import { getSystemModelStatus, type SystemModelInfo } from '../../../modules/nomad-llm';
+import { getSystemModelStatus, type SystemModelInfo } from '../../../modules/offgrid-llm';
 
 /** Only iOS has one (Apple Foundation Models); on Android the status is always 'unsupported'. */
 export const HAS_SYSTEM_MODEL = Platform.OS === 'ios';

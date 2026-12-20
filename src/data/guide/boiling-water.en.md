@@ -36,7 +36,7 @@ Boiling is the best way to kill germs in water.
 
 **If the water is cloudy**, first filter it through a clean cloth, paper towel, or coffee filter. Another option is to let it settle. Then, draw off the clear water and follow the steps below.
 
-- Bring clear water to a rolling boil for 1 minute (at elevations above 6,500 feet [≈ 2,000 m, Nomad note], boil for 3 minutes).
+- Bring clear water to a rolling boil for 1 minute (at elevations above 6,500 feet [≈ 2,000 m, Offgrid note], boil for 3 minutes).
 - Let the boiled water cool.
 - Store the boiled water in clean, sanitized containers with tight covers.
 

@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 13, ¶13-14, 13-21, 13-22, 13-24, 13-25, 13-34, 13-35, 13-37, 13-39) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
-licence: Dominio público (obra del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 4-02.11. Traducción de Nomad Pocket, sin respaldo del Ejército de EE. UU.
+licence: Dominio público (obra del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 4-02.11. Traducción de Offgrid, sin respaldo del Ejército de EE. UU.
 see: fractures, sprains, wounds
 keywords: férula, férula improvisada, tablilla, entablillar el brazo, inmovilizar el brazo, cómo inmovilizo el brazo, brazo roto, brazo torcido, se ha caído y tiene el brazo torcido, muñeca rota, antebrazo roto, mi hijo se ha roto el brazo, el niño tiene el brazo torcido, cabestrillo, hacer un cabestrillo, cabestrillo con un pañuelo, pañuelo triangular, férula de cartón, dedos fríos, dedos morados, dedos dormidos, demasiado apretado
 ---

@@ -35,7 +35,7 @@ High temperatures can destroy the toxin that causes botulism. Boil the following
 - Foods containing home-canned tomatoes
 - All low-acid home-canned foods
 
-At altitudes below 1,000 feet [≈ 300 m, Nomad note], boil foods for 10 minutes. Add 1 minute for each additional 1,000 feet [≈ 300 m, Nomad note] of elevation.
+At altitudes below 1,000 feet [≈ 300 m, Offgrid note], boil foods for 10 minutes. Add 1 minute for each additional 1,000 feet [≈ 300 m, Offgrid note] of elevation.
 
 ## When in doubt, throw it out!
 

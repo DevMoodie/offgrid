@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: en
 source: Departamento de Defensa de EE. UU., DENIX (Programa educativo 3Rs de seguridad ante explosivos) | Explosives Safety | https://denix.osd.mil/uxo/explosives-safety | 27/10/2022
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Departamento de Defensa de EE. UU., Programa educativo 3Rs de seguridad ante explosivos (DENIX). Traducción de Nomad Pocket, sin respaldo del Departamento de Defensa.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Departamento de Defensa de EE. UU., Programa educativo 3Rs de seguridad ante explosivos (DENIX). Traducción de Offgrid, sin respaldo del Departamento de Defensa.
 note: En España, avise al 112, al 062 (Guardia Civil) o al 091 (Policía Nacional); se encargan los especialistas en explosivos (TEDAX) de la Guardia Civil y de la Policía Nacional.
 see: suspicious-object, air-raid, explosion
 keywords: misil sin explotar, bomba sin explotar, trozo de misil, restos de misil, proyectil, obús, granada, granada de mano, granada de mortero, munición, munición sin explotar, artefacto explosivo, lo puedo mover, lo puedo tocar, he encontrado una bomba, bomba de la guerra civil, cohete sin explotar, dron caído, tedax, artificieros, he encontrado un obús en el campo, recuerdo de guerra

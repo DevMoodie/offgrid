@@ -9,7 +9,7 @@ basis: EPA (EE. UU.), Frequent Questions on Lithium-Ion Batteries (My computer h
 source: EPA (EE. UU.) | Frequent Questions on Lithium-Ion Batteries | https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries | consultada 01/11/2026
 source: USFA, FEMA (EE. UU.) | Lithium-Ion Batteries: Everyday Convenience, Hidden Fire Risks | https://www.usfa.fema.gov/blog/lithium-ion-batteries/ | consultada 01/11/2026
 source: USFA, FEMA (EE. UU.) | Risks and response strategies for lithium-ion battery fires | https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/ | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según EPA y USFA/FEMA (EE. UU.); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según EPA y USFA/FEMA (EE. UU.); texto propio, GPL-3.0-or-later como la app.
 keywords: batería hinchada, batería inflada, batería del portátil hinchada, batería abombada, el móvil se hincha, móvil hinchado, batería hinchada del móvil, huele raro, huele a quemado, se calienta mucho, batería caliente, el cargador quema, batería de litio, patinete eléctrico, bicicleta eléctrica, batería de patinete, powerbank, cargador del móvil, la tiro a la basura, tirar la batería, punto limpio, humo de batería, batería echa humo, batería silba, incendio de batería
 see: house-fire, calling-112
 ---

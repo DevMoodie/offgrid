@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: Centers for Disease Control and Prevention (CDC) | Masks and Respiratory Viruses Prevention (An additional strategy…; How it works; Steps you can take; Key times for prevention) | https://www.cdc.gov/respiratory-viruses/prevention/masks.html | 18/08/2025
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Nomad Pocket, sin respaldo de los CDC.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Offgrid, sin respaldo de los CDC.
 see: handwashing, caring-sick-person, disinfecting-surfaces, mask-care
 keywords: mascarilla, mascarillas, qué mascarilla, mascarilla quirúrgica, FFP2, N95, KN95, mascarilla de tela, respirador, cómo ponerse la mascarilla, ajuste de la mascarilla, sirve la mascarilla, gripe, covid, virus, epidemia, pandemia, brote, contagio, contagioso, alguien tose, protegerse del virus, sitios con mucha gente
 ---

@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: IDIGER, Bogotá's district institute for risk management (Colombia), advice for being trapped in a lift (published on bogota.gov.co); the reassurance about air and the cabin phone are our own general guidance, not from that source
 source: Alcaldía de Bogotá (Colombia) with IDIGER | ¿Qué hacer en caso de quedar atrapado en un ascensor? | https://bogota.gov.co/mi-ciudad/seguridad/personas-atrapadas-en-un-ascensor | accessed 01/11/2026
-licence: Written by Nomad Pocket following IDIGER (Bogotá, Colombia); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following IDIGER (Bogotá, Colombia); our own text, GPL-3.0-or-later like the app.
 keywords: stuck in the lift, trapped in the lift, stuck in the elevator, trapped in the elevator, lift has stopped, lift broken down, power cut lift, blackout lift, neighbour stuck in the lift, how to get someone out of the lift, alarm button, lift between floors, claustrophobia, fire brigade lift, lift company, open the lift doors
 see: power-outage, panic-attack, high-rise-fire
 ---

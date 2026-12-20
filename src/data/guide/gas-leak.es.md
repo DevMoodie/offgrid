@@ -8,7 +8,7 @@ kind: own
 basis: Ready.gov (FEMA), Earthquakes (daños tras un terremoto: fugas de gas y agua); CDC y CPSC, Carbon monoxide (aire libre, llamar a emergencias); consejos de seguridad habituales de las distribuidoras de gas y los bomberos (olor a gas, cortar la llave, no accionar interruptores)
 source: Ready.gov (FEMA) | Earthquakes (Staying safe after an earthquake) | https://www.ready.gov/earthquakes | consultada 01/11/2026
 source: CDC | About Carbon Monoxide Poisoning | https://www.cdc.gov/carbon-monoxide/about/index.html | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA), CDC, CPSC y los consejos de seguridad de distribuidoras de gas y bomberos; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA), CDC, CPSC y los consejos de seguridad de distribuidoras de gas y bomberos; texto propio, GPL-3.0-or-later como la app.
 see: calling-112, carbon-monoxide, explosion, earthquake, evacuation, butane-heater, utility-shutoffs
 keywords: huele a gas, olor a gas, fuga de gas, escape de gas, huele a gas en la cocina, huele a gas en la escalera, huele a huevos podridos, se ha apagado la llama, gas butano, bombona, llave del gas, enciendo la luz, interruptor, chispa, explosión de gas, después del bombardeo huele a gas, después del terremoto huele a gas, qué hago si huele a gas, he dejado el gas abierto, el gas se ha estado escapando, tubería de gas rota, contador del gas
 ---

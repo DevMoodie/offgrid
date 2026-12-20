@@ -15,7 +15,7 @@ source: Junta de Comunidades de Castilla-La Mancha, 112 | El Servicio de Emergen
 source: Spanish Ministry of Health | Introducción al Catálogo de Centros de Atención Urgente Extrahospitalaria | https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/intro_Urg_Extrahosp.htm | undated (accessed 31/10/2026)
 source: Alicante City Council | Servicios de emergencia | https://www.alicante.es/es/contenidos/servicios-emergencia | undated (accessed 31/10/2026)
 source: La Moncloa, Ministry of Equality | Teléfono 016: ¿qué es y cómo funciona? | https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/igualdad/Paginas/2026/telefono-016-que-es.aspx | 01/04/2026
-licence: Written by Nomad Pocket following the Spanish Government's general access point, the European Commission, the 112 services of Madrid, La Rioja and Castilla-La Mancha and the Spanish Ministry of Health; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Spanish Government's general access point, the European Commission, the 112 services of Madrid, La Rioja and Castilla-La Mancha and the Spanish Ministry of Health; our own text, GPL-3.0-or-later like the app.
 see: help-without-voice-call, texts-not-calls, radio-alerts, distress-signals, signalling-rescue, road-accident, phones-batteries
 keywords: 112, call 112, how do I call 112, what number do I call, emergency number in Spain, emergency phone number, no signal, no coverage, no credit, no SIM card, emergency calls only, SOS only, 112 busy, 112 not answering, nobody picks up, other emergency numbers, police number, fire brigade, ambulance, ask what's happening, overload the line, what to say to 112, give my address, I don't speak Spanish, 911 in Spain
 ---

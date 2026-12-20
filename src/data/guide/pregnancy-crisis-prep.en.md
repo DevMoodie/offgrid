@@ -15,7 +15,7 @@ source: Spanish Agency of Medicines and Medical Devices (AEMPS), CIMA | Package 
 source: Spanish Agency of Medicines and Medical Devices (AEMPS), CIMA | Package leaflet: Aspirina 500 mg comprimidos (Embarazo) | https://cima.aemps.es/cima/dochtml/p/2011/P_2011.html | accessed 31/10/2026
 source: National Highway Traffic Safety Administration (NHTSA) | If You're Pregnant: Seat Belt Recommendations for Drivers and Passengers | https://www.nhtsa.gov/vehicle-safety/seat-belts | accessed 31/10/2026
 source: NHS (UK) | Travelling in pregnancy (Car travel in pregnancy) | https://www.nhs.uk/pregnancy/keeping-well/travelling/ | 17/08/2022
-licence: Written by Nomad Pocket following CDC, ACNM, AEMPS, NHTSA and NHS; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following CDC, ACNM, AEMPS, NHTSA and NHS; our own text, GPL-3.0-or-later like the app.
 see: labour-signs, childbirth, pregnancy-late-warning-signs, pregnancy-early-emergencies, evacuation, grab-and-go, panic-attack
 keywords: pregnant, pregnancy, I'm pregnant, 38 weeks pregnant, we have to evacuate and I'm pregnant, what do I take, how do I travel, seat belt when pregnant, birth without a hospital, what to have ready for a birth at home, birth kit, hospital bag, pregnancy notes, maternity records, fever when pregnant, I have a fever and I'm pregnant, what can I take when pregnant, paracetamol in pregnancy, ibuprofen in pregnancy, aspirin in pregnancy, scared of giving birth alone, I'm so stressed, I can't stop crying, shelter when pregnant, pregnant in an emergency
 ---

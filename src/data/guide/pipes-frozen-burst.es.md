@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: orientación general de seguridad doméstica (cierre de la llave de paso, corte de la corriente, calor suave sin llama); ready.gov (DHS/FEMA), Winter Weather: aislar y proteger las tuberías de la helada, no calentar la casa con cocina o horno de gas. Los pasos concretos son de redacción propia y no proceden de una sola fuente oficial.
 source: Ready.gov (DHS/FEMA, EE. UU.) | Winter Weather (Preparing for Winter Weather) | https://www.ready.gov/winter-weather | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según ready.gov (DHS/FEMA) y orientación general de seguridad doméstica; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según ready.gov (DHS/FEMA) y orientación general de seguridad doméstica; texto propio, GPL-3.0-or-later como la app.
 keywords: tubería congelada, se ha congelado la tubería, tubería helada, descongelar tubería, no sale agua del grifo, grifo congelado, helada tuberías, tubería reventada, se ha roto una tubería, tubería rota, sale agua por la pared, fuga de agua, chorro de agua, escape de agua, llave de paso, cortar el agua, cómo cerrar el agua, inundación en casa, goteo del grifo, aislar tuberías, secador para descongelar, tubería de la calle congelada
 see: winter-storm, utility-shutoffs, power-outage, insurance-claims-aid, flood-cleanup-health, electric-shock
 ---

@@ -11,7 +11,7 @@ source: Ministerio de Agricultura, Pesca y Alimentación (MAPA) | Influenza avia
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Preventing Bird Flu Infections (If you find a sick or dead wild bird; Food safety) | https://www.cdc.gov/bird-flu/prevention/index.html | 16/07/2026
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Backyard Flock Owners and Bird Flu | https://www.cdc.gov/bird-flu/risk-factors/backyard-flock-owners.html | 19/09/2025
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | What To Know About Bird Flu (hoja CS330109A) | https://www.cdc.gov/bird-flu/media/pdfs/2024/07/Bird-Flu-Exposure-Handout.pdf | 31/03/2022
-licence: Redactado por Nomad Pocket según el MITECO, el MAPA y los CDC; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el MITECO, el MAPA y los CDC; texto propio, GPL-3.0-or-later como la app.
 see: handwashing, masks, livestock, pets, disinfecting-surfaces
 keywords: gripe aviar, influenza aviar, se me han muerto varias gallinas de golpe, gallinas muertas, se mueren las gallinas, pollos muertos, aves muertas, pájaros muertos, palomas muertas, gaviotas muertas, cigüeñas muertas, he encontrado un pájaro muerto, ave enferma, nos podemos contagiar, contagiarnos, puede ser gripe aviar, he tocado un pájaro muerto, animal muerto, a quién aviso, oficina comarcal agraria, veterinario oficial, se puede comer la gallina, huevos de gallinas enfermas, H5N1, el gato ha mordido un pájaro muerto
 ---

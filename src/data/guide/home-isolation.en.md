@@ -11,7 +11,7 @@ source: Centers for Disease Control and Prevention (CDC, US) | Preventing Spread
 source: Centers for Disease Control and Prevention (CDC, US) | Caring for Someone Sick | https://www.cdc.gov/flu/takingcare/caring-for-someone.html | 22/03/2024
 source: Centers for Disease Control and Prevention (CDC, US) | Before, During, and After an Emergency (Contact your school) | https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html | 24/12/2025
 source: FEMA (US) | Ready.gov: Make a Plan | https://www.ready.gov/plan | 01/09/2026
-licence: Written by Nomad Pocket following the Spanish Ministry of Health, CDC and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Spanish Ministry of Health, CDC and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
 see: caring-sick-person, masks, handwashing, disinfecting-surfaces, stomach-bug-home, calling-112, family-plan
 keywords: isolate a sick person, isolation at home, quarantine, self-isolating, confined, small flat, small apartment, one bathroom, sharing a bathroom, separate room, not infect the family, contagious, mask at home, take food without infecting, leave shopping at the door, my grandmother lives alone, elderly person isolating, visiting someone sick, I'm sick and look after my kids alone, single parent sick, who looks after the children, teach children to call 112, flu, covid, epidemic
 ---

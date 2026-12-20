@@ -10,7 +10,7 @@ source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Evacua
 source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Build a Kit (Additional Emergency Supplies) | https://www.ready.gov/kit | 01/07/2026
 source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Prepare Your Pets for Disasters | https://www.ready.gov/pets | 20/03/2026
 source: Swedish Civil Defence and Resilience Agency (MCF, antes MSB) | In case of crisis or war (Evacuation: things to bring), MCF0180 | https://rib.msb.se/filer/pdf/31523.pdf | junio 2026
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA) y MCF (Suecia); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA) y MCF (Suecia); texto propio, GPL-3.0-or-later como la app.
 see: emergency-kit, evacuation, documents-money, papers-cash-spain, pets, phones-batteries, medicine-reserve, utility-shutoffs, family-plan
 keywords: nos tenemos que ir, hay que irse en diez minutos, salir corriendo de casa, qué meto en la mochila, qué me llevo, qué cojo, mochila de emergencia, bolsa para salir, lo imprescindible, nos desalojan, orden de evacuación, medicinas, DNI, papeles, cargador, batería externa, dinero en efectivo, gafas, cosas del bebé, pañales, el perro, el gato, transportín, cerrar el gas, dejar una nota
 ---

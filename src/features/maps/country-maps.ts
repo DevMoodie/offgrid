@@ -26,7 +26,7 @@ import {
 } from '@/features/downloads/manager';
 import i18n from '@/i18n';
 import { contentDir, contentFile, deleteFile } from '@/lib/storage';
-import { copyInto } from '../../../modules/nomad-files';
+import { copyInto } from '../../../modules/offgrid-files';
 
 import { oneAssemblyAtATime } from './assembly';
 import { fetchCatalog } from './catalog-fetch';
@@ -327,7 +327,7 @@ async function assembleMap(map: CountryMap, bundledPoints: boolean, from?: Downl
       await oneAssemblyAtATime(async () => {
         console.log(`[dltrace] assemble ${map.id} waited ${Date.now() - start} ms`);
         tmp.create();
-        // Natively, one block in memory at a time (nomad-files): a part takes seconds, so the
+        // Natively, one block in memory at a time (offgrid-files): a part takes seconds, so the
         // country's removal is checked between parts.
         let offset = 0;
         for (const part of parts) {

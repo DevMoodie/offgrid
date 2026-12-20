@@ -1,4 +1,4 @@
-// Bundled content catalog (src/data/catalog.json). Modeled on NOMAD's
+// Bundled content catalog (src/data/catalog.json). Modeled on OFFGRID's
 // collections/kiwix-categories.json: categories → cumulative tiers → resources,
 // extended for multiple languages and courses.
 import type { Hue } from '@/theme';
@@ -43,7 +43,7 @@ export type CatalogTier = {
    * (features/onboarding/kit-core.ts). At most one, the first; a collection may have none (Computing).
    */
   recommended?: boolean;
-  /** Tier slug whose resources are included too (cumulative tiers, like NOMAD). */
+  /** Tier slug whose resources are included too (cumulative tiers, like OFFGRID). */
   includesTier?: string;
   /** Resource ids; filtered at runtime by the user's content languages. */
   resources: string[];

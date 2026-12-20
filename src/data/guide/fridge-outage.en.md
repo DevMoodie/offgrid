@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: es
 source: Ministerio de Derechos Sociales, Consumo y Agenda 2030 (La Moncloa) | Consumo publica recomendaciones sobre los alimentos conservados en el frigorífico y el congelador tras el apagón eléctrico | https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/derechos-sociales-consumo-agenda-2030/paginas/2025/290425-alimentos-apagon-electrico.aspx | 29/04/2025
-licence: Source of the data: lamoncloa.gob.es website, Ministry of the Presidency (Spain). Note by the Ministry of Social Rights, Consumer Affairs and 2030 Agenda; last updated 29/04/2025. Translated by Nomad Pocket. The Government of Spain does not sponsor or endorse this app.
+licence: Source of the data: lamoncloa.gob.es website, Ministry of the Presidency (Spain). Note by the Ministry of Social Rights, Consumer Affairs and 2030 Agenda; last updated 29/04/2025. Translated by Offgrid. The Government of Spain does not sponsor or endorse this app.
 see: power-outage, emergency-food, food-after-flood, insulin-no-power
 keywords: fridge, refrigerator, freezer, power cut, power outage, blackout, no electricity, food in the fridge, throw food away, thawed, defrosted, refreeze, meat, fish, eggs, milk, leftovers, how long does the fridge stay cold, spoiled food, food gone off, ice crystals, is it safe to eat
 ---

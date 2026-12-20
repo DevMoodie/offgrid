@@ -3,7 +3,7 @@
 // an email the user reviews and sends from their mail app (nothing leaves the device otherwise).
 // No `@/` imports: unit tests load this file directly.
 
-export const REPORT_EMAIL = 'fran.linde.blazquez@gmail.com';
+export const REPORT_EMAIL = 'support@deenod.com';
 
 // Mail apps and Android intents cut long mailto: URLs; an answer is rarely longer than this.
 const MAX_ANSWER = 1500;

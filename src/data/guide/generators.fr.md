@@ -12,7 +12,7 @@ keywords: groupe électrogène, générateur, générateur électrique, groupe �
 ---
 ## Utilisation d'appareils pendant les pannes de courant
 
-Installez des détecteurs de monoxyde de carbone avec batterie de secours dans des emplacements centraux à chaque niveau de votre maison. Les générateurs, les réchauds de camping ou les barbecues au charbon doivent toujours être utilisés à l'extérieur et à au moins 20 pieds [≈ 6 m, note de Nomad] des fenêtres. N'utilisez jamais une cuisinière ou un four à gaz pour chauffer votre maison.
+Installez des détecteurs de monoxyde de carbone avec batterie de secours dans des emplacements centraux à chaque niveau de votre maison. Les générateurs, les réchauds de camping ou les barbecues au charbon doivent toujours être utilisés à l'extérieur et à au moins 20 pieds [≈ 6 m, note d’Offgrid] des fenêtres. N'utilisez jamais une cuisinière ou un four à gaz pour chauffer votre maison.
 
 ## Sécurité des générateurs
 

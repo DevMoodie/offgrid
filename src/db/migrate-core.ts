@@ -1,9 +1,9 @@
 // Moving the app's SQLite files, the pure part. Two one-time moves, both run before
 // anything reads the files:
-// - splitting nomad.db: up to 1.1.0 it held the user's data (chats, history, bookmarks,
+// - splitting offgrid.db: up to 1.1.0 it held the user's data (chats, history, bookmarks,
 //   saved places) together with data derived from downloads: the map search index (up to
 //   ~1 GB for a country) and the emergency points (tens of MB), in Documents/SQLite. The
-//   user's tables are copied into a new nomad.db (on iOS under Library/Application
+//   user's tables are copied into a new offgrid.db (on iOS under Library/Application
 //   Support, out of the Files app), which stays small enough for any backup (Android's
 //   cloud backup skips an app over 25 MB whole). The old file, which then only adds
 //   derived tables, becomes the search index under Documents/content (out of backups):
@@ -43,7 +43,7 @@ export const SIDECARS = ['-wal', '-journal', '-shm'] as const;
 export const SPLIT_VERSION = 4;
 
 /**
- * The user's tables of nomad.db up to SPLIT_VERSION - 1, copied by the split and dropped
+ * The user's tables of offgrid.db up to SPLIT_VERSION - 1, copied by the split and dropped
  * from the retired file. The others (search index, emergency points) stay in the old file.
  */
 export const USER_TABLES = [
@@ -112,10 +112,26 @@ export function moveDb(env: Env, from: string, to: string, replace = false) {
   env.rename(from, to);
 }
 
-// --- Splitting nomad.db --------------------------------------------------------
+/**
+ * Installs from before the app's files were renamed keep the user's database as nomad.db:
+ * it becomes `user`, unless a database is already there.
+ */
+export function adoptOldName(env: Env, old: string, user: string) {
+  if (!env.exists(old) || env.exists(user)) return;
+  // Fold the journal into the main file first, so a kill while moving loses nothing.
+  const db = env.open(old);
+  try {
+    db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+  } finally {
+    db.close();
+  }
+  moveDb(env, old, user);
+}
+
+// --- Splitting offgrid.db --------------------------------------------------------
 
 export type SplitPaths = {
-  /** Where nomad.db lived up to 1.1.0 (expo-sqlite's default directory). */
+  /** Where offgrid.db lived up to 1.1.0 (expo-sqlite's default directory). */
   legacy: string;
   /** Where the user's database lives now (the same path on Android). */
   user: string;
@@ -124,7 +140,7 @@ export type SplitPaths = {
 };
 
 export type SplitState = {
-  /** A pre-split nomad.db (index tables inside) is at `legacy`. */
+  /** A pre-split offgrid.db (index tables inside) is at `legacy`. */
   legacy: boolean;
   /** A split user database is at `user`. */
   user: boolean;
@@ -267,8 +283,8 @@ export const COPY_INDEX_STATE = `INSERT OR IGNORE INTO index_sources (item_id, i
 /**
  * A pre-split map_sources held the index state and the emergency point state together: the
  * index state moves into index_sources and map_sources keeps the emergency state only, as
- * in a fresh index file (its index columns stay, always NULL). Run on a retired nomad.db
- * when it is cleaned, and on the old nomad.db itself for a launch whose split failed (the
+ * in a fresh index file (its index columns stay, always NULL). Run on a retired offgrid.db
+ * when it is cleaned, and on the old offgrid.db itself for a launch whose split failed (the
  * index is still inside it; the split later carries both tables over with the file).
  * Idempotent; run it in a transaction.
  */
@@ -279,9 +295,9 @@ export const ADOPT_INDEX_STATE = `
   UPDATE map_sources SET index_version = NULL, index_zoom = NULL, indexed_at = NULL;`;
 
 /**
- * Turns a retired nomad.db into a plain index file: its index state into index_sources
+ * Turns a retired offgrid.db into a plain index file: its index state into index_sources
  * (ADOPT_INDEX_STATE; the emergency points and their state stay), and the user tables
- * (already copied to the new nomad.db) dropped, their pages zeroed.
+ * (already copied to the new offgrid.db) dropped, their pages zeroed.
  * One transaction: a kill leaves it as it was, done again on the next open. Only call it
  * on the index file, once the split database exists. Returns whether it did anything.
  */

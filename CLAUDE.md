@@ -30,7 +30,7 @@ English. User-facing strings are Spanish + English (i18n).
 | `docs/ESSENTIAL_CONTENT.md` | What "Essential" means (= the onboarding kit), each collection's essential archives, and why the kit proposes the top Wikipedia articles (bench + coverage measurements) |
 | `docs/DOWNLOADS_SPEED_PLAN.md` | Analysis + plan for faster downloads (mirror throughput, parallel chunks, resume, keep awake); ready to pick up |
 | `docs/OFFICIAL_POINTS.md` | Emergency points completed with official registers where OSM lacks them (Spain: pharmacies, hospitals, health centres from the regions and REGCESS, monthly `official-points.yml` → merged into the packs); sources, licences, matching rules, and the goal of doing every country. `docs/OFFICIAL_POINTS_WORLD.md`: what every other country publishes, and the order to do them |
-| `docs/ANDROID_AUTO_PLAN.md` | Android Auto navigation (CarPlay's twin on Android): design, phases, Desktop Head Unit testing, Play's car review. Spike in `modules/nomad-carplay/android`, off by default (`plugins/with-android-auto.js`) |
+| `docs/ANDROID_AUTO_PLAN.md` | Android Auto navigation (CarPlay's twin on Android): design, phases, Desktop Head Unit testing, Play's car review. Spike in `modules/offgrid-carplay/android`, off by default (`plugins/with-android-auto.js`) |
 | `docs/ALERTS_PLAN.md` | Official alerts (AEMET, MeteoAlarm, USGS/EMSC quakes, NWS, ECCC, GDACS) in two phases: 1) the app reads the feeds and notifies locally, no server; 2) push from our own server on Firebase (Cloud Functions + Firestore, `server/alerts/`): APNs on iOS, and on Android FCM through the phone's Play services over IPC with only free code in the APK; the server reads NWS, ECCC (Canada) and MeteoAlarm (35 European countries) and matches them by zone (`server/alerts/src/zones.ts`). Verified sources and sizes, owner's decisions, task lists; fixtures in `src/features/alerts/fixtures/` |
 | `docs/ASSISTANT_MAP_PLAN.md` | Assistant answers map questions (nearest X near a place, routes, where am I / 112, saved places, lost, before dark, alerts on the route, trip prep): intent layer before the health gate, answers as map cards from the data (never the model), 24 use cases in 3 phases |
 | `AGENTS.md` | Generic Expo rules (kept for other agents; same rules repeated below) |
@@ -44,11 +44,11 @@ English. User-facing strings are Spanish + English (i18n).
 - Expo Router (`src/app/`), headless tabs (`expo-router/ui`) with our own bar (`components/TabBar.tsx`), native stacks and
   form sheets. State: zustand. Persistence: expo-sqlite (+ `expo-sqlite/kv-store`).
   Files: expo-file-system 58 (`File`, `Directory`, `DownloadTask`). i18n: i18next.
-- Native: local Expo modules `modules/nomad-zim` (libkiwix/libzim),
-  `modules/nomad-llm` (Apple Foundation Models, iOS only; Android offers downloadable models only) and `modules/nomad-route`
-  (Valhalla routing via Rallista valhalla-mobile 0.6.4), `modules/nomad-files` (streaming sha-256
-  and file copies for multi-GB downloads), `modules/nomad-location` (Android location and compass
-  without Google Play services; import location only from `src/lib/location.ts`), `modules/nomad-push` (Android FCM
+- Native: local Expo modules `modules/offgrid-zim` (libkiwix/libzim),
+  `modules/offgrid-llm` (Apple Foundation Models, iOS only; Android offers downloadable models only) and `modules/offgrid-route`
+  (Valhalla routing via Rallista valhalla-mobile 0.6.4), `modules/offgrid-files` (streaming sha-256
+  and file copies for multi-GB downloads), `modules/offgrid-location` (Android location and compass
+  without Google Play services; import location only from `src/lib/location.ts`), `modules/offgrid-push` (Android FCM
   registration and receiving through the phone's Play services over IPC, our own code only, no dependency); `llama.rn` 0.13.0-rc.8
   (GGUF); `@maplibre/maplibre-react-native` 11.5 (+ `@protomaps/basemaps` styles).
 - Min OS: iOS 16.4 (Expo 58 floor), Android 8.0 (API 26). CNG: `ios/` and `android/`
@@ -90,7 +90,7 @@ src/components/ui/  design system (Text, Screen, Button, Card, ListRow, …)
 src/theme/          tokens + useTheme()        src/i18n/  i18next, locales/<lang>/<ns>.json
 src/db/             SQLite files, schema/migrations, kv   src/lib/   storage paths, format, units, pmtiles/
 src/stores/         settings (persisted)       src/data/catalog.json  bundled content catalog
-modules/            nomad-zim, nomad-llm, nomad-route, nomad-files, nomad-location, nomad-fold (Swift/Obj-C++/Kotlin Expo modules)
+modules/            offgrid-zim, offgrid-llm, offgrid-route, offgrid-files, offgrid-location, offgrid-fold (Swift/Obj-C++/Kotlin Expo modules)
 plugins/            config plugins (Android backup rules, no Firebase)   locales/  localised InfoPlist strings (es, en)
 scripts/            check-i18n, validate-catalog, licenses.mjs (+ licenses/), e2e*, maps/ (asset generators),
                     routing/ (pack builds), store-screenshots
@@ -108,7 +108,7 @@ docs/               the docs above + screenshots/ + store/
   `registerInit(…)` (startup). Add one import line to `src/features/registry.ts`.
   Inits must be idempotent and fast; heavy work goes in a `setTimeout`/background promise.
 - **Contracts between features.** Other features use ZIM archives only through
-  `src/features/library/zim.ts` (never `modules/nomad-zim` directly, except the reader's
+  `src/features/library/zim.ts` (never `modules/offgrid-zim` directly, except the reader's
   `<ZimWebView>`); downloads only through `features/downloads/manager.ts`; installed
   content only through `features/content/items.ts` (one exception: ZIM id migration in
   `library/register.ts` rewrites rows directly). Details in ARCHITECTURE.md.
@@ -126,7 +126,7 @@ docs/               the docs above + screenshots/ + store/
   pressable inside another pressable (iOS merges it — VoiceOver and Maestro can't reach
   it): use `ListRow`'s `trailingAction`. Add a `testID` when an E2E flow needs it and
   list it in `docs/E2E.md`.
-- **Database.** Two SQLite files, only opened inside `src/db`: `db()` is `nomad.db` (user data and the
+- **Database.** Two SQLite files, only opened inside `src/db`: `db()` is `offgrid.db` (user data and the
   content registry, small, backed up) and `indexDb()` is `content/index/search.db` (map search index and
   emergency points, derived, out of backups). Key-value state goes through `@/db/kv`, never
   `expo-sqlite/kv-store` (ESLint enforces it, and bans `openDatabaseSync/Async` outside `src/db`).
@@ -139,7 +139,7 @@ docs/               the docs above + screenshots/ + store/
 - **expo-file-system 58 gotchas.** int64 values (sizes, progress) arrive as **BigInt**:
   wrap in `Number()`. `File.move/copy` return Promises: await them. Hermes has no
   `Intl.RelativeTimeFormat` (see `lib/format.ts`). **Never `File.digest` a big file** (on iOS it
-  holds the whole file in memory: a 2 GB map part got the app killed): use `modules/nomad-files`
+  holds the whole file in memory: a 2 GB map part got the app killed): use `modules/offgrid-files`
   `sha256`, and its `copyInto` for multi-GB copies instead of `FileHandle.readBytes` loops in JS.
 - **Pure, tested modules** (`src/lib/{pmtiles,mvt}`, `features/assistant/{rag-core,health-terms,models,markdown,dictation-core,report-core,suggestions,map-intent-core}`,
   `features/library/html`, `features/catalog/{opds,health-core,editions-core,search-core}`, `features/downloads/{mirrors,errors,groups,segments-core,budget-core,restore-core}`,
@@ -160,7 +160,7 @@ docs/               the docs above + screenshots/ + store/
 
 - iOS 26: native large title blank in native tabs → in-content titles (above); the native tabs are gone since,
   the in-content titles stayed.
-- Android R8 strips libkiwix JNI fields → `modules/nomad-zim/android/consumer-rules.pro`.
+- Android R8 strips libkiwix JNI fields → `modules/offgrid-zim/android/consumer-rules.pro`.
 - Android R8 strips the constructor of WorkManager's Room database (`WorkDatabase_Impl`, built by reflection; WorkManager
   comes with expo-background-task for official alerts): the release APK crashed at startup → keep rule in `app.json`
   (`expo-build-properties` `android.extraProguardRules`). Any new library on Room needs nothing more; check a release
@@ -180,7 +180,7 @@ docs/               the docs above + screenshots/ + store/
 - Archive pages must stay offline: the WKURLSchemeHandler / `shouldInterceptRequest` responses
   carry a CSP and iOS compiles a content rule list (`docs/ARCHITECTURE.md`, ZIM library). On Android
   an archive's JS storage (PouchDB…) is per archive origin (`https://<uuid>.zim.local`).
-- Valhalla on iOS: never include Valhalla/boost headers in `modules/nomad-route/ios`
+- Valhalla on iOS: never include Valhalla/boost headers in `modules/offgrid-route/ios`
   sources. Our copies of their inline templates won at link time and tile-extract
   searches silently failed ("No suitable edges", 171). Call the wrapper's free functions.
   Its `route_action` also turns any C++ exception into 171: attach lldb with a
@@ -190,11 +190,11 @@ docs/               the docs above + screenshots/ + store/
   and `ENGINE_VALHALLA` (`features/maps/routing-core.ts`, which hides packs of another version)
   in step with valhalla-mobile's bundled Valhalla (3.9.1); the workflow pins it by digest,
   so a bump needs the new tag's digest too.
-- No Google Play services in the APK (GPL next to libkiwix): Android location is `modules/nomad-location`
+- No Google Play services in the APK (GPL next to libkiwix): Android location is `modules/offgrid-location`
   (expo-location is out of Android autolinking), the Play Install Referrer and Firebase are excluded by
   config plugins. A new dependency that pulls `com.google.android.gms` in needs the same treatment.
 - Android downloads: expo-file-system's `DownloadTask` shares one OkHttpClient whose dispatcher runs 5 calls per
-  host and queues the rest (0 bytes, then our stall watchdog fails them). `modules/nomad-files`
+  host and queues the rest (0 bytes, then our stall watchdog fails them). `modules/offgrid-files`
   `raiseDownloadConcurrency()` lifts it at startup and the manager stays under what it returns; re-check after an
   expo-file-system update (a warning "can't raise the download client's connections per host" in logcat).
 - Google Play only lets organization accounts publish health apps, and ours is personal: Android has **no health

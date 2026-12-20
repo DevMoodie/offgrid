@@ -12,7 +12,7 @@ source: NHS (UK) | Jaundice in babies | https://www.nhs.uk/conditions/jaundice-i
 source: NHS (UK) | Postnatal depression | https://www.nhs.uk/mental-health/conditions/postnatal-depression/ | accessed 31/10/2026
 source: CDC (US) | Hear Her: Urgent Maternal Warning Signs and Symptoms | https://www.cdc.gov/hearher/maternal-warning-signs/index.html | 15/05/2024
 source: World Health Organization | Management of the sick young infant aged up to 2 months: chart booklet | https://www.who.int/publications/i/item/9789241516365 | 2019
-licence: Written by Nomad Pocket following NICE NG194 and CG98, NHS, CDC (Hear Her) and WHO; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NICE NG194 and CG98, NHS, CDC (Hear Her) and WHO; our own text, GPL-3.0-or-later like the app.
 source: NHS (UK) | Early days (bleeding after the birth, "Call 999") | https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/early-days/ | 27/01/2026
 see: childbirth, blood-clot-leg, fever-children, babies-cold, feeding-babies, breastfeeding-stress, suicidal-thoughts
 keywords: after birth, after giving birth, postpartum, postnatal, fever after giving birth, smelly discharge, discharge smells bad, infection after birth, heavy bleeding after birth, blood clots after birth, swollen leg after birth, postnatal depression, baby blues, my baby is very yellow, yellow baby, yellow newborn, jaundice, newborn jaundice, yellow eyes baby, bilirubin, baby not feeding, baby breathing fast, floppy baby, newborn fever, red belly button

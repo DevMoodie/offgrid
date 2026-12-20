@@ -12,7 +12,7 @@ source: Mehdi Moussaïd, The Conversation | Ten tips for surviving a crowd crush
 source: Milad Haghani, The Conversation | How to stay safe in a New Year's Eve crowd | https://theconversation.com/how-to-stay-safe-in-a-new-years-eve-crowd-239200 | 30/12/2024
 source: Jack L. Rozdilsky, The Conversation | Tips for concertgoers on staying safe when attending Taylor Swift's Eras tour (salidas y punto de reunión) | https://theconversation.com/tips-for-concertgoers-on-staying-safe-when-attending-taylor-swifts-eras-tour-239055 | 27/10/2024
 source: The Guardian (Leo Benedictus) | Hajj crush: how crowd disasters happen, and how they can be avoided (declaraciones de G. Keith Still y Ed Galea) | https://www.theguardian.com/world/2015/oct/03/hajj-crush-how-crowd-disasters-happen-and-how-they-can-be-avoided | 03/10/2015
-licence: Redactado por Nomad Pocket según Protección Civil, Ready.gov (FEMA) e investigación sobre seguridad en multitudes (Moussaïd, Haghani, Rozdilsky, Still, Galea); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Protección Civil, Ready.gov (FEMA) e investigación sobre seguridad en multitudes (Moussaïd, Haghani, Rozdilsky, Still, Galea); texto propio, GPL-3.0-or-later como la app.
 see: active-attacker, explosion, lost-child, calling-112, crush-injury
 keywords: avalancha, avalancha humana, estampida, pánico, la gente corre, la gente grita, la gente ha empezado a correr, hacia dónde voy, multitud, aglomeración, demasiada gente, aplastamiento, me aplastan, no puedo respirar, empujones, me empujan, centro comercial, concierto, estadio, festival, discoteca, nochevieja, salida de emergencia, me he caído, niños en la multitud
 ---

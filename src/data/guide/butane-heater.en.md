@@ -9,7 +9,7 @@ basis: CDC and CPSC, Carbon monoxide (symptoms, get outside, detectors); Ready.g
 source: CDC | About Carbon Monoxide Poisoning | https://www.cdc.gov/carbon-monoxide/about/index.html | accessed 01/11/2026
 source: Ready.gov (FEMA) | Home Fires | https://www.ready.gov/home-fires | accessed 01/11/2026
 source: USFA (FEMA) | Heating Fire Safety | https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/ | 04/05/2023
-licence: Written by Nomad Pocket following CDC, CPSC, Ready.gov and USFA (FEMA) and the safety advice of butane distributors; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following CDC, CPSC, Ready.gov and USFA (FEMA) and the safety advice of butane distributors; our own text, GPL-3.0-or-later like the app.
 see: carbon-monoxide, gas-leak, heating-without-power, house-fire
 keywords: butane heater, gas heater, catalytic heater, butane bottle, gas bottle, changing the bottle, sleeping with the heater on, heater on all night, heater in the bedroom, window closed, headache, dizziness, drowsiness, lack of oxygen, gas hose, butane hose, drying clothes on the heater, heating with butane, the butane flame went out, smells of butane
 ---

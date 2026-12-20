@@ -12,7 +12,7 @@ source: Direktoratet for samfunnssikkerhet og beredskap (DSB, Norway) | Verdt å
 source: Home Front Command (Israel) | My family's preparations in case of missile strikes (Guidelines for choosing a protected space; What to do when the siren is sounded) | https://mfa.bg/upload/45281/Home_Front_Command_Preparedness_Information%20(1).pdf | 2014
 source: SPEK, Finnish National Rescue Association | 72 tuntia: Sheltering indoors | https://72tuntia.fi/en/sheltering-indoors/ | accessed 31/10/2026
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Explosions (During or Immediately After an Explosion) | https://www.ready.gov/explosions | 17/07/2025
-licence: Written by Nomad Pocket following the civil guidance of Sweden (MCF), Norway (DSB), Israel (Home Front Command), Finland (SPEK) and the US (Ready.gov); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the civil guidance of Sweden (MCF), Norway (DSB), Israel (Home Front Command), Finland (SPEK) and the US (Ready.gov); our own text, GPL-3.0-or-later like the app.
 see: explosion, shelter-in-place, radio-alerts, emergency-kit, bleeding, nuclear-explosion, radio-and-sirens
 keywords: air raid, air strike, bombing, bombardment, missile, missiles, rockets, drones, drone attack, sirens, air-raid siren, air-raid warning, missile alert, air-raid shelter, bomb shelter, shelter, bunker, where do I hide, where should I go, war, we are under attack, explosions nearby, basement, take cover, all clear
 ---

@@ -11,7 +11,7 @@ source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Home F
 source: National Fire Protection Association | Emergency Evacuation Planning Guide for People with Disabilities (4. Evacuating Floors and the Building) | https://www.nfpa.org/evacuationguide | 2024
 source: US Fire Administration (FEMA) | Orientation Manual for First Responders on the Evacuation of People with Disabilities, FA-235 (Mobility: In-Chair Carry) | https://www.caloes.ca.gov/wp-content/uploads/AFN/Documents/General/FA-235-508.pdf | 08/2002
 source: ADA National Network | Emergency Power Planning for People Who Use Electricity and Battery-Dependent Assistive Technology and Medical Devices | https://adata.org/factsheet/emergency-power | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA), NFPA, US Fire Administration y ADA National Network; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA), NFPA, US Fire Administration y ADA National Network; texto propio, GPL-3.0-or-later como la app.
 see: high-rise-fire, house-fire, disabilities-older, charging-without-mains, generators, flood, help-without-voice-call
 keywords: silla de ruedas, voy en silla de ruedas, fuego en el edificio, incendio y no puedo bajar, no puedo usar el ascensor, vivo en un quinto, no puedo bajar la escalera, bajar a una persona en silla de ruedas por las escaleras, estoy yo solo, silla eléctrica sin batería, se queda sin batería, no hay luz para cargar la silla, cargar la silla eléctrica, cómo me muevo, desbloquear la silla eléctrica, empujar la silla eléctrica, rueda pinchada, se me ha pinchado una rueda, riada cerca, movilidad reducida, silla de evacuación, no puedo salir de casa, persona en silla atrapada
 ---

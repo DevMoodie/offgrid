@@ -47,7 +47,7 @@ navigation, call, share).
 | Family plan | `features/prepare` `MeetingPoint { place, details, markerId }` (primary, secondary), `Contact { name, relation, phone }` | "¿dónde quedamos?", "manda mi ubicación a mamá" |
 | Official alerts | `features/alerts` `Alert.polygons`, `inPolygons`, quake distance rule, `useAlertsState` | "¿hay avisos aquí?", "¿afecta a mi ruta?" |
 | Country of a point | `country-at-core.ts` + `country-shapes.json` | Embassies, the right emergency number, trip prep |
-| Compass / location | `src/lib/location.ts` (iOS expo-location, Android `modules/nomad-location`) | "cerca de mí", live arrow on the card |
+| Compass / location | `src/lib/location.ts` (iOS expo-location, Android `modules/offgrid-location`) | "cerca de mí", live arrow on the card |
 | Voice | assistant dictation; maps `voice.ts` (guidance TTS) | Hands-free questions and spoken answers |
 | Assistant decision | `chats.ts` `answer()`: health gate → vital card → engine (`tools` for GGUF, `router` for Apple FM) | Where the map path plugs in |
 | Messages | `chat_messages.sources` JSON | Needs a place for the map card's data (below) |
@@ -128,7 +128,7 @@ with no model installed). Phase 1b adds the model's say for phrasings the parser
 - **GGUF (tools)**: a second tool `search_map({ category, near, to, mode })` next to `search_library`
   (`rag-core.ts` spec, `engine.ts` already loops over tool calls). Its result is the card's data; the model's text
   around it is dropped: the card is the answer.
-- **Apple FM (router)**: extend `SearchDecision` (`modules/nomad-llm/ios/NomadLlmModule.swift`) with
+- **Apple FM (router)**: extend `SearchDecision` (`modules/offgrid-llm/ios/OffgridLlmModule.swift`) with
   `map: Bool`, `mapCategory: String`, `mapPlace: String` (guided generation, few-shot from JS). Cheaper than the
   `Tool` protocol and the same one-shot shape as today.
 - The category the model gives must map to a known kind (`CATEGORY_WORDS`), the place goes through
@@ -316,7 +316,7 @@ ones (`COUNTRY_ALIASES`). Left: latency of nearest-by-time on a real phone (need
   of tools now; a misspelt tool name goes to the one its arguments fit). The card is the answer (`{ final }`, no
   second pass); a call the map can't take searches the library instead.
 - Apple: the router's `SearchDecision` has `map`, `mapAction`, `mapCategory`, `mapPlace`, `mapDestination`
-  (nomad-llm, iOS); `MAP_ROUTER_RULES` are appended to its instructions when maps are installed. A map question the
+  (offgrid-llm, iOS); `MAP_ROUTER_RULES` are appended to its instructions when maps are installed. A map question the
   map can't take is searched in the library, never answered from memory.
 - Only when the parser returned null, maps are installed (`hasSearchIndex`) and the library is on: the model
   already decides there, so no extra pass for anyone else. Without a library, only the parser answers.

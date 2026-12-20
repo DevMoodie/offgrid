@@ -10,7 +10,7 @@ source: European Resuscitation Council | European Resuscitation Council Guidelin
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Special Circumstances in Resuscitation (Drowning) | https://doi.org/10.1016/j.resuscitation.2025.110753 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Paediatric Life Support (Drowning; Paediatric basic life support) | https://doi.org/10.1016/j.resuscitation.2025.110767 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Adult Basic Life Support (Rescue breaths; High quality chest compressions) | https://doi.org/10.1016/j.resuscitation.2025.110771 | 2025
-licence: Written by Nomad Pocket following ERC Guidelines 2025 (First Aid; Special Circumstances; Paediatric Life Support; Basic Life Support); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2025 (First Aid; Special Circumstances; Paediatric Life Support; Basic Life Support); our own text, GPL-3.0-or-later like the app.
 see: cpr-adult, cpr-child, recovery-position, hypothermia
 keywords: drowning, drowned, nearly drowned, near drowning, drowning in the pool, drowned in the sea, drowned in the river, pulled out of the water, swallowed water, not breathing after pulled from water, child in the pool, baby in the bath, fell into the water, water rescue, lifeguard, submerged, swept away by the current, unconscious in the water
 ---

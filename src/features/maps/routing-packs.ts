@@ -21,7 +21,7 @@ import { recordGroup } from '@/features/downloads/groups';
 import { cancelDownload, enqueueDownload, useDownloads, type DownloadGroup, type DownloadRecord, type EnqueueInput } from '@/features/downloads/manager';
 import i18n from '@/i18n';
 import { contentDir, contentFile, deleteFile } from '@/lib/storage';
-import { copyInto } from '../../../modules/nomad-files';
+import { copyInto } from '../../../modules/offgrid-files';
 
 import { oneAssemblyAtATime } from './assembly';
 import { fetchCatalog } from './catalog-fetch';
@@ -334,7 +334,7 @@ async function assemblePack(pack: ManifestPack, valhalla: string, from?: Downloa
       await oneAssemblyAtATime(async () => {
         console.log(`[dltrace] assemble ${pack.id} waited ${Date.now() - start} ms`);
         tmp.create();
-        // Natively, one block in memory at a time (nomad-files): a part takes seconds, so the
+        // Natively, one block in memory at a time (offgrid-files): a part takes seconds, so the
         // country's removal is checked between parts.
         let offset = 0;
         for (const part of parts) {

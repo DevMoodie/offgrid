@@ -11,7 +11,7 @@ source: La Moncloa, Ministerio del Interior | Protección Civil y Emergencias re
 source: National Weather Service (EE. UU.) | Flood Safety: During a Flood | https://www.weather.gov/safety/flood-during | sin fecha (consultada 31/10/2026)
 source: National Weather Service (EE. UU.) | Flood Hazards (Flash Flooding; Dry areas) | https://www.weather.gov/safety/flood-hazards | sin fecha (consultada 31/10/2026)
 source: National Park Service (EE. UU.), Zion National Park | Flash Floods | https://www.nps.gov/zion/planyourvisit/flash-flood.htm | 15/05/2026
-licence: Redactado por Nomad Pocket según Protección Civil, el NWS y el National Park Service (EE. UU.); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Protección Civil, el NWS y el National Park Service (EE. UU.); texto propio, GPL-3.0-or-later como la app.
 see: flood, radio-alerts, river-crossing, thunderstorms, landslide, evacuation, signalling-rescue
 keywords: acampados junto al barranco, acampada en el cauce, tienda junto al río, camping en una rambla, llueve muy fuerte y estamos acampados, crecida, crecida repentina, riada, avenida, barranco, rambla, torrente, cauce seco, viene el agua, sube el río, el río suena más fuerte, agua turbia, bajan ramas, tormenta río arriba, gota fría, dana, dónde acampar, acampar seguro, irse de la acampada, subir a lo alto
 ---

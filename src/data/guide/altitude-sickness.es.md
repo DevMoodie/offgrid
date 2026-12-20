@@ -8,7 +8,7 @@ kind: translation
 translatedFrom: en
 source: Centers for Disease Control and Prevention (CDC), Travelers' Health | Travel to High Altitudes (intro; Altitude Illness; Tips to Avoid Altitude Illness) | https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes | 16/08/2022
 source: Centers for Disease Control and Prevention (CDC) | CDC Yellow Book 2026: High Elevation Travel and Altitude Illness (Acute mountain sickness: Treatment; Preventing severe altitude illness or death) | https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html | 23/04/2025
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Nomad Pocket, sin respaldo de los CDC.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Offgrid, sin respaldo de los CDC.
 note: Si la persona está confusa, no camina con firmeza o le falta el aire, llama al 112 (rescate de montaña) y bajad juntos, nunca sola: quédate con ella todo el camino.
 see: hypothermia, frostbite, dehydration, breathing-difficulty-signs, signalling-rescue, calling-112
 keywords: mal de altura, mal agudo de montaña, mal de montaña, soroche, apunamiento, dolor de cabeza en la montaña, me duele mucho la cabeza, dolor de cabeza a 3000 metros, he vomitado en la montaña, náuseas en altura, vómitos en altura, estoy a 3000 metros, gran altitud, me falta el aire en la montaña, me ahogo en altura, tos en altura, confuso en altura, se tambalea, edema cerebral de altura, edema pulmonar de altura, tengo que bajar, bajar de altura, no duermo en altura, aclimatarse, trekking
@@ -54,5 +54,5 @@ El MAM mejora rápidamente al bajar 300 m (1.000 pies) o más, sobre todo si el 
 
 ## Consejos para evitar el mal de altura
 
-- Suba poco a poco. Evite pasar en un solo día de una altitud baja a una altitud superior a 9.000 pies (2.750 m) sobre el nivel del mar. Si es posible, pase unos días a 8.000–9.000 pies [≈ 2.400–2.750 m, nota de Nomad] antes de subir más. Así su cuerpo tiene tiempo de adaptarse a los niveles más bajos de oxígeno.
-- No beba alcohol ni haga ejercicio intenso durante al menos las primeras 48 horas después de llegar a una altitud superior a 8.000 pies [≈ 2.400 m, nota de Nomad].
+- Suba poco a poco. Evite pasar en un solo día de una altitud baja a una altitud superior a 9.000 pies (2.750 m) sobre el nivel del mar. Si es posible, pase unos días a 8.000–9.000 pies [≈ 2.400–2.750 m, nota de Offgrid] antes de subir más. Así su cuerpo tiene tiempo de adaptarse a los niveles más bajos de oxígeno.
+- No beba alcohol ni haga ejercicio intenso durante al menos las primeras 48 horas después de llegar a una altitud superior a 8.000 pies [≈ 2.400 m, nota de Offgrid].

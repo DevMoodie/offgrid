@@ -1,10 +1,10 @@
-// npm postinstall: fetches the prebuilt iOS native libraries (libkiwix for nomad-zim, Valhalla
-// for nomad-route). Only a Mac builds iOS, so any other host (Linux CI, an Android contributor on
+// npm postinstall: fetches the prebuilt iOS native libraries (libkiwix for offgrid-zim, Valhalla
+// for offgrid-route). Only a Mac builds iOS, so any other host (Linux CI, an Android contributor on
 // Linux or Windows) skips them here, before needing bash, which Windows' cmd.exe lacks.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const SCRIPTS = ['../modules/nomad-zim/scripts/fetch-ios-libs.sh', '../modules/nomad-route/scripts/fetch-ios-libs.sh'];
+const SCRIPTS = ['../modules/offgrid-zim/scripts/fetch-ios-libs.sh', '../modules/offgrid-route/scripts/fetch-ios-libs.sh'];
 
 if (process.platform !== 'darwin') {
   console.log('[postinstall] not macOS: skipping the iOS native libraries (libkiwix, Valhalla)');

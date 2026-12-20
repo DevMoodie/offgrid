@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: recomendaciones generales de seguridad de los operadores de transporte ferroviario (no se ha podido consultar en línea ninguna página oficial de Metro de Madrid, TMB ni Renfe: la web de Metro bloqueó la consulta). Redacción propia con las pautas más extendidas; si el personal da otra instrucción, hay que seguir la suya.
 source: Metro de Madrid | Atención al cliente y seguridad (página inaccesible el 01/11/2026; sin texto copiado) | https://www.metromadrid.es/es/viaja_en_metro/seguridad | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según recomendaciones generales de seguridad en el transporte ferroviario; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según recomendaciones generales de seguridad en el transporte ferroviario; texto propio, GPL-3.0-or-later como la app.
 keywords: emergencia en el metro, humo en el metro, humo en el túnel, se ha ido la luz en el metro, apagón en el metro, el metro se ha parado, tren parado, tren parado en mitad del campo, tren averiado, bajarme a las vías, bajar a las vías, salir del vagón, puertas del metro no se abren, no abren las puertas, vagón atrapado, evacuación del metro, incendio en el tren, interfono del vagón, pulsador de emergencia, freno de emergencia, dos horas parado
 see: calling-112, power-outage, crowd-crush, high-rise-fire, panic-attack
 ---

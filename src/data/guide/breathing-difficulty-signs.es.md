@@ -11,7 +11,7 @@ source: NHS (Reino Unido) | Croup | https://www.nhs.uk/conditions/croup/ | 02/08
 source: NHS (Reino Unido) | Bronchiolitis | https://www.nhs.uk/conditions/bronchiolitis/ | 19/02/2026
 source: Organización Mundial de la Salud | Integrated Management of Childhood Illness: Chart Booklet (Cough or difficult breathing) | https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf | 03/2014
 source: Royal College of Physicians | National Early Warning Score (NEWS) 2 (respiration rate) | https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/ | 2017
-licence: Redactado por Nomad Pocket según NHS («Shortness of breath», «Croup», «Bronchiolitis»), OMS AIEPI (2014) y RCP NEWS2 (2017); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NHS («Shortness of breath», «Croup», «Bronchiolitis»), OMS AIEPI (2014) y RCP NEWS2 (2017); texto propio, GPL-3.0-or-later como la app.
 see: asthma-attack, anaphylaxis, choking, choking-infant, heart-attack, fever-children, cpr-adult, cpr-child
 keywords: dificultad para respirar, le falta el aire, me falta el aire, no puede respirar, se ahoga, respira muy rápido, respira haciendo ruido, ruido al respirar, pitos, silbidos, se le hunden las costillas, tiraje, se le marcan las costillas, labios morados, labios azules, no tengo pulsioxímetro, sin pulsioxímetro, cuántas respiraciones por minuto, tos de perro, laringitis, crup, bronquiolitis, bebé respira rápido, pausas al respirar, gruñidos al respirar
 ---

@@ -31,4 +31,4 @@ NUNCA conecte o desconecte la electricidad usted mismo ni utilice una herramient
 
 Todos los equipos y aparatos eléctricos deben estar completamente secos antes de ponerlos a funcionar de nuevo. Si tiene alguna duda, pídale a un electricista autorizado que los revise.
 
-Nunca use un generador, una máquina de lavar a presión ni un motor de gasolina dentro de su casa, sótano o garaje, ni a menos de 20 pies [≈ 6 m, nota de Nomad] de las puertas, ventanas o rejillas de ventilación.
+Nunca use un generador, una máquina de lavar a presión ni un motor de gasolina dentro de su casa, sótano o garaje, ni a menos de 20 pies [≈ 6 m, nota de Offgrid] de las puertas, ventanas o rejillas de ventilación.

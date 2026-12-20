@@ -9,7 +9,7 @@ basis: ACNM, Giving Birth "In Place" (2004): What if the baby is coming bottom f
 source: American College of Nurse-Midwives | Giving Birth "In Place": A Guide to Emergency Preparedness for Childbirth (What if the baby is coming bottom first?) (J Midwifery Womens Health 49(4) Suppl 1) | https://legacy.midwife.org/acnm/files/cclibraryfiles/filename/000000007806/giving_birth_in_place.pdf | 2004
 source: INGESA, Spanish Ministry of Health | Manual de atención al parto en el ámbito extrahospitalario (6.5 Presentación podálica) | https://ingesa.sanidad.gob.es/dam/jcr:89da17f1-efb2-4d26-99ad-b2c00ea46397/Parto_extrahospitalario.pdf | 2014
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Newborn Resuscitation and Support of Transition of Infants at Birth (Thermal control; Initial assessment; Airway; Assisted ventilation) | https://doi.org/10.1016/j.resuscitation.2025.110766 | 2025
-licence: Written by Nomad Pocket following ACNM, INGESA and ERC Guidelines 2025 (Newborn Life Support); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ACNM, INGESA and ERC Guidelines 2025 (Newborn Life Support); our own text, GPL-3.0-or-later like the app.
 see: childbirth, cpr-child
 keywords: breech, breech birth, breech baby, baby coming bottom first, baby coming feet first, I can see the feet, I can see the bottom, baby is the wrong way round, baby is upside down, footling breech, head won't come out, head is stuck, the body is out but not the head, breech birth at home, what to do breech, bottom first, don't pull the baby
 ---

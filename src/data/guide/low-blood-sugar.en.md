@@ -27,7 +27,7 @@ Tips to keep in mind:
 
 When treating low blood sugar, you need to absorb sugars as quickly as possible. Foods high in fiber (such as fruit, beans, lentils) and foods high in fat (such as chocolate, baked goods) can slow down how fast you can absorb sugars. Be sure to always have at least one of the items at home and with you just in case your blood sugar is too low:
 
-- 4 ounces [≈ 120 mL, Nomad note] (½ cup) of juice or regular (non-diet) soda.
+- 4 ounces [≈ 120 mL, Offgrid note] (½ cup) of juice or regular (non-diet) soda.
 - 1 tablespoon of sugar, honey, or syrup.
 - Hard candies, jellybeans, or gumdrops (see food label for how much to eat).
 - 3-4 glucose tablets (follow instructions).

@@ -11,7 +11,7 @@ source: Centers for Disease Control and Prevention (CDC) | Guidelines for Cleani
 source: Centers for Disease Control and Prevention (CDC) | What to Do to Protect Yourself From Animals After a Disaster (Prevent contact with rodents) | https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-animals-after-a-disaster.html | 26/08/2026
 source: Centers for Disease Control and Prevention (CDC) | Leptospirosis after Hurricanes or Flooding | https://www.cdc.gov/leptospirosis/prevention/index.html | 10/02/2026
 source: Centers for Disease Control and Prevention (CDC) | Trap Up (Controlling Wild Rodent Infestations) | https://www.cdc.gov/healthy-pets/rodent-control/trap-up.html | 08/04/2024
-licence: Written by Nomad Pocket following the Ministerio de Sanidad and the CDC; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Ministerio de Sanidad and the CDC; our own text, GPL-3.0-or-later like the app.
 see: disinfecting-surfaces, flood-return-home, rubbish-waste, wounds, dehydration, diarrhoea-vomiting, handwashing, mosquitoes
 keywords: cleaning up mud, how do I clean the mud out of the house, cleaning after a flood, without getting sick, should I use bleach, how much bleach, boots and gloves, mask, flood mud, flash flood, fever and diarrhoea after the mud, my son has a fever after walking in the mud, leptospirosis, infection from flood water, rats, rats in the basement, mice, how do I get rid of rats, rat droppings, rat poo, dead rat, rat poison, mould, mold on the wall, wet mattress
 ---

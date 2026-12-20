@@ -15,7 +15,7 @@ source: Junta de Comunidades de Castilla-La Mancha, 112 | El Servicio de Emergen
 source: Ministerio de Sanidad | Introducción al Catálogo de Centros de Atención Urgente Extrahospitalaria | https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/intro_Urg_Extrahosp.htm | sin fecha (consultada 31/10/2026)
 source: Ayuntamiento de Alicante | Servicios de emergencia | https://www.alicante.es/es/contenidos/servicios-emergencia | sin fecha (consultada 31/10/2026)
 source: La Moncloa, Ministerio de Igualdad | Teléfono 016: ¿qué es y cómo funciona? | https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/igualdad/Paginas/2026/telefono-016-que-es.aspx | 01/04/2026
-licence: Redactado por Nomad Pocket según el Punto de Acceso General, la Comisión Europea, los servicios 112 de Madrid, La Rioja y Castilla-La Mancha y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Punto de Acceso General, la Comisión Europea, los servicios 112 de Madrid, La Rioja y Castilla-La Mancha y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: help-without-voice-call, texts-not-calls, radio-alerts, distress-signals, signalling-rescue, road-accident, phones-batteries
 keywords: 112, llamar al 112, cómo llamo al 112, qué número llamo, número de emergencias en España, teléfono de emergencias, no hay cobertura, sin cobertura, sin saldo, sin tarjeta SIM, solo emergencias, el 112 no me coge, no me cogen, otros números de emergencia, 091, 062, 061, bomberos, preguntar qué pasa, saturar la línea, qué decir al 112, decir mi dirección, no hablo bien español, ambulancia, emergency number
 ---

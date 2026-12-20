@@ -1,5 +1,5 @@
 // The places picked in the map's search (a result, coordinates or a saved place), newest first, offered again
-// when the search opens with nothing typed. On the phone only (nomad.db): nothing leaves it.
+// when the search opens with nothing typed. On the phone only (offgrid.db): nothing leaves it.
 import { Alert } from 'react-native';
 
 import { db } from '@/db';

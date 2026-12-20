@@ -8,7 +8,7 @@ kind: translation
 translatedFrom: en
 source: National Park Service, Rocky Mountain National Park | Lightning Safety (How to Manage Lightning Risk; When Camping Inside a Tent; What to do If You Cannot Move to a Safer Location?) | https://www.nps.gov/romo/planyourvisit/lightning-safety.htm | 03/07/2024
 source: National Weather Service (NOAA) | When a Safe Building or Vehicle is Nearby (When a Safe Location is not Nearby) | https://www.weather.gov/safety/lightning-outdoors | sin fecha (consultada 31/10/2026)
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuentes: Servicio de Parques Nacionales (Parque Nacional de las Montañas Rocosas) y Servicio Meteorológico Nacional (NOAA) de EE. UU. Traducción de Nomad Pocket.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuentes: Servicio de Parques Nacionales (Parque Nacional de las Montañas Rocosas) y Servicio Meteorológico Nacional (NOAA) de EE. UU. Traducción de Offgrid.
 see: thunderstorms, electric-shock, cpr-adult, signalling-rescue
 keywords: tormenta en la montaña, rayos en la montaña, nos ha pillado una tormenta, tormenta en el monte, rayos en la cresta, rayos en la cima, dónde nos metemos, no hay refugio, rayos en el campo, posición contra rayos, agacharse, en cuclillas, me tumbo en el suelo, sentarse en la mochila, debajo de un árbol con tormenta, cueva, cornisa de roca, tienda de campaña con tormenta, separarse del grupo, bastones, metal, rayos cerca del agua, acampada con tormenta, excursión con tormenta
 ---

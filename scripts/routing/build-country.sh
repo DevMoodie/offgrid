@@ -18,7 +18,7 @@ set -euo pipefail
 COUNTRY="$1"
 WORK="$(mkdir -p "$2" && cd "$2" && pwd)"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# Keep in step with the engine the app embeds (modules/nomad-route: valhalla-mobile 0.6.4).
+# Keep in step with the engine the app embeds (modules/offgrid-route: valhalla-mobile 0.6.4).
 IMAGE="${VALHALLA_IMAGE:-ghcr.io/valhalla/valhalla:3.9.1}"
 CONC="${CONC:-4}"
 PART_BYTES=$((1900 * 1024 * 1024))

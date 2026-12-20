@@ -314,7 +314,7 @@ const isExtra = (lang: GuideLang): lang is GuideExtraLang => lang !== 'es' && la
 
 /** Where the text comes from, e.g. "Fragmento de MedlinePlus, «Reanimación cardiopulmonar» (28/07/2026)." */
 export function provenance(text: GuideText, lang: GuideLang): string {
-  if (text.kind === 'own') return lang === 'es' ? `Redactado por Nomad Pocket según ${text.basis}.` : `Written by Nomad Pocket following ${text.basis}.`;
+  if (text.kind === 'own') return lang === 'es' ? `Redactado por Offgrid según ${text.basis}.` : `Written by Offgrid following ${text.basis}.`;
   const [open, close] = lang === 'es' ? ['«', '»'] : ['“', '”'];
   const list = text.sources.map((s) => `${s.agency}, ${open}${s.title}${close} (${s.date})`).join('; ');
   return isExtra(lang) ? `${EXTRA[lang].source} ${list}` : `${PROVENANCE[lang][text.kind]} ${list}.`;

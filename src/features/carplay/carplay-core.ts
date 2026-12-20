@@ -1,5 +1,5 @@
 // What the car's screen shows, from guidance's state: the maneuver panel, the trip's estimates and
-// the preview, in the JSON shapes modules/nomad-carplay decodes (CarPlayHub.swift). Texts come in
+// the preview, in the JSON shapes modules/offgrid-carplay decodes (CarPlayHub.swift). Texts come in
 // already translated (`text`), so this stays pure TypeScript (no `@/` aliases) for node's tests.
 import { hasArrived, type FollowFrame } from '../maps/follow-core.ts';
 import { bearingDegrees, compassSector, distanceMeters, type LatLon } from '../maps/geo.ts';

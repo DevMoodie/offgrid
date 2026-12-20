@@ -24,7 +24,7 @@ export function partialDir(): Directory {
 /**
  * A file directly inside the kind's content dir. Remote names are cleaned by the download
  * manager (safeFileName) first; this only makes sure nothing ever lands outside the dir:
- * Paths.join resolves "..", so "../../SQLite/nomad.db" would reach the app database.
+ * Paths.join resolves "..", so "../../SQLite/offgrid.db" would reach the app database.
  */
 export function contentFile(kind: ContentKind, filename: string): File {
   const name = filename.split('/').pop() ?? '';

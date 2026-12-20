@@ -9,7 +9,7 @@ basis: Consorcio de Compensación de Seguros (Spain), Quick guide to claiming co
 source: Consorcio de Compensación de Seguros | Seguro de riesgos extraordinarios: Guía rápida de solicitud de indemnización | https://www.consorseguros.es/ambitos-de-actividad/seguros-de-riesgos-extraordinarios/guia-rapida-de-solicitud-de-indemnizacion | undated (accessed 01/11/2026)
 source: Consorcio de Compensación de Seguros | Seguro de riesgos extraordinarios: Solicitud de indemnización | https://www.consorseguros.es/ambitos-de-actividad/seguros-de-riesgos-extraordinarios/solicitud-de-indemnizacion | undated (accessed 01/11/2026)
 source: Protección Civil, Ministerio del Interior | Ayudas en situaciones de emergencia o de naturaleza catastrófica | https://www.proteccioncivil.es/ayudas-emergencia | undated (accessed 01/11/2026)
-licence: Written by Nomad Pocket following the Consorcio de Compensación de Seguros and Protección Civil (Spanish Ministry of the Interior); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Consorcio de Compensación de Seguros and Protección Civil (Spanish Ministry of the Interior); our own text, GPL-3.0-or-later like the app.
 see: documents-money, replacing-documents, flood-cleanup-health, fake-workers-scams, flood-return-home
 keywords: consorcio de compensación de seguros, consorcio, insurance, insurance claim, claim damage, damage to the house, damage to the car, flood, DANA, earthquake, compensation, policy, loss adjuster, assessor, photos of the damage, aid, disaster aid, lost everything, grant, government delegation, town hall, what help is there, where to apply, 900 222 665, how do I claim
 ---

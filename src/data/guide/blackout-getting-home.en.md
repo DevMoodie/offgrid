@@ -10,7 +10,7 @@ source: La Moncloa, Spanish Prime Minister's Office | Declaración del president
 source: Boletín Oficial del Estado | Royal Decree 1428/2003, Reglamento General de Circulación (arts. 57, 65 and 133) | https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514 | 26/06/2026
 source: UK Government | Be Ready: Power cuts | https://prepare.campaign.gov.uk/emergencies-and-what-to-do/power-cut/ | accessed 31/10/2026
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Power Outages | https://www.ready.gov/power-outages | 04/06/2026
-licence: Written by Nomad Pocket following the Spanish Prime Minister's Office, Spain's General Traffic Regulations, the UK Government's Be Ready guidance and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Spanish Prime Minister's Office, Spain's General Traffic Regulations, the UK Government's Be Ready guidance and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
 see: power-outage, texts-not-calls, charging-without-mains, stuck-in-lift, metro-train-emergency, cant-reach-relative
 keywords: city-wide blackout, power is out across the city, I'm at work, how do I get home, getting home without the metro, metro not running, no trains, transport stopped, walking home, traffic lights out, traffic lights not working, who has priority without traffic lights, driving in a blackout, crossing without traffic lights, staying at work, lift without power, elevator in a blackout, dark streets, no street lights, let my family know, Madrid blackout, 28 April blackout, total blackout
 ---

@@ -27,7 +27,7 @@ Register and conventions chosen: mainland usage, 你 in the interface (the guide
 | assistant:empty.disclaimer | AI can make mistakes. Double-check what matters and, for health questions, consult a professional. | AI 可能出错。重要信息请再次核实；健康问题请咨询专业人士。 | safety-critical, please confirm. |
 | common:health.disclaimer | Reference information, not medical advice. In an emergency, seek professional help. | 仅供参考，不是医疗建议。遇到紧急情况，请寻求专业救助。 | safety-critical, please confirm. |
 | guide:vital | Vital | 救命要点 | Badge on life-critical cards: "what saves lives". 重要 or 保命 are shorter. |
-| guide:ownNotice | This card is not an official text: Nomad Pocket wrote it following the guidelines it cites, because there is no official text that may be reproduced. | 这张卡片不是官方文本：因为没有可以转载的官方文本，由 Nomad Pocket 依据所引用的指南编写。 | Says the card isn't an official text; must keep the upstream author's name. |
+| guide:ownNotice | This card is not an official text: Offgrid wrote it following the guidelines it cites, because there is no official text that may be reproduced. | 这张卡片不是官方文本：因为没有可以转载的官方文本，由 Offgrid 依据所引用的指南编写。 | Says the card isn't an official text; must keep the upstream author's name. |
 | guide:sections.13 | Coping | 心理调适 | Interpretation (psychological coping). |
 | settings:unitsUS | US | 美制 | US units. |
 | maps:emergency.numberIn | Emergency number in {{country}}. | {{country}} 的紧急电话。 | safety-critical, please confirm. |

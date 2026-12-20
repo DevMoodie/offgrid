@@ -1,4 +1,4 @@
-# Contributing to Nomad Pocket
+# Contributing to Offgrid
 
 Ideas, bug reports, translations and pull requests are welcome, in English or Spanish. For
 anything bigger than a small fix, open an issue first so we agree on the direction before you
@@ -6,7 +6,7 @@ spend time on it. Security problems go through [SECURITY.md](SECURITY.md), not a
 
 ## Licence and distribution (please read)
 
-- Nomad Pocket is **GPL-3.0-or-later** (see [LICENSE](LICENSE)). By opening a pull request you
+- Offgrid is **GPL-3.0-or-later** (see [LICENSE](LICENSE)). By opening a pull request you
   confirm that you wrote your contribution (or have the right to submit it) and you license it
   under GPL-3.0-or-later, like the rest of the code. There is no CLA.
 - The maintainer distributes the app through the **Apple App Store and Google Play**, and
@@ -14,7 +14,7 @@ spend time on it. Security problems go through [SECURITY.md](SECURITY.md), not a
   not comfortable with your code being distributed through those stores, please don't contribute
   it. (This note is about the project's own code; the third-party libraries in the builds keep
   their own licences, listed in the app under Settings › Credits & licenses.)
-- Copyright line of the project: "Copyright (C) 2026 Fran Linde Blázquez and contributors".
+- Copyright line of the project: "Copyright (C) 2026 DevMoodie (Offgrid)" and "Copyright (C) 2026 Fran Linde Blázquez and contributors (Nomad Pocket)".
 - Data you add (catalog entries, fixtures, translations) must be under a licence compatible with
   that distribution, and third-party files need a note on their source and licence (see
   `e2e/fixtures/README.md`).
@@ -25,7 +25,7 @@ You don't need any of the maintainer's accounts to build, run and test on a simu
 emulator.
 
 ```bash
-git clone https://github.com/franlindebl/nomad-pocket && cd nomad-pocket
+git clone https://github.com/DevMoodie/offgrid && cd offgrid
 npm install            # also fetches the libkiwix and Valhalla iOS frameworks (macOS only)
 npx expo run:ios       # dev build on a simulator (macOS, Xcode with an iOS simulator runtime)
 npx expo run:android   # or on an emulator (Android Studio; use its bundled JDK as JAVA_HOME)
@@ -38,7 +38,7 @@ plugins in `plugins/` and `modules/*`, never by hand in those folders. Details, 
 (SwiftPM and the Keychain, the JDK) and release builds: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 On a **physical iPhone** you need your own Apple team and a bundle id that is yours: the
-`com.fjlinde.nomadpocket` id is registered to the maintainer. Change `ios.bundleIdentifier` in
+`com.deenod.offgrid` id is registered to the maintainer. Change `ios.bundleIdentifier` in
 `app.json` locally (don't commit that change) and sign with your team. Some entitlements of the
 production build (extended virtual addressing for big models) are only added to production builds
 and may not be available to a free developer account. Simulators and emulators are unaffected.

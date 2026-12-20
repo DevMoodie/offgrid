@@ -11,7 +11,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC) | Guideli
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | What to Do to Protect Yourself From Animals After a Disaster (Prevent contact with rodents) | https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-animals-after-a-disaster.html | 26/08/2026
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Leptospirosis after Hurricanes or Flooding | https://www.cdc.gov/leptospirosis/prevention/index.html | 10/02/2026
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Trap Up (Controlling Wild Rodent Infestations) | https://www.cdc.gov/healthy-pets/rodent-control/trap-up.html | 08/04/2024
-licence: Redactado por Nomad Pocket según el Ministerio de Sanidad y los CDC; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Ministerio de Sanidad y los CDC; texto propio, GPL-3.0-or-later como la app.
 see: disinfecting-surfaces, flood-return-home, rubbish-waste, wounds, dehydration, diarrhoea-vomiting, handwashing, mosquitoes
 keywords: limpiar el barro, cómo limpio la casa del barro, limpiar después de la inundación, sin ponerme malo, uso lejía, cuánta lejía, botas y guantes, mascarilla, barro de la dana, riada, fiebre y diarrea después del barro, mi hijo tiene fiebre después de andar por el barro, leptospirosis, infección por el agua de la inundación, ratas, ratas en el sótano, ratones, cómo me deshago de las ratas, cacas de rata, excrementos de rata, rata muerta, veneno para ratas, moho, hongos en la pared, colchón mojado
 ---

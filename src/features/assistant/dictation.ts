@@ -1,7 +1,7 @@
 // Dictation in the chat composer with the OS's own speech recognizer (expo-speech-recognition),
 // always on the device: the audio never leaves the phone and no model of ours is involved.
 // iOS: SFSpeechRecognizer with requiresOnDeviceRecognition, offered only for a locale that has
-// it (otherwise iOS would quietly use Apple's servers: nomad-llm's supportsOnDeviceDictation).
+// it (otherwise iOS would quietly use Apple's servers: offgrid-llm's supportsOnDeviceDictation).
 // Android 13+: the on-device recognizer, whose language pack may need a one-off download.
 import { getLocales } from 'expo-localization';
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
@@ -10,7 +10,7 @@ import { Alert, AppState, Linking, Platform } from 'react-native';
 
 import i18n from '@/i18n';
 
-import { supportsOnDeviceDictation } from '../../../modules/nomad-llm';
+import { supportsOnDeviceDictation } from '../../../modules/offgrid-llm';
 import { dictationLocale } from './dictation-core';
 
 // createOnDeviceSpeechRecognizer exists since Android 12, but the library only uses it from 13:

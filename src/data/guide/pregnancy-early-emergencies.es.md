@@ -10,7 +10,7 @@ source: NHS (Reino Unido) | Miscarriage (Symptoms of a miscarriage; Treatments; 
 source: NHS (Reino Unido) | Vaginal bleeding in pregnancy (Signs; Call 999 if) | https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vaginal-bleeding/ | 17/02/2026
 source: NHS (Reino Unido) | Ectopic pregnancy: Symptoms (Tummy pain; Shoulder tip pain; Symptoms of a rupture) | https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/ | 23/08/2022
 source: Royal Wolverhampton NHS Trust (Reino Unido) | Bleeding in Early Pregnancy (Threatened Miscarriage) (What should I do in the next few days?) | https://royalwolverhampton.nhs.uk/wp-content/uploads/2025/05/Bleeding_in_Early_Pregnancy_Threatened_Miscarriage.pdf | revisión 01/09/2026
-licence: Redactado por Nomad Pocket según el NHS (Miscarriage, Vaginal bleeding in pregnancy, Ectopic pregnancy) y el Royal Wolverhampton NHS Trust; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el NHS (Miscarriage, Vaginal bleeding in pregnancy, Ectopic pregnancy) y el Royal Wolverhampton NHS Trust; texto propio, GPL-3.0-or-later como la app.
 see: shock, recovery-position, grief-loss, coping, pregnancy-late-warning-signs
 keywords: estoy manchando, manchado de sangre, sangrado en el embarazo, sangro y estoy embarazada, estoy abortando, aborto, aborto espontáneo, amenaza de aborto, pérdida del embarazo, sangre de 8 semanas, estoy de pocas semanas, me duele un lado de la tripa, dolor en un lado del vientre, dolor fuerte de tripa embarazada, embarazo ectópico, embarazo fuera del útero, dolor en el hombro embarazada, me mareo y sangro, coágulos, empapo la compresa, primer trimestre, dolor de regla embarazada, he perdido el bebé, cómo saber si es un aborto
 ---

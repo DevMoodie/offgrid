@@ -11,7 +11,7 @@ source: European Resuscitation Council | European Resuscitation Council Guidelin
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: First Aid (Recovery position) | https://doi.org/10.1016/j.resuscitation.2025.110752 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Adult Basic Life Support (Rescue breaths; High quality chest compressions) | https://doi.org/10.1016/j.resuscitation.2025.110771 | 2025
 source: Instituto Nacional de Toxicología y Ciencias Forenses (Spain) | Servicio de Información Toxicológica (the phone number only, as a fact) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | accessed 31/10/2026
-licence: Written by Nomad Pocket following NHS "Poisoning" (2025) and ERC Guidelines 2025; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NHS "Poisoning" (2025) and ERC Guidelines 2025; our own text, GPL-3.0-or-later like the app.
 see: cpr-adult, cpr-child, recovery-position
 keywords: poisoning, poisoned, swallowed poison, drank bleach, drank cleaning product, swallowed detergent, drank ammonia, took pills, took too many tablets, overdose, my child swallowed something, rat poison, insecticide, drank petrol, drank gasoline, make them vomit, poison control, poison centre, toxicology, took my pills twice, double dose, took my medicine twice, ate berries, wild berries, poisonous plant
 ---

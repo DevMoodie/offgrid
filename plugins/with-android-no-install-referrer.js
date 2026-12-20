@@ -2,7 +2,7 @@
 // expo-notifications) depends on com.android.installreferrer, which is under the Android SDK terms
 // (not open source, so it can't ship next to GPL libkiwix) and talks to the Play Store. The app never
 // calls getInstallReferrerAsync, the only code that loads it. Location without Play services is
-// modules/nomad-location (expo-location is left out of Android autolinking in package.json).
+// modules/offgrid-location (expo-location is left out of Android autolinking in package.json).
 //
 // expo-application still compiles against it (its own classpath is untouched); R8 is told not to
 // fail on the classes its referrer function points to. Re-check this after an expo-application update.

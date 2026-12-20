@@ -7,7 +7,7 @@ health: yes
 kind: own
 basis: ERC Guidelines 2025: Paediatric Life Support (paediatric basic life support: recommendations for untrained rescuers and dispatcher-assisted CPR; recommendations for those trained in PBLS; use of an AED; additional considerations)
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Paediatric Life Support (Paediatric basic life support: Recommendations for untrained rescuers and dispatcher-assisted CPR; Recommendations for those trained in PBLS; Additional considerations) | https://doi.org/10.1016/j.resuscitation.2025.110767 | 2025
-licence: Written by Nomad Pocket following ERC Guidelines 2025 (Paediatric Life Support); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2025 (Paediatric Life Support); our own text, GPL-3.0-or-later like the app.
 see: cpr-adult, choking-infant, drowning, recovery-position
 keywords: child cpr, baby cpr, infant cpr, child not breathing, baby not breathing, my child is not breathing, my baby is not breathing, child unconscious, baby unresponsive, kid collapsed, toddler not breathing, child cardiac arrest, rescue breaths child, chest compressions child, chest compressions baby, child aed pads, paediatric cpr, pediatric cpr, baby turning blue, child not reacting
 ---

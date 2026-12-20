@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: en
 source: US Army | ATP 3-50.21, Survival (app. A, Survival Knots and Rope: ¶A-1, A-4, A-8, A-13, A-24) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
-licence: Dominio público (obra del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 3-50.21. Traducción de Nomad Pocket, sin respaldo del Ejército de EE. UU.
+licence: Dominio público (obra del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 3-50.21. Traducción de Offgrid, sin respaldo del Ejército de EE. UU.
 see: improvised-shelter, making-fire, signalling-rescue
 keywords: nudos, cómo hacer un nudo, atar una cuerda, cuerda, cordino, cordel, unir dos cuerdas, nudo llano, nudo de rizo, as de guía, lazo en la punta de una cuerda, ballestrinque, atar a un árbol, atar a un poste, nudo simple, nudo de tope, atar una lona, sujetar una carga
 ---

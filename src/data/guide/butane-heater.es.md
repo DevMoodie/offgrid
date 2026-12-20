@@ -9,7 +9,7 @@ basis: CDC y CPSC, Carbon monoxide (síntomas, salir al aire libre, detectores);
 source: CDC | About Carbon Monoxide Poisoning | https://www.cdc.gov/carbon-monoxide/about/index.html | consultada 01/11/2026
 source: Ready.gov (FEMA) | Home Fires | https://www.ready.gov/home-fires | consultada 01/11/2026
 source: USFA (FEMA) | Heating Fire Safety | https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/ | 04/05/2023
-licence: Redactado por Nomad Pocket según CDC, CPSC, Ready.gov y USFA (FEMA) y los consejos de seguridad de las distribuidoras de butano; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según CDC, CPSC, Ready.gov y USFA (FEMA) y los consejos de seguridad de las distribuidoras de butano; texto propio, GPL-3.0-or-later como la app.
 see: carbon-monoxide, gas-leak, heating-without-power, house-fire
 keywords: estufa de butano, estufa de gas, estufa catalítica, bombona de butano, bombona, cambiar la bombona, dormir con la estufa encendida, estufa encendida toda la noche, estufa en el dormitorio, ventana cerrada, dolor de cabeza, mareo, somnolencia, falta de oxígeno, manguera del gas, tubo del butano, goma del butano, secar ropa en la estufa, calentarse con butano, se ha apagado la llama del butano, huele a butano
 ---

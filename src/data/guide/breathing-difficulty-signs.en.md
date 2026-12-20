@@ -11,7 +11,7 @@ source: NHS (UK) | Croup | https://www.nhs.uk/conditions/croup/ | 02/08/2023
 source: NHS (UK) | Bronchiolitis | https://www.nhs.uk/conditions/bronchiolitis/ | 19/02/2026
 source: World Health Organization | Integrated Management of Childhood Illness: Chart Booklet (Cough or difficult breathing) | https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf | 03/2014
 source: Royal College of Physicians | National Early Warning Score (NEWS) 2 (respiration rate) | https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/ | 2017
-licence: Written by Nomad Pocket following NHS ("Shortness of breath", "Croup", "Bronchiolitis"), WHO IMCI (2014) and RCP NEWS2 (2017); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NHS ("Shortness of breath", "Croup", "Bronchiolitis"), WHO IMCI (2014) and RCP NEWS2 (2017); our own text, GPL-3.0-or-later like the app.
 see: asthma-attack, anaphylaxis, choking, choking-infant, heart-attack, fever-children, cpr-adult, cpr-child
 keywords: difficulty breathing, short of breath, shortness of breath, can't breathe, struggling to breathe, breathing fast, noisy breathing, wheezing, ribs sucking in, chest sinking in, blue lips, no pulse oximeter, without oximeter, oxygen level, breaths per minute, barking cough, croup, bronchiolitis, baby breathing fast, pauses in breathing, grunting, breathless, gasping
 ---

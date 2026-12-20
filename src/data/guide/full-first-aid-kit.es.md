@@ -11,7 +11,7 @@ source: Agencia Española de Medicamentos y Productos Sanitarios (CIMA) | Parace
 source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Prepare un kit de suministros (Suministros de emergencia adicionales) | https://www.ready.gov/es/kit | 12/03/2026
 source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. | Primeros auxilios (Introducción) | https://medlineplus.gov/spanish/firstaid.html | 22/07/2026
 source: Instituto Nacional de Toxicología y Ciencias Forenses | Servicio de Información Toxicológica (solo el teléfono, como dato) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según la Clínica Universidad de Navarra («Botiquín»), el prospecto de la AEMPS, Ready.gov y MedlinePlus; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Clínica Universidad de Navarra («Botiquín»), el prospecto de la AEMPS, Ready.gov y MedlinePlus; texto propio, GPL-3.0-or-later como la app.
 see: first-aid-kit, medicine-reserve, pain-relievers, child-medicine-doses, dehydration, emergency-kit
 keywords: botiquín completo, botiquín de casa completo, botiquín familiar, qué medicinas tener en casa, medicinas básicas para casa, qué debe tener un botiquín, armario de las medicinas, termómetro, suero fisiológico, vendas, pinzas, mascarillas, paracetamol, antihistamínico, pastillas para la alergia, sales de rehidratación, suero oral, sobres de suero, medicación de cada uno, teléfonos de emergencia, dónde guardar las medicinas, medicinas caducadas, punto sigre, botiquín para una emergencia
 ---

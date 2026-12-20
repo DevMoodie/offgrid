@@ -9,7 +9,7 @@ Please report it privately, not in a public issue or pull request:
 
 Include what you found, how to reproduce it (app version and build, platform, steps or a proof
 of concept) and what you think the impact is. If you can't use GitHub, email
-fran.linde.blazquez@gmail.com with "Nomad Pocket security" in the subject.
+support@deenod.com with "Offgrid security" in the subject.
 
 This is a one-person open-source project. I'll read every report and aim to acknowledge it within
 about a week and to tell you what I plan to do about it; I can't promise fixed response or fix
@@ -18,8 +18,8 @@ if you want to be credited.
 
 ## What is in scope
 
-- The app (`src/`) and its native modules (`modules/`: `nomad-zim`, `nomad-llm`, `nomad-route`, `nomad-files`,
-  `nomad-location`, `nomad-voice`, `nomad-carplay`, `nomad-push`) on iOS and Android: for example the reader's sandbox for
+- The app (`src/`) and its native modules (`modules/`: `offgrid-zim`, `offgrid-llm`, `offgrid-route`, `offgrid-files`,
+  `offgrid-location`, `offgrid-voice`, `offgrid-carplay`, `offgrid-push`) on iOS and Android: for example the reader's sandbox for
   archive pages, how downloaded files are verified and stored, the local databases, deep links and what leaves
   the device.
 - The official alerts server (`server/alerts`, Cloud Functions for Firebase + Firestore) and its deploy workflow: its public
@@ -28,7 +28,7 @@ if you want to be credited.
 - The CI that builds and publishes the country packages (`.github/workflows/`, `scripts/maps/`,
   `scripts/routing/`, `scripts/official/`): anything that could make the published maps, routing packs or catalogs
   carry content the workflow didn't build, or leak the repository's credentials.
-- The website (`site/`, nomad-pocket.app).
+- The website (`site/`, https://offgrid-58547.web.app).
 
 ## What is not
 

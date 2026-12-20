@@ -9,7 +9,7 @@ import { getItem, listItems, onItemRemoved, upsertItem, type InstalledItem } fro
 import { registerCompletionHandler } from '@/features/downloads/manager';
 import { contentDir, deleteFile, fileSize, partialDir, resolveContentUri } from '@/lib/storage';
 
-import { NomadZim, isNomadZimAvailable } from '../../../modules/nomad-zim';
+import { OffgridZim, isOffgridZimAvailable } from '../../../modules/offgrid-zim';
 
 import { dropDocuments, indexDocuments, reconcileDocuments } from './documents';
 import { looksMedical } from './medical';
@@ -200,7 +200,7 @@ function unregisteredZimFiles(): File[] {
 }
 
 registerInit(async () => {
-  if (!isNomadZimAvailable()) return;
+  if (!isOffgridZimAvailable()) return;
   // Large, re-downloadable content stays out of iCloud backups. Create the folders first: on a
   // fresh install none exist yet, and what this first session downloads (maps, routing packs,
   // models) must be excluded too. Excluding the root covers everything below it.
@@ -231,7 +231,7 @@ registerInit(async () => {
     }
     // Warm up installed archives so the first search is fast (opening is cheap).
     for (const item of listItems('zim')) {
-      if (!NomadZim.isOpen(item.id) && new File(item.fileUri).exists) openArchive(item.id, item.fileUri).catch(() => {});
+      if (!OffgridZim.isOpen(item.id) && new File(item.fileUri).exists) openArchive(item.id, item.fileUri).catch(() => {});
     }
     // The PDFs of new or half-read archives into the document index, once the app has settled.
     setTimeout(() => reconcileDocuments().catch((e) => console.warn('[docs] reconcile failed', e)), 15_000);

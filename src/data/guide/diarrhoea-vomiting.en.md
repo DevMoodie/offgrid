@@ -22,7 +22,7 @@ Although it is usually not harmful, diarrhea can become dangerous or signal a mo
 - Signs of dehydration
 - Diarrhea for more than 2 days, if you are an adult. For children, contact the provider if it lasts more than 24 hours.
 - Severe pain in your abdomen or rectum (for adults)
-- A fever of 102 degrees [≈ 38.9 °C, Nomad note] or higher
+- A fever of 102 degrees [≈ 38.9 °C, Offgrid note] or higher
 - Stools containing blood or pus
 - Stools that are black and tarry
 

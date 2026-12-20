@@ -1,11 +1,11 @@
-// Strips dev-client leftovers from the generated native projects when NOMAD_STORE_BUILD=1
-// (`NOMAD_STORE_BUILD=1 npx expo prebuild --platform ios`, docs/RELEASE.md). The generated
+// Strips dev-client leftovers from the generated native projects when OFFGRID_STORE_BUILD=1
+// (`OFFGRID_STORE_BUILD=1 npx expo prebuild --platform ios`, docs/RELEASE.md). The generated
 // Info.plist and main AndroidManifest are shared by Debug and Release, so without this the
 // store build ships the development client's `exp+<slug>` URL scheme, the Metro port key, the
 // local-network ATS exception, the Bonjour service and its usage string. On Android it also signs
 // release builds with the Play upload key, read from Gradle properties kept outside the repo
-// (`~/.gradle/gradle.properties`: NOMAD_UPLOAD_STORE_FILE, NOMAD_UPLOAD_STORE_PASSWORD,
-// NOMAD_UPLOAD_KEY_ALIAS, NOMAD_UPLOAD_KEY_PASSWORD); without them a store release build fails
+// (`~/.gradle/gradle.properties`: OFFGRID_UPLOAD_STORE_FILE, OFFGRID_UPLOAD_STORE_PASSWORD,
+// OFFGRID_UPLOAD_KEY_ALIAS, OFFGRID_UPLOAD_KEY_PASSWORD); without them a store release build fails
 // instead of shipping signed with the debug key.
 //
 // Never set it for dev builds or the E2E Release builds: those load their catalogs and
@@ -13,7 +13,7 @@
 // NSAllowsLocalNetworking. Without the variable this plugin does nothing.
 const { withAndroidManifest, withAppBuildGradle, withInfoPlist } = require('expo/config-plugins');
 
-const isStore = () => process.env.NOMAD_STORE_BUILD === '1';
+const isStore = () => process.env.OFFGRID_STORE_BUILD === '1';
 
 function withIosClean(config) {
   return withInfoPlist(config, (config) => {
@@ -51,15 +51,15 @@ function withAndroidClean(config) {
 const SIGNING_MARK = '// plugins/with-store-build.js: Play upload key';
 const SIGNING = `
 ${SIGNING_MARK} (docs/RELEASE.md, Android).
-def uploadProps = ['NOMAD_UPLOAD_STORE_FILE', 'NOMAD_UPLOAD_STORE_PASSWORD', 'NOMAD_UPLOAD_KEY_ALIAS', 'NOMAD_UPLOAD_KEY_PASSWORD']
+def uploadProps = ['OFFGRID_UPLOAD_STORE_FILE', 'OFFGRID_UPLOAD_STORE_PASSWORD', 'OFFGRID_UPLOAD_KEY_ALIAS', 'OFFGRID_UPLOAD_KEY_PASSWORD']
 if (uploadProps.every { project.hasProperty(it) }) {
     android {
         signingConfigs {
             upload {
-                storeFile file(NOMAD_UPLOAD_STORE_FILE)
-                storePassword NOMAD_UPLOAD_STORE_PASSWORD
-                keyAlias NOMAD_UPLOAD_KEY_ALIAS
-                keyPassword NOMAD_UPLOAD_KEY_PASSWORD
+                storeFile file(OFFGRID_UPLOAD_STORE_FILE)
+                storePassword OFFGRID_UPLOAD_STORE_PASSWORD
+                keyAlias OFFGRID_UPLOAD_KEY_ALIAS
+                keyPassword OFFGRID_UPLOAD_KEY_PASSWORD
             }
         }
         buildTypes.release.signingConfig signingConfigs.upload

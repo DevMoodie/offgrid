@@ -11,7 +11,7 @@ source: Spanish Agency of Medicines and Medical Devices, AEMPS (CIMA) | Dalsy 20
 source: Spanish Agency of Medicines and Medical Devices, AEMPS (CIMA) | Dalsy 40 mg/ml suspensión oral: package leaflet (3. Cómo tomar Dalsy) | https://cima.aemps.es/cima/pdfs/p/69726/P_69726.pdf | 01/2026
 source: Spanish Agency of Medicines and Medical Devices, AEMPS (CIMA) | Aspirina 500 mg comprimidos: package leaflet (2. Qué necesita saber; Uso en niños) | https://cima.aemps.es/cima/pdfs/p/2011/P_2011.pdf | 03/2026
 source: NHS (United Kingdom) | High temperature (fever) in children (What to do; Urgent advice; Immediate action required) | https://www.nhs.uk/conditions/fever-in-children/ | 03/01/2024
-licence: Written by Nomad Pocket following the AEMPS package leaflets (Apiretal, Dalsy, Aspirina) and the NHS guidance on fever in children; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the AEMPS package leaflets (Apiretal, Dalsy, Aspirina) and the NHS guidance on fever in children; our own text, GPL-3.0-or-later like the app.
 see: fever-children, pain-relievers, dehydration, seizures, poisoning
 keywords: how much paracetamol can I give, how much paracetamol for a 12 kg child, paracetamol dose for children, ibuprofen dose for children, dose by weight, dose per kilo, how many ml of Apiretal, how many ml of Dalsy, Apiretal, Dalsy, Junifen, Calpol, children's fever syrup, paracetamol drops, my child has a fever of 39, high fever child, can't reach the paediatrician, alternate paracetamol and ibuprofen, aspirin for children, gave too much medicine, overdose child, oral syringe, how many hours between doses, baby with fever, acetaminophen child dose
 ---

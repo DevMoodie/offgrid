@@ -26,7 +26,7 @@ Use fresh, clean snow as a water source. Place containers filled with snow near 
 
 ## Dew
 
-Collect dew by tying fine grasses, a sponge, or cloth around the lower legs and ankles and walking through tall grass to soak up the dew water. Collect up to one quart [≈ 1 L, Nomad note] of water or more by wringing it out into a container.
+Collect dew by tying fine grasses, a sponge, or cloth around the lower legs and ankles and walking through tall grass to soak up the dew water. Collect up to one quart [≈ 1 L, Offgrid note] of water or more by wringing it out into a container.
 
 ## Transpiration bag still
 

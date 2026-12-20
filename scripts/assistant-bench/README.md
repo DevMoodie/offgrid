@@ -4,14 +4,14 @@ Measures the assistant on real content, off the phone: the app's retrieval (`rag
 `bench.ts` on top of the real pure modules `rag-core.ts`, `library/html.ts`, `library/documents-core.ts`)
 over the ZIM files a simulator downloaded in onboarding, answered by the same GGUF model through
 `llama-server` with the app's two-pass tool flow (`chats.ts` + `engine.ts`), or by Apple's on-device model
-(`fm/`, the `nomad-llm` router and generation). `questions.json` holds 50 crisis questions (Spanish). Results
+(`fm/`, the `offgrid-llm` router and generation). `questions.json` holds 50 crisis questions (Spanish). Results
 are JSONL, one line per question: queries, sources, answer, time. First run: 2026-10-31,
 `docs/ASSISTANT_QUALITY_PLAN.md`.
 
 ## Setup
 
 1. A simulator with the onboarding kit downloaded (Spain: guides + Wikipedia). Copy its document index:
-   `cp "$(xcrun simctl get_app_container <udid> com.fjlinde.nomadpocket data)/Documents/content/index/search.db" .`
+   `cp "$(xcrun simctl get_app_container <udid> com.deenod.offgrid data)/Documents/content/index/search.db" .`
    (the PDF passages, extracted by the app itself).
    Without a simulator: download the kit's ZIMs and build the index on the host (needs poppler):
    `venv/bin/python -I pdfindex.py pdfs.jsonl /tmp id=/path/a.zim …` then
@@ -19,7 +19,7 @@ are JSONL, one line per question: queries, sources, answer, time. First run: 202
    `venv/bin/python -I zimserver.py 8899 id=/path/a.zim …` (one Wikipedia per server to compare editions;
    `docs/ESSENTIAL_CONTENT.md` did it that way).
 2. `python3 -m venv venv && ./venv/bin/pip install libzim`
-3. ZIM server (mirrors `modules/nomad-zim` search / suggest / getContent):
+3. ZIM server (mirrors `modules/offgrid-zim` search / suggest / getContent):
    `./startzim.sh <udid> 8899 <wikipedia_es_all….zim> [extra.zim…]`
 4. Model: `llama-server -m Qwen3.5-4B-Q4_K_M.gguf -c 6144 -np 1 --jinja --reasoning-budget 256 -ngl 99 --port 8080`
    (the app's context, thinking budget for the tool decision, GPU like a real iPhone).

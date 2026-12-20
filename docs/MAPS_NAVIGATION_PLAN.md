@@ -73,7 +73,7 @@ Routing). Pending:
 
 
 - **Engine: Valhalla** (MIT, OSM), embedded through a local Expo module
-  (`modules/nomad-route`) — prebuilt mobile builds exist (Rallista `valhalla-mobile`:
+  (`modules/offgrid-route`) — prebuilt mobile builds exist (Rallista `valhalla-mobile`:
   SPM / Maven). Gives car / foot / bike / motorbike costing with one-ways and turn
   restrictions, Spanish and English maneuver instructions, alternatives, **avoid areas**
   (`exclude_polygons`: a closed road or a flooded zone) and **isochrones** ("hospitals
@@ -170,7 +170,7 @@ The owner asked how hard CarPlay would be; decision: **not now**, keep the analy
   entitlement (`com.apple.developer.carplay-maps`): requested by the owner at
   developer.apple.com/carplay, plus the CarPlay Entitlement Addendum, then Apple's review.
   The wait is unpredictable (forum reports of long or unanswered requests). Risk: Apple
-  wants the app to be *primarily* about the category, and Nomad Pocket is an offline
+  wants the app to be *primarily* about the category, and Offgrid is an offline
   knowledge app with maps; the request should stress offline navigation with no signal
   and routes to emergency services. Without it there is no TestFlight / App Store build;
   the Xcode simulator's CarPlay display works without it, so development can start first.
@@ -185,8 +185,8 @@ The owner asked how hard CarPlay would be; decision: **not now**, keep the analy
   (map buttons, maneuver panel from `CPNavigationSession` / `CPManeuver`, travel estimates,
   trip preview with `CPTrip` / `CPRouteChoice`); everything else is fixed templates
   (`CPListTemplate`, `CPSearchTemplate`, alerts). Pan and zoom buttons are mandatory.
-- **Recommended shape:** our own local Expo module `modules/nomad-carplay` (Swift), like
-  `nomad-route`: a native `MLNMapView` in the CarPlay window with the same style JSON
+- **Recommended shape:** our own local Expo module `modules/offgrid-carplay` (Swift), like
+  `offgrid-route`: a native `MLNMapView` in the CarPlay window with the same style JSON
   (`buildMapStyle`) and the route GeoJSON sent from JS; camera following natively (the
   `CPWindow` safe area as content inset). Routing, progress and rerouting stay in JS
   (`guidance.ts`); CarPlay only receives "next maneuver, distance, ETA, route shape".
@@ -266,7 +266,7 @@ Not yet measured: speed and memory on a phone.
 
 ### Proposed phase 2 steps (done; packs are published; isochrones remain)
 
-1. `modules/nomad-route` (iOS xcframework vendored, Android Maven) with `route` and a
+1. `modules/offgrid-route` (iOS xcframework vendored, Android Maven) with `route` and a
    route preview drawn in MapLibre; test with the Madrid tar copied into `content/`.
 2. CI workflow (GitHub Actions, monthly): per country — Geofabrik PBF + Overpass admins →
    tiles → ~~region slices (CCAA, US states)~~ (dropped: whole-country packs only) → split parts ≤ 1.9 GB → GitHub Release; plus a

@@ -1,4 +1,4 @@
-// The app's SQLite files. nomad.db holds the user's data and the content registry
+// The app's SQLite files. offgrid.db holds the user's data and the content registry
 // (downloads, history, bookmarks, courses, saved places, chats). On iOS it lives under
 // Library/Application Support, which is backed up but hidden from the Files app
 // (UIFileSharingEnabled shows all of Documents); on Android in filesDir/SQLite, which the
@@ -14,6 +14,7 @@ import { Platform } from 'react-native';
 
 import {
   ADOPT_INDEX_STATE,
+  adoptOldName,
   applyLadder,
   cleanRetiredIndex,
   dirOf,
@@ -65,7 +66,7 @@ export function dbPaths(): DbPaths {
   // Android's files dir is private already: the databases stay where they are.
   const userDir =
     Platform.OS === 'ios' && documents.endsWith('/Documents') ? `${dirOf(documents)}/Library/Application Support/SQLite` : legacyDir;
-  pathsMemo = { legacyDir, userDir, legacy: `${legacyDir}/nomad.db`, user: `${userDir}/nomad.db`, index: `${documents}/content/index/search.db` };
+  pathsMemo = { legacyDir, userDir, legacy: `${legacyDir}/offgrid.db`, user: `${userDir}/offgrid.db`, index: `${documents}/content/index/search.db` };
   return pathsMemo;
 }
 
@@ -82,17 +83,25 @@ export function removeEmptyLegacyDir() {
 }
 
 let instance: SQLiteDatabase | null = null;
-/** Where the index tables are: the index file, or nomad.db itself while the split has not happened. */
+/** Where the index tables are: the index file, or offgrid.db itself while the split has not happened. */
 let indexPath = '';
 
 export function db(): SQLiteDatabase {
   if (instance) return instance;
   const paths = dbPaths();
+  const old = `${paths.userDir}/nomad.db`;
+  try {
+    adoptOldName(migrationEnv, old, paths.user);
+  } catch (e) {
+    // Nothing is lost: the old file is used this session and the move is retried next launch.
+    console.warn('[db] cannot rename the old database yet', e);
+    if (migrationEnv.exists(old) && !migrationEnv.exists(paths.user)) paths.user = old;
+  }
   try {
     splitDatabase(migrationEnv, paths, MIGRATIONS);
   } catch (e) {
     // Nothing is lost: the old file is used as before and the split is retried next launch.
-    console.warn('[db] cannot move the map search index out of nomad.db yet', e);
+    console.warn('[db] cannot move the map search index out of offgrid.db yet', e);
   }
   const at = userDatabaseAfter(migrationEnv, paths);
   const database = openAt(at.path);
@@ -117,7 +126,7 @@ export function indexDb(): SQLiteDatabase {
   if (indexInstance) return indexInstance;
   const main = db();
   if (indexPath !== dbPaths().index) {
-    // The split failed this launch: the index is still in nomad.db, which gets the index
+    // The split failed this launch: the index is still in offgrid.db, which gets the index
     // state table the index file has.
     main.withTransactionSync(() => main.execSync(ADOPT_INDEX_STATE));
     indexInstance = main;
@@ -127,7 +136,7 @@ export function indexDb(): SQLiteDatabase {
   const database = openAt(indexPath);
   database.execSync(INDEX_OPEN);
   const sql = sqlOf(database);
-  // A retired nomad.db: drop the user tables it still has (their rows are in the new nomad.db).
+  // A retired offgrid.db: drop the user tables it still has (their rows are in the new offgrid.db).
   cleanRetiredIndex(sql);
   applyLadder(sql, INDEX_MIGRATIONS);
   indexInstance = database;
@@ -141,7 +150,7 @@ export function indexDb(): SQLiteDatabase {
 export function indexDbAsync(): SQLiteDatabase {
   if (indexBackground) return indexBackground;
   const index = indexDb();
-  // Still inside nomad.db: a second writer there would make the user's own writes fail as busy.
+  // Still inside offgrid.db: a second writer there would make the user's own writes fail as busy.
   if (index === instance) return (indexBackground = index);
   indexBackground = openAt(indexPath, { useNewConnection: true });
   indexBackground.execSync('PRAGMA busy_timeout = 5000;');
@@ -162,7 +171,7 @@ export function indexWrite<T>(job: () => Promise<T> | T): Promise<T> {
   return run;
 }
 
-/** Bytes the index file (search index and emergency points) takes on disk (0 while still inside nomad.db). */
+/** Bytes the index file (search index and emergency points) takes on disk (0 while still inside offgrid.db). */
 export function searchIndexBytes(): number {
   const { index } = dbPaths();
   if (indexPath && indexPath !== index) return 0;

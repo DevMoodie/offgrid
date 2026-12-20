@@ -1,6 +1,6 @@
-# Nomad Pocket — Architecture
+# Offgrid — Architecture
 
-Nomad Pocket is a standalone, offline-first mobile port of the ideas in
+Offgrid is a standalone, offline-first mobile port of the ideas in
 [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad): download
 knowledge (Wikipedia, medicine, survival, books, courses), offline maps and a local AI
 model once, then use everything with no connection. There is no backend: the app talks
@@ -9,12 +9,12 @@ instances and this project's GitHub Releases) to download what the user chooses 
 online, to check the two GitHub catalogs a few seconds after every launch (see External
 services; the privacy policy in `site/privacy.html` lists the same hosts).
 
-| NOMAD (server) | Nomad Pocket (device) |
+| Project N.O.M.A.D. (server) | Offgrid (device) |
 |---|---|
-| Kiwix serve + `.zim` | `modules/nomad-zim` — libkiwix/libzim native, `zim://` WebView |
+| Kiwix serve + `.zim` | `modules/offgrid-zim` — libkiwix/libzim native, `zim://` WebView |
 | Kolibri courses | Educational ZIMs + app-side course progress (`features/courses`) |
 | Protomaps `pmtiles extract` | `src/lib/pmtiles` — HTTP-range extractor in TS, MapLibre Native |
-| Ollama + Qdrant RAG | `modules/nomad-llm` (Apple Foundation Models, iOS) + `llama.rn` GGUF (both platforms); RAG over libzim full-text search |
+| Ollama + Qdrant RAG | `modules/offgrid-llm` (Apple Foundation Models, iOS) + `llama.rn` GGUF (both platforms); RAG over libzim full-text search |
 | Curated collections JSON | `src/data/catalog.json` + live Kiwix OPDS |
 | Easy Setup wizard | `src/app/onboarding.tsx` + `features/onboarding/kit.ts` (country + one kit proposal) |
 | Docker apps, benchmark | not applicable |
@@ -32,7 +32,7 @@ services; the privacy policy in `site/privacy.html` lists the same hosts).
   `expo-sqlite/kv-store` or calling `openDatabaseSync/Async` outside `src/db`.
 - Files: `expo-file-system` 58 (`File`, `Directory`, `FileHandle`, `DownloadTask`).
 - Location: `src/lib/location.ts` (ESLint bans importing `expo-location` elsewhere): expo-location on
-  iOS; on Android `location.android.ts` over `modules/nomad-location`, the system's `LocationManager`
+  iOS; on Android `location.android.ts` over `modules/offgrid-location`, the system's `LocationManager`
   (its fused provider on Android 12+, GPS + network before; a network fix is dropped while GPS gave
   one in the last 10 s) and the magnetometer + accelerometer for the compass (true north from
   `GeomagneticField`), with expo-location's shapes, defaults and background pause. expo-location
@@ -46,7 +46,7 @@ services; the privacy policy in `site/privacy.html` lists the same hosts).
   FoundationModels (iOS 26+, weak-linked). Android has no system model: ML Kit GenAI (Gemini
   Nano) was removed on 2026-10-26 (proprietary, sends diagnostics to Google), and Firebase is kept
   out of the APK (`plugins/with-android-no-firebase.js`). The APK carries no Google Play services
-  either (2026-10-29): location is `modules/nomad-location` (below) and the Play Install Referrer is
+  either (2026-10-29): location is `modules/offgrid-location` (below) and the Play Install Referrer is
   excluded (`plugins/with-android-no-install-referrer.js`).
 - Other: `fflate` (gzip/zip), `@protomaps/basemaps` (style layers), `expo-network`
   (Wi-Fi checks), `expo-keep-awake` (map extraction, guidance), `expo-document-picker` (ZIM
@@ -109,13 +109,13 @@ src/
     prepare/                 emergency plan + kit: store, kit maths, reminders, PDF
     credits/                 data behind Settings › Credits & licenses (credits-core.ts pure, licenses.ts)
 modules/
-  nomad-zim/                 libkiwix bridge + ZimWebView (Swift/Obj-C++ · Kotlin)
-  nomad-llm/                 Apple Foundation Models bridge + on-device dictation check (iOS only)
-  nomad-route/               Valhalla routing (valhalla-mobile: iOS xcframework · Android AAR)
-  nomad-files/               streaming sha-256 and file copies for multi-GB downloads (Swift · Kotlin)
-  nomad-fold/                where a folding phone's fold crosses the window: UIKit's reserved regions (iOS 27.1+),
+  offgrid-zim/                 libkiwix bridge + ZimWebView (Swift/Obj-C++ · Kotlin)
+  offgrid-llm/                 Apple Foundation Models bridge + on-device dictation check (iOS only)
+  offgrid-route/               Valhalla routing (valhalla-mobile: iOS xcframework · Android AAR)
+  offgrid-files/               streaming sha-256 and file copies for multi-GB downloads (Swift · Kotlin)
+  offgrid-fold/                where a folding phone's fold crosses the window: UIKit's reserved regions (iOS 27.1+),
                              Jetpack WindowManager (Android)
-  nomad-location/            location + compass without Google Play services (Android only, Kotlin)
+  offgrid-location/            location + compass without Google Play services (Android only, Kotlin)
 plugins/                     config plugins (backup rules, no Firebase, no Install Referrer, store build)
 locales/                     InfoPlist strings (localised permission prompts), es + en
 scripts/                     checks, licenses.mjs (+ licenses/), E2E runners, map asset generators, store screenshots
@@ -165,14 +165,14 @@ assets/                      fonts, icons, splash, maps/basemap-assets.zip, maps
 
 ## Data model (SQLite, `src/db`)
 
-Two SQLite files, two accessors (`src/db/index.ts`): `db()` opens **`nomad.db`**, the user's
+Two SQLite files, two accessors (`src/db/index.ts`): `db()` opens **`offgrid.db`**, the user's
 data and the content registry, and `indexDb()` opens **`search.db`**, the map search index and
 the emergency points. Everything in `search.db` is derived from downloaded content and can be
 rebuilt or fetched again, so it lives in the excluded-from-backup content folder and
-`nomad.db` stays small. Only `src/db` opens databases (ESLint bans `openDatabaseSync/Async`
+`offgrid.db` stays small. Only `src/db` opens databases (ESLint bans `openDatabaseSync/Async`
 and `expo-sqlite/kv-store` elsewhere): use `db()`, `indexDb()` and `@/db/kv`.
 
-**`nomad.db`**
+**`offgrid.db`**
 
 | Table | Holds |
 |---|---|
@@ -196,15 +196,15 @@ and `expo-sqlite/kv-store` elsewhere): use `db()`, `indexDb()` and `@/db/kv`.
 | `doc_passages` (FTS5) | The library's document index: passages (~650 chars, one page each) of the PDFs inside installed archives; `text` and `title` indexed (`porter unicode61 remove_diacritics 2`), `item_id`, `path`, `page` (1-based) |
 | `doc_archives`, `doc_files` | Document index state: per archive the ZIM uuid and `DOC_INDEX_VERSION` it was built with, the PDFs found, `done_at`; per document its title, pages, pages with text, passages, status (done/locked/failed) |
 
-Migrations: `MIGRATIONS` (user schema, v4 drops the index tables from `nomad.db`) and
+Migrations: `MIGRATIONS` (user schema, v4 drops the index tables from `offgrid.db`) and
 `INDEX_MIGRATIONS` (v1 maps and points, v2 the document index) in `src/db/schema.ts`; `PRAGMA user_version` tracks what ran. Add one
 by appending a SQL string; never edit an old one (the kind comments inside v1 are history,
 the real list of kinds is `ContentKind` in `lib/storage.ts`). WAL mode.
 
 **The split** (`migrate-core.ts`, pure, tested against real SQLite). Before the split there was one
-`nomad.db` in `Documents/SQLite` holding both halves (up to ~1 GB per country of index), visible
+`offgrid.db` in `Documents/SQLite` holding both halves (up to ~1 GB per country of index), visible
 in Files and backed up. The first time `db()` runs on such a phone, the user tables are copied
-into a new `nomad.db` in the new location (row counts and `integrity_check` verified), renamed
+into a new `offgrid.db` in the new location (row counts and `integrity_check` verified), renamed
 into place, and the old file is *renamed* to become `search.db` (no big copy) and its user tables
 dropped with `secure_delete` on its first open. Resumable after a kill; on any failure the old
 file keeps working and the split retries next launch. The emergency points and their state follow
@@ -229,7 +229,7 @@ writes stay async.
 ## Storage layout
 
 ```
-iOS    Library/Application Support/SQLite/   nomad.db + ExpoSQLiteStorage (the kv-store): backed up,
+iOS    Library/Application Support/SQLite/   offgrid.db + ExpoSQLiteStorage (the kv-store): backed up,
                                              not visible in Files
 Android <filesDir>/SQLite/                   the same two files (private storage)
 Documents/                                   iOS: visible in Files; Android: filesDir
@@ -244,7 +244,7 @@ Documents/                                   iOS: visible in Files; Android: fil
 ```
 
 Backups (iOS, Android cloud backup and device transfer alike): **included** are the kv-store
-(settings, family plan, kit) and `nomad.db`; **excluded** are `content/` and `map-assets/`
+(settings, family plan, kit) and `offgrid.db`; **excluded** are `content/` and `map-assets/`
 (`plugins/with-android-backup-rules.js` writes the Android rules: an include of `SQLite/` only, so the
 rest of filesDir is left out without excludes, which Android lint rejects outside an include; iOS
 marks `content/` and `map-assets/` excluded at startup). After a restore the registry rows come back without their files:
@@ -316,7 +316,7 @@ stored URIs are re-anchored with `resolveContentUri()` (anything under `/content
   metalink's `<size>`, sha-256 and 4 MiB sha-1 `<pieces>` are kept. The metalink gets a second, 12 s try (a 404 is
   final); without it the file comes in one transfer, still checked against Kiwix's own `<file>.sha256` when that
   answers (`fetchSha256`). The finished file is
-  checked against size + sha-256 (`modules/nomad-files` `sha256`, native, 4 MiB blocks; not `File.digest`: see below); a bad copy is deleted,
+  checked against size + sha-256 (`modules/offgrid-files` `sha256`, native, 4 MiB blocks; not `File.digest`: see below); a bad copy is deleted,
   the row says it is damaged and the retry avoids that mirror (single transfers only: a
   segmented file has many). Manifest downloads pass `EnqueueInput.integrity` (size + sha-256)
   and get the same check. Mirror speeds are remembered by host for 10 min (in memory,
@@ -339,7 +339,7 @@ stored URIs are re-anchored with `resolveContentUri()` (anything under `/content
   `planAfterFailure` takes over. When nothing new can start and the range the file waits for
   crawls (3× slower than the best source would be), it is fetched again elsewhere and the
   first copy wins.
-  Finished ranges are appended **in order** to `partial/<id>.part` (`modules/nomad-files` `copyInto`, native, 4 MiB
+  Finished ranges are appended **in order** to `partial/<id>.part` (`modules/offgrid-files` `copyInto`, native, 4 MiB
   blocks, each metalink piece's sha-1 checked natively on the way; a corrupt range
   rules its mirror out and is fetched again, more than 3 fail the download). So the `.part`
   is always a verified prefix (`validPrefix`: whole chunks only) and, with the range files
@@ -356,7 +356,7 @@ stored URIs are re-anchored with `resolveContentUri()` (anything under `/content
 - **Keep awake** (`keep-awake.ts`): while a record is `running` or `processing` and the app
   is active, the screen stays on (tag `downloads`; the Downloads sheet says so). On Android a
   locked screen sends the app to the background, which pauses every download.
-- **Big files never go through JS or `File.digest`** (`modules/nomad-files`, Swift + Kotlin):
+- **Big files never go through JS or `File.digest`** (`modules/offgrid-files`, Swift + Kotlin):
   `sha256(path)` and `copyInto(src, dst, offset, pieces?)` read 4 MiB blocks, each inside its
   own `autoreleasepool` on iOS. expo-file-system 58's `File.digest` reads in one native loop
   with no pool, so every block stays alive until it ends: hashing a 2 GB map part held 2 GB and
@@ -379,7 +379,7 @@ stored URIs are re-anchored with `resolveContentUri()` (anything under `/content
   started are dropped without blaming their mirror. Measured: ~1 GB in 2 min of background, full
   speed again ~10 s after the return.
 - **Field traces** (`trace.ts`): `[dltrace]` lines in the system log (also in Release; on a
-  phone `idevicesyslog -p NomadPocket`): each file's start, source choice, move, hash and
+  phone `idevicesyslog -p Offgrid`): each file's start, source choice, move, hash and
   install times, and every 10 s the total speed, connections and each segmented download's
   state (ranges in flight, waiting behind the prefix, the head range, per-mirror slots).
 - Relaunch: downloads with stored resume data (paused, or snapshotted on Android
@@ -504,7 +504,7 @@ model and the content languages are first-run defaults only (a second run doesn'
 the user's choices) and a second run can be closed (`onboarding-close`). The readiness rows on
 Home show progress while a piece downloads. Nothing else is asked.
 
-### ZIM library (`modules/nomad-zim`, facade `src/features/library/zim.ts`)
+### ZIM library (`modules/offgrid-zim`, facade `src/features/library/zim.ts`)
 - Facade (the only entry point for other features): `openArchive(itemId, fileUri) →
   ZimInfo`, `closeArchive`, `ensureArchive`, `suggest` (title index, search-as-you-type),
   `search` (full-text with snippets, interleaved across archives), `getArticleText`,
@@ -514,7 +514,7 @@ Home show progress while a piece downloads. Nothing else is asked.
   lazily; a per-item generation counter makes opens that finish after a close fail with
   `ARCHIVE_CLOSED` instead of leaking an open archive.
 - Native: iOS wraps the prebuilt `CoreKiwix.xcframework` (fetched by
-  `modules/nomad-zim/scripts/fetch-ios-libs.sh` from `postinstall`, gitignored, pinned
+  `modules/offgrid-zim/scripts/fetch-ios-libs.sh` from `postinstall`, gitignored, pinned
   14.2.1-2 + sha256) with an Objective-C++ class (`NZArchive`) and a Swift `ZimRegistry`;
   Android uses Maven `org.kiwix:libkiwix` with a Kotlin `ZimRegistry` (closed archives
   are disposed after 120 s so in-flight reads finish; R8 keep rules in
@@ -526,10 +526,10 @@ Home show progress while a piece downloads. Nothing else is asked.
   CORS), with HTTP Range (206) for media and redirects resolved. Ref: `goBack`, `goForward`,
   `reload`, `loadPath`, `findInPage`, `clearFind`, `setTextZoom`, `setDarkMode`. Dark mode =
   CSS invert with media re-inverted (not math images nor SVG images: logos and drawings stay legible inverted with their background); the page always sees `prefers-color-scheme: light`; pages
-  dark by design get `data-nomad-native-dark` and are left alone. Paper mode (`paperMode`, ignored while
+  dark by design get `data-offgrid-native-dark` and are left alone. Paper mode (`paperMode`, ignored while
   `darkMode` is on) = a fixed `html::after` sheet of cream `#F2E6CE` with `mix-blend-mode: multiply` over a white
   `html`: white turns cream, black text stays black, authored colours keep their hue, no per-site rules
-  (iOS: a `nomad-paper` style from the bootstrap script, `__nomadSetPaper`; Android: injected into the HTML
+  (iOS: a `offgrid-paper` style from the bootstrap script, `__offgridSetPaper`; Android: injected into the HTML
   response and toggled by JS). An always-on style hides the
   transparent placeholders of image-less ("nopic") archives and the frames holding only them.
 - **Archive pages are offline by design** (the purpose is "no network", not script blocking):
@@ -799,7 +799,7 @@ tile-POI fallback.
   ready, with the "listo para usar sin conexión" toast, after it.
 - *Updates*: a pack update compares `buildDate`, downloads the new tar and replaces the pack, closing
   the router once the new file is in place (`closeRouter()` in `routing.ts`, serialised);
-  `NomadRoute.open()` reopens when the file's inode/size/mtime changed.
+  `OffgridRoute.open()` reopens when the file's inode/size/mtime changed.
 
 **World map** (`world.ts`): `assets/maps/world.pmtiles` (z0–5, 15 MB,
 `scripts/maps/make-world.sh`, `metro.config.js` adds the `pmtiles` asset extension) is copied
@@ -902,7 +902,7 @@ approximate). The search sheet
 also matches saved places and parses coordinates (`geo.ts`: decimal, DMS with N/S/E/W/O,
 UTM with band letter). With nothing typed it lists "Recientes": every place picked from it (a result,
 coordinates or a saved place), newest first, up to 100 (`search-history.ts`, `map_search_history` in
-nomad.db; the same place within ~50 m moves to the top; "Limpiar" asks, then clears). House numbers come only from a pack (Protomaps tiles carry none).
+offgrid.db; the same place within ~50 m moves to the top; "Limpiar" asks, then clears). House numbers come only from a pack (Protomaps tiles carry none).
 
 **Boxes across the antimeridian.** A `[west, south, east, north]` box with west > east (Fiji,
 Chukotka, the Aleutians), or with a longitude past ±180 (a box around a point near 180°), is
@@ -949,10 +949,10 @@ plus Ceuta and Melilla from 1:10m; `scripts/maps/make-country-shapes.mjs`), read
 within 25 km off it). Home's call action and the Emergencias button say "(ambulancia)"/"(policía)" when the
 number isn't for every service; the sheet names the country under the button (`emergency-number-country`).
 
-**Routing** (`modules/nomad-route`, `routing.ts`, `routing-packs.ts`, pure parts in
+**Routing** (`modules/offgrid-route`, `routing.ts`, `routing-packs.ts`, pure parts in
 `routing-core.ts`, `valhalla-defaults.json`): Valhalla 3.9.1 on the device through
 Rallista valhalla-mobile 0.6.4 (MIT). iOS: the static xcframework + `tzdata.tar` are
-fetched by `modules/nomad-route/scripts/fetch-ios-libs.sh` (postinstall, sha256-pinned);
+fetched by `modules/offgrid-route/scripts/fetch-ios-libs.sh` (postinstall, sha256-pinned);
 `NRRouter.mm` calls only the wrapper's plain functions (`create_valhalla_actor`, `route`,
 `matrix`) and **includes no Valhalla header** — inline templates instantiated in our file
 won over the library's at link time and every tar search came back empty (171) while
@@ -1124,7 +1124,7 @@ card, trip preview, navigation bar, no-maps card) sits low, like the banner sits
 credit button hides while one is up (it would show cut in half beside it). Starting to follow ("Iniciar",
 "Recentrar") is one 1 s ease straight to the user; fixes during it wait for its end, and until it lands
 the map's own location dot shows where the user is, not the arrow (`useFollowCamera` returns `arrived`).
-A reroute whose first 400 m leave the old route (`isNewWay`) chimes (`NomadVoice.chime('reroute')`, notes
+A reroute whose first 400 m leave the old route (`isNewWay`) chimes (`OffgridVoice.chime('reroute')`, notes
 made in code, the prompts' audio session; muted with the voice). **Speed** (`SpeedBadge`, car and bike):
 the GPS speed bottom left (km/h, mph in the US/UK), and by car the posted limit as a round sign above it.
 The limits come with each car route: `routeIn` asks the open pack's Valhalla for `trace_attributes` along
@@ -1171,13 +1171,13 @@ pack mid-guidance retries the route (`retryRoute`). Arrival ≤ max(20 m, accura
 request counter late routes.
 **Background** (2026-10-31): the preview's GPS watch is expo-location's (foreground only, as
 before). "Iniciar" (or "Ir" in the car) swaps it for `watchNavigationAsync` (`src/lib/navigation-watch.ts`,
-`modules/nomad-location`), which keeps going with the screen locked: on iOS a `CLLocationManager`
+`modules/offgrid-location`), which keeps going with the screen locked: on iOS a `CLLocationManager`
 with `allowsBackgroundLocationUpdates` (`UIBackgroundModes: location`, the "While Using" permission
 is enough for a watch started in front, the blue pill shows); on Android a foreground service of
 type location (`NavigationService.kt`, notification "Navegación en curso · Hacia …"; no
 `ACCESS_BACKGROUND_LOCATION`). A `gpsRequest` counter keeps only the latest watch when the swap and
 a start race.
-**Voice** (`voice.ts`, pure `voice-core.ts`, `modules/nomad-voice`): while navigating on a route,
+**Voice** (`voice.ts`, pure `voice-core.ts`, `modules/offgrid-voice`): while navigating on a route,
 each maneuver gets an early announcement ("En 400 metros, gire a la derecha hacia…": Valhalla's
 `verbal_transition_alert_instruction` after a round distance in the region's units; 400 m / 1 km /
 2 km by car as speed grows, 200 m by bike, 100 m on foot) and the prompt itself about 6 s before
@@ -1243,16 +1243,16 @@ Routes: `maps/index` (map, locate-me, compass, long-press to add a pin), sheets
 `marker` (edit/delete), `search`, `emergency` (points of the installed maps; maps still
 without them are fetched on their own when the sheet opens online) and `route-steps`.
 
-### CarPlay (`modules/nomad-carplay`, `src/features/carplay`, `plugins/with-carplay.js`)
+### CarPlay (`modules/offgrid-carplay`, `src/features/carplay`, `plugins/with-carplay.js`)
 
 Navigation only (`docs/CARPLAY_PLAN.md`). **One guidance**: JS (`useGuidance`) owns routes,
 progress, rerouting and voice; the car shows it and sends back what the driver chose, so a trip
 started on the phone shows in the car and the other way round.
 - **Switch**: off in `app.json` (`enabled: false`) until Apple grants the entitlement: the plugin then adds
-  nothing and leaves `nomad-carplay` out of autolinking (Podfile `use_expo_modules!(exclude: …)`), the JS side
+  nothing and leaves `offgrid-carplay` out of autolinking (Podfile `use_expo_modules!(exclude: …)`), the JS side
   sees no native module and does nothing. `CARPLAY=1` (or `CARPLAY_ENTITLEMENT=1`) at prebuild turns it on.
 - **Scene**: `with-carplay.js` adds the `CPTemplateApplicationSceneSessionRoleApplication` scene
-  (`NomadCarPlaySceneDelegate`) and the `com.apple.developer.carplay-maps` entitlement only with the
+  (`OffgridCarPlaySceneDelegate`) and the `com.apple.developer.carplay-maps` entitlement only with the
   plugin option `entitlement: true` or `CARPLAY_ENTITLEMENT=1` at prebuild (off in `app.json` until
   Apple grants it: a device build with an entitlement its profile lacks doesn't sign).
 - **Started from the car**: Expo starts React Native when the phone's window scene connects. With
@@ -1309,8 +1309,8 @@ started on the phone shows in the car and the other way round.
 - Testing: Xcode simulator, I/O → External Displays → CarPlay; `xcrun simctl io booted screenshot
   --display=external`.
 
-### Assistant (`modules/nomad-llm`, `src/features/assistant`, `src/app/(tabs)/assistant`)
-- `modules/nomad-llm`: `getSystemModelStatus()` → `{ status: available | notEnabled |
+### Assistant (`modules/offgrid-llm`, `src/features/assistant`, `src/app/(tabs)/assistant`)
+- `modules/offgrid-llm`: `getSystemModelStatus()` → `{ status: available | notEnabled |
   deviceNotEligible | modelNotReady | unsupportedOS | unsupported,
   provider: 'apple' | null }`, `generate(requestId, { prompt, system?,
   temperature?, maxTokens? }, onDelta)` (events `onDelta {requestId, delta, reset?}` /
@@ -1418,7 +1418,7 @@ started on the phone shows in the car and the other way round.
 - Dictation (`dictation.ts`, `dictation-core.ts` pure + tested): a microphone in the composer
   (`composer-mic`) with the OS's speech recognizer through `expo-speech-recognition`, always
   `requiresOnDeviceRecognition`: no audio leaves the phone and no model of ours is involved.
-  Shown only where it can stay on the device: iOS asks `nomad-llm`'s
+  Shown only where it can stay on the device: iOS asks `offgrid-llm`'s
   `supportsOnDeviceDictation(locale)` (on a locale without on-device support iOS would silently
   use Apple's servers, and the library only checks the phone's own locale); Android needs API 33+
   (`createOnDeviceSpeechRecognizer`; below it the library would fall back to Google's online
@@ -1452,7 +1452,7 @@ started on the phone shows in the car and the other way round.
 - The model's say (1b), only when the parser returned null, maps are indexed and the library is on (the model
   already decides there): GGUF engines get `search_map` (`mapToolSpec`) next to `search_library` in the same first
   pass (`GenerateRequest.tools`, a list; its `{ final }` is the card's text, no second pass); Apple's router fills
-  `map*` fields of `SearchDecision` (nomad-llm) with `MAP_ROUTER_RULES` appended. Either goes through
+  `map*` fields of `SearchDecision` (offgrid-llm) with `MAP_ROUTER_RULES` appended. Either goes through
   `intentFromModel(args, question)`: the question must ask where / how to get somewhere, name the kind (or what it is
   for) and contain the place the model wrote; a town from the model is a weak intent. What the map can't take is
   searched in the library. Bench: `scripts/assistant-bench/map-bench.ts`.
@@ -1526,7 +1526,7 @@ started on the phone shows in the car and the other way round.
   question whose `query_en` is about health gets none (`health-terms.ts` reads the question itself first). A guide chip
   (or [n]) opens `/guide/[id]`. `hasLibrary()` counts the guide, so a question is searched even with no archive.
 - **UI.** `/guide` (Home's "Primeros auxilios" on iOS): sections, search, vital badge. `/guide/[id]`: the text,
-  Nomad's notes in a card, provenance, URLs and licence, related cards.
+  Offgrid's notes in a card, provenance, URLs and licence, related cards.
 
 ### Preparedness (`src/features/prepare`, `src/app/(tabs)/(home)/prepare`)
 
@@ -1582,7 +1582,7 @@ before, Settings › Avisos oficiales).
   `settings.country`): Spain → AEMET (one bundle covers Canarias too), US → NWS (`?point=` snapped
   to 0.05°), Canada → ECCC (`?bbox=` of the 0.1° push cell), elsewhere → GDACS (Orange/Red, earthquakes excluded); USGS + EMSC everywhere.
   MeteoAlarm is parsed but not used until its terms and geometries are sorted (plan, task 9).
-- `sources.ts`: timeouts (20 s), `User-Agent: NomadPocket/<version> (github.com/franlindebl/nomad-pocket)`,
+- `sources.ts`: timeouts (20 s), `User-Agent: Offgrid/<version> (github.com/DevMoodie/offgrid)`,
   `If-Modified-Since`; AEMET's bundle (~115 KB) is downloaded only when the RSS points at a new one.
   `EXPO_PUBLIC_ALERTS_URL` points every source at a local stand-in (E2E).
 - `check.ts runAlertsCheck(trigger)`: in the foreground, the last system fix (`getLastKnownPositionAsync`,
@@ -1604,16 +1604,16 @@ before, Settings › Avisos oficiales).
   from `index.ts`; the check is imported lazily inside the task. Registered while the feature is on.
 - `push-register.ts` (phase 2): with alerts on and notifications allowed, each check calls `syncPush(place)`:
   the APNs token (`getDevicePushTokenAsync`; `expo-application` says sandbox or production) or, on Android,
-  an FCM token from `modules/nomad-push` (needs Play services and the `EXPO_PUBLIC_FCM_*` build variables,
+  an FCM token from `modules/offgrid-push` (needs Play services and the `EXPO_PUBLIC_FCM_*` build variables,
   `scripts/alerts/fcm-env.mjs`), plus `cellOf(position)`, country, language, time zone and prefs, POSTed to
   `${ALERTS_API}/v1/register` when the body changes or every 3 days (a changed token deletes the old row).
   `refreshPushHealth` asks `/health` at most every 30 min. `pushCovers(source)` (registration under 10 days
   old, healthy in the last 2 h, the source among those the server said it pushes) makes `check.ts` skip ringing
   that source itself; otherwise the phone rings as in phase 1. Turning alerts off DELETEs the row first. A tap
-  on a push (iOS: expo-notifications' response, `data` from the payload's `body`; Android: nomad-push's
+  on a push (iOS: expo-notifications' response, `data` from the payload's `body`; Android: offgrid-push's
   `takeLaunchKey`/`onOpen`) opens `/alerts/[id]` and runs a `push` check so the alert is in the cache
   (the screen says "Buscando el aviso…" meanwhile).
-- `modules/nomad-push` (Android only, our Kotlin, no dependency): `FcmRegistrar` (Firebase Installation over
+- `modules/offgrid-push` (Android only, our Kotlin, no dependency): `FcmRegistrar` (Firebase Installation over
   REST, then the REGISTER intent to `com.google.android.gms`, a `:MESSENGER` handshake and the request again
   through Play services' Messenger; reply `|ID|n|:<token>`), `PushReceiver` (manifest receiver for c2dm
   RECEIVE guarded by c2dm SEND: data-only messages become a notification on the `alerts` channel, the
@@ -1645,7 +1645,7 @@ meteoalarm.org and shows MeteoAlarm's delay notice (`detail.meteoalarmDelay`), a
 ### Alerts server (`server/alerts`, Cloud Functions for Firebase; `docs/ALERTS_PLAN.md` phase 2)
 
 Its own package (Node 22, TypeScript bundled by esbuild into `lib/index.js`, `npm run check` = tsc + tests +
-build; excluded from the app's tsc and ESLint). Firebase project `nomad-pocket` (Blaze, inside the free tier),
+build; excluded from the app's tsc and ESLint). Firebase project `offgrid` (Blaze, inside the free tier),
 region `europe-west1`, one instance at most. `server/firebase.json` deploys it with `server/firestore.rules`
 (every client denied). GitHub Actions deploys the functions on every push to `main` that changes them
 (`.github/workflows/alerts-deploy.yml`, Workload Identity Federation; `docs/RELEASE.md`, "Alerts server").
@@ -1715,7 +1715,7 @@ Storage layout). `ios/` and `android/` are generated from it.
 
 | Service | Used for |
 |---|---|
-| `github.com/franlindebl/nomad-pocket/releases` (`routing-index`, `routing-<stamp>`; `maps-index`, `maps-<stamp>-<continent>`, stamp = `YYYYMMDD-<run id>`) | routing catalog and packs, country maps catalog and archives, all built by `.github/workflows/country-packages.yml`: our only hosted data. **The two manifests are fetched 4 s after every launch when online** and when a country screen opens; no gating, nothing is sent |
+| `github.com/DevMoodie/offgrid/releases` (`routing-index`, `routing-<stamp>`; `maps-index`, `maps-<stamp>-<continent>`, stamp = `YYYYMMDD-<run id>`) | routing catalog and packs, country maps catalog and archives, all built by `.github/workflows/country-packages.yml`: our only hosted data. **The two manifests are fetched 4 s after every launch when online** and when a country screen opens; no gating, nothing is sent |
 | `download.kiwix.org` (+ the third-party mirrors of its metalinks) | ZIM files; every https mirror gets a probe of up to 4 MiB, and files download in ranges from several at once |
 | `opds.library.kiwix.org/catalog/v2` | newest ZIM versions (at download time, and a weekly check of the installed archives by name: Content updates), Explore search (the typed text) and thumbnails |
 | `build-metadata.protomaps.dev/builds.json`, `build.protomaps.com` | daily planet build, HTTP Range extraction: fallback for a country without a prebuilt map |
@@ -1723,8 +1723,8 @@ Storage layout). `ios/` and `android/` are generated from it.
 | `overpass-api.de`, `overpass.private.coffee`, `overpass.kumi.systems` (European operators only) | emergency points for a map without bundled points (only the region bbox is sent; public servers, best effort) |
 | `www.aemet.es`, `api.weather.gov`, `api.weather.gc.ca`, `earthquake.usgs.gov`, `www.seismicportal.eu`, `www.gdacs.org` | **only while Official alerts are on**: the warnings and earthquakes (Official alerts). The same request for everyone except NWS, which gets the position snapped to 0.05° (~5 km), and ECCC (Canada), which gets the 0.1° cell it falls in (~10 km) |
 | `europe-west1-offgrid-58547.cloudfunctions.net` (our alerts server, Firebase, EU) | **only while Official alerts are on**: the push registration (token, 0.1° cell, country, language, time zone, prefs), `/health`, and in MeteoAlarm countries the warnings for the registered cell (`/v1/alerts`). The server itself reads AEMET, MeteoAlarm (`feeds.meteoalarm.org`), NWS (`api.weather.gov`, including `/points` with the cell's corners), ECCC (`api.weather.gc.ca`), USGS, EMSC and GDACS |
-| `firebaseinstallations.googleapis.com` + the phone's Play services (Android) | **only while Official alerts are on**: the FCM token for the alerts push (`modules/nomad-push`) |
-| `nomad-pocket.app` | privacy policy / support page (`site/`), opened in the browser from Settings |
+| `firebaseinstallations.googleapis.com` + the phone's Play services (Android) | **only while Official alerts are on**: the FCM token for the alerts push (`modules/offgrid-push`) |
+| `offgrid.app` | privacy policy / support page (`site/`), opened in the browser from Settings |
 
 Archive pages in the reader cannot reach the network at all (Library section).
 

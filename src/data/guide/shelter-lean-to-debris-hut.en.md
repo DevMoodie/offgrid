@@ -20,6 +20,6 @@ For warmth and ease of construction, the debris hut is one of the best (see figu
 - Step 2. Secure the ridgepole (pole running the length of the shelter) using the tripod method or by anchoring it to a tree at about waist height.
 - Step 3. Prop large sticks along both sides of the ridgepole to create a wedge-shaped ribbing effect. Ensure that the ribbing is wide enough to accommodate the body and steep enough to shed moisture.
 - Step 4. Place finer sticks and brush crosswise on the ribbing. These form a latticework that will keep the insulating material (grass, pine needles, and leaves) from falling through the ribbing into the sleeping area.
-- Step 5. Add light, dry, soft debris over the ribbing until the insulating material is at least 3 feet [≈ 90 cm, Nomad note] thick—the thicker the better.
-- Step 6. Place a 2-foot [≈ 60 cm, Nomad note] layer of insulating material inside the shelter.
+- Step 5. Add light, dry, soft debris over the ribbing until the insulating material is at least 3 feet [≈ 90 cm, Offgrid note] thick—the thicker the better.
+- Step 6. Place a 2-foot [≈ 60 cm, Offgrid note] layer of insulating material inside the shelter.
 - Step 7. At the entrance, pile insulating material that can be dragged to the entrance from inside the shelter to close the entrance or build a door.

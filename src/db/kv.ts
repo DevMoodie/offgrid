@@ -1,7 +1,7 @@
 // The app's key-value store: the zustand persisted stores (settings, the emergency plan
 // and kit, the assistant's state) and small UI state. Same file and schema as
 // expo-sqlite/kv-store, which always opens Documents/SQLite: on iOS the Files app shows
-// that folder, so this store lives with nomad.db under Library/Application Support,
+// that folder, so this store lives with offgrid.db under Library/Application Support,
 // moved there on first use (migrate-core.ts relocateKv). Android keeps it in place.
 import type { SQLiteDatabase } from 'expo-sqlite';
 

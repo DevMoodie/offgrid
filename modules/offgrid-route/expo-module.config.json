@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["OffgridRouteModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.offgridroute.OffgridRouteModule"]
+  }
+}

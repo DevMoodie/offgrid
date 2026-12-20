@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: general safety recommendations of rail operators (no official Metro de Madrid, TMB or Renfe page could be read online: Metro's site blocked the request). Our own wording of the most widespread guidance; if staff give a different instruction, follow theirs.
 source: Metro de Madrid | Customer service and safety (page not reachable on 01/11/2026; no text copied) | https://www.metromadrid.es/es/viaja_en_metro/seguridad | accessed 01/11/2026
-licence: Written by Nomad Pocket following general rail-safety recommendations; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following general rail-safety recommendations; our own text, GPL-3.0-or-later like the app.
 keywords: metro emergency, smoke in the metro, smoke in the tunnel, power cut in the metro, blackout in the metro, metro has stopped, train stopped, train stopped in the middle of nowhere, broken down train, get down onto the tracks, walk on the tracks, get out of the carriage, metro doors won't open, doors not opening, trapped in a carriage, evacuation of the metro, fire on the train, carriage intercom, emergency button, emergency brake, stopped for two hours
 see: calling-112, power-outage, crowd-crush, high-rise-fire, panic-attack
 ---

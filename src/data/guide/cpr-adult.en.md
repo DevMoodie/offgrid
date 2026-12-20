@@ -23,7 +23,7 @@ Before starting CPR, check the person. Tap their shoulder and shout, "Are you ok
 
 - Place the heel of one hand on the center of the chest and place your other hand on top.
 - Position your shoulders above your hands, lock your elbows.
-- Push straight down, hard and fast to about 2 inches deep [≈ 5 cm, Nomad note].
+- Push straight down, hard and fast to about 2 inches deep [≈ 5 cm, Offgrid note].
 - Go at a steady pace of about 100 to 120 pushes per minute.
 - Let the chest fully rise back up between each push.
 

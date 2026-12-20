@@ -1,5 +1,5 @@
 // Download rows vs. the bytes on disk at startup, the pure part. Restoring a phone from a backup
-// brings `nomad.db` back (the downloads table) but not Documents/content/partial, which is excluded
+// brings `offgrid.db` back (the downloads table) but not Documents/content/partial, which is excluded
 // from backups: a segmented download would find its `.part` prefix gone and silently start again
 // from zero, pulling gigabytes nobody asked for on the new phone. Such rows are marked failed
 // instead (the person's Retry restarts them). Normal relaunches keep their partial files, so

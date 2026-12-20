@@ -11,7 +11,7 @@ source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Build 
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | How to Create an Emergency Water Supply | https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html | 27/06/2025
 source: Comisión Europea | EU Preparedness Union Strategy to prevent and react to emerging threats and crises (Promoting Population Preparedness), IP/25/856 | https://ec.europa.eu/commission/presscorner/detail/en/ip_25_856 | 26/03/2025
 source: Protección Civil (Secretaría General de Protección Civil y Emergencias, Ministerio del Interior) | Public Warning System (ES-Alert), preguntas frecuentes (¿Hace falta registrarse para recibir las alertas?; ¿Hay que descargar una app?) | https://www.proteccioncivil.es/coordinacion/redes/ran/public-warning-system | sin fecha (consultada 31/10/2026)
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA), CDC, Comisión Europea y Protección Civil; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA), CDC, Comisión Europea y Protección Civil; texto propio, GPL-3.0-or-later como la app.
 see: family-plan, emergency-kit, water-storage, emergency-food, first-aid-kit, medicine-reserve, documents-money, radio-alerts
 keywords: con poco dinero, por dónde empiezo, prepararse sin dinero, prepararse barato, kit de emergencia barato, no tengo dinero para el kit, poco a poco, qué compro primero, qué es lo primero, prioridades, presupuesto, ahorrar, económico, gratis, 72 horas, tres días, reservas en casa, despensa de emergencia, agua guardada, linterna y pilas, radio a pilas, botiquín, plan familiar, ES-Alert, prepararse para un apagón
 ---

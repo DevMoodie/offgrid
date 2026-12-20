@@ -8,7 +8,7 @@ kind: own
 basis: Ready.gov (FEMA), Earthquakes (damage after an earthquake: gas and water line leaks); CDC and CPSC, Carbon monoxide (get outside, call emergency services); common safety advice from gas distributors and fire services (smell of gas, closing the valve, not operating switches)
 source: Ready.gov (FEMA) | Earthquakes (Staying safe after an earthquake) | https://www.ready.gov/earthquakes | accessed 01/11/2026
 source: CDC | About Carbon Monoxide Poisoning | https://www.cdc.gov/carbon-monoxide/about/index.html | accessed 01/11/2026
-licence: Written by Nomad Pocket following Ready.gov (FEMA), CDC, CPSC and the safety advice of gas distributors and fire services; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Ready.gov (FEMA), CDC, CPSC and the safety advice of gas distributors and fire services; our own text, GPL-3.0-or-later like the app.
 see: calling-112, carbon-monoxide, explosion, earthquake, evacuation, butane-heater, utility-shutoffs
 keywords: smell of gas, gas smell, gas leak, smells like gas, smells like rotten eggs, gas in the kitchen, gas in the stairwell, the flame went out, butane, gas bottle, gas valve, turn on the light, light switch, spark, gas explosion, gas after the bombing, gas after the earthquake, what to do if I smell gas, I left the gas on, gas has been leaking, broken gas pipe, gas meter
 ---

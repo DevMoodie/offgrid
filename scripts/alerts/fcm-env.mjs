@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prints the EXPO_PUBLIC_FCM_* variables an Android build needs for alert push (modules/nomad-push), from the Firebase
+// Prints the EXPO_PUBLIC_FCM_* variables an Android build needs for alert push (modules/offgrid-push), from the Firebase
 // client config kept outside the repo. The values are public by design (they ship in the APK, and the API key is
 // restricted to Firebase's APIs), but they stay out of the public repo so secret scanners don't flag them.
 //

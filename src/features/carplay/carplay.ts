@@ -1,4 +1,4 @@
-// CarPlay (iOS): the car's screen, modules/nomad-carplay, fed from the same guidance as the phone.
+// CarPlay (iOS): the car's screen, modules/offgrid-carplay, fed from the same guidance as the phone.
 // The car shows the offline map (the style the Maps tab builds), the route and guidance's state
 // (carplay-core); what the driver chooses in the car comes back here: a destination starts
 // guidance by car as "take me there" does, "Ir" starts the trip, "Finalizar" ends it. The lists
@@ -22,7 +22,7 @@ import { formatDistance, measurementSystem } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import * as Location from '@/lib/location';
 
-import NomadCarPlay from '../../../modules/nomad-carplay';
+import OffgridCarPlay from '../../../modules/offgrid-carplay';
 import { carCamera, carGuidance, type CarCamera, type CarItem, type CarStrings } from './carplay-core';
 
 /** Rows per list: CarPlay shows a dozen or so while driving. */
@@ -61,18 +61,18 @@ function strings(): CarStrings {
 }
 
 function pushStrings() {
-  NomadCarPlay?.setStrings(JSON.stringify(strings())).catch((e) => console.warn('[carplay] strings', e));
+  OffgridCarPlay?.setStrings(JSON.stringify(strings())).catch((e) => console.warn('[carplay] strings', e));
 }
 
 async function pushStyles() {
-  if (!NomadCarPlay) return;
+  if (!OffgridCarPlay) return;
   try {
     const assets = await ensureMapAssets();
     const { all } = sortMapItems(useContent.getState().items.filter((i) => i.kind === 'map') as MapItem[]);
     const sources = all.map((i) => ({ id: i.id, fileUri: i.fileUri, version: mapFileVersion(i) }));
     // The app is dark only (src/theme/tokens.ts), and so is the car: the same map as the phone, day or night.
     const dark = JSON.stringify(buildMapStyle({ scheme: 'dark', lang: i18n.language, assets, sources }));
-    await NomadCarPlay.setStyles(dark, dark);
+    await OffgridCarPlay.setStyles(dark, dark);
   } catch (e) {
     console.warn('[carplay] styles', e);
   }
@@ -92,7 +92,7 @@ function cameraFor(s: ReturnType<typeof useGuidance.getState>): CarCamera | null
 }
 
 function pushGuidance() {
-  if (!NomadCarPlay) return;
+  if (!OffgridCarPlay) return;
   const s = useGuidance.getState();
   const camera = cameraFor(s);
   if (s.route !== lastRoute) {
@@ -102,7 +102,7 @@ function pushGuidance() {
   const shape = s.route?.shape ?? null;
   if (shape !== lastShape) {
     lastShape = shape;
-    NomadCarPlay.setRoute(shape ?? []).catch((e) => console.warn('[carplay] route', e));
+    OffgridCarPlay.setRoute(shape ?? []).catch((e) => console.warn('[carplay] route', e));
   }
   const payload = carGuidance(
     {
@@ -124,7 +124,7 @@ function pushGuidance() {
       exit: (n) => t('maps:carplay.exit', { n }),
     },
   );
-  NomadCarPlay.update(JSON.stringify({ ...payload, camera })).catch((e) => console.warn('[carplay] update', e));
+  OffgridCarPlay.update(JSON.stringify({ ...payload, camera })).catch((e) => console.warn('[carplay] update', e));
 }
 
 function pushAll() {
@@ -202,7 +202,7 @@ async function askedOfMap(query: string, from: LatLon | null): Promise<CarItem[]
 
 /** Started once by the feature init; nothing on Android or without the native module. */
 export function startCarPlay() {
-  const car = NomadCarPlay;
+  const car = OffgridCarPlay;
   if (!car || started) return;
   started = true;
 

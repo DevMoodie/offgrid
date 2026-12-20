@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: US Department of Homeland Security (DHS) | Stop the Bleed: Applying a Tourniquet (poster, Steps 1–7) | https://www.dhs.gov/sites/default/files/publications/STB_Applying_Tourniquet_08-06-2018_0.pdf | 06/08/2018
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Departamento de Seguridad Nacional de EE. UU. (DHS). No se reproduce el logotipo de Stop the Bleed. Traducción de Nomad Pocket, sin respaldo del DHS.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Departamento de Seguridad Nacional de EE. UU. (DHS). No se reproduce el logotipo de Stop the Bleed. Traducción de Offgrid, sin respaldo del DHS.
 see: bleeding, improvised-tourniquet, shock
 keywords: torniquete, cómo poner un torniquete, torniquete en el brazo, torniquete en la pierna, molinete, varilla del torniquete, no para de sangrar, sangra la pierna, sangra el brazo, amputación, le han arrancado la pierna, la sangre empapa la venda, cuánto apretar el torniquete, dónde poner el torniquete, torniquete CAT, hemorragia en una extremidad
 ---
@@ -19,11 +19,11 @@ Deje la herida al descubierto. Rasgue la ropa para apartarla. Aplique de inmedia
 
 ### Paso 2: Aplique el torniquete
 
-Si la hemorragia no se detiene, coloque un torniquete al menos a 2-3 pulgadas [≈ 5–7,5 cm, nota de Nomad] de la herida. El torniquete se puede aplicar y fijar por encima de la ropa.
+Si la hemorragia no se detiene, coloque un torniquete al menos a 2-3 pulgadas [≈ 5–7,5 cm, nota de Offgrid] de la herida. El torniquete se puede aplicar y fijar por encima de la ropa.
 
 ### Paso 3: Ajuste el torniquete.
 
-Asegúrese de que el torniquete está al menos a 2-3 pulgadas [≈ 5–7,5 cm, nota de Nomad] de la herida. El torniquete debe colocarse entre la herida y el corazón. No aplique un torniquete sobre una articulación, como el codo, la rodilla, la muñeca o el tobillo. (Las articulaciones protegen los conductos sanguíneos e impiden la presión necesaria para detener una hemorragia arterial.)
+Asegúrese de que el torniquete está al menos a 2-3 pulgadas [≈ 5–7,5 cm, nota de Offgrid] de la herida. El torniquete debe colocarse entre la herida y el corazón. No aplique un torniquete sobre una articulación, como el codo, la rodilla, la muñeca o el tobillo. (Las articulaciones protegen los conductos sanguíneos e impiden la presión necesaria para detener una hemorragia arterial.)
 
 ### Paso 4: Apriete el torniquete a mano
 

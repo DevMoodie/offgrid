@@ -11,7 +11,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC) | Blast i
 source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Explosions (If you are outside) | https://www.ready.gov/explosions | 17/07/2025
 source: Dirección General de Tráfico (DGT) | Qué hacer ante un accidente de tráfico (PAS) | https://www.dgt.es/muevete-con-seguridad/que-hacer-ante-un-accidente-de-trafico/index.html | 30/11/2022
 source: Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) | NTP 546: Primeros auxilios: fracturas, luxaciones y esguinces (Lesión de columna vertebral) | https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/16-serie-ntp-numeros-541-a-575-ano-2001/ntp-546-primeros-auxilios-fracturas-luxaciones-y-esguinces. | 2001
-licence: Redactado por Nomad Pocket según la Faculty of Pre-Hospital Care (2025), los CDC, Ready.gov, la DGT y el INSST; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Faculty of Pre-Hospital Care (2025), los CDC, Ready.gov, la DGT y el INSST; texto propio, GPL-3.0-or-later como la app.
 see: bleeding, shock, cpr-adult, fractures, earthquake, explosion, signalling-rescue, calling-112
 keywords: atrapado, atrapada, persona atrapada, atrapado bajo escombros, lleva horas atrapado, sepultado, se le ha caído encima, aplastado, aplastamiento, síndrome de aplastamiento, lo sacamos ya, sacarlo de los escombros, tractor volcado, ha volcado con el tractor, pierna atrapada, pierna aplastada, atrapado bajo el tractor, atrapado en una máquina, coche encima, se le ha caído un muro, derrumbe, edificio caído, levantar el tractor, le doy agua, torniquete
 ---

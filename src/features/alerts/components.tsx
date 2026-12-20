@@ -139,7 +139,7 @@ export function useAlertsView() {
   return { ...shown, pos, country, sources, now, state };
 }
 
-/** "Nomad Pocket doesn't issue alerts…": in the offer, the list and each alert. */
+/** "Offgrid doesn't issue alerts…": in the offer, the list and each alert. */
 export function AlertsDisclaimer() {
   const { t } = useTranslation('alerts');
   const { number } = useEmergencyNumber();

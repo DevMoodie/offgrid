@@ -10,7 +10,7 @@ source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. (A.D.A.M.) | Ele
 source: St John Ambulance | Electrocution (What to do) | https://www.sja.org.uk/first-aid-advice/electrocution/ | revisada 28/04/2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: First Aid (First aid: what to do first; scene safety) | https://doi.org/10.1016/j.resuscitation.2025.110752 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Adult Basic Life Support (Recognition of cardiac arrest; Using an AED) | https://doi.org/10.1016/j.resuscitation.2025.110771 | 2025
-licence: Redactado por Nomad Pocket según MedlinePlus «Electrical injury» (2025), St John Ambulance «Electrocution» (2025) y ERC Guidelines 2025; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según MedlinePlus «Electrical injury» (2025), St John Ambulance «Electrocution» (2025) y ERC Guidelines 2025; texto propio, GPL-3.0-or-later como la app.
 see: cpr-adult, cpr-child, burns
 keywords: descarga eléctrica, electrocución, electrocutado, le ha dado la corriente, le ha dado calambre, calambrazo, enchufe, cable pelado, cable caído, chispazo, alta tensión, línea eléctrica, torre eléctrica, quemadura eléctrica, cortar la corriente, bajar los plomos, diferencial, cuadro eléctrico, no respira, inconsciente, niño y enchufe, se ha quedado pegado al cable, cable sobre el coche, ha metido los dedos en un enchufe, dedos en el enchufe, ha dado un calambre, le ha dado calambre el enchufe, me ha dado un calambrazo, ha tocado un cable caído, cable caído después de la tormenta, cable de la luz en el suelo, tendido eléctrico caído
 ---

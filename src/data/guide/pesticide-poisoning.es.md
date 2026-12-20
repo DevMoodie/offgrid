@@ -12,7 +12,7 @@ source: NHS (Reino Unido) | Poisoning (Immediate action required; While you're w
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Special Circumstances in Resuscitation (Toxic agents) | https://doi.org/10.1016/j.resuscitation.2025.110753 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: First Aid (Recovery position) | https://doi.org/10.1016/j.resuscitation.2025.110752 | 2025
 source: Instituto Nacional de Toxicología y Ciencias Forenses | Servicio de Información Toxicológica (solo el teléfono, como dato) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según EPA (First Aid in Case of Pesticide Exposure, 2025; Recognition and Management of Pesticide Poisonings, 2013), NHS «Poisoning» (2025) y ERC Guidelines 2025; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según EPA (First Aid in Case of Pesticide Exposure, 2025; Recognition and Management of Pesticide Poisonings, 2013), NHS «Poisoning» (2025) y ERC Guidelines 2025; texto propio, GPL-3.0-or-later como la app.
 see: poisoning, chemical-burns, recovery-position, cpr-adult, chemical-release
 keywords: intoxicación por pesticidas, pesticida, pesticidas, plaguicida, fitosanitario, productos del campo, sulfatar, sulfatando, ha estado sulfatando sin mascarilla, fumigar, fumigando, insecticida, herbicida, matahierbas, veneno para las plantas, organofosforado, vomita y suda mucho, suda mucho, babea, pupilas pequeñas, tirones en los músculos, me ha caído en la piel, me ha salpicado en los ojos, ha respirado el producto, toxicología
 ---

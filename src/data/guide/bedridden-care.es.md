@@ -10,7 +10,7 @@ source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. | Úlcera por pr
 source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. | Preventing pressure injuries (Self-care; When you are in bed; When to call the doctor) | https://medlineplus.gov/ency/patientinstructions/000147.htm | 09/04/2026
 source: NHS (Reino Unido) | Pressure ulcers (pressure sores) | https://www.nhs.uk/conditions/pressure-sores/ | 06/07/2023
 source: NHS (Reino Unido) | DVT (deep vein thrombosis) | https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ | 30/04/2026
-licence: Redactado por Nomad Pocket según MedlinePlus (NLM) y NHS; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según MedlinePlus (NLM) y NHS; texto propio, GPL-3.0-or-later como la app.
 see: blood-clot-leg, caring-sick-person, disabilities-older, wounds, dehydration, medical-devices
 keywords: encamado, persona encamada, postrado en cama, llagas, llagas por estar en la cama, úlceras por presión, escaras, cada cuánto cambiarlo de postura, cada cuánto hay que moverlo, cambios posturales, cambiar de postura, darle la vuelta en la cama, lleva muchas horas tumbado, no se puede mover, no puedo moverlo, mi abuelo encamado, talones rojos, rojez en la rabadilla, herida en el culo, piel roja que no se quita, almohadas para los talones, colchón antiescaras, pañal, incontinencia, cuidar a una persona en la cama
 ---

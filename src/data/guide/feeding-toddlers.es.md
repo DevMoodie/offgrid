@@ -17,7 +17,7 @@ source: FDA (EE. UU.) | Sodium in Your Diet | https://www.fda.gov/food/nutrition
 source: USDA FSIS (EE. UU.) | Shelf-Stable Food Safety | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food-safety | 24/10/2024
 source: USDA FSIS (EE. UU.) | Leftovers and Food Safety | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety | 31/07/2020
 source: Autoridad Europea de Seguridad Alimentaria (EFSA) | Dietary Reference Values for the EU: summary tables (tabla 3, agua) | https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf | 01/2017
-licence: Redactado por Nomad Pocket según CDC, AESAN, FDA, USDA y EFSA; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según CDC, AESAN, FDA, USDA y EFSA; texto propio, GPL-3.0-or-later como la app.
 see: feeding-babies, formula-runs-out, emergency-food, choking, water-storage, boiling-water, food-rationing
 keywords: qué puede comer un niño de 2 años, solo tenemos latas, comida de despensa para niños, comida para niños pequeños, niño de 1 año, niño de 3 años, qué le doy de comer a mi hijo, latas para niños, legumbres para niños, atún para niños, comida aplastada, puré sin batidora, potitos, leche entera para niños, leche para un niño de 2 años, bebida vegetal niños, raciones para niños, cuánta agua bebe un niño, sal en las latas, miel a un bebé, uvas atragantamiento, frutos secos niños, palomitas niños, cuánta leche le doy, comida de emergencia para niños
 ---

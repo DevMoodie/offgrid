@@ -73,7 +73,7 @@ async function getArticleText(itemId: string, path: string, maxChars: number) {
 }
 
 // Archive languages, as the app's items record them (catalog `language`; extras by name).
-const EXTRA_LANG: Record<string, string> = { 'ready.gov_es_all': 'es', 'medlineplus.gov_es_all': 'es', nomad_guide_es: 'es', nomad_guide_en: 'en' };
+const EXTRA_LANG: Record<string, string> = { 'ready.gov_es_all': 'es', 'medlineplus.gov_es_all': 'es', offgrid_guide_es: 'es', offgrid_guide_en: 'en' };
 const catalogRes = JSON.parse(readFileSync(`${APP}/data/catalog.json`, 'utf8')).resources;
 const langOf = (id: string) => EXTRA_LANG[id] ?? (id.startsWith('wikipedia_es') ? 'es' : catalogRes[id]?.language ?? 'en');
 

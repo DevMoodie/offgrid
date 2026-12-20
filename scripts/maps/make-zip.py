@@ -24,7 +24,7 @@ FONT_RANGES = {
     "Noto Sans Italic": COMMON,
     "Noto Sans Devanagari Regular v1": ["0-255", "2304-2559", "62720-62975", "62976-63231", "63232-63487", "63488-63743"],
 }
-NOTICE = """Offline map assets for Nomad Pocket.
+NOTICE = """Offline map assets for Offgrid.
 Glyphs: Noto Sans (SIL Open Font License 1.1, OFL.txt), as SDF PBF ranges from protomaps/basemaps-assets.
 Sprites: protomaps/basemaps-assets sprites/v4 (light, dark), Tangrams icons (MIT, LICENSE-sprites.txt).
 Ranges included: Latin, Latin Extended A/B, IPA, Greek, Cyrillic, Armenian, Hebrew, Arabic,

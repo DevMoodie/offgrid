@@ -8,7 +8,7 @@ kind: own
 basis: ERC Guidelines 2021: Cardiac arrest in special circumstances (avalancha); recomendaciones de ICAR (Comisión Internacional de Rescate Alpino) sobre rescate de compañeros en aludes; AEMET, Boletín de peligro de aludes
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2021: Cardiac arrest in special circumstances (Avalanche) | https://doi.org/10.1016/j.resuscitation.2021.02.017 | 2021
 source: AEMET | Boletín de peligro de aludes | https://www.aemet.es/es/eltiempo/prediccion/montana?w=2&p=nieve | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según ERC Guidelines 2021, ICAR y AEMET; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según ERC Guidelines 2021, ICAR y AEMET; texto propio, GPL-3.0-or-later como la app.
 see: calling-112, cpr-adult, hypothermia, recovery-position, signalling-rescue, altitude-sickness
 keywords: alud, avalancha de nieve, mi compañero ha quedado enterrado, enterrado bajo la nieve, lo ha enterrado un alud, ha caído un alud, qué hacemos ya, rescate en alud, desenterrar a alguien, DVA, arva, baliza de nieve, sonda de alud, pala de nieve, está bajo la nieve, no lo vemos, dónde está enterrado, cuánto aguanta bajo la nieve, nieve acumulada, peligro de aludes, boletín de aludes
 ---

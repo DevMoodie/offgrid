@@ -439,6 +439,18 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Nomad is Offgrid everywhere
+
+- The old name is gone from what people read ("Nomad note", "Written by Nomad Pocket…", "Translated by…" in the guide, in
+  every language), from the code, the native modules (`modules/offgrid-*`), the build variables (`OFFGRID_*`) and the living
+  docs. Kept on purpose: the credit to Nomad Pocket and its author (licence), this log, and the release and store history,
+  which are about the original app.
+- The database is `offgrid.db` now. `adoptOldName` (db/migrate-core.ts) renames the `nomad.db` of earlier installs on the
+  first launch; if that fails the old file is used and the rename is tried again next time.
+- "Report answer" and the security contact went to the original author's address: now support@deenod.com.
+- Seen on an iPhone 18 Pro simulator, updating an install that had a full kit: its 18 downloads and 4 messages were still
+  there, Home at 6/6, the guide, emergency points and a route in Honolulu. Not seen on Android.
+
 ### 2026-12-20 — Android: a map sheet opened from another tab no longer stays a sliver
 
 - Home's "Emergency services nearby" opened the Maps tab with only a strip of its sheet showing, and the setup's map

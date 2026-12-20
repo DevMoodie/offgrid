@@ -20,7 +20,7 @@ XCODE26="${XCODE26:-/Applications/Xcode-26.5.app}"
 DEVICE="${DEVICE:-NP-carplay-26}"
 APP="${APP:-$ROOT/ios/build/sim/Build/Products/Release-iphonesimulator/Offgrid.app}"
 RUNTIME=com.apple.CoreSimulator.SimRuntime.iOS-26-5
-CACHE="$HOME/Library/Caches/nomad-carplay"
+CACHE="$HOME/Library/Caches/offgrid-carplay"
 WINDOW="$DEVICE – CarPlay"
 mkdir -p "$CACHE"
 

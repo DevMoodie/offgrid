@@ -9,7 +9,7 @@ basis: NHS, Nappy rash (reviewed 28/08/2026); MedlinePlus (A.D.A.M.), Diaper ras
 source: NHS (UK) | Nappy rash | https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/ | 28/08/2026
 source: MedlinePlus (A.D.A.M.), US National Library of Medicine | Diaper rash (Treatment; When to Contact a Medical Professional) | https://medlineplus.gov/ency/article/000964.htm | checked 01/11/2026
 source: Centers for Disease Control and Prevention (CDC) | Healthy Habits: Diaper Changing at Home | https://www.cdc.gov/hygiene/about/healthy-habits-diaper-changing-steps-at-home.html | 19/03/2025
-licence: Written by Nomad Pocket following the NHS, MedlinePlus and the CDC; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the NHS, MedlinePlus and the CDC; our own text, GPL-3.0-or-later like the app.
 see: toilets-no-water, handwashing, sterilizing-without-water, diarrhoea-vomiting, dehydration, fever-children
 keywords: run out of nappies, no nappies, no diapers, how do I make a nappy, improvised nappy, homemade nappy, cloth nappy, towel nappy, washing cloth nappies, red bottom, raw bottom, sore bottom, nappy rash, diaper rash, irritated skin in the nappy area, no cream, no nappy cream, baby wipes, spots on the bottom, blisters on baby's bottom, baby cries at nappy change, wet nappy
 ---

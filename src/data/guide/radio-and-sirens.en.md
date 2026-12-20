@@ -9,7 +9,7 @@ basis: Spain's Law 17/2015 on the National Civil Protection System (art. 7 bis.8
 source: Agencia Estatal Boletín Oficial del Estado | Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil (consolidated text, art. 7 bis) | https://www.boe.es/buscar/act.php?id=BOE-A-2015-7730 | accessed 31/10/2026
 source: Basque Government, Department of Security | Las sirenas de emergencia química volverán a sonar en seis municipios vascos (¿Cómo suenan las sirenas?) | https://www.euskadi.eus/noticia/2026/las-sirenas-emergencia-quimica-volveran-sonar-seis-municipios-vascos-recordar-ciudadania-como-actuar-fuga-toxica/web01-a2larri/es/ | 05/2026
 source: Federal Emergency Management Agency (FEMA), Ready.gov | Build A Kit | https://www.ready.gov/kit | 01/07/2026
-licence: Written by Nomad Pocket following Spain's Law 17/2015, Ready.gov (FEMA), Protección Civil and the Basque Government; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Spain's Law 17/2015, Ready.gov (FEMA), Protección Civil and the Basque Government; our own text, GPL-3.0-or-later like the app.
 see: radio-alerts, power-outage, emergency-kit, shelter-in-place, chemical-release, carbon-monoxide, air-raid, toxic-cloud-escape
 keywords: battery radio, wind-up radio, crank radio, which radio to buy, radio in a power cut, radio without internet, listen to the radio, car radio, RNE, Radio Nacional, radio frequency, which station, news in a blackout, how do I find out what's happening, no internet no TV, without internet, rumours, fake news, sirens, what does the siren mean, siren signals, warning siren, all-clear siren
 ---

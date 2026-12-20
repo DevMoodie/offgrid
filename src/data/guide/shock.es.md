@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 7, ¶7-15–7-17) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
-licence: Dominio público (obra del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 4-02.11. Traducción de Nomad Pocket, sin respaldo del Ejército de EE. UU.
+licence: Dominio público (obra del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 4-02.11. Traducción de Offgrid, sin respaldo del Ejército de EE. UU.
 see: bleeding, recovery-position, anaphylaxis, burns
 keywords: shock, está en shock, pálido y frío, sudor frío, piel fría y húmeda, pulso débil, pulso rápido, se marea, se desmaya, ha perdido mucha sangre, levantar las piernas, piernas en alto, posición antishock, abrigar, manta, confuso tras un accidente, le puedo dar agua, mareado después del golpe
 ---

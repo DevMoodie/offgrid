@@ -53,7 +53,7 @@ People experiencing these warning signs should obtain medical care right away.
 - Dehydration (no urine for 8 hours, dry mouth, no tears when crying)
 - Not alert or interacting when awake
 - Seizures
-- Fever above 104 degrees Fahrenheit [≈ 40 °C, Nomad note] that is not controlled by fever-reducing medicine
+- Fever above 104 degrees Fahrenheit [≈ 40 °C, Offgrid note] that is not controlled by fever-reducing medicine
 - In children younger than 12 weeks, any fever
 - Fever or cough that improve but then return or worsen
 - Worsening of chronic medical conditions

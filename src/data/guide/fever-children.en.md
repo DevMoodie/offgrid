@@ -16,8 +16,8 @@ Not every sniffle or cough merits a trip to the doctor’s office. When in doubt
 
 Some symptoms can signal that your child may have something more serious than a cold. For all children, call a doctor if you see any of these symptoms:
 
-- A fever of 100.4 degrees Fahrenheit [≈ 38 °C, Nomad note] or higher in an infant 2 months or younger.
-- A fever of 102 degrees Fahrenheit [≈ 38.9 °C, Nomad note] or higher in children at any age.
+- A fever of 100.4 degrees Fahrenheit [≈ 38 °C, Offgrid note] or higher in an infant 2 months or younger.
+- A fever of 102 degrees Fahrenheit [≈ 38.9 °C, Offgrid note] or higher in children at any age.
 - Blue lips.
 - Labored breathing, including nostrils widening with each breath; wheezing; fast breathing; the ribs showing with each breath; or shortness of breath.
 - Severe headache.

@@ -67,8 +67,8 @@ test('safeFileName keeps catalog names and never leaves the content dir', () => 
   assert.equal(safeFileName('wikipedia_es_all_maxi_2026-05.zim', 'x.zim'), 'wikipedia_es_all_maxi_2026-05.zim');
   assert.equal(safeFileName('Qwen3-1.7B-Q4_K_M.gguf', 'm.gguf'), 'Qwen3-1.7B-Q4_K_M.gguf');
   assert.equal(safeFileName('es.pmtiles.part00', 'x'), 'es.pmtiles.part00');
-  // A decoded "..%2F..%2FSQLite%2Fnomad.db".
-  assert.equal(safeFileName('../../SQLite/nomad.db', 'w.zim'), 'nomad.db');
+  // A decoded "..%2F..%2FSQLite%2Foffgrid.db".
+  assert.equal(safeFileName('../../SQLite/offgrid.db', 'w.zim'), 'offgrid.db');
   assert.equal(safeFileName('..\\..\\evil.zim', 'w.zim'), 'evil.zim');
   assert.equal(safeFileName('..', 'w.zim'), 'w.zim');
   assert.equal(safeFileName('../', 'w.zim'), 'w.zim');

@@ -12,7 +12,7 @@ source: NHS (UK) | Dehydration | https://www.nhs.uk/conditions/dehydration/ | 01
 source: The Lullaby Trust (UK) | Safer sleep in hot weather | https://www.lullabytrust.org.uk/baby-safety/travel-and-weather/hot-weather/ | 27/08/2026
 source: CDC (US) | Infants and Children and Heat | https://www.cdc.gov/heat-health/risk-factors/infants-and-children.html | 25/06/2024
 source: Ministerio de Sanidad (Spain) | Plan Nacional de Actuaciones Preventivas de los Efectos del Exceso de Temperaturas sobre la Salud 2026 (Anexo III) | https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/publicaciones/docs/planNacionalExcesoTemperaturas_2026.pdf | 28/04/2026
-licence: Written by Nomad Pocket following NSW Health, the NHS, The Lullaby Trust, CDC and Spain's Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NSW Health, the NHS, The Lullaby Trust, CDC and Spain's Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
 see: heat-stroke, dehydration, extreme-heat, feeding-babies, fever-children, recovery-position, cpr-child
 keywords: baby too hot, my baby is very hot, baby won't eat, baby won't feed, refusing the breast, refusing the bottle, dehydrated baby, heatwave baby, no air conditioning, hot in August, how to cool a baby, lukewarm bath, fan for baby, give baby water, how much water for baby, breastfeeding in the heat, dry nappy, fewer wet nappies, sunken fontanelle, floppy baby, drowsy baby, heatstroke baby, child left in car, covering the pram, toddler in the heat
 ---

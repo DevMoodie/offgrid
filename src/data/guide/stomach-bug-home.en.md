@@ -38,7 +38,7 @@ Always clean well and disinfect the entire area immediately.
 After someone vomits or has diarrhea:
 
 - Wear rubber or disposable gloves and wipe the entire area with paper towels and throw them in a plastic trash bag.
-- To disinfect, use a chlorine bleach solution with a concentration of 1,000 to 5,000 ppm (5 to 25 tablespoons [≈ 75–375 mL, Nomad note] of household bleach [5% to 8%] per gallon [≈ 3.8 L, Nomad note] of water) or use an EPA-registered disinfecting product against norovirus.
+- To disinfect, use a chlorine bleach solution with a concentration of 1,000 to 5,000 ppm (5 to 25 tablespoons [≈ 75–375 mL, Offgrid note] of household bleach [5% to 8%] per gallon [≈ 3.8 L, Offgrid note] of water) or use an EPA-registered disinfecting product against norovirus.
 - Leave bleach disinfectant on the affected area for at least 5 minutes.
 - Clean the entire area again with soap and hot water.
 - Wash laundry, take out the trash, and wash your hands.

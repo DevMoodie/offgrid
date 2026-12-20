@@ -8,7 +8,7 @@ kind: own
 basis: USFA (FEMA), Board Up Procedures (04/2018: madera contrachapada de exterior fijada a la estructura); Ready.gov, Hurricanes (documentar los daños con fotografías y contactar con el seguro); NWS/NOAA y FEMA, guías sobre proteger las ventanas (la cinta no evita que el cristal se rompa)
 source: USFA, FEMA (EE. UU.) | Board Up Procedures | https://www.usfa.fema.gov/downloads/pdf/publications/board-up-procedures.pdf | 04/2018
 source: Ready.gov, FEMA (EE. UU.) | Hurricanes | https://www.ready.gov/hurricanes | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según USFA/FEMA y Ready.gov (EE. UU.); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según USFA/FEMA y Ready.gov (EE. UU.); texto propio, GPL-3.0-or-later como la app.
 keywords: ventana rota, cristal roto, se ha roto el cristal, cristal de la ventana roto, temporal ventana rota, tapar una ventana, tapar el cristal roto, cómo tapo la ventana, cristal del salón roto, tablero en la ventana, madera en la ventana, plástico en la ventana, cartón en la ventana, tormenta ventana rota, ventana rota por el viento, cristales rotos, fotos para el seguro
 see: wounds, bleeding, insurance-claims-aid, flood-return-home
 ---

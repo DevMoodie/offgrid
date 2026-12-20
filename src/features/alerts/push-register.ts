@@ -1,7 +1,7 @@
-// This phone's registration with the Nomad Pocket alerts server (docs/ALERTS_PLAN.md, phase 2). With alerts on, the
+// This phone's registration with the Offgrid alerts server (docs/ALERTS_PLAN.md, phase 2). With alerts on, the
 // phone sends the server its push token, the 0.1° cell it is in (never its position), its country, language, time
 // zone and thresholds; the server pushes new warnings at once. iPhone: the APNs token from expo-notifications.
-// Android: an FCM token from the phone's own Play services through modules/nomad-push (our code only; phones without
+// Android: an FCM token from the phone's own Play services through modules/offgrid-push (our code only; phones without
 // Play services keep the background check). The body is sent again when it changes and every few days; turning
 // alerts off deletes the row. While the registration is fresh and the server's /health is ok, the phone doesn't
 // notify the sources the server pushes (check.ts), so nothing rings twice; if either fails, it notifies them itself.
@@ -13,7 +13,7 @@ import { Platform } from 'react-native';
 
 import i18n from '@/i18n';
 
-import NomadPush from '../../../modules/nomad-push';
+import OffgridPush from '../../../modules/offgrid-push';
 import { cellOf, lang2, type Alert, type Place, type SourceId } from './alerts-core';
 import { savePush, useAlertsState, type PushReg, type SourceCache } from './state';
 
@@ -62,10 +62,10 @@ async function iosToken(): Promise<Token | null> {
 }
 
 async function androidToken(prev: PushReg | null, refresh: boolean): Promise<Token | null> {
-  if (!NomadPush || NomadPush.playServicesVersion() === null || !FCM.apiKey) return null;
+  if (!OffgridPush || OffgridPush.playServicesVersion() === null || !FCM.apiKey) return null;
   // Asking Play services costs a second or two: reuse the token until the periodic refresh.
   if (prev?.platform === 'android' && !refresh) return { platform: 'android', token: prev.token };
-  const r = await NomadPush.register(FCM.projectId, FCM.projectNumber, FCM.appId, FCM.apiKey);
+  const r = await OffgridPush.register(FCM.projectId, FCM.projectNumber, FCM.appId, FCM.apiKey);
   return { platform: 'android', token: r.token };
 }
 

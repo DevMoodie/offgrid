@@ -417,7 +417,7 @@
         "Osakidetza",
         "CartoCiudad © Instituto Geográfico Nacional (scne.es)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, botiquines, hospitals, health centres and consultorios in Spain that OpenStreetMap lacks, added to the country's emergency points every month. REGCESS addresses placed with CartoCiudad; regional lists of health centres with their own points where published. Each source's licence (CC BY 4.0, Llicència oberta d'ús d'informació de Catalunya, the Spanish reuse conditions of Ley 37/2007) and update date: docs/OFFICIAL_POINTS.md in the source.",
       "text": null
     },
@@ -429,8 +429,8 @@
         "出典：厚生労働省「医療情報ネットのオープンデータ」(Ministry of Health, Labour and Welfare)",
         "住所検索：国土地理院 (Geospatial Information Authority of Japan)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
-      "note": "Pharmacies, hospitals and primary-care clinics in Japan that OpenStreetMap lacks, added to the country's emergency points every month. Processed by Nomad Pocket (このデータは厚生労働省「医療情報ネットのオープンデータ」を加工して作成): clinics filtered to internal medicine, paediatrics, surgery, general practice and emergency care, points already in OpenStreetMap left out, and addresses without coordinates placed with GSI's address search.",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
+      "note": "Pharmacies, hospitals and primary-care clinics in Japan that OpenStreetMap lacks, added to the country's emergency points every month. Processed by Offgrid (このデータは厚生労働省「医療情報ネットのオープンデータ」を加工して作成): clinics filtered to internal medicine, paediatrics, surgery, general practice and emergency care, points already in OpenStreetMap left out, and addresses without coordinates placed with GSI's address search.",
       "text": null
     },
     {
@@ -441,7 +441,7 @@
         "Ministère de la Santé / Agence du Numérique en Santé (FINESS)",
         "Base Adresse Nationale, Géoplateforme (IGN)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals, health centres, maisons de santé and walk-in care in metropolitan France that OpenStreetMap lacks, added to the country's emergency points every month (FINESS - Structures, data.gouv.fr). Addresses without a point placed with the Géoplateforme geocoder.",
       "text": null
     },
@@ -450,7 +450,7 @@
       "name": "Czechia: National Register of Health Service Providers",
       "license": "CC-BY-4.0",
       "copyright": ["Ústav zdravotnických informací a statistiky ČR (ÚZIS), Ministerstvo zdravotnictví ČR (NRPZS)"],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals and primary care (general practitioners, polyclinics) in Czechia that OpenStreetMap lacks, added to the country's emergency points every month (NR-01-06, places of provision).",
       "text": null
     },
@@ -459,7 +459,7 @@
       "name": "Ukraine: National Health Service of Ukraine registers",
       "license": "CC-BY-4.0",
       "copyright": ["Національна служба здоров'я України (NSZU), data.gov.ua"],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies dispensing reimbursed medicines and primary-care divisions (ambulatories, feldsher-midwife posts) in Ukraine that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -468,7 +468,7 @@
       "name": "Chile: register of health establishments",
       "license": "CC0-1.0",
       "copyright": ["Ministerio de Salud de Chile, DEIS (datos.gob.cl)"],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals, family health centres, rural posts and urgent care in Chile that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -477,7 +477,7 @@
       "name": "Peru: RENIPRESS register of health providers",
       "license": "ODC-By-1.0",
       "copyright": ["Superintendencia Nacional de Salud (SUSALUD), datosabiertos.gob.pe"],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals, health centres, polyclinics and health posts in Peru that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -486,7 +486,7 @@
       "name": "Uruguay: ASSE care units",
       "license": "Licencia de Datos Abiertos de Uruguay",
       "copyright": ["Administración de los Servicios de Salud del Estado (ASSE), catalogodatos.gub.uy"],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Public hospitals, health centres and polyclinics in Uruguay that OpenStreetMap lacks, added to the country's emergency points every month (dataset \"Unidades Asistenciales de ASSE\", modified: filtered and merged with OpenStreetMap).",
       "text": null
     },
@@ -495,7 +495,7 @@
       "name": "Ethiopia: health facilities of the Master Facility Registry",
       "license": "CC-BY-4.0",
       "copyright": ["Ministry of Health Ethiopia; published by 3iS on the Humanitarian Data Exchange"],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals, health centres, health posts and clinics in Ethiopia that OpenStreetMap lacks, added to the country's emergency points (snapshot of 2025-02).",
       "text": null
     },
@@ -511,7 +511,7 @@
         "Government of Manitoba, OpenMB Information and Data Use Licence",
         "Contains information licensed under the Open Government Licence – Nova Scotia, – Prince Edward Island, – Newfoundland and Labrador and – Yukon"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals and primary-care clinics in Canada that OpenStreetMap lacks (Ontario, British Columbia, Québec, Manitoba, Nova Scotia, PEI, Newfoundland and Labrador, Yukon; hospitals elsewhere from Statistics Canada's 2020 database), added to the country's emergency points every month.",
       "text": null
     },
@@ -523,7 +523,7 @@
         "© Commonwealth of Australia (Geoscience Australia), from Healthdirect Australia's National Health Services Directory",
         "Incorporates or developed using G-NAF © Geoscape Australia licensed by the Commonwealth of Australia under the Open Geo-coded National Address File (G-NAF) End User Licence Agreement"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals and general practices in Australia that OpenStreetMap lacks, added to the country's emergency points. Not a complete or current list: check before relying on it in an emergency.",
       "text": null
     },
@@ -535,7 +535,7 @@
         "Contains public sector information licensed under the Open Government Licence v3.0 (NHS England, Organisation Data Service)",
         "Contains OS data © Crown copyright and database right; contains Royal Mail data © Royal Mail copyright and database right; contains National Statistics data © Crown copyright and database right"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies and GP practices in Great Britain that OpenStreetMap lacks, placed on their postcode and added to the UK's emergency points every month.",
       "text": null
     },
@@ -546,7 +546,7 @@
       "copyright": [
         "Health Resources and Services Administration (HRSA), U.S. Department of Health and Human Services (work of the U.S. federal government)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Community health centres in the United States and its territories that OpenStreetMap lacks, added to the US packs' emergency points every month.",
       "text": null
     },
@@ -557,7 +557,7 @@
       "copyright": [
         "Zāļu valsts aģentūra (FDU register); Iekšlietu ministrijas Informācijas centrs (VKCP IĢIS), data.gov.lv"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals and family doctors' practices in Latvia that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -568,7 +568,7 @@
       "copyright": [
         "Embætti landlæknis (Directorate of Health of Iceland)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Health centres and emergency departments in Iceland that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -579,7 +579,7 @@
       "copyright": [
         "Servicio Nacional de Salud (SNS), datos.gob.do"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Public hospitals and health centres in the Dominican Republic that OpenStreetMap lacks, added to the pack's emergency points every month.",
       "text": null
     },
@@ -590,7 +590,7 @@
       "copyright": [
         "Ministry of Health and Population, Malawi; published by the Health Cluster on the Humanitarian Data Exchange"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals, health centres, dispensaries and health posts in Malawi that OpenStreetMap lacks, added to the country's emergency points (snapshot of 2023).",
       "text": null
     },
@@ -601,7 +601,7 @@
       "copyright": [
         "Gouvernement de la Nouvelle-Calédonie, DASS (data.gouv.nc)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals and dispensaries in New Caledonia that OpenStreetMap lacks, added to the pack's emergency points every month.",
       "text": null
     },
@@ -612,7 +612,7 @@
       "copyright": [
         "FUENTE: Instituto Geográfico Nacional de la República Argentina"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals and primary-care centres in Argentina that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -623,7 +623,7 @@
       "copyright": [
         "Dirección General de Información en Salud (DGIS), Secretaría de Salud"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals and public primary-care centres in Mexico that OpenStreetMap lacks, added to the country's emergency points every month.",
       "text": null
     },
@@ -634,7 +634,7 @@
       "copyright": [
         "Copyright 2023 Sierra Leone Ministry of Health and Sanitation (MoHS) and Trustees of Columbia University (CIESIN, GRID3)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals, community health centres and posts in Sierra Leone that OpenStreetMap lacks, added to the country's emergency points (2023).",
       "text": null
     },
@@ -645,7 +645,7 @@
       "copyright": [
         "Ministère de la Santé Publique du Tchad; published by OCHA Chad on the Humanitarian Data Exchange"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals and health centres in Chad that OpenStreetMap lacks, added to the country's emergency points (2020).",
       "text": null
     },
@@ -656,7 +656,7 @@
       "copyright": [
         "CIESIN (Columbia University) and GRID3, with the Ministère de la Santé Publique, Hygiène et Prévention de la RDC"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals, health centres and posts in DR Congo that OpenStreetMap lacks, added to the country's emergency points (operational data, not fully validated by the government).",
       "text": null
     },
@@ -667,7 +667,7 @@
       "copyright": [
         "Ministério da Saúde de Moçambique (SIS-MA); published by OCHA Mozambique on the Humanitarian Data Exchange"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals, health centres and posts in Mozambique that OpenStreetMap lacks, added to the country's emergency points (list of 2017).",
       "text": null
     },
@@ -678,7 +678,7 @@
       "copyright": [
         "건강보험심사평가원 전국 병의원 및 약국 현황 (Health Insurance Review & Assessment Service, data.go.kr), 공공누리 제1유형"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies, hospitals, health centres and primary-care clinics in South Korea that OpenStreetMap lacks, added to the country's emergency points (quarterly file).",
       "text": null
     },
@@ -689,7 +689,7 @@
       "copyright": [
         "Ministère de la Santé Publique du Niger; published by OCHA Niger on the Humanitarian Data Exchange"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies and health centres in Niger that OpenStreetMap lacks, added to the country's emergency points (2023).",
       "text": null
     },
@@ -700,7 +700,7 @@
       "copyright": [
         "Ministry of Health and Wellness, Jamaica Open Data Portal (data.gov.jm)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Hospitals and health centres in Jamaica that OpenStreetMap lacks, added to the country's emergency points (list of 2016).",
       "text": null
     },
@@ -712,7 +712,7 @@
         "Ministero della Salute, Farmacie (dati.salute.gov.it), Italian Open Data Licence v2.0",
         "Agenzia delle Entrate and ISTAT, ANNCSU indirizzario (CC BY 4.0)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/blob/main/docs/OFFICIAL_POINTS.md",
+      "url": "https://github.com/DevMoodie/offgrid/blob/main/docs/OFFICIAL_POINTS.md",
       "note": "Pharmacies in Italy that OpenStreetMap lacks, added to the country's emergency points; each placed on its address's house number in ANNCSU.",
       "text": null
     },
@@ -760,8 +760,8 @@
         "Health Information Translations emergency series (available for use as a public service without copyright restrictions)",
         "© 2026 Fran Linde Blázquez and contributors (own wording)"
       ],
-      "url": "https://github.com/franlindebl/nomad-pocket/tree/main/docs/emergency-guide",
-      "note": "The cards bundled with the app: 202 on iPhone and iPad, 103 on Android (no health content). Of the 202, 114 are official texts, excerpted, copied or translated: 105 from US agencies (CDC, FEMA/Ready.gov, NIH/MedlinePlus, FDA, NIOSH…) and 9 from Spanish public bodies. The other 88 are written by Nomad Pocket following official guidelines (ERC 2025, NHS, Protección Civil…) and say so. In Arabic, Chinese, French, German, Hindi, Japanese, Korean, Russian, Turkish and Urdu, 4 to 70 cards are excerpts of texts that public bodies published in that language, never our own translation (some of the Chinese ones converted from Traditional characters); the rest show in English. Each card names its sources and licence.",
+      "url": "https://github.com/DevMoodie/offgrid/tree/main/docs/emergency-guide",
+      "note": "The cards bundled with the app: 202 on iPhone and iPad, 103 on Android (no health content). Of the 202, 114 are official texts, excerpted, copied or translated: 105 from US agencies (CDC, FEMA/Ready.gov, NIH/MedlinePlus, FDA, NIOSH…) and 9 from Spanish public bodies. The other 88 are written by Offgrid following official guidelines (ERC 2025, NHS, Protección Civil…) and say so. In Arabic, Chinese, French, German, Hindi, Japanese, Korean, Russian, Turkish and Urdu, 4 to 70 cards are excerpts of texts that public bodies published in that language, never our own translation (some of the Chinese ones converted from Traditional characters); the rest show in English. Each card names its sources and licence.",
       "text": null
     },
     {

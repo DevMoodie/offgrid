@@ -11,7 +11,7 @@ source: La Moncloa, Ministry of the Interior (Spain) | Protección Civil y Emerg
 source: National Weather Service (US) | Flood Safety: During a Flood | https://www.weather.gov/safety/flood-during | undated (accessed 31/10/2026)
 source: National Weather Service (US) | Flood Hazards (Flash Flooding; Dry areas) | https://www.weather.gov/safety/flood-hazards | undated (accessed 31/10/2026)
 source: National Park Service (US), Zion National Park | Flash Floods | https://www.nps.gov/zion/planyourvisit/flash-flood.htm | 15/05/2026
-licence: Written by Nomad Pocket following Protección Civil, the NWS and the US National Park Service; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Protección Civil, the NWS and the US National Park Service; our own text, GPL-3.0-or-later like the app.
 see: flood, radio-alerts, river-crossing, thunderstorms, landslide, evacuation, signalling-rescue
 keywords: camping by the ravine, camping in the riverbed, tent by the river, camping in a dry riverbed, heavy rain and we are camping, flash flood, sudden flood, flood surge, ravine, gully, gorge, dry wash, wadi, stream bed, the water is coming, the river is rising, roaring water, muddy water, branches in the water, storm upstream, where to camp, safe campsite, leave the campsite, get to high ground
 ---

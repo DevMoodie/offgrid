@@ -11,7 +11,7 @@ source: Centers for Disease Control and Prevention (CDC) | Shelter in Place Duri
 source: UK Health Security Agency | What to do in a chemical emergency (Tune in; Food and water sources: initial advice; Restrictions on food and water) | https://www.gov.uk/government/publications/chemical-emergencies-information-for-the-public/what-to-do-in-a-chemical-emergency | 10/10/2024
 source: Centers for Disease Control and Prevention (CDC) | How to Make Water Safe in an Emergency (Water with fuel or toxic chemicals in it) | https://www.cdc.gov/water-emergency/about/index.html | 19/09/2024
 source: Federal Emergency Management Agency (FEMA) | What to do After a Hazardous Materials Incident (archived) | https://webarchive.library.unt.edu/eot2008/20090505200121mp_/http:/www.fema.gov/hazard/hazmat/hz_after.shtm | 06/04/2006
-licence: Written by Nomad Pocket following the Basque Government (112 Euskadi), CDC, UKHSA and FEMA; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Basque Government (112 Euskadi), CDC, UKHSA and FEMA; our own text, GPL-3.0-or-later like the app.
 see: chemical-release, shelter-in-place, radio-alerts, water-storage, chemical-burns, breathing-difficulty-signs
 keywords: after the toxic cloud, is the danger over, all clear, end of the alert, can I go outside, can I open the windows, air out the house, all-clear siren, continuous siren, tap water after a chemical leak, can I drink tap water, boil the water, well water, water tank, vegetables from the garden, can I eat my garden vegetables, fruit from the allotment, eggs from my hens, milk, chemical leak, chemical release, toxic cloud, chemical plant fire, take the plastic off the windows, still smells strange, itchy eyes, cough after the cloud
 ---

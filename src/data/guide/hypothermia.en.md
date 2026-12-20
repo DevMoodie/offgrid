@@ -29,7 +29,7 @@ The following are warnings signs of hypothermia:
 
 ## Don't wait— take action
 
-Hypothermia is a medical emergency. If you notice any of the above signs, take the person's temperature. If it is below 95° F [≈ 35 °C, Nomad note], get medical attention immediately!
+Hypothermia is a medical emergency. If you notice any of the above signs, take the person's temperature. If it is below 95° F [≈ 35 °C, Offgrid note], get medical attention immediately!
 
 ### If you are not able to get medical help right away, try to warm the person up.
 

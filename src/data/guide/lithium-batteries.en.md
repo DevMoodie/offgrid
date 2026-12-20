@@ -9,7 +9,7 @@ basis: EPA (US), Frequent Questions on Lithium-Ion Batteries (My computer has a 
 source: EPA (US) | Frequent Questions on Lithium-Ion Batteries | https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries | accessed 01/11/2026
 source: USFA, FEMA (US) | Lithium-Ion Batteries: Everyday Convenience, Hidden Fire Risks | https://www.usfa.fema.gov/blog/lithium-ion-batteries/ | accessed 01/11/2026
 source: USFA, FEMA (US) | Risks and response strategies for lithium-ion battery fires | https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/ | accessed 01/11/2026
-licence: Written by Nomad Pocket following EPA and USFA/FEMA (US); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following EPA and USFA/FEMA (US); our own text, GPL-3.0-or-later like the app.
 keywords: swollen battery, bloated battery, laptop battery swollen, puffy battery, phone battery swelling, phone swollen, smells strange, smells burnt, gets very hot, hot battery, charger burning, lithium battery, electric scooter, e-bike, scooter battery, power bank, phone charger, throw it in the bin, throw away battery, recycling point, battery smoke, battery hissing, battery fire
 see: house-fire, calling-112
 ---

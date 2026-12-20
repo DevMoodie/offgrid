@@ -11,7 +11,7 @@ source: European Resuscitation Council | European Resuscitation Council Guidelin
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: First Aid (Recovery position) | https://doi.org/10.1016/j.resuscitation.2025.110752 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Adult Basic Life Support (Rescue breaths; High quality chest compressions) | https://doi.org/10.1016/j.resuscitation.2025.110771 | 2025
 source: Instituto Nacional de Toxicología y Ciencias Forenses | Servicio de Información Toxicológica (solo el teléfono, como dato) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según NHS «Poisoning» (2025) y ERC Guidelines 2025; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NHS «Poisoning» (2025) y ERC Guidelines 2025; texto propio, GPL-3.0-or-later como la app.
 see: cpr-adult, cpr-child, recovery-position
 keywords: intoxicación, envenenamiento, ha bebido lejía, se ha bebido un producto de limpieza, ha bebido amoniaco, se ha tomado unas pastillas, me he tomado la medicación dos veces, sobredosis, el niño se ha tragado algo, veneno, raticida, insecticida, ha bebido gasolina, provocar el vómito, le hago vomitar, teléfono de toxicología, información toxicológica, me he tomado las pastillas dos veces, me he equivocado con las pastillas, doble dosis, pastillas de la abuela, no sé cuántas pastillas, se ha comido unas bayas del monte, frutos silvestres, planta venenosa
 ---

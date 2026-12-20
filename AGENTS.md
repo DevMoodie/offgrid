@@ -41,7 +41,7 @@ Gradle for store builds): see `docs/DEVELOPMENT.md` and `docs/RELEASE.md`.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
-## Nomad Pocket project guide
+## Offgrid project guide
 
 The project guide for agents is `CLAUDE.md` (stack, commands, conventions, pitfalls);
 read it first. It points to `docs/PROGRESS.md` (status and next steps; update it when

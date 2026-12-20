@@ -1,6 +1,6 @@
 // Android backup rules: what goes into Auto Backup (Google Drive) and a device-to-device
 // transfer. Only the user's own data, which can't be downloaded again: the SQLite folder,
-// with nomad.db (chats, history, bookmarks, saved places, course progress, the content
+// with offgrid.db (chats, history, bookmarks, saved places, course progress, the content
 // registry) and the kv-store (settings, the emergency plan and kit), each with its
 // -wal/-shm. Everything re-downloadable stays out: content/ (archives, maps, routing packs,
 // models, and the index file with the map search index and the emergency points) and the
@@ -20,8 +20,8 @@ const { AndroidConfig, withAndroidManifest, withDangerousMod } = require('expo/c
 
 const USER_DATA = ['SQLite'];
 
-const BACKUP_RULES = 'nomad_backup_rules';
-const EXTRACTION_RULES = 'nomad_data_extraction_rules';
+const BACKUP_RULES = 'offgrid_backup_rules';
+const EXTRACTION_RULES = 'offgrid_data_extraction_rules';
 
 const rules = (indent) => USER_DATA.map((p) => `${indent}<include domain="file" path="${p}" />`).join('\n');
 

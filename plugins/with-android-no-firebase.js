@@ -1,5 +1,5 @@
 // Keeps Firebase out of the APK. expo-notifications depends on firebase-messaging for push,
-// but on Android the app only schedules local notifications (remote push is modules/nomad-push), and
+// but on Android the app only schedules local notifications (remote push is modules/offgrid-push), and
 // Firebase brings Google's proprietary Play services pieces (cloud-messaging, stats) and its
 // datatransport telemetry along. Excluding the module from the app's classpath drops all of it.
 //
@@ -8,7 +8,7 @@
 // app doesn't call, and its FirebaseMessagingService, which nothing can start without Firebase
 // and which is removed from the manifest here. R8 is told not to fail on the classes those
 // references point to (and the Play services tasks its push-token code uses: they came along with
-// play-services-location until location moved to modules/nomad-location). Re-check this after an
+// play-services-location until location moved to modules/offgrid-location). Re-check this after an
 // expo-notifications update.
 const fs = require('fs');
 const path = require('path');

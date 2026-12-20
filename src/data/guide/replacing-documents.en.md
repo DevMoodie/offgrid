@@ -8,7 +8,7 @@ kind: own
 basis: DNI electrónico portal, Cuerpo Nacional de Policía (DNI renewal after loss or theft; what to do if it is stolen; appointments); Library of Congress (US), Salvaging Wet Collections (air drying, freezing); general bank guidance for lost or stolen cards
 source: Cuerpo Nacional de Policía, Ministerio del Interior | Portal del DNI electrónico: Renovación del DNI (por extravío, sustracción o deterioro) y preguntas frecuentes sobre robo o pérdida | https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1002&id_menu=42 | undated (accessed 01/11/2026)
 source: Library of Congress (US) | Salvaging Wet Collections (Introduction, Air drying, Freezing) | https://guides.loc.gov/wet-collections | undated (accessed 01/11/2026)
-licence: Written by Nomad Pocket following the Cuerpo Nacional de Policía (Spanish Ministry of the Interior) and the Library of Congress; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Cuerpo Nacional de Policía (Spanish Ministry of the Interior) and the Library of Congress; our own text, GPL-3.0-or-later like the app.
 see: documents-money, insurance-claims-aid, flood-return-home, flood-cleanup-health
 keywords: lost my wallet, lost wallet, wallet stolen, lost my ID, DNI stolen, DNI lost, replace DNI, renew DNI, DNI appointment, police report, police station, block cards, lost cards, soaked papers, wet documents, papers got soaked, property deeds, bank papers, dry papers, freeze papers, mould on papers, copy of the deeds
 ---

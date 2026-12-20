@@ -12,7 +12,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC) | Improvi
 source: Ministerio de Sanidad | 024. Línea de atención a la conducta suicida | https://www.sanidad.gob.es/linea024/home.htm | consultada 31/10/2026
 source: Servicio Murciano de Salud | Prevención suicida: buscar ayuda (Teléfono de la Esperanza) | https://www.murciasalud.es/en/web/prevencion-suicida/buscar-ayuda | consultada 31/10/2026
 source: Ready.gov, Agencia Federal para la Gestión de Emergencias de EE. UU. (FEMA) | Get Tech Ready (Make A Plan) | https://www.ready.gov/get-tech-ready | 13/03/2026
-licence: Redactado por Nomad Pocket según la OMS, los CDC, Ready.gov (FEMA), el Ministerio de Sanidad y el Servicio Murciano de Salud; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la OMS, los CDC, Ready.gov (FEMA), el Ministerio de Sanidad y el Servicio Murciano de Salud; texto propio, GPL-3.0-or-later como la app.
 see: coping, panic-attack, texts-not-calls, suicidal-thoughts
 keywords: soledad, me siento sola, me siento solo, llevo días sola, llevo días solo, sin ver a nadie, aislada, aislado, incomunicado, estoy muy triste, aislada por la nieve, encerrada en casa, confinamiento, no tengo a nadie, nadie me llama, vivo sola, vivo solo, me agobio, ansiedad, hablar con alguien, sola por el apagón, solo por el apagón, aburrimiento, depresión
 ---

@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: Consejos de seguridad personal de la Policía Nacional y la Guardia Civil (Ministerio del Interior); servicio 016 del Ministerio de Igualdad
 source: Ministerio del Interior (Policía Nacional y Guardia Civil) y Ministerio de Igualdad | Consejos de seguridad personal y servicio 016 | https://www.policia.es | 2026
-licence: Redactado por Nomad Pocket según consejos de la Policía Nacional, la Guardia Civil y el Ministerio de Igualdad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según consejos de la Policía Nacional, la Guardia Civil y el Ministerio de Igualdad; texto propio, GPL-3.0-or-later como la app.
 see: calling-112, intruder, help-without-voice-call, drink-spiking
 keywords: me siguen por la calle, un hombre me sigue, alguien me persigue, me siguen de noche, tengo miedo, acoso en la calle, me acosan, me están siguiendo, voy sola de noche, me da miedo volver a casa, qué hago si me siguen, entrar en un bar, pedir ayuda, llamar a la policía, 091, 016, violencia de género, comparto mi ubicación, calle vacía, me sigue un coche
 ---

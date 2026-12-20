@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["OffgridFilesModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.offgridfiles.OffgridFilesModule"]
+  }
+}

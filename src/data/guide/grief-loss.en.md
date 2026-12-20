@@ -10,7 +10,7 @@ source: NHS (UK) | Grief after bereavement or loss (Symptoms; Things you can try
 source: NHS Just One Norfolk (UK) | Bereavement (children and young people) | https://www.justonenorfolk.nhs.uk/emotional-health/children-young-peoples-emotional-health/bereavement/ | undated (accessed 01/11/2026)
 source: Department of Veterans Affairs (US) | Coping with Grief (Whole Health Library) | https://www.va.gov/WHOLEHEALTHLIBRARY/overviews/coping-with-grief.asp | undated (accessed 01/11/2026)
 source: Ministerio de Sanidad (Spain) | Línea 024 de atención a la conducta suicida | https://www.sanidad.gob.es/linea024/home.htm | accessed 01/11/2026
-licence: Written by Nomad Pocket following NHS, NHS Just One Norfolk, the US Department of Veterans Affairs and the Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NHS, NHS Just One Norfolk, the US Department of Veterans Affairs and the Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
 see: coping, children-after-disaster, suicidal-thoughts, death-at-home
 keywords: grief, my mother died, my father died, a relative died, I lost a loved one, loss, they wouldn't let me say goodbye, I couldn't say goodbye, I wasn't able to say goodbye, I can't cope with this, I can't take any more, I can't stop crying, guilt for not being there, I'm in shock, I feel empty, anger about the death, death in hospital, funeral without goodbye, how to get over a death, help with grief, talking to a child about death, Teléfono de la Esperanza, counsellor
 ---

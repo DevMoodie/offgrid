@@ -14,7 +14,7 @@ keywords: flood, flooding, flash flood, the water is rising, flooded street, flo
 
 - Find safe shelter right away.
 - Do not walk, swim or drive through flood waters. Turn Around, Don’t Drown!
-- Remember, just six inches [≈ 15 cm, Nomad note] of moving water can knock you down, and one foot [≈ 30 cm, Nomad note] of moving water can sweep your vehicle away.
+- Remember, just six inches [≈ 15 cm, Offgrid note] of moving water can knock you down, and one foot [≈ 30 cm, Offgrid note] of moving water can sweep your vehicle away.
 - Stay off bridges over fast-moving water.
 - Depending on the type of flooding:
   - Evacuate if told to do so.

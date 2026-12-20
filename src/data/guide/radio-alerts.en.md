@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: es
 source: Protección Civil (Secretaría General de Protección Civil y Emergencias, Spanish Ministry of the Interior) | Public Warning System (ES-Alert), frequently asked questions (¿Qué debo hacer si recibo una alerta?; ¿Cómo me llegarán las alertas?; ¿Puedo desactivar la recepción de las alertas?; ¿Qué ocurre si se envía una alerta a la zona donde me encuentro…?; ¿ES-Alert sustituirá a las sirenas…?) | https://www.proteccioncivil.es/coordinacion/redes/ran/public-warning-system | undated (accessed 31/10/2026)
-licence: Source of the data: Protección Civil (Secretaría General de Protección Civil y Emergencias, Spanish Ministry of the Interior). Reused under Spain's Law 37/2007; the page shows no update date. Translated by Nomad Pocket. Protección Civil does not sponsor or endorse this app.
+licence: Source of the data: Protección Civil (Secretaría General de Protección Civil y Emergencias, Spanish Ministry of the Interior). Reused under Spain's Law 37/2007; the page shows no update date. Translated by Offgrid. Protección Civil does not sponsor or endorse this app.
 see: shelter-in-place, evacuation, family-plan, texts-not-calls, radio-and-sirens
 keywords: phone alert, ES-Alert, emergency alert, civil protection message, phone beeping, phone went off, loud alarm on my phone, emergency warning, red alert, drill, test alert, sirens, loudspeakers, what to do if I get an alert, stay informed, official news, flood warning, sign up for alerts, register for ES-Alert, do I need an app, turn on emergency alerts, turn off alerts, pre-alert
 ---

@@ -5,7 +5,7 @@
 // punctuation, hyphenation, Markdown markers, our bracketed notes) and prints the sentences it can't find.
 //   node scripts/guide/check-sources.mjs              every card
 //   node scripts/guide/check-sources.mjs cpr-adult    some cards (ids)
-//   GUIDE_CACHE=/path node …                          cache directory (default $TMPDIR/nomad-guide-sources)
+//   GUIDE_CACHE=/path node …                          cache directory (default $TMPDIR/offgrid-guide-sources)
 // Exit 1 when a sentence is missing. Translations and own cards aren't checked here (a person reviews them).
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -15,7 +15,7 @@ import path from 'node:path';
 
 import { readCards } from './cards.mjs';
 
-const cache = process.env.GUIDE_CACHE || path.join(os.tmpdir(), 'nomad-guide-sources');
+const cache = process.env.GUIDE_CACHE || path.join(os.tmpdir(), 'offgrid-guide-sources');
 fs.mkdirSync(cache, { recursive: true });
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
 

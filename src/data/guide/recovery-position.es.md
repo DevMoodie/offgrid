@@ -10,7 +10,7 @@ source: European Resuscitation Council | European Resuscitation Council Guidelin
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Paediatric Life Support (Paediatric basic life support: recovery position) | https://doi.org/10.1016/j.resuscitation.2025.110767 | 2025
 source: St John Ambulance | How to put someone in the recovery position (What to do, steps 2 and 8) | https://www.sja.org.uk/first-aid-advice/recovery-position/ | revisada 28/04/2025
 source: St John Ambulance Cymru | Recovery Position (Note: pregnant casualty) | https://www.sjacymru.org.uk/en/page/recovery-position | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según ERC Guidelines 2025 (First Aid; Paediatric Life Support) y St John Ambulance; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según ERC Guidelines 2025 (First Aid; Paediatric Life Support) y St John Ambulance; texto propio, GPL-3.0-or-later como la app.
 see: cpr-adult, cpr-child
 keywords: posición lateral de seguridad, PLS, posición de recuperación, inconsciente pero respira, se ha desmayado, desmayado, no responde, ponerlo de lado, tumbarlo de lado, no se despierta, respira pero no contesta, vomita inconsciente, borracho inconsciente, mantener la vía aérea abierta, girarlo de lado, cómo lo pongo de lado, embarazada inconsciente, para que no se ahogue con el vómito, se ha caído y no contesta
 ---

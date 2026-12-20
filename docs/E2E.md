@@ -96,7 +96,7 @@ How the shared flows work on both platforms:
 The runner, per flow: `pm clear`, Spanish as the app's language (`cmd locale set-app-locales`), location and
 notifications granted, the emulator at Madrid (`emu geo fix`), then the seeding tags of `scripts/e2e.sh` through
 `run-as` (the E2E APK is debuggable: `plugins/with-e2e-local-network.js`; never a store build): the fixtures are pushed
-once to `/data/local/tmp/nomad-e2e` and copied into the app's `files/content/…`. The stand-in server
+once to `/data/local/tmp/offgrid-e2e` and copied into the app's `files/content/…`. The stand-in server
 (`scripts/e2e-serve.sh`, shared with `scripts/e2e.sh`) runs on the Mac and reaches the emulator through
 `adb reverse`; flows tagged `routing-live` / `maps-live` get copies of the published catalogs instead (the Android
 tour). Network: mobile data only (the emulator's Wi-Fi connects, but the app finds no internet on it). "Wi-Fi only" is
@@ -381,7 +381,7 @@ and not at the same time as another suite: both serve the local catalogs on port
 Play doesn't offer Android Auto to the phone emulator, so the car screens run on the **Android Automotive** emulator
 (AVD `NP-auto-34`, Google Play image), whose templates host draws the same templates (`docs/ANDROID_AUTO_PLAN.md`,
 Testing). `scripts/androidauto/e2e-androidauto.sh` builds the Automotive APK (`ANDROID_AUTOMOTIVE=1`, kept in
-`~/Library/Caches/nomad-androidauto`, out of `android/`'s build folder so the phone suite never installs it), boots
+`~/Library/Caches/offgrid-androidauto`, out of `android/`'s build folder so the phone suite never installs it), boots
 or creates the emulator, serves Andorra's map and routing pack from its own local catalogs (port 8766, through
 `adb reverse`) and runs `e2e/flows/androidauto/auto-00-prepare.yaml` with Maestro on the app's phone UI there (the
 download, as `car-00`). Car steps are `adb shell input tap` and checks of the main display's text read with Vision
@@ -444,7 +444,7 @@ The check for newer archive editions (`docs/CONTENT_UPDATES_PLAN.md`) asks
 50 TB one of `freecodecamp_es_all` (never fits: the "no room" and delete-first refusal path). A date no
 real edition reaches, so the fixtures never catch up. On iOS it is served only to `updates-server`
 flows (other flows get a 404: no updates); on Android always, forwarded with `adb reverse`, and the APK
-must allow plain http to localhost: `--build` prebuilds with `NOMAD_E2E=1`
+must allow plain http to localhost: `--build` prebuilds with `OFFGRID_E2E=1`
 (`plugins/with-e2e-local-network.js`; a store prebuild removes it). Downloads and Explore keep
 Kiwix's real catalog.
 
@@ -570,7 +570,7 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `country-download`, `country-size` | country sheet: download button, total size |
   | `region-all`, `region-<id>`, `region-delete-<id>` | country sheet and onboarding kit of a country in regions (the USA: `region-us-west`…; Canada, Russia: `region-ca-ontario`…): whole-country shortcut, tick a region, delete a region on the phone |
   | `home-emergency`, `home-first-aid` (`home-guides` on Android: no health features), `home-plan`, `home-call` | Home: "En una emergencia" actions (`home-first-aid`, and `home-guides` on Android, open the emergency guide) |
-  | `guide-search`, `guide-card-<id>` (e.g. `guide-card-cpr-adult`), `guide-notes`, `guide-more-library` | Emergency guide: search field, a card's row, the card's Nomad notes, the link to the Library's survival archives at the end |
+  | `guide-search`, `guide-card-<id>` (e.g. `guide-card-cpr-adult`), `guide-notes`, `guide-more-library` | Emergency guide: search field, a card's row, the card's Offgrid notes, the link to the Library's survival archives at the end |
   | `home-readiness`, `ready-<map\|guides\|wikipedia\|assistant\|plan\|kit>`, `home-downloads`, `home-network`, `home-map`, `home-ask` | Home: the readiness ring tile and the "Tu preparación" rows, downloads card (also while a country is being prepared), connection line, the map tile, the assistant tile |
   | `downloads-summary` | Downloads: the overall progress card (while something is downloading) |
   | `onboarding-start`, `onboarding-next`, `onboarding-download`, `onboarding-finish`, `onboarding-plan`, `onboarding-close` | setup wizard buttons (`onboarding-close` only on a second run) |

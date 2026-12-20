@@ -8,7 +8,7 @@ kind: translation
 translatedFrom: en
 source: National Institute for Occupational Safety and Health (NIOSH), CDC | How to Use Your N95® Respirator (Check your N95 respirator; Keep your respirator snug; Remove your N95 Respirator; When to replace your N95 respirator) | https://www.cdc.gov/niosh/ppe/php/n95-use/index.html | 28/10/2026
 source: National Institute for Occupational Safety and Health (NIOSH), CDC | Mask Use and Care (When to change or throw away; Removing to eat or drink) | https://www.cdc.gov/niosh/ppe/php/mask-use/index.html | 28/10/2026
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Instituto Nacional para la Seguridad y Salud Ocupacional (NIOSH), Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Nomad Pocket, sin respaldo de los CDC.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Instituto Nacional para la Seguridad y Salud Ocupacional (NIOSH), Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Offgrid, sin respaldo de los CDC.
 note: Las FFP2 (norma EN 149) son respiradores filtrantes comparables a las N95; las marcadas NR son de un solo uso (un turno) y las marcadas R pueden reutilizarse según las instrucciones del fabricante.
 see: masks, handwashing, caring-sick-person
 keywords: reutilizar la mascarilla, reutilizar FFP2, reutilizar N95, cuántas veces se puede usar una FFP2, cuántas horas dura una FFP2, cuánto dura la mascarilla, guardar la mascarilla, bolsa de papel, lavar la mascarilla, lavar la FFP2, cuándo tirar la mascarilla, mascarilla mojada, mascarilla sucia, gomas dadas de sí, mascarilla de tela, mascarilla quirúrgica de un solo uso, desinfectar la mascarilla en el horno, mascarilla en el microondas

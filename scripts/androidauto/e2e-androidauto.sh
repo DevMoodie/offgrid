@@ -16,7 +16,7 @@
 #   4. a geo: destination from another app opens its preview; "Ir", then the GPS at the destination: "Has llegado"
 #   5. the phone's UI opened afterwards runs on the JS the car started (its tab bar shows)
 # Results: e2e/artifacts/androidauto-<timestamp>/ (car screenshots + their text, Maestro output).
-# The Automotive APK is kept in ~/Library/Caches/nomad-androidauto and taken out of android/'s build folder, so the
+# The Automotive APK is kept in ~/Library/Caches/offgrid-androidauto and taken out of android/'s build folder, so the
 # phone suite (scripts/e2e-android.sh) never installs it; android/ is left prebuilt for Automotive: the phone suite's
 # --build (or a missing APK) prebuilds it again.
 # Env: AVD (default NP-auto-34, created when missing), ANDROID_HOME, MAESTRO, ROUTING_PORT.
@@ -30,7 +30,7 @@ AVD="${AVD:-NP-auto-34}"
 IMAGE="system-images;android-34-ext9;android-automotive-playstore;arm64-v8a"
 MAESTRO="${MAESTRO:-maestro}"
 GRADLE_JAVA="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-CACHE="$HOME/Library/Caches/nomad-androidauto"
+CACHE="$HOME/Library/Caches/offgrid-androidauto"
 APK="$CACHE/app-automotive.apk"
 OUT="$ROOT/e2e/artifacts/androidauto-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT" "$CACHE"
@@ -42,8 +42,8 @@ export EXPO_PUBLIC_MAPS_MANIFEST_URL="http://localhost:$PORT/maps-manifest.json"
 
 if [[ "${1:-}" == "--build" || ! -f "$APK" ]]; then
   echo "▶ building the Automotive APK"
-  # NOMAD_E2E=1: plain http to localhost allowed (plugins/with-e2e-local-network.js).
-  (cd "$ROOT" && ANDROID_AUTOMOTIVE=1 NOMAD_E2E=1 npx expo prebuild --platform android --no-install >/dev/null)
+  # OFFGRID_E2E=1: plain http to localhost allowed (plugins/with-e2e-local-network.js).
+  (cd "$ROOT" && ANDROID_AUTOMOTIVE=1 OFFGRID_E2E=1 npx expo prebuild --platform android --no-install >/dev/null)
   (cd "$ROOT/android" && JAVA_HOME="$GRADLE_JAVA" ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a -q)
   mv "$ROOT/android/app/build/outputs/apk/release/app-release.apk" "$APK"
 fi

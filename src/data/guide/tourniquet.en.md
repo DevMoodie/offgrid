@@ -18,11 +18,11 @@ Expose the wound. Tear clothing away. Immediately apply firm, direct pressure to
 
 ### Step 2: Apply the Tourniquet
 
-If the bleeding doesn’t stop, place a tourniquet at least 2-3 inches [≈ 5–7.5 cm, Nomad note] from the wound. The tourniquet may be applied and secured over clothing.
+If the bleeding doesn’t stop, place a tourniquet at least 2-3 inches [≈ 5–7.5 cm, Offgrid note] from the wound. The tourniquet may be applied and secured over clothing.
 
 ### Step 3: Adjust the tourniquet.
 
-Be sure the tourniquet is at least 2-3 inches [≈ 5–7.5 cm, Nomad note] from the wound. The tourniquet should be placed between the wound and the heart. Do not apply a tourniquet over a joint, such as an elbow, knee, wrist, or ankle. (Joints protect blood passageways and prevent the pressure needed to stop an arterial bleed.)
+Be sure the tourniquet is at least 2-3 inches [≈ 5–7.5 cm, Offgrid note] from the wound. The tourniquet should be placed between the wound and the heart. Do not apply a tourniquet over a joint, such as an elbow, knee, wrist, or ankle. (Joints protect blood passageways and prevent the pressure needed to stop an arterial bleed.)
 
 ### Step 4: Manually tighten the tourniquet
 

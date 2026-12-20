@@ -10,7 +10,7 @@ source: Protección Civil (Dirección General de Protección Civil y Emergencias
 source: National Interagency Fire Center (EE. UU.) | Preparing for Wildland Fire (When wildfire threatens; Preparing your home; In case of evacuation) | https://www.nifc.gov/sites/default/files/pio/documents/PreparingForWildlandFire-TextVersion.pdf | 2010
 source: U.S. Fire Administration (FEMA) | Wildfire Evacuation Checklist | https://www.usfa.fema.gov/downloads/pdf/publications/wildfire-evacuation-checklist.pdf | 02/2022
 source: CAL FIRE (Departamento de Silvicultura y Protección contra Incendios de California) | Go! Evacuation Guide (Pre-evacuation steps to take: Inside the house; Outside the house) | https://www.readyforwildfire.org/prepare-for-wildfire/go-evacuation-guide | sin fecha (consultada 01/11/2026)
-licence: Redactado por Nomad Pocket según Protección Civil, NIFC, USFA y CAL FIRE; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Protección Civil, NIFC, USFA y CAL FIRE; texto propio, GPL-3.0-or-later como la app.
 see: wildfire, evacuation, grab-and-go, pets, wildfire-smoke-ash
 keywords: preparar la casa, se acerca el incendio, el fuego viene hacia casa, qué hago antes de que llegue el fuego, bombonas, bombona de butano, propano, gas, leña, muebles de jardín, hojas secas, maleza, llenar cubos de agua, barreños, mangueras, aparcar el coche, coche mirando a la salida, cortinas, ropa para el incendio, mascotas, chalet, casa de campo, urbanización, nos van a desalojar
 ---

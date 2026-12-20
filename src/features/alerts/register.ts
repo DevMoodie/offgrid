@@ -1,5 +1,5 @@
 // Official alerts at startup: how their notifications show while the app is open (with sound, unlike the kit's
-// reminders), a tap opens the alert (local, APNs or, on Android, nomad-push's own notification), the background check
+// reminders), a tap opens the alert (local, APNs or, on Android, offgrid-push's own notification), the background check
 // stays registered while the feature is on, and a check runs a while after launch and on coming back to the foreground
 // (check.ts skips it within 10 minutes of the last one).
 import {
@@ -11,7 +11,7 @@ import {
 import { router } from 'expo-router';
 import { AppState, Platform } from 'react-native';
 
-import NomadPush from '../../../modules/nomad-push';
+import OffgridPush from '../../../modules/offgrid-push';
 
 import { whenNavigatorReady } from '@/components/navigation';
 import { registerInit } from '@/features/bootstrap';
@@ -47,11 +47,11 @@ registerInit(() => {
   const launch = getLastNotificationResponse();
   if (launch) openAlert(launch);
 
-  // Android: a tap on a pushed alert (modules/nomad-push's own notification) opens the app with its key.
-  if (Platform.OS === 'android' && NomadPush) {
-    const key = NomadPush.takeLaunchKey();
+  // Android: a tap on a pushed alert (modules/offgrid-push's own notification) opens the app with its key.
+  if (Platform.OS === 'android' && OffgridPush) {
+    const key = OffgridPush.takeLaunchKey();
     if (key !== null) openKey(key);
-    NomadPush.addListener('onOpen', (e) => openKey(e.key));
+    OffgridPush.addListener('onOpen', (e) => openKey(e.key));
   }
   // The server's copy of the thresholds follows the settings.
   useAlertsState.subscribe((s, prev) => {

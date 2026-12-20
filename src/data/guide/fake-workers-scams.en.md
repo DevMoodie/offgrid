@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: Scam alerts and advice from the Policía Nacional and the Guardia Civil (Spanish Ministry of the Interior); US FTC advice on scams after disasters
 source: Ministerio del Interior (Policía Nacional and Guardia Civil) | Alerts and advice against scams and thefts by deception | https://www.policia.es | 2026
-licence: Written by Nomad Pocket following advice from the Policía Nacional, the Guardia Civil and the FTC; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following advice from the Policía Nacional, the Guardia Civil and the FTC; our own text, GPL-3.0-or-later like the app.
 see: calling-112, insurance-claims-aid, intruder, texts-not-calls, flood-return-home
 keywords: a man from the electricity company came, fake technician, says he is from the gas company, says he is from the council, wants to come into my house, should I open the door, scam, scams after a flood, fraud, fake plumber, fake inspector, gas check, people knocking at the door, they ask me for money, pay in cash, fake donations, fake aid, suspicious message, fake text message, older people scammed, elderly neighbours, do not open the door
 ---

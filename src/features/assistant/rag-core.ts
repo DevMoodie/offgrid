@@ -1073,7 +1073,7 @@ export function systemPrompt(answerLang: AnswerLang, mode: PromptMode, opts: { h
   const [intro, tone, smallTalk, ownStyle] = SYSTEM[lang];
   const style = answerLang === 'es' || answerLang === 'en' ? ownStyle : ownStyle.replace('in English', `in ${ANSWER_IN[answerLang]}`);
   // Answers from sources or tools get no small-talk lines: with them Apple Intelligence put a remark
-  // about itself in the middle of a first-aid answer ("I like how my little corner of Nomad Pocket…").
+  // about itself in the middle of a first-aid answer ("I like how my little corner of Offgrid…").
   const parts = mode === 'chat' ? [intro, tone, smallTalk, style] : [intro, TOOLS_TONE[lang], style];
   if (opts.noHealth) parts.push(NO_HEALTH_NOTE[lang]);
   else if (opts.health) parts.push(HEALTH_NOTE[lang]);

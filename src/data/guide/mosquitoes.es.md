@@ -14,7 +14,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC) | Dengue:
 source: Centro Europeo para la Prevención y el Control de las Enfermedades (ECDC) | Factsheet about West Nile virus infection | https://www.ecdc.europa.eu/en/west-nile-fever/facts | sin fecha (consultada 01/11/2026)
 source: Centro Europeo para la Prevención y el Control de las Enfermedades (ECDC) | Aedes albopictus - Factsheet for experts | https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-albopictus | sin fecha (consultada 01/11/2026)
 source: Ministerio de Sanidad | Preguntas frecuentes sobre salud pública tras inundaciones (4. ¿Cómo evitar otros riesgos?) | https://www.sanidad.gob.es/areas/alertasEmergenciasSanitarias/alertasActuales/infoDana/riesgoParaLaSalud/docs/Recomendaciones_ante_inundaciones_para_poblacion_general.pdf | 03/11/2024
-licence: Redactado por Nomad Pocket según los CDC, el ECDC y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según los CDC, el ECDC y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: flood-cleanup-health, stings-ticks, fever-children, pain-relievers, flood
 keywords: mosquitos, muchos mosquitos, plaga de mosquitos, agua estancada, charcos, pueden transmitir algo, enfermedades de mosquitos, mosquito tigre, virus del Nilo, fiebre del Nilo occidental, dengue, chikungunya, picaduras de mosquito, me han picado los mosquitos, repelente, antimosquitos, DEET, icaridina, mosquitera, repelente para niños, repelente embarazada, fiebre después de picaduras, sarpullido, mosquitos después de la inundación, macetas con agua
 ---

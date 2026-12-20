@@ -1,4 +1,4 @@
-# Nomad emergency guide — card list (draft for the source inventory)
+# Offgrid emergency guide — card list (draft for the source inventory)
 
 Each card is one protocol or topic, shown in Spanish and English. Health cards (H) follow HEALTH_FEATURES
 (hidden on Android). Vital cards (V) are shown verbatim when asked about.

@@ -11,7 +11,7 @@ source: Asthma + Lung UK | What to do if your child has an asthma attack | https
 source: Sociedad Española de Urgencias de Pediatría (SEUP) | Crisis asmática: información para padres | https://seup.org/wp-content/uploads/2025/05/11_Crisisasma.pdf | 2025
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Wildfire Smoke and Children | https://www.cdc.gov/wildfires/risk-factors/wildfire-smoke-and-children.html | 24/08/2026
 source: Global Asthma Network | The Global Asthma Report 2018: Spacers | https://www.globalasthmareport.org/2018/management/spacers.php | 2018
-licence: Redactado por Nomad Pocket según NHS «Asthma» (2025), Asthma + Lung UK (2025), SEUP (2025), CDC (2026) y Global Asthma Report 2018; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NHS «Asthma» (2025), Asthma + Lung UK (2025), SEUP (2025), CDC (2026) y Global Asthma Report 2018; texto propio, GPL-3.0-or-later como la app.
 see: breathing-difficulty-signs, anaphylaxis, wildfire-smoke-ash, masks, running-out-medicines
 keywords: crisis de asma, ataque de asma, asmático, asma, mi hijo es asmático, le está dando una crisis, se ahoga, no puede respirar, pitos en el pecho, silbidos al respirar, ventolín, ventolin, salbutamol, inhalador, inhalador azul, se ha quedado sin ventolín, no tengo inhalador, cuántas pulsaciones, cámara espaciadora, cámara para el inhalador, humo del incendio, mucho humo, asma y humo, broncoespasmo, el inhalador no le hace nada
 ---

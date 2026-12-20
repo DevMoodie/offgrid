@@ -7,7 +7,7 @@ health: yes
 kind: own
 basis: ERC Guidelines 2025: Paediatric Life Support (soporte vital básico pediátrico: recomendaciones para intervinientes no entrenados y RCP guiada por teléfono; recomendaciones para los formados en SVBP; uso del DEA; consideraciones adicionales)
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Paediatric Life Support (Paediatric basic life support: Recommendations for untrained rescuers and dispatcher-assisted CPR; Recommendations for those trained in PBLS; Additional considerations) | https://doi.org/10.1016/j.resuscitation.2025.110767 | 2025
-licence: Redactado por Nomad Pocket según ERC Guidelines 2025 (Paediatric Life Support); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según ERC Guidelines 2025 (Paediatric Life Support); texto propio, GPL-3.0-or-later como la app.
 see: cpr-adult, choking-infant, drowning, recovery-position
 keywords: rcp niño, rcp bebé, rcp pediátrica, reanimación niño, reanimación bebé, mi hijo no respira, mi bebé no respira, el niño no respira, el bebé no respira, niño inconsciente, bebé no responde, el niño se ha desmayado, parada cardiaca niño, masaje cardiaco bebé, boca a boca niño, compresiones niño, respiraciones de rescate, parches infantiles desfibrilador, dea niño, el bebé se ha puesto azul, el niño no reacciona, está morado, bebé morado, bebé de 4 meses no respira, no respira y está morado, el bebé ha nacido y no respira, recién nacido no llora, reanimar al recién nacido
 ---

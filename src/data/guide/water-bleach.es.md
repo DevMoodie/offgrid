@@ -27,13 +27,13 @@ Use las medidas a continuación para hacer que el agua sea segura para su uso. S
 
 […]
 
-**1 galón de agua** [≈ 3,8 L, nota de Nomad]
+**1 galón de agua** [≈ 3,8 L, nota de Offgrid]
 
 - Si tiene un gotero: agregue 8 gotas de blanqueador con cloro.
 - Si tiene un medidor de mililitros (mL): agregue ½ mL de blanqueador con cloro.
 - Si tiene una cuchara medidora: agregue un poco menos de ⅛ de cucharadita.
 
-**5 galones de agua** [≈ 19 L, nota de Nomad]
+**5 galones de agua** [≈ 19 L, nota de Offgrid]
 
 - Si tiene un gotero: agregue 40 gotas de blanqueador con cloro.
 - Si tiene un medidor de mililitros (mL): agregue 2½ mL de blanqueador con cloro.
@@ -49,13 +49,13 @@ Use las medidas a continuación para hacer que el agua sea segura para el consum
 - Si tiene un medidor de mililitros (mL): agregue ½ mL de blanqueador con cloro.
 - Si tiene una cuchara medidora: agregue ⅛ de cucharadita de cloro.
 
-**1 galón de agua** [≈ 3,8 L, nota de Nomad]
+**1 galón de agua** [≈ 3,8 L, nota de Offgrid]
 
 - Si tiene un gotero: agregue 40 gotas de blanqueador con cloro.
 - Si tiene un medidor de mililitros (mL): agregue 2½ mL de blanqueador con cloro.
 - Si tiene una cuchara medidora: agregue ½ cucharadita de blanqueador con cloro.
 
-**5 galones de agua** [≈ 19 L, nota de Nomad]
+**5 galones de agua** [≈ 19 L, nota de Offgrid]
 
 - Si tiene un gotero: agregue 200 gotas de blanqueador con cloro.
 - Si tiene un medidor de mililitros (mL): agregue 12½ mL de blanqueador con cloro.

@@ -18,7 +18,7 @@ To assemble your kit store items in airtight plastic bags and put your entire di
 
 A basic emergency supply kit could include the following recommended items:
 
-- Water (one gallon [≈ 3.8 L, Nomad note] per person per day for several days, for drinking and sanitation)
+- Water (one gallon [≈ 3.8 L, Offgrid note] per person per day for several days, for drinking and sanitation)
 - Food (at least a several-day supply of non-perishable food)
 - Battery-powered or hand crank radio and a NOAA Weather Radio with tone alert
 - Flashlight

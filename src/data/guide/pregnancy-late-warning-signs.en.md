@@ -14,7 +14,7 @@ source: NHS (UK) | Itching in pregnancy (Urgent advice) | https://www.nhs.uk/pre
 source: Health Service Executive (Ireland) | Dizziness and fainting in pregnancy | https://www2.hse.ie/conditions/dizziness-and-fainting-pregnancy/ | 09/03/2026
 source: Centers for Disease Control and Prevention (CDC) | Urgent Maternal Warning Signs and Symptoms | https://www.cdc.gov/hearher/maternal-warning-signs/index.html | 15/05/2024
 source: St John Ambulance Cymru | Recovery Position (Note: pregnant casualty) | https://www.sjacymru.org.uk/en/page/recovery-position | accessed 31/10/2026
-licence: Written by Nomad Pocket following the NHS, MedlinePlus, Ireland's HSE, the CDC and St John Ambulance Cymru; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the NHS, MedlinePlus, Ireland's HSE, the CDC and St John Ambulance Cymru; our own text, GPL-3.0-or-later like the app.
 see: seizures, recovery-position, cpr-adult, childbirth, labour-signs, pregnancy-early-emergencies
 keywords: swollen face pregnant, swollen hands, swollen feet, headache pregnant, blurred vision, seeing flashing lights, pre-eclampsia, eclampsia, high blood pressure pregnancy, pregnant woman having a seizure, early contractions, premature labour, preterm labor, 30 weeks and having contractions, how do I stop contractions, pregnant woman fainted, my pregnant partner fainted, baby moving less, can't feel the baby, leaking fluid, itchy all over, itchy hands and feet, cholestasis, fever pregnant, pain under the ribs
 ---

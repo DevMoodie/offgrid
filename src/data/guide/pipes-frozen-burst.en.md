@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: general home-safety guidance (closing the stopcock, cutting the power, gentle heat without flame); ready.gov (DHS/FEMA), Winter Weather: insulate and protect pipes from freezing, never heat the home with a gas stove or oven. The specific steps are our own wording and do not come from a single official source.
 source: Ready.gov (DHS/FEMA, US) | Winter Weather (Preparing for Winter Weather) | https://www.ready.gov/winter-weather | accessed 01/11/2026
-licence: Written by Nomad Pocket following ready.gov (DHS/FEMA) and general home-safety guidance; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ready.gov (DHS/FEMA) and general home-safety guidance; our own text, GPL-3.0-or-later like the app.
 keywords: frozen pipe, my pipe has frozen, pipe frozen solid, thaw a pipe, no water from the tap, frozen tap, freezing weather pipes, burst pipe, pipe has burst, broken pipe, water coming out of the wall, water leak, water gushing, stopcock, shut off the water, how to turn the water off, flooding at home, drip the tap, insulate pipes, hairdryer to thaw pipes, mains pipe frozen
 see: winter-storm, utility-shutoffs, power-outage, insurance-claims-aid, flood-cleanup-health, electric-shock
 ---

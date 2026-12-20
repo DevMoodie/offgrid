@@ -49,7 +49,7 @@ There are two U.S. FDA-approved forms of KI:
 - Infants birth through 1 month: 16 mg; 0.25 mL
 - Children 1 month through 3 years: 32 mg; 0.5 mL
 - Children over 3 years through 12 years: 65 mg; 1 mL
-- Adolescents, 12 through 18 years (adolescents that weigh over 150 pounds [≈ 68 kg, Nomad note] should take adult dose): 65 mg; 1 mL
+- Adolescents, 12 through 18 years (adolescents that weigh over 150 pounds [≈ 68 kg, Offgrid note] should take adult dose): 65 mg; 1 mL
 - Adults over 18 through 40 years: 130 mg; 2 mL
 - Pregnant or Lactating Women: 130 mg; 2 mL
 - Adults over 40 years: 130 mg; 2 mL

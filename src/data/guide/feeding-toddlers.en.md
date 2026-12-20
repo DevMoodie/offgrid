@@ -17,7 +17,7 @@ source: FDA (US) | Sodium in Your Diet | https://www.fda.gov/food/nutrition-educ
 source: USDA FSIS (US) | Shelf-Stable Food Safety | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food-safety | 24/10/2024
 source: USDA FSIS (US) | Leftovers and Food Safety | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety | 31/07/2020
 source: European Food Safety Authority (EFSA) | Dietary Reference Values for the EU: summary tables (table 3, water) | https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf | 01/2017
-licence: Written by Nomad Pocket following CDC, AESAN, FDA, USDA and EFSA; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following CDC, AESAN, FDA, USDA and EFSA; our own text, GPL-3.0-or-later like the app.
 see: feeding-babies, formula-runs-out, emergency-food, choking, water-storage, boiling-water, food-rationing
 keywords: what can a 2 year old eat, we only have tins, pantry food for children, food for toddlers, 1 year old, 3 year old, what do I feed my child, tinned food for kids, beans for toddlers, tuna for toddlers, mashed food, puree without a blender, baby food jars, whole milk for toddlers, milk for a 2 year old, plant milk for children, how much does a toddler eat, how much milk for a toddler, popcorn toddler, toddler portions, how much water does a toddler need, honey for a baby, grapes choking, nuts toddler, emergency food for children
 ---

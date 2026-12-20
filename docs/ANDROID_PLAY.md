@@ -25,7 +25,7 @@ Details that already live elsewhere are linked, not repeated:
    `com.google.android.gms`, Firebase or the Install Referrer needs the same treatment as the current ones
    (section 5). Play's "automatic protection" (installer check) stays **off** for the same reason. Talking to the
    Play services already on the phone through intents, with only our own code in the APK, is a different case:
-   `modules/nomad-push` does it for alert push (spike GO 2026-11-12, `docs/ALERTS_PLAN.md`, "Android: FCM over IPC").
+   `modules/offgrid-push` does it for alert push (spike GO 2026-11-12, `docs/ALERTS_PLAN.md`, "Android: FCM over IPC").
    It must keep no dependency at all; the `releaseRuntimeClasspath` check above stays empty.
 4. **Never misrepresent the app to Google.** Declarations must match the binary, the listing and the screenshots.
    If the app changes (a new feature, a new permission, new data leaving the device), update the matching form
@@ -78,7 +78,7 @@ Next steps, in order:
 
 ## 3. Timeline and why things are the way they are
 
-- **2026-10-28/29 — No Play services.** Android location moved to `modules/nomad-location` (system
+- **2026-10-28/29 — No Play services.** Android location moved to `modules/offgrid-location` (system
   `LocationManager`); expo-location left out of Android autolinking; Firebase and the Install Referrer excluded
   by config plugins. Reason: GPL next to libkiwix (rule 3).
 - **2026-10-29 — First submission.** App created; listing, App content forms; Health apps declared "Emergency and
@@ -173,10 +173,10 @@ under the "not medical advice" banner. Fresh installs (reviewers, closed testers
 
 | Requirement | How | Where / check |
 |---|---|---|
-| No proprietary code next to GPL libkiwix (owner's rule) | Location without Play services; Firebase and Install Referrer excluded; ML Kit GenAI removed | `modules/nomad-location`, `src/lib/location.ts` (ESLint bans `expo-location` elsewhere), `plugins/with-android-no-firebase.js`, `plugins/with-android-no-install-referrer.js`, `package.json` (expo-location out of Android autolinking). Check: `./gradlew :app:dependencies --configuration releaseRuntimeClasspath \| grep -i 'gms\|installreferrer\|firebase'` is empty |
+| No proprietary code next to GPL libkiwix (owner's rule) | Location without Play services; Firebase and Install Referrer excluded; ML Kit GenAI removed | `modules/offgrid-location`, `src/lib/location.ts` (ESLint bans `expo-location` elsewhere), `plugins/with-android-no-firebase.js`, `plugins/with-android-no-install-referrer.js`, `package.json` (expo-location out of Android autolinking). Check: `./gradlew :app:dependencies --configuration releaseRuntimeClasspath \| grep -i 'gms\|installreferrer\|firebase'` is empty |
 | AI-generated content: users can report offensive output | "Report answer" flag under each finished answer (Android only) opens the mail app with the answer | `features/assistant/report-core.ts`, `features/assistant/ui/Message.tsx`; privacy policy mentions it |
 | Minimal permissions | `SYSTEM_ALERT_WINDOW` and storage permissions blocked. Left: location, network, notifications + boot (kit reminders), microphone, vibrate | `app.json` › `android.blockedPermissions`. Check: `bundletool dump manifest --bundle=<aab>` |
-| Foreground service (from the `carplay` branch, 2026-10-31) | Guidance with the screen off runs in a foreground service of type `location` (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, notification "Navegación en curso"), started while the app is in front: no `ACCESS_BACKGROUND_LOCATION`. **Before the release that ships it**: Play Console › App content › Foreground service permissions: declare "Location" (navigation the user started) with a short video of starting a trip and locking the screen | `modules/nomad-location/android` (`NavigationService.kt`, manifest) |
+| Foreground service (from the `carplay` branch, 2026-10-31) | Guidance with the screen off runs in a foreground service of type `location` (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, notification "Navegación en curso"), started while the app is in front: no `ACCESS_BACKGROUND_LOCATION`. **Before the release that ships it**: Play Console › App content › Foreground service permissions: declare "Location" (navigation the user started) with a short video of starting a trip and locking the screen | `modules/offgrid-location/android` (`NavigationService.kt`, manifest) |
 | 16 KB page support (Android 15+) | Every `.so` aligned | `llvm-objdump -p <lib>.so \| grep LOAD` (`2**14`+), `zipalign -c -P 16` |
 | 64-bit, size limit | arm64-v8a + x86_64 only (llama.rn has no 32-bit); ~90 MB download on arm64 (limit 200 MB) | `expo-build-properties` `android.buildArchs` |
 | Data safety | Since 2026-11-15: only **Phone number** (collected, optional, app functionality, not shared; Play's scan saw the plan's contact numbers leave by backup/share and rejected "no data"); everything else on-device; downloads send only the request. **Changes with the alerts push** (first Android build that registers): approximate location (the 0.1° cell), app functionality, not shared, deletable (turning alerts off), plus the device push token | `play-listing.md`, must match `site/privacy.html` |
@@ -190,9 +190,9 @@ under the "not medical advice" banner. Fresh installs (reviewers, closed testers
    downloads). Health-related change → section 4 checklist.
 2. **Bump** `android.versionCode` in `app.json`; update the "currently" line in `docs/RELEASE.md`; commit.
 3. **Build** from a clean tree at that commit (`docs/RELEASE.md`, "Build an upload"):
-   `eval "$(node scripts/alerts/fcm-env.mjs)"` (alert push config), `NOMAD_STORE_BUILD=1 npx expo prebuild --platform android --clean --no-install`, then
+   `eval "$(node scripts/alerts/fcm-env.mjs)"` (alert push config), `OFFGRID_STORE_BUILD=1 npx expo prebuild --platform android --clean --no-install`, then
    `cd android && ./gradlew :app:bundleRelease` with `JAVA_HOME` set to Android Studio's jbr. (`npm run e2e:android --
-   --build` prebuilds with `NOMAD_E2E=1`, which lets the APK use plain http to localhost for the updates flow;
+   --build` prebuilds with `OFFGRID_E2E=1`, which lets the APK use plain http to localhost for the updates flow;
    the store prebuild takes that out: check `bundletool dump manifest` has no `networkSecurityConfig`.)
 4. **Verify the AAB**: versionCode; upload certificate SHA-256 `FE:91:1E:57:…:08:58` with
    `"$JAVA_HOME/bin/keytool" -printcert -jarfile <aab>` (the system `keytool` fails: ivm config); permissions

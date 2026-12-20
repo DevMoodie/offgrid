@@ -41,7 +41,7 @@ Front matter, one `key: value` per line (no nesting, no quotes needed):
 | `basis` | `own` only: the guidelines followed, e.g. `ERC Guidelines 2025: First Aid; WHO 2023 …` |
 | `see` | optional: comma-separated ids of related cards, shown as links under the card ("if the person stops breathing" → `cpr-adult`). Cross-references go here, never in the body |
 | `transcribed` | optional: `yes` when the source shows the text only in an image (an infographic with no text layer) and the card was transcribed from it word for word; the source check skips it, a person compares it with the image |
-| `note` | optional, rare: one short sentence of ours shown outside the text, labelled as Nomad Pocket's (e.g. the strength of Spanish bleach on the bleach card). Facts only, with the source given in the inventory |
+| `note` | optional, rare: one short sentence of ours shown outside the text, labelled as Offgrid's (e.g. the strength of Spanish bleach on the bleach card). Facts only, with the source given in the inventory |
 | `keywords` | comma-separated words and phrases people would type or say, in this card's language: synonyms, colloquial terms, symptoms ("se ha tragado", "no respira", "picadura de víbora"). 8–25 of them |
 
 ## Body rules (hard)
@@ -60,7 +60,7 @@ Front matter, one `key: value` per line (no nesting, no quotes needed):
    not send someone in Spain to dial 911). US Poison Control (1-800-222-1222, "poison control center") also stays in the
    text: the app adds Spain's Servicio de Información Toxicológica (91 562 04 20) in a note for people in Spain, and
    elsewhere outside the US says the 1-800 number only works there. A metric equivalent may follow a US unit in brackets, marked as ours:
-   `95 °F [≈ 35 °C, nota de Nomad]` / `2 inches [≈ 5 cm, Nomad note]`. Nothing else in brackets.
+   `95 °F [≈ 35 °C, nota de Offgrid]` / `2 inches [≈ 5 cm, Offgrid note]`. Nothing else in brackets.
 5. **Short**: the protocol, not the page. Aim for 120–350 words; leave out background, statistics, prevention (unless
    the card is about prevention), "learn more", course adverts, contact boxes. A vital card is read in a hurry: the steps
    first.
@@ -72,12 +72,12 @@ Front matter, one `key: value` per line (no nesting, no quotes needed):
 7. **Own cards** (`kind: own`, the five gaps only: infant choking, swallowed poison, drowning, emergency childbirth,
    toilets without running water): our plain wording of what the current guideline says, nothing beyond it, no doses
    or numbers the guideline doesn't give. Every step must be traceable to the `basis` guideline. The app labels them
-   "Redactado por Nomad Pocket según <basis>". Both languages say the same thing.
+   "Redactado por Offgrid según <basis>". Both languages say the same thing.
 
 ## Source check
 
 `node scripts/guide/check-sources.mjs [id…]` fetches every `source` URL of the `copy` and `excerpt` cards (PDFs through
-`pdftotext`), caches the text outside the repo (`$GUIDE_CACHE`, default `$TMPDIR/nomad-guide-sources`), and prints every
+`pdftotext`), caches the text outside the repo (`$GUIDE_CACHE`, default `$TMPDIR/offgrid-guide-sources`), and prints every
 sentence of the card that it can't find in the source (after normalising whitespace, quotes, dashes, case, Markdown
 markers, hyphenation and our bracketed notes). A card is done when it prints no miss, or when each miss is explained
 (a PDF line break inside a word, a page header splitting a paragraph). Translations and own cards are reviewed by a

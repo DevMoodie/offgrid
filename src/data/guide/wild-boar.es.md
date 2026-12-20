@@ -8,7 +8,7 @@ kind: own
 basis: Ayuntamiento de Barcelona, Bienestar Animal, Jabalíes (consejos para convivir con jabalíes); Ayuntamiento de Madrid, Centro de Educación Ambiental de la Casa de Campo, ¿Por qué hay jabalíes en las ciudades?
 source: Ajuntament de Barcelona | Jabalíes (Bienestar Animal, fauna urbana) | https://ajuntament.barcelona.cat/benestaranimal/es/fauna-urbana/fauna-urbana/jabalies | sin fecha (consultada 01/11/2026)
 source: Ayuntamiento de Madrid | ¿Por qué hay jabalíes en las ciudades? (Centro de Educación Ambiental de la Casa de Campo) | https://diario.madrid.es/cieacasadecampo/por-que-hay-jabalies-en-las-ciudades/ | sin fecha (consultada 01/11/2026)
-licence: Redactado por Nomad Pocket según el Ayuntamiento de Barcelona y el Ayuntamiento de Madrid; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Ayuntamiento de Barcelona y el Ayuntamiento de Madrid; texto propio, GPL-3.0-or-later como la app.
 see: wounds, calling-112, pets
 keywords: jabalí, jabalíes, me he cruzado con un jabalí, jabalíes con el perro, paseando con el perro, jabalí en el monte, jabalí en la ciudad, jabalí en el pueblo, jabalí en la carretera, qué hago si me ataca un jabalí, me persigue un jabalí, me embiste, cerdo salvaje, marrano, animal salvaje, animales grandes, senglar, jabalina con crías, picnic, no correr, atar al perro, mordedura de jabalí, me ha mordido
 ---

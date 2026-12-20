@@ -47,7 +47,7 @@ Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo preb
 | 1.1.0 | 13 | TestFlight 2026-10-26: pre-release audit fixes (reader without network, Wi-Fi-only enforced, safer downloads and storage, credits & licences screen, data out of the Files app and backups of re-downloadable data, OSM credit, guidance auto-stop, translated permission prompt), multi-pack countries (USA) |
 | 1.1.0 | 14 | TestFlight 2026-10-27: faster downloads (segmented multi-mirror engine, mirrors ranked by throughput, adaptive connection budget, per-piece checks, resume after the app is killed), screen kept on while downloading, steadier download rows |
 | 1.1.0 | 15 | TestFlight 2026-10-27: many downloads at once (up to 6, a kit no longer waits behind a country map), small archives start without re-probing mirrors, the map asks for the location and starts on the user, USA routing packs |
-| 1.1.0 | 16 | TestFlight 2026-10-27: fix for the app being killed while "Preparando" a big download (sha-256 and file copies native, `modules/nomad-files`), the USA as regional maps |
+| 1.1.0 | 16 | TestFlight 2026-10-27: fix for the app being killed while "Preparando" a big download (sha-256 and file copies native, `modules/offgrid-files`), the USA as regional maps |
 | 1.1.0 | 17 | uploaded 2026-10-27 by mistake with another session's unfinished map-search edits in its JS bundle (archived from a shared working tree): don't use, expire it |
 | 1.1.0 | 18 | TestFlight 2026-10-27: downloads tuned on a real iPhone (setup kit 20.7 GB in ~6:30 instead of 13 min, the country's map first, in-process sessions while the app is open, stall watchdog); a country's search and emergency points prepared as the end of its download ("Preparando… %", no freeze or wait when search opens); archived from a clean worktree of the release commit |
 | 1.1.0 | 19 | TestFlight 2026-10-27: document collections (medical, water, knots…) as a native list with search, PDFs open on Android, a legend and switches for the map's emergency dots, a red SOS button |
@@ -92,7 +92,7 @@ and update it here after each upload or review result.
 
 Archive from a tree that holds exactly the commit: Metro bundles whatever is in the working tree,
 so another session's uncommitted edits ship too (build 17). With other work in the checkout,
-archive from a clean `git worktree` of the commit (`npm ci`, `NOMAD_STORE_BUILD=1 npx expo prebuild --platform ios`).
+archive from a clean `git worktree` of the commit (`npm ci`, `OFFGRID_STORE_BUILD=1 npx expo prebuild --platform ios`).
 
 1. `npx tsc --noEmit && npx expo lint && npm test && npm run check:i18n` and
    `node scripts/licenses.mjs --check` (the Credits screen data is current).
@@ -100,7 +100,7 @@ archive from a clean `git worktree` of the commit (`npm ci`, `NOMAD_STORE_BUILD=
    `npm run e2e:full` and `npm run e2e:ipad` (look at the iPad screenshots), and the
    Android tour if shared code changed (`docs/E2E.md`).
 3. Bump `ios.buildNumber` (and `android.versionCode`) always, `version` (+ `package.json`)
-   for a new marketing version; then `NOMAD_STORE_BUILD=1 npx expo prebuild` (+ `pod install` if it
+   for a new marketing version; then `OFFGRID_STORE_BUILD=1 npx expo prebuild` (+ `pod install` if it
    regenerated `ios/`; see the store prebuild note below) and check `CFBundleVersion` in `ios/NomadPocket/Info.plist`.
 4. Update `docs/PROGRESS.md` (log entry) and the table above.
 5. After the archive, check the generated `Info.plist` of the archived app: the localised
@@ -112,7 +112,7 @@ archive from a clean `git worktree` of the commit (`npm ci`, `NOMAD_STORE_BUILD=
 
 **Store prebuild.** The generated `Info.plist` and the main `AndroidManifest.xml` are shared by Debug and
 Release, so a plain prebuild carries the dev client's leftovers. `plugins/with-store-build.js` removes them
-when `NOMAD_STORE_BUILD=1` (iOS: the `exp+nomad-pocket` URL scheme, `RCTMetroPort`, `NSAllowsLocalNetworking`,
+when `OFFGRID_STORE_BUILD=1` (iOS: the `exp+nomad-pocket` URL scheme, `RCTMetroPort`, `NSAllowsLocalNetworking`,
 `NSBonjourServices`, `NSLocalNetworkUsageDescription`; Android: the `exp+nomad-pocket` intent-filter scheme;
 the `src/debug` manifest only applies to debug builds). Use it for every archive that goes to a store, and
 **never** for dev builds or `npm run e2e`: the E2E Release builds read their manifests over plain http from
@@ -333,11 +333,11 @@ apply for production. Listing texts, graphics and every form's answers: `docs/st
 **Signing.** Play App Signing holds the app signing key; we sign uploads with the **upload key**,
 `~/.android-upload/nomadpocket-upload.jks` (PKCS12, alias `upload`, created 2026-10-29; its certificate
 is `nomadpocket-upload-cert.pem` next to it, SHA-256 `FE:91:1E:57:…:08:58`). Its password and path are in
-`~/.gradle/gradle.properties` (`NOMAD_UPLOAD_STORE_FILE`, `NOMAD_UPLOAD_STORE_PASSWORD`,
-`NOMAD_UPLOAD_KEY_ALIAS`, `NOMAD_UPLOAD_KEY_PASSWORD`). Neither is ever committed; keep a copy of both
+`~/.gradle/gradle.properties` (`OFFGRID_UPLOAD_STORE_FILE`, `OFFGRID_UPLOAD_STORE_PASSWORD`,
+`OFFGRID_UPLOAD_KEY_ALIAS`, `OFFGRID_UPLOAD_KEY_PASSWORD`). Neither is ever committed; keep a copy of both
 in the owner's password manager. A lost upload key can be reset from Play Console (Setup › App
 integrity), which takes days. `plugins/with-store-build.js` signs release builds with it when
-`NOMAD_STORE_BUILD=1`, and a store release build without those properties fails. Builds without the
+`OFFGRID_STORE_BUILD=1`, and a store release build without those properties fails. Builds without the
 variable (dev, E2E) stay signed with the debug key, so a store build and an E2E build can't replace
 each other on a device without `adb uninstall`.
 
@@ -348,7 +348,7 @@ register for push:
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 eval "$(node scripts/alerts/fcm-env.mjs)"
-NOMAD_STORE_BUILD=1 npx expo prebuild --platform android --clean --no-install
+OFFGRID_STORE_BUILD=1 npx expo prebuild --platform android --clean --no-install
 (cd android && ./gradlew :app:bundleRelease)       # android/app/build/outputs/bundle/release/app-release.aab
 ```
 
@@ -384,7 +384,7 @@ with its POM licence into `scripts/licenses/android.json`, then `node scripts/li
 after a dependency or SDK change. Since 2026-10-29 (owner's decision, option A) none of them is
 proprietary: the five that were (Android SDK terms) are gone. play-services-location/base/basement/tasks
 came only from expo-location (MapLibre adds them only with `locationEngine=google`, not set): Android
-location is `modules/nomad-location` and expo-location is out of Android autolinking (`package.json`).
+location is `modules/offgrid-location` and expo-location is out of Android autolinking (`package.json`).
 `com.android.installreferrer` (expo-application, via expo-notifications; never called) is excluded by
 `plugins/with-android-no-install-referrer.js`. The dex still names `com.google.android.gms.tasks` and the
 referrer classes from code that never runs (expo-notifications' push token, expo-application's referrer):

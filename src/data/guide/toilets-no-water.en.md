@@ -10,7 +10,7 @@ source: Wellington Region Emergency Management Office (New Zealand) | Emergency 
 source: National Emergency Management Agency (New Zealand) | Get Ready: Work out what supplies you need (Emergency toilets) | https://getready.govt.nz/assets/Uploads/documents/alternate-formats/large-print/pdf/21-supplies-lp-en-aug26.pdf | 08/2026
 source: CDC (US) | Potential Sanitation Solutions During an Emergency Response (archived) | https://archive.cdc.gov/www_cdc_gov/healthywater/global/sanitation/sanitation-emergency-response.html | 09/12/2021
 source: City of Calgary (Canada) | Emergency water outage (What should I do?) | https://www.calgary.ca/content/dam/www/uep/water/documents/water-documents/water-outages-door-hanger.pdf | undated (accessed 31/10/2026)
-licence: Written by Nomad Pocket following WREMO, NEMA New Zealand (Get Ready), CDC and City of Calgary; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following WREMO, NEMA New Zealand (Get Ready), CDC and City of Calgary; our own text, GPL-3.0-or-later like the app.
 keywords: no water for the toilet, cistern, toilet won't flush, toilet tank won't fill, can't flush, water is cut off, no running water, emergency toilet, toilet without water, bucket toilet, poo bucket, where do I pee, bag in the toilet, latrine, long drop, don't flush after earthquake, broken sewer, what to do with poo, sawdust toilet, human waste disposal, flush with a bucket, pour water in the toilet bowl
 ---
 1. **If only the water is off and the drains are fine**, you can keep using the toilet: pour a bucket of water straight into the bowl to flush it. Keep drinking water for drinking. If you have no water to pour, don't use the normal toilet: make a bucket toilet.

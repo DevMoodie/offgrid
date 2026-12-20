@@ -11,7 +11,7 @@ source: National Institute on Aging (NIH, US) | Cold Weather Safety for Older Ad
 source: UK Health Security Agency | Keeping warm and well: staying safe in cold weather | https://www.gov.uk/government/publications/keeping-warm-and-well-staying-safe-in-cold-weather/top-tips-for-keeping-warm-and-well-this-winter | 28/04/2026
 source: CDC (US) | Safety Guidelines: During & After a Winter Storm | https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html | 25/08/2026
 source: FEMA, Ready.gov (US) | Power Outages | https://www.ready.gov/power-outages | 06/04/2026
-licence: Written by Nomad Pocket following Spain's Ministerio de Sanidad (cold weather plan 2025-2026), NIA, UKHSA, CDC and Ready.gov; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Spain's Ministerio de Sanidad (cold weather plan 2025-2026), NIA, UKHSA, CDC and Ready.gov; our own text, GPL-3.0-or-later like the app.
 see: heating-without-power, hypothermia, carbon-monoxide, butane-heater, power-outage, disabilities-older, babies-cold
 keywords: cold house, cold flat, freezing at home, no heating, heating off, keep the flat warm, at night without heating, how to stay warm, freezing cold, layers of clothes, sleeping in the cold, blankets, hat in bed, hot drinks, grandma alone in the cold, grandad cold, elderly person living alone, prevent hypothermia, older neighbour, cold snap, cold wave, winter blackout, can't afford heating, where to go when it's cold
 ---

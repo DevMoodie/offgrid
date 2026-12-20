@@ -9,7 +9,7 @@ basis: WHO, The treatment of diarrhoea: a manual for physicians and other senior
 source: World Health Organization (WHO) | The treatment of diarrhoea: a manual for physicians and other senior health workers (4.2 Treatment Plan A; 4.3 Treatment Plan B) | https://iris.who.int/handle/10665/43209 | 2005
 source: Spanish Agency of Medicines and Medical Devices (AEMPS) | Patient leaflet: Sueroral Casen powder for oral solution (3. How to take Sueroral; 5. Storage) | https://cima.aemps.es/cima/pdfs/p/55838/P_55838.pdf | 06/1999
 source: NHS | Dehydration | https://www.nhs.uk/conditions/dehydration/ | 01/05/2026
-licence: Written by Nomad Pocket following WHO (The treatment of diarrhoea, 2005), the Sueroral patient leaflet (AEMPS) and the NHS (Dehydration); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following WHO (The treatment of diarrhoea, 2005), the Sueroral patient leaflet (AEMPS) and the NHS (Dehydration); our own text, GPL-3.0-or-later like the app.
 see: dehydration, diarrhoea-vomiting, feeding-babies, boiling-water, water-bleach
 keywords: oral rehydration solution, ORS, homemade ORS, homemade rehydration drink, how to make ORS, salt and sugar, salt and sugar water, rehydration recipe, no ORS in the pharmacy, rehydration sachets, rehydration salts, how much ORS, how often, vomiting the ORS, baby dehydrated, sunken soft spot, sunken fontanelle, refusing feeds, not eating or drinking, when to go to hospital, child diarrhoea, how long does ORS keep
 ---

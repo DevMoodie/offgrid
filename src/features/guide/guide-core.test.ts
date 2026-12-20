@@ -133,7 +133,7 @@ describe('guide answers', () => {
   test('provenance says what kind of text it is', () => {
     assert.equal(provenance(CARDS[0].es, 'es'), 'Fragmento de CDC, «Page» (2026).');
     assert.equal(provenance(CARDS[0].en, 'en'), 'Excerpt from CDC, “Page” (2026).');
-    assert.equal(provenance(CARDS[2].es, 'es'), 'Redactado por Nomad Pocket según ERC 2025.');
+    assert.equal(provenance(CARDS[2].es, 'es'), 'Redactado por Offgrid según ERC 2025.');
   });
 
   test('the text shows the local number where a US source says 911', () => {

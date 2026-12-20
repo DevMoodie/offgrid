@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: Servicio Meteorológico Nacional de EE. UU. (National Weather Service, NOAA), oficina de Bismarck (Dakota del Norte) | Staying Healthy This Winter (The scoop on snow shoveling) | https://www.weather.gov/bis/winter_weather_awareness_3 | sin fecha (consultada 31/10/2026)
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Servicio Meteorológico Nacional de EE. UU. (NOAA). Traducción de Nomad Pocket.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Servicio Meteorológico Nacional de EE. UU. (NOAA). Traducción de Offgrid.
 note: El dolor o la opresión en el pecho al hacer un esfuerzo puede ser un síntoma de infarto.
 see: winter-storm, heart-attack, frostbite, hypothermia
 keywords: quitar nieve, quitar la nieve con pala, palear nieve, pala de nieve, cómo quitar la nieve, despejar la nieve, sacar el coche de la nieve, nieve en la puerta, infarto quitando nieve, dolor de pecho al quitar nieve, opresión en el pecho con frío, dolor de espalda por la pala, me he hecho daño en la espalda, levantar la nieve, corazón y frío, problemas de corazón y nieve, persona mayor quitando nieve, descansos al quitar nieve, empujar o levantar la nieve

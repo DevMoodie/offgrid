@@ -1,4 +1,4 @@
-# Nomad emergency guide: source matrix
+# Offgrid emergency guide: source matrix
 
 Built 2026-10-31 from inventories 1–4 only (no new research). One row per card in `cards.md`.
 Note: `cards.md` says 95 cards, but it lists **94** (1.1–1.32, 2.1–2.5, 3.1–3.6, 4.1–4.7, 5.1–5.5, 6.1–6.2, 7.1–7.6,

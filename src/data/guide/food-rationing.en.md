@@ -9,7 +9,7 @@ basis: FEMA and American Red Cross, Food and Water in an Emergency (FEMA 477, 08
 source: FEMA and American Red Cross | Food and Water in an Emergency (FEMA 477; If the electricity goes off; When food supplies are low; Nutrition tips; Emergency water supplies) | https://www.fema.gov/pdf/library/f&web.pdf | 08/2004
 source: US Army | ATP 3-50.21, Survival (ch. 3, Hydration considerations; ch. 4, Food considerations, ¶4-1–4-11; Ingestion poisoning) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
 source: Centers for Disease Control and Prevention (CDC) | Facts About Infant Feeding During Emergencies (Illness and diet) | https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/facts.html | 04/10/2024
-licence: Written by Nomad Pocket following FEMA (Food and Water in an Emergency), the US Army survival manual (ATP 3-50.21) and the CDC; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following FEMA (Food and Water in an Emergency), the US Army survival manual (ATP 3-50.21) and the CDC; our own text, GPL-3.0-or-later like the app.
 see: water-storage, fridge-outage, emergency-food, cooking-without-power, water-outdoors, wild-foods, signalling-rescue
 keywords: rationing, ration food, food rationing, make food last, stretch food, stretch our food for a month, food running out, running out of food, little food left, share out food, how to divide food, how long can I go without food, days without eating, lost with no food, lost for two days, eat less, going hungry, one meal a day, food for a month, empty cupboards, food shortage, how many calories do I need, rice and beans, survive without food
 ---

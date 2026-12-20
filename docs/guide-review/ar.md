@@ -1,7 +1,7 @@
 # Guide cards in Arabic: review notes
 
 38 cards (9 vital), 2026-12-19. Sentences are word for word from the sources.
-Only punctuation spacing was normalised (a space after a full stop or colon, none before a comma); a stray "و" was dropped at the start of one flood sentence. Metric equivalents in brackets (`ملاحظة Nomad`) are ours.
+Only punctuation spacing was normalised (a space after a full stop or colon, none before a comma); a stray "و" was dropped at the start of one flood sentence. Metric equivalents in brackets (`ملاحظة Offgrid`) are ours.
 
 Sources: Ready.gov ar (public domain), Health Information Translations (HIT, footer of each PDF: "Available for use as a public service without copyright restrictions"), UKHSA leaflets (OGL v3.0).
 

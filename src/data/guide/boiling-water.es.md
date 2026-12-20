@@ -36,7 +36,7 @@ Hervir el agua es la mejor forma de matar los microbios.
 
 **Si el agua está turbia**, primero fíltrela a través de un paño limpio, una toalla de papel o un filtro de café. Otra opción es dejar que se asiente. Luego, separe el agua clara y siga los pasos a continuación:
 
-- Hierva el agua clara y siga hirviéndola por 1 minuto (en altitudes de más de 6500 pies [≈ 2000 m, nota de Nomad], hiérvala por 3 minutos).
+- Hierva el agua clara y siga hirviéndola por 1 minuto (en altitudes de más de 6500 pies [≈ 2000 m, nota de Offgrid], hiérvala por 3 minutos).
 - Deje que el agua hervida se enfríe.
 - Almacene el agua hervida en recipientes limpios y desinfectados con tapa que cierre bien.
 

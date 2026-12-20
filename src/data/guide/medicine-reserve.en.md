@@ -10,7 +10,7 @@ source: Centers for Disease Control and Prevention (CDC) | Prepare Your Health: 
 source: Centers for Disease Control and Prevention (CDC) | Prepare Your Health: Prescriptions (The Basics) | https://www.cdc.gov/prepare-your-health/take-action/prescriptions.html | 18/04/2024
 source: US Food and Drug Administration (FDA) | Don't Be Tempted to Use Expired Medicines | https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines | 31/10/2024
 source: Spanish Agency of Medicines and Medical Devices, AEMPS (CIMA) | Bisoprolol cinfa 10 mg: package leaflet (Si interrumpe el tratamiento; Conservación) | https://cima.aemps.es/cima/pdfs/p/78905/P_78905.pdf | accessed 31/10/2026
-licence: Written by Nomad Pocket following the CDC, the FDA, the AEMPS package leaflets and the Spanish Ministry of Health; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the CDC, the FDA, the AEMPS package leaflets and the Spanish Ministry of Health; our own text, GPL-3.0-or-later like the app.
 see: running-out-medicines, insulin-no-power, medicines-after-disaster, emergency-kit, first-aid-kit, disabilities-older
 keywords: medicine reserve, emergency supply of medicines, stock up on pills, blood pressure pills, my mother takes blood pressure pills, my mum's medication, long-term medication, extra medicines, how many days of medicine, e-prescription, receta electrónica, family doctor, GP, list of medicines, treatment sheet, medical report, expiry date, expired medicines, where to store medicines, storing medicines, pill box, preparing for an emergency, medicines for the emergency kit, elderly parent medication
 ---

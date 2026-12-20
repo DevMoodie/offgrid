@@ -12,7 +12,7 @@ source: NHS (Reino Unido) | Jaundice in babies | https://www.nhs.uk/conditions/j
 source: NHS (Reino Unido) | Postnatal depression | https://www.nhs.uk/mental-health/conditions/postnatal-depression/ | consultada 31/10/2026
 source: CDC (EE. UU.) | Hear Her: Urgent Maternal Warning Signs and Symptoms | https://www.cdc.gov/hearher/maternal-warning-signs/index.html | 15/05/2024
 source: Organización Mundial de la Salud | Management of the sick young infant aged up to 2 months: chart booklet | https://www.who.int/publications/i/item/9789241516365 | 2019
-licence: Redactado por Nomad Pocket según NICE NG194 y CG98, NHS, CDC (Hear Her) y OMS; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NICE NG194 y CG98, NHS, CDC (Hear Her) y OMS; texto propio, GPL-3.0-or-later como la app.
 source: NHS (Reino Unido) | Early days (sangrado tras el parto, «Call 999») | https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/early-days/ | 27/01/2026
 see: childbirth, blood-clot-leg, fever-children, babies-cold, feeding-babies, breastfeeding-stress, suicidal-thoughts
 keywords: después del parto, después de parir, posparto, puerperio, cuarentena, fiebre después de parir, huele mal el flujo, loquios con mal olor, infección después del parto, sangro mucho después del parto, coágulos después del parto, pierna hinchada después del parto, depresión posparto, tristeza después del parto, el bebé está muy amarillo, bebé amarillo, recién nacido amarillo, ictericia, ojos amarillos bebé, bilirrubina, el bebé no come, el bebé respira muy rápido, el bebé está flojo, fiebre recién nacido, ombligo rojo

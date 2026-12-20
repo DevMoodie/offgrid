@@ -21,7 +21,7 @@ IF YOU ARE UNDER A TSUNAMI WARNING:
 ## Prepare NOW
 
 - Learn the signs of a potential tsunami, such as an earthquake, a loud roar from the ocean, or unusual ocean behavior, such as a sudden rise or wall of water or sudden draining of water showing the ocean floor.
-- Pick shelters 100 feet [≈ 30 m, Nomad note] or more above sea level, or at least one mile [≈ 1.6 km, Nomad note] inland.
+- Pick shelters 100 feet [≈ 30 m, Offgrid note] or more above sea level, or at least one mile [≈ 1.6 km, Offgrid note] inland.
 
 ## Survive DURING
 

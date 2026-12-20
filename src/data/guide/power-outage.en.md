@@ -30,14 +30,14 @@ Take an inventory of the items you need that rely on electricity. Plan for batte
 
 ### Using Appliances During Power Outages
 
-Install carbon monoxide detectors with battery backup in central locations on every level of your home. Avoid carbon monoxide poisoning. Generators, camp stoves or charcoal grills should always be used outdoors and at least 20 feet [≈ 6 m, Nomad note] away from windows. Never use a gas stovetop or oven to heat your home.
+Install carbon monoxide detectors with battery backup in central locations on every level of your home. Avoid carbon monoxide poisoning. Generators, camp stoves or charcoal grills should always be used outdoors and at least 20 feet [≈ 6 m, Offgrid note] away from windows. Never use a gas stovetop or oven to heat your home.
 
 ### Food Storage
 
-The refrigerator will keep food cold for about four hours. A full freezer will keep the temperature for about 48 hours. Use coolers with ice if necessary. Monitor temperatures with a thermometer. Throw out food if the temperature is 40 degrees [≈ 4 °C, Nomad note] or higher.
+The refrigerator will keep food cold for about four hours. A full freezer will keep the temperature for about 48 hours. Use coolers with ice if necessary. Monitor temperatures with a thermometer. Throw out food if the temperature is 40 degrees [≈ 4 °C, Offgrid note] or higher.
 
 […]
 
 ## Returning After A Power Outage
 
-- When in doubt, throw it out! Throw away any food that has been exposed to temperatures 40 degrees [≈ 4 °C, Nomad note] or higher for two hours or more, or that has an unusual odor, color or texture.
+- When in doubt, throw it out! Throw away any food that has been exposed to temperatures 40 degrees [≈ 4 °C, Offgrid note] or higher for two hours or more, or that has an unusual odor, color or texture.

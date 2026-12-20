@@ -228,7 +228,7 @@ missing from the extract returns null). So:
 - **Proposed: a shared `tile_dir`.** `content/routing/<build id>/` holds the tiles of every
   installed pack of that build, as `.gph.gz`. A pack download is still a tar (now of
   compressed tiles, in parts as today); installing it unpacks its entries into the build's
-  directory (a streaming untar in `modules/nomad-files`, never the whole file in memory) and
+  directory (a streaming untar in `modules/offgrid-files`, never the whole file in memory) and
   deletes the tar. A pack's tile list is kept in its item meta: removing a pack deletes the
   tiles no other installed pack of that build lists. Files: Spain ~2,000, the USA ~20,000.
   The native module opens a config with `tile_dir` and no extract, and reopens the actor

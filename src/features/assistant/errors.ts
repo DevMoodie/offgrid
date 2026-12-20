@@ -1,6 +1,6 @@
 // Why an answer failed, as stored in the chat state and shown by the error banner:
 // a key with its own message under `assistant:errors.*`, or the raw error text.
-// The system-model bridge (modules/nomad-llm) rejects with a code and an English
+// The system-model bridge (modules/offgrid-llm) rejects with a code and an English
 // message; known codes get a message in the user's language.
 // No `@/` imports: unit tests load this file directly.
 
@@ -19,7 +19,7 @@ export const ERROR_KEYS = [
 export type ErrorKey = (typeof ERROR_KEYS)[number];
 
 const BY_CODE: Record<string, ErrorKey> = {
-  // Apple Foundation Models (NomadLlmModule.swift `describe`).
+  // Apple Foundation Models (OffgridLlmModule.swift `describe`).
   ERR_UNAVAILABLE: 'systemUnavailable',
   ERR_UNSUPPORTED: 'systemUnavailable',
   ERR_CONTEXT: 'tooLong',

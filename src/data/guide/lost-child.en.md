@@ -13,7 +13,7 @@ source: National Center for Missing & Exploited Children (NCMEC, US) | What to d
 source: International Federation of Red Cross and Red Crescent Societies (IFRC) | Protection and Assistance of Unaccompanied and Separated Children: Guidance for National Societies (Prevention of Separation; Identification) | https://pgi.ifrc.org/sites/default/files/media/document/2026-04/ifrc_uasc_guidance_en_v1.pdf | 2026
 source: FEMA, HHS, American Red Cross and NCMEC (US) | Post-Disaster Reunification of Children: A Nationwide Approach | http://www.nationalmasscarestrategy.org/wp-content/uploads/2014/07/post-disaster-reunification-of-children-a-nationwide-approach.pdf | 11/2013
 source: Boletín Oficial del Estado (Spanish Ministry of the Interior) | Subvención directa a Fundación ANAR (Objetivo General del Teléfono 116000) | https://www.boe.es/boe/dias/2026/09/16/pdfs/BOE-A-2026-19306.pdf | 16/09/2026
-licence: Written by Nomad Pocket following RNLI and BCP Council (KidZone), HM Coastguard, CPSC, NCMEC, IFRC and FEMA; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following RNLI and BCP Council (KidZone), HM Coastguard, CPSC, NCMEC, IFRC and FEMA; our own text, GPL-3.0-or-later like the app.
 see: calling-112, crowd-crush, drowning, family-plan, evacuation, children-at-school
 keywords: my son is lost, my daughter is lost, my child is lost on the beach, lost child, lost kid, can't find my son, can't find my daughter, I've lost my child, child wandered off, missing child, child missing, lost on the beach, lost in the crowd, lost in a crowd, lost at the shelter, separated at the shelter, lifeguard, wristband with phone number, meeting point, help my child is missing, 116000, lost at a festival, lost in a shopping centre
 ---

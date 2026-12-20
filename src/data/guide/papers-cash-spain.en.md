@@ -8,7 +8,7 @@ kind: own
 basis: Comunidad de Madrid, ASEM 112, Kit de emergencias: prepárate para una emergencia (30/10/2026); Ready.gov (FEMA), Financial Preparedness (13/03/2026)
 source: Comunidad de Madrid, Agencia de Seguridad y Emergencias Madrid 112 | Kit de emergencias: prepárate para una emergencia | https://www.comunidad.madrid/seguridad-emergencias-asem-112/kit-emergencias-preparate-emergencia | 30/10/2026
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Financial Preparedness | https://www.ready.gov/financial-preparedness | 13/03/2026
-licence: Written by Nomad Pocket following Comunidad de Madrid (ASEM 112) and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Comunidad de Madrid (ASEM 112) and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
 see: documents-money, grab-and-go, emergency-kit, evacuation
 keywords: important papers, what papers to take, papers to have ready if we have to leave home, documents, DNI, NIE, Spanish ID card, passport, health card, tarjeta sanitaria, family book, libro de familia, property deeds, rental contract, insurance policy, list of medicines, ID copy, photocopies, USB stick, how much cash, cash at home, ATMs not working, cards not working, card machine down, small notes
 ---

@@ -44,7 +44,7 @@ import {
   type ContentKind,
 } from '@/lib/storage';
 import { useSettings } from '@/stores/settings';
-import { raiseDownloadConcurrency, sha256 } from '../../../modules/nomad-files';
+import { raiseDownloadConcurrency, sha256 } from '../../../modules/offgrid-files';
 
 import {
   canStartFile,
@@ -863,7 +863,7 @@ async function checkIntegrity(id: string, file: File, rec: DownloadRecord) {
   const size = Number(file.size ?? 0);
   let problem = integrityProblem({ size }, expected);
   // Hashing streams the file natively, off the JS thread (seconds per GB). Not File.digest: on
-  // iOS it held the whole file in memory and a 2 GB map part got the app killed (nomad-files).
+  // iOS it held the whole file in memory and a 2 GB map part got the app killed (offgrid-files).
   // A segmented download whose every piece matched the metalink as it was appended is checked already.
   if (!problem && expected.sha256 && !rec.meta.piecesChecked) {
     problem = integrityProblem({ size, sha256: await timed(`verify ${file.name}`, () => sha256(file.uri)) }, expected);

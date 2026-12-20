@@ -11,7 +11,7 @@ source: Ready.gov, Federal Emergency Management Agency (FEMA) | Use Technology t
 source: Federal Aviation Administration (FAA, US) | PackSafe: Lithium Batteries | https://www.faa.gov/hazmat/packsafe/lithium-batteries | 11/08/2026
 source: Centers for Disease Control and Prevention (CDC) | Carbon Monoxide Poisoning Basics (Automobile) | https://www.cdc.gov/carbon-monoxide/about/index.html | 26/10/2026
 source: UK Government | Be Ready: Power cuts | https://prepare.campaign.gov.uk/emergencies-and-what-to-do/power-cut/ | accessed 31/10/2026
-licence: Written by Nomad Pocket following Ready.gov (FEMA), FAA, CDC and the UK Government's Be Ready guidance; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Ready.gov (FEMA), FAA, CDC and the UK Government's Be Ready guidance; our own text, GPL-3.0-or-later like the app.
 see: phones-batteries, power-outage, texts-not-calls, carbon-monoxide, lithium-batteries, radio-alerts
 keywords: charge phone without power, how do I charge my phone, battery running out, make the battery last, save battery, power bank, portable charger, how many charges does a power bank give, mAh, solar panel, solar charger, camping solar panel, charging with solar when cloudy, charge phone in the car, car charger, flat car battery, car won't start, hand crank charger, wind-up charger, is a power bank worth it, long blackout, airplane mode, low power mode
 ---

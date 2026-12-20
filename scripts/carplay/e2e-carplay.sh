@@ -21,7 +21,7 @@ SIM="$ROOT/scripts/carplay/carplay-sim.sh"
 BUNDLE=com.deenod.offgrid
 export DEVICE="${DEVICE:-NP-carplay-26}"
 MAESTRO="${MAESTRO:-maestro}"
-CACHE="$HOME/Library/Caches/nomad-carplay"
+CACHE="$HOME/Library/Caches/offgrid-carplay"
 OUT="$ROOT/e2e/artifacts/carplay-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT" "$CACHE"
 
@@ -107,7 +107,7 @@ xcrun simctl location "$UDID" set 42.5063,1.5218
 # The car's home grid (bottom of the dashboard rail), then the app's icon by its name.
 # The label is under the icon, which is what takes the tap.
 tap_car 53 427; sleep 2
-xy="$(wait_car "^Nomad")" || exit 1
+xy="$(wait_car "^Offgrid")" || exit 1
 read -r ix iy <<< "$xy"
 "$SIM" tap "$ix" $((iy - 90))
 wait_car "^Destinos$" 30 >/dev/null

@@ -8,7 +8,7 @@ kind: own
 basis: Ready.gov (FEMA), Build a Kit and Earthquakes (shut off utilities if there is a hazard or damage); Ready.gov, Floods (turning the electricity off safely) and Power Outages (disconnect appliances because of surges when power returns); common safety advice from distributors and fire services
 source: Ready.gov (FEMA) | Build a Kit; Earthquakes | https://www.ready.gov/kit | accessed 01/11/2026
 source: Ready.gov (FEMA) | Floods; Power Outages | https://www.ready.gov/power-outages | accessed 01/11/2026
-licence: Written by Nomad Pocket following Ready.gov (FEMA) and the safety advice of distributors and fire services; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Ready.gov (FEMA) and the safety advice of distributors and fire services; our own text, GPL-3.0-or-later like the app.
 see: gas-leak, flood, earthquake, pipes-frozen-burst, power-outage, evacuation
 keywords: shut off water, turn off the power, turn off the gas, stopcock, water stopcock, gas valve, fuse box, electrical panel, circuit breaker, main switch, water meter, electricity meter, burst pipe, water leak, flooding in the house, how do I turn off the water, where is the stopcock, turn the power back on, turn the gas back on, gas bottle
 ---

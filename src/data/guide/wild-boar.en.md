@@ -8,7 +8,7 @@ kind: own
 basis: Ajuntament de Barcelona, Bienestar Animal, Jabalíes (advice for living alongside wild boar); Ayuntamiento de Madrid, Centro de Educación Ambiental de la Casa de Campo, ¿Por qué hay jabalíes en las ciudades?
 source: Ajuntament de Barcelona | Jabalíes (Bienestar Animal, fauna urbana) | https://ajuntament.barcelona.cat/benestaranimal/es/fauna-urbana/fauna-urbana/jabalies | undated (accessed 01/11/2026)
 source: Ayuntamiento de Madrid | ¿Por qué hay jabalíes en las ciudades? (Centro de Educación Ambiental de la Casa de Campo) | https://diario.madrid.es/cieacasadecampo/por-que-hay-jabalies-en-las-ciudades/ | undated (accessed 01/11/2026)
-licence: Written by Nomad Pocket following the Ajuntament de Barcelona and the Ayuntamiento de Madrid; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Ajuntament de Barcelona and the Ayuntamiento de Madrid; our own text, GPL-3.0-or-later like the app.
 see: wounds, calling-112, pets
 keywords: wild boar, boar, we met a wild boar, boar with the dog, walking the dog, boar in the woods, boar in the city, boar in the village, boar on the road, what if a boar attacks me, a boar is chasing me, boar charging, wild pig, wild animal, large animals, sow with piglets, picnic, don't run, put the dog on a lead, boar bite, it bit me
 ---

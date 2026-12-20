@@ -20,7 +20,7 @@
 import { Directory, DownloadTask, File } from 'expo-file-system';
 import { Platform } from 'react-native';
 
-import { copyInto } from '../../../modules/nomad-files';
+import { copyInto } from '../../../modules/offgrid-files';
 
 import { downloadErrorKind } from './errors';
 import type { Pieces } from './mirrors';
@@ -459,7 +459,7 @@ export class SegmentedTransfer {
     const pieces = this.pieces;
     let ok = true;
     try {
-      // Natively, one block in memory at a time (nomad-files): the bytes never cross into JS.
+      // Natively, one block in memory at a time (offgrid-files): the bytes never cross into JS.
       const first = pieces ? r.start / pieces.length : 0;
       const sha1 = pieces?.sha1.slice(first, first + Math.ceil((r.end - r.start) / pieces.length));
       const result = await copyInto(src.uri, this.o.partial.uri, r.start, pieces && sha1 ? { length: pieces.length, sha1 } : undefined);

@@ -17,7 +17,7 @@ code waits in the repo for the entitlement.
 
 ## Phase 1 — voice prompts (iOS + Android)
 
-- `modules/nomad-voice` (local Expo module, no dependency): `speak(text, language)`, `stop()`.
+- `modules/offgrid-voice` (local Expo module, no dependency): `speak(text, language)`, `stop()`.
   - iOS: `AVSpeechSynthesizer`, audio session `.playback` + mode `.voicePrompt` +
     `.duckOthers`/`.interruptSpokenAudioAndMixWithOthers`, deactivated with
     `.notifyOthersOnDeactivation` after each prompt (music and podcasts come back). That is what
@@ -37,7 +37,7 @@ code waits in the repo for the entitlement.
 
 ## Phase 2 — navigation in the background (iOS + Android)
 
-- iOS: `modules/nomad-location` gets an iOS side with one call, a **navigation watch**: a
+- iOS: `modules/offgrid-location` gets an iOS side with one call, a **navigation watch**: a
   `CLLocationManager` with `allowsBackgroundLocationUpdates`, `activityType` automotive /
   fitness, `pausesLocationUpdatesAutomatically = false`, the blue pill shown. expo-location's
   `watchPositionAsync` hard-codes `allowsBackgroundLocationUpdates = false`, and its task API
@@ -55,13 +55,13 @@ code waits in the repo for the entitlement.
 
 ## Phase 3 — CarPlay (iOS)
 
-- `modules/nomad-carplay` (Swift, iOS only) + `plugins/with-carplay.js`:
+- `modules/offgrid-carplay` (Swift, iOS only) + `plugins/with-carplay.js`:
   - **Off by default** (`enabled: false` in `app.json`): no CarPlay scene, Expo's own `SceneDelegate`,
-    `nomad-carplay` left out of autolinking (`use_expo_modules!(exclude: …)` in the Podfile), so the binary
+    `offgrid-carplay` left out of autolinking (`use_expo_modules!(exclude: …)` in the Podfile), so the binary
     carries no CarPlay code and `features/carplay` finds no native module. On with `enabled: true` or
     `CARPLAY=1` at prebuild; the entitlement option (or `CARPLAY_ENTITLEMENT=1`) turns it on too.
   - Info.plist scene `CPTemplateApplicationSceneSessionRoleApplication` →
-    `NomadCarPlaySceneDelegate`; `UIApplicationSupportsMultipleScenes` stays false (CarPlay
+    `OffgridCarPlaySceneDelegate`; `UIApplicationSupportsMultipleScenes` stays false (CarPlay
     scenes don't count).
   - The entitlement only when the plugin's `entitlement` option (or `CARPLAY_ENTITLEMENT=1` at
     prebuild) says so: a device build with an entitlement the profile lacks doesn't sign. Off
@@ -153,7 +153,7 @@ helps the request). The next build carries `UIBackgroundModes` location + audio;
 
 Form: developer.apple.com/contact/carplay → "Navigation". Suggested text:
 
-> Nomad Pocket is an offline-first app for travelling and emergencies where there is no mobile
+> Offgrid is an offline-first app for travelling and emergencies where there is no mobile
 > coverage. Users download country maps, routing data and points of interest (hospitals,
 > pharmacies, police, fuel, drinking water) in advance; the app then calculates driving, walking
 > and cycling routes entirely on the device (Valhalla engine) and gives turn-by-turn guidance

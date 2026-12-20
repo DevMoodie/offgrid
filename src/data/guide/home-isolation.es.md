@@ -11,7 +11,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC, EE. UU.) 
 source: Centros para el Control y la Prevención de Enfermedades (CDC, EE. UU.) | Caring for Someone Sick | https://www.cdc.gov/flu/takingcare/caring-for-someone.html | 22/03/2024
 source: Centros para el Control y la Prevención de Enfermedades (CDC, EE. UU.) | Before, During, and After an Emergency (Contact your school) | https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html | 24/12/2025
 source: FEMA (EE. UU.) | Ready.gov: Make a Plan | https://www.ready.gov/plan | 01/09/2026
-licence: Redactado por Nomad Pocket según el Ministerio de Sanidad, los CDC y Ready.gov (FEMA); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Ministerio de Sanidad, los CDC y Ready.gov (FEMA); texto propio, GPL-3.0-or-later como la app.
 see: caring-sick-person, masks, handwashing, disinfecting-surfaces, stomach-bug-home, calling-112, family-plan
 keywords: aislar a un enfermo, aislamiento en casa, cuarentena, confinado, confinada, piso pequeño, un solo baño, compartir el baño, habitación aparte, no contagiar a la familia, contagioso, mascarilla en casa, llevar comida sin contagiar, dejar la compra en la puerta, mi abuela vive sola, persona mayor confinada, visitar a un enfermo, estoy enferma y cuido sola de mis hijos, me he puesto mala, madre enferma con niños, quién cuida a los niños, enseñar a los niños a llamar al 112, gripe, covid, epidemia
 ---

@@ -1,7 +1,7 @@
 # Guide cards in Russian: review notes
 
 38 cards (7 vital), 2026-12-19. All sentences are word for word from the sources; `check-sources.mjs` finds every one.
-Metric equivalents in brackets (`прим. Nomad`) are ours.
+Metric equivalents in brackets (`прим. Offgrid`) are ours.
 
 Sources: Ready.gov ru (public domain), InfoFinland ru (CC BY 4.0), Health Information Translations (HIT, footer of each PDF used: "Available for use as a public service without copyright restrictions").
 

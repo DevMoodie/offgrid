@@ -20,7 +20,7 @@ If you are under a thunderstorm warning:
 - Pay attention to alerts and warnings.
 - Avoid using electronic devices connected to an electrical outlet.
 - Avoid running water.
-- Turn Around. Don’t Drown! Do not drive through flooded roadways. Just six inches [≈ 15 cm, Nomad note] of fast-moving water can knock you down, and one foot [≈ 30 cm, Nomad note] of moving water can sweep your vehicle away.
+- Turn Around. Don’t Drown! Do not drive through flooded roadways. Just six inches [≈ 15 cm, Offgrid note] of fast-moving water can knock you down, and one foot [≈ 30 cm, Offgrid note] of moving water can sweep your vehicle away.
 
 ## Stay Safe After Thunderstorms & Lightning
 

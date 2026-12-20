@@ -18,13 +18,13 @@ During a disaster, you may receive insulin from a different manufacturer than wh
 
 ### Insulin for Injection
 
-According to the product labels from all three U.S. insulin manufacturers, it is recommended that insulin be stored in a refrigerator at approximately 36°F to 46°F [≈ 2–8 °C, Nomad note]. Unopened and stored in this manner, these products maintain effectiveness until the expiration date on the package.
+According to the product labels from all three U.S. insulin manufacturers, it is recommended that insulin be stored in a refrigerator at approximately 36°F to 46°F [≈ 2–8 °C, Offgrid note]. Unopened and stored in this manner, these products maintain effectiveness until the expiration date on the package.
 
-Insulin products contained in vials or cartridges supplied by the manufacturers (opened or unopened) may be left unrefrigerated at a temperature between 59°F and 86°F [≈ 15–30 °C, Nomad note] for up to 28 days and continue to work. However, an insulin product that has been diluted or removed from the manufacturer's original vial should be thrown away within two weeks.
+Insulin products contained in vials or cartridges supplied by the manufacturers (opened or unopened) may be left unrefrigerated at a temperature between 59°F and 86°F [≈ 15–30 °C, Offgrid note] for up to 28 days and continue to work. However, an insulin product that has been diluted or removed from the manufacturer's original vial should be thrown away within two weeks.
 
 ### Extreme Temperatures
 
-Extreme temperatures make insulin less effective. The longer insulin is exposed to extreme heat or cold, the less effective it becomes. Over time, this can make it harder to control your blood sugar. Under emergency conditions, you might still need to use insulin that has been stored above 86°F [≈ 30 °C, Nomad note].
+Extreme temperatures make insulin less effective. The longer insulin is exposed to extreme heat or cold, the less effective it becomes. Over time, this can make it harder to control your blood sugar. Under emergency conditions, you might still need to use insulin that has been stored above 86°F [≈ 30 °C, Offgrid note].
 
 You should try to keep insulin as cool as possible. If you are using ice, avoid freezing the insulin. **Do not use** insulin that has been frozen. Keep insulin away from direct heat and out of direct sunlight.
 
@@ -40,4 +40,4 @@ Insulin in the pump's infusion set (such as the reservoir, tubing, catheters) sh
 
 Always follow the specific product's prescribing information and your pump device's instructions for use.
 
-If the pump insulin is exposed to temperatures above 98.6°F [≈ 37 °C, Nomad note], throw it away.
+If the pump insulin is exposed to temperatures above 98.6°F [≈ 37 °C, Offgrid note], throw it away.

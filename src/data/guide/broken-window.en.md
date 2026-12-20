@@ -8,7 +8,7 @@ kind: own
 basis: USFA (FEMA), Board Up Procedures (04/2018: exterior plywood fixed to the frame); Ready.gov, Hurricanes (document damage with photographs and contact your insurer); NWS/NOAA and FEMA guides on protecting windows (tape does not stop glass breaking)
 source: USFA, FEMA (US) | Board Up Procedures | https://www.usfa.fema.gov/downloads/pdf/publications/board-up-procedures.pdf | 04/2018
 source: Ready.gov, FEMA (US) | Hurricanes | https://www.ready.gov/hurricanes | accessed 01/11/2026
-licence: Written by Nomad Pocket following USFA/FEMA and Ready.gov (US); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following USFA/FEMA and Ready.gov (US); our own text, GPL-3.0-or-later like the app.
 keywords: broken window, smashed window, window glass broken, glass broke, storm broke the window, cover a window, board up a window, how do I cover the broken glass, living room window broken, plywood on the window, wood on the window, plastic on the window, cardboard on the window, window broken by wind, broken glass, photos for insurance
 see: wounds, bleeding, insurance-claims-aid, flood-return-home
 ---

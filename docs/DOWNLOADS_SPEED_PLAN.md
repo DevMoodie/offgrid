@@ -81,7 +81,7 @@ longer wait behind the map.
 
 The owner's iPhone 14 Pro (iOS 27.0.1) on USB to the Mac, next to the router (fast.com: 480–530
 Mb/s, ~60–66 MB/s), a Release build installed with `xcodebuild` + `devicectl` and the system log
-recorded with `idevicesyslog -p NomadPocket` (`[dltrace]` lines, `downloads/trace.ts`). Same
+recorded with `idevicesyslog -p Offgrid` (`[dltrace]` lines, `downloads/trace.ts`). Same
 scenario every run, from a fresh install: the setup kit with Spain's map (4.8 GB: map, routing
 pack, search files, GitHub), the 12 survival guides (1.4 GB, Kiwix), Wikipedia es nopic (13.3 GB,
 Kiwix) and Qwen3.5 2B (1.3 GB, Hugging Face): 20.7 GB.
@@ -95,7 +95,7 @@ Kiwix) and Qwen3.5 2B (1.3 GB, Hugging Face): 20.7 GB.
 | 5 | big Kiwix archives wait for the CDN files | **1:48** | **6:40** | **55.1 MB/s** |
 | 6 | start at a 300 MB CDN tail; skip sha-256 when every piece was checked; 80 s in the background | 1:44 | 9:00 | 32.9 MB/s (with the background) |
 | 7 | reserve queued at `inactive`; never-started background ranges dropped without blame; 2 min in the background | 1:45 | 8:25 | 35.9 MB/s (with the background) |
-| 8 | 2026-10-28, store prebuild of ea7718e (`NOMAD_STORE_BUILD=1`): segmented from 4 MiB, SQL side-file imports | 1:56 (pack 2:31, search 3:23) | **6:47** | 47.1 MB/s |
+| 8 | 2026-10-28, store prebuild of ea7718e (`OFFGRID_STORE_BUILD=1`): segmented from 4 MiB, SQL side-file imports | 1:56 (pack 2:31, search 3:23) | **6:47** | 47.1 MB/s |
 
 What the traces showed, in order:
 

@@ -8,7 +8,7 @@ kind: own
 basis: Ready.gov (FEMA), Build a Kit y Earthquakes (cortar los servicios si hay riesgo o daños); Ready.gov, Floods (cortar la electricidad con seguridad) y Power Outages (desconectar aparatos por los picos al volver la luz); consejos de seguridad habituales de distribuidoras y bomberos
 source: Ready.gov (FEMA) | Build a Kit; Earthquakes | https://www.ready.gov/kit | consultada 01/11/2026
 source: Ready.gov (FEMA) | Floods; Power Outages | https://www.ready.gov/power-outages | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA) y los consejos de seguridad de distribuidoras y bomberos; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA) y los consejos de seguridad de distribuidoras y bomberos; texto propio, GPL-3.0-or-later como la app.
 see: gas-leak, flood, earthquake, pipes-frozen-burst, power-outage, evacuation
 keywords: cortar el agua, cortar la luz, cortar el gas, llave de paso, llave de paso del agua, llave del gas, cuadro eléctrico, cuadro de luces, diferencial, ICP, interruptor general, contador del agua, contador de la luz, tubería rota, fuga de agua, inundación en casa, cómo cierro el agua, dónde está la llave de paso, volver a dar la luz, volver a abrir el gas, bombona
 ---

@@ -91,7 +91,7 @@ inventories, one table row per card with the URLs that were opened, dates, licen
    2025 guidelines are "© European Resuscitation Council 2025. All rights reserved" with no reproduction without the
    ERC's permission, and so are Red Cross and AHA; credit is not a licence. Asking for permission would take too long,
    so **for the five gap cards only, our own wording of the current guidance** (ERC 2025, WHO, CDC): procedures are
-   not protected, their wording is. Each such card says "Redactado por Nomad Pocket según <guía, año>" (never passed
+   not protected, their wording is. Each such card says "Redactado por Offgrid según <guía, año>" (never passed
    off as an official text), every sentence is checked against the guideline it follows, and the cards had a first-aid review
    (2026-11-03).
 5. Lejía: not answered yet (default: the CDC/EPA table as it is, with the note on Spanish concentrations).
@@ -110,7 +110,7 @@ Design (proposed; adjust while building):
    (true for sections 1–2 and health-ish cards), `vital`, `kind` (`copy` | `excerpt` | `translation` | `own`),
    `source` (agency, title), `url`, `date` (as the page shows it), `licence` line, `keywords` (search terms people use,
    both languages' synonyms), and for a translation the original's id. Body: Markdown, the source's text only.
-   Excerpts mark omissions with "[…]"; our metric equivalents go in brackets as "[≈ 2 L, nota de Nomad]".
+   Excerpts mark omissions with "[…]"; our metric equivalents go in brackets as "[≈ 2 L, nota de Offgrid]".
 2. **Build**: `scripts/guide/build.mjs` → `src/data/guide.json` (bundled, ~100–200 KB); `--check` fails if stale
    (like `licenses.mjs`). Validates front matter and that every card has both languages.
 3. **Source check**: `scripts/guide/check-sources.mjs` fetches each `copy`/`excerpt` URL (cached under the
@@ -134,8 +134,8 @@ Design (proposed; adjust while building):
 
 - Data: simulator NP-ai `87957D59-2FE2-4EC0-A9DB-5069E6FB4A50` (iOS 27, Spain kit downloaded, Apple Intelligence),
   NP-ai2 `F6D8E91E-7FEA-4F61-ACCD-700DF51E319B` (new onboarding check, Qwen 4B downloaded). Host files:
-  `~/Proyectos/nomad/data/models/` (Qwen3.5-4B, embeddinggemma-300M), `~/Proyectos/nomad/data/zim/` (Wikipedia es
-  maxi used as the nopic stand-in), `~/Proyectos/nomad/data/zim-extra/` (Ready.gov ES, MedlinePlus ES).
+  `~/Proyectos/offgrid/data/models/` (Qwen3.5-4B, embeddinggemma-300M), `~/Proyectos/offgrid/data/zim/` (Wikipedia es
+  maxi used as the nopic stand-in), `~/Proyectos/offgrid/data/zim-extra/` (Ready.gov ES, MedlinePlus ES).
 - Servers (`scripts/assistant-bench/README.md`): `llama-server` Qwen on :8080, embeddings on :8081, ZIM kit on :8899,
   kit + Spanish extras on :8898. The bench needs `search.db` copied from NP-ai next to `bench.ts` and a venv with libzim.
 - Results so far (JSONL, scratchpad of the 2026-10-31 session, not in the repo): A (as was), A2 (steps 1–2), A3/A4
@@ -251,7 +251,7 @@ use. Next step proposed: semantic search (the EmbeddingGemma rerank tried in Oct
 the held-out questions; then decide whether any card (not only vital ones) may answer alone. The Qwen bench and blind
 grading weren't rerun on the new cards (tokens).
 
-For the owner: 88 cards are our own wording (labelled "Redactado por Nomad Pocket según…"), far more than the five
+For the owner: 88 cards are our own wording (labelled "Redactado por Offgrid según…"), far more than the five
 gaps first agreed; agents left out sources whose texts can't be reused (Cruz Roja, AEP, SEGO, NHS, companies) and
 wrote our own wording following the public guidelines. First-aid review of the own-wording cards: done 2026-11-03.
 Known small issues: some cards have more than 25 keywords; 12 copied sentences not found by the

@@ -11,7 +11,7 @@ source: Spanish Ministry of Agriculture, Fisheries and Food (MAPA) | Influenza a
 source: Centers for Disease Control and Prevention (CDC) | Preventing Bird Flu Infections (If you find a sick or dead wild bird; Food safety) | https://www.cdc.gov/bird-flu/prevention/index.html | 16/07/2026
 source: Centers for Disease Control and Prevention (CDC) | Backyard Flock Owners and Bird Flu | https://www.cdc.gov/bird-flu/risk-factors/backyard-flock-owners.html | 19/09/2025
 source: Centers for Disease Control and Prevention (CDC) | What To Know About Bird Flu (handout CS330109A) | https://www.cdc.gov/bird-flu/media/pdfs/2024/07/Bird-Flu-Exposure-Handout.pdf | 31/03/2022
-licence: Written by Nomad Pocket following MITECO, MAPA and the CDC; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following MITECO, MAPA and the CDC; our own text, GPL-3.0-or-later like the app.
 see: handwashing, masks, livestock, pets, disinfecting-surfaces
 keywords: bird flu, avian flu, avian influenza, several hens died suddenly, my chickens died all at once, dead chickens, hens dying, dead birds, dead bird in the garden, dead pigeons, dead seagulls, dead storks, found a dead bird, sick bird, can we catch it, can it spread to us, could it be bird flu, I touched a dead bird, who do I report it to, agricultural office, official vet, can I eat the chicken, eggs from sick hens, H5N1, the cat bit a dead bird
 ---

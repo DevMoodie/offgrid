@@ -9,6 +9,7 @@ import { test } from 'node:test';
 
 import {
   ADOPT_INDEX_STATE,
+  adoptOldName,
   applyLadder,
   cleanRetiredIndex,
   copyUserTables,
@@ -48,19 +49,19 @@ const env: Env = {
 };
 
 function sandbox(sameFile = false): SplitPaths {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'nomad-split-'));
-  const legacy = path.join(root, 'Documents/SQLite/nomad.db');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'offgrid-split-'));
+  const legacy = path.join(root, 'Documents/SQLite/offgrid.db');
   fs.mkdirSync(path.dirname(legacy), { recursive: true });
   return {
     legacy,
-    user: sameFile ? legacy : path.join(root, 'Library/Application Support/SQLite/nomad.db'),
+    user: sameFile ? legacy : path.join(root, 'Library/Application Support/SQLite/offgrid.db'),
     index: path.join(root, 'Documents/content/index/search.db'),
   };
 }
 
 const SECRET = 'Grandma takes 5 mg warfarin';
 
-/** A nomad.db as 1.1.0 left it: v3, WAL, user rows and a map search index. */
+/** A offgrid.db as 1.1.0 left it: v3, WAL, user rows and a map search index. */
 function makeLegacy(p: string, version = 3) {
   const d = new DatabaseSync(p);
   d.exec('PRAGMA journal_mode = WAL');
@@ -287,7 +288,7 @@ test('split: index state written while the split could not run is kept', () => {
   // That session re-indexes the map and starts (without finishing) a country file import.
   d.exec("UPDATE index_sources SET index_zoom = 13 WHERE item_id = 'map-es'");
   d.exec("DELETE FROM index_sources WHERE item_id = 'places:map-es'");
-  // And imports a pack's emergency points (indexDb is nomad.db itself then).
+  // And imports a pack's emergency points (indexDb is offgrid.db itself then).
   d.exec(`INSERT INTO map_pois (source, osm_id, kind, category, lat, lon) VALUES ('route-es', 'n2', 'police', 'security', 40.4, -3.7);
     INSERT INTO map_sources (item_id, pois_at, pois_count) VALUES ('route-es', 11, 1);`);
   d.close();
@@ -302,10 +303,26 @@ test('split: index state written while the split could not run is kept', () => {
   index.close();
 });
 
+test('the old nomad.db becomes the user database, with its rows, and never replaces one', () => {
+  const p = sandbox();
+  const old = path.join(path.dirname(p.user), 'nomad.db');
+  fs.mkdirSync(path.dirname(old), { recursive: true });
+  makeLegacy(p.legacy).close();
+  splitDatabase(env, p, MIGRATIONS);
+  fs.renameSync(p.user, old);
+  adoptOldName(env, old, p.user);
+  assert.ok(!fs.existsSync(old));
+  assert.equal(rows(p.user, 'SELECT * FROM bookmarks').length, 1);
+  fs.writeFileSync(old, 'other');
+  adoptOldName(env, old, p.user);
+  assert.equal(rows(p.user, 'SELECT * FROM bookmarks').length, 1);
+  assert.ok(fs.existsSync(old));
+});
+
 test('split: reads rows still in the write-ahead log', () => {
   const p = sandbox();
   const writer = makeLegacy(p.legacy);
-  // The writer stays open: its rows are in nomad.db-wal, not yet in nomad.db.
+  // The writer stays open: its rows are in offgrid.db-wal, not yet in offgrid.db.
   writer.exec("INSERT INTO bookmarks (item_id, path, title, created_at) VALUES ('wiki', 'A/Shelter', 'Shelter', 10)");
   assert.ok(fs.existsSync(`${p.legacy}-wal`));
   copyUserTables(env, p, MIGRATIONS);
@@ -324,7 +341,7 @@ test('split: a database from before map search (v1) and a fresh install', () => 
   assert.equal(d.prepare('SELECT * FROM map_pois').all().length, 0);
   d.close();
 
-  // A fresh install: nomad.db gets the whole ladder, the index file its own.
+  // A fresh install: offgrid.db gets the whole ladder, the index file its own.
   p = sandbox();
   assert.deepEqual(splitDatabase(env, p, MIGRATIONS), []);
   assert.deepEqual(userDatabaseAfter(env, p), { path: p.user, split: true });
@@ -372,7 +389,7 @@ test('a fresh index file vacuums incrementally', () => {
 });
 
 test('relocateKv copies every key, then removes the old file', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'nomad-kv-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'offgrid-kv-'));
   const from = path.join(root, 'Documents/SQLite/ExpoSQLiteStorage');
   const to = path.join(root, 'Library/Application Support/SQLite/ExpoSQLiteStorage');
   assert.equal(relocateKv(env, from, to), 'none');

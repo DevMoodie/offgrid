@@ -11,7 +11,7 @@ source: Ready.gov, Federal Emergency Management Agency (FEMA) | Build a Kit (Bas
 source: Centers for Disease Control and Prevention (CDC) | How to Create an Emergency Water Supply | https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html | 27/06/2025
 source: European Commission | EU Preparedness Union Strategy to prevent and react to emerging threats and crises (Promoting Population Preparedness), IP/25/856 | https://ec.europa.eu/commission/presscorner/detail/en/ip_25_856 | 26/03/2025
 source: Protección Civil (Directorate-General for Civil Protection and Emergencies, Spanish Ministry of the Interior) | Public Warning System (ES-Alert), FAQ (Do I need to register to receive alerts?; Do I need to download an app?) | https://www.proteccioncivil.es/coordinacion/redes/ran/public-warning-system | undated (accessed 31/10/2026)
-licence: Written by Nomad Pocket following Ready.gov (FEMA), CDC, the European Commission and Protección Civil; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Ready.gov (FEMA), CDC, the European Commission and Protección Civil; our own text, GPL-3.0-or-later like the app.
 see: family-plan, emergency-kit, water-storage, emergency-food, first-aid-kit, medicine-reserve, documents-money, radio-alerts
 keywords: little money, small budget, where do I start, prepare with no money, prepare cheaply, cheap emergency kit, can't afford an emergency kit, step by step, what to buy first, what comes first, priorities, budget, low cost, free, 72 hours, three days, supplies at home, emergency pantry, stored water, torch and batteries, battery radio, first aid kit, family plan, ES-Alert, prepare for a blackout
 ---

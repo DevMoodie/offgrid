@@ -27,7 +27,7 @@ Consejos para tener en cuenta:
 
 Cuando trata los niveles bajos de azúcar en la sangre, necesita absorber azúcares lo más rápido posible. Los alimentos con alto contenido de fibra (como frutas, frijoles y lentejas) y los alimentos con alto contenido de grasa (como chocolate, o productos de pastelería y panadería) pueden hacer que absorba azúcares más lento. Asegúrese de siempre tener al menos uno de los siguientes alimentos en casa y con usted por si llega a tener niveles demasiado bajos de azúcar en la sangre:
 
-- 4 onzas [≈ 120 ml, nota de Nomad] (½ taza) de jugo o gaseosa regular (no dietética).
+- 4 onzas [≈ 120 ml, nota de Offgrid] (½ taza) de jugo o gaseosa regular (no dietética).
 - 1 cucharada de azúcar, miel o jarabe (syrup).
 - Caramelos duros, jellybeans o gomitas (vea la etiqueta nutricional para saber cuántos comer).
 - 3 a 4 pastillas de glucosa (siga las instrucciones).

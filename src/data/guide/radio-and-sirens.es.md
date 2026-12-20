@@ -9,7 +9,7 @@ basis: Ley 17/2015 del Sistema Nacional de Protección Civil (art. 7 bis.8, debe
 source: Agencia Estatal Boletín Oficial del Estado | Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil (texto consolidado, art. 7 bis) | https://www.boe.es/buscar/act.php?id=BOE-A-2015-7730 | consultada 31/10/2026
 source: Gobierno Vasco, Departamento de Seguridad | Las sirenas de emergencia química volverán a sonar en seis municipios vascos (¿Cómo suenan las sirenas?) | https://www.euskadi.eus/noticia/2026/las-sirenas-emergencia-quimica-volveran-sonar-seis-municipios-vascos-recordar-ciudadania-como-actuar-fuga-toxica/web01-a2larri/es/ | 05/2026
 source: Agencia Federal para el Manejo de Emergencias (FEMA), Ready.gov | Prepare un kit de suministros | https://www.ready.gov/es/kit | 12/03/2026
-licence: Redactado por Nomad Pocket según la Ley 17/2015, Ready.gov (FEMA), Protección Civil y el Gobierno Vasco; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Ley 17/2015, Ready.gov (FEMA), Protección Civil y el Gobierno Vasco; texto propio, GPL-3.0-or-later como la app.
 see: radio-alerts, power-outage, emergency-kit, shelter-in-place, chemical-release, carbon-monoxide, air-raid, toxic-cloud-escape
 keywords: radio a pilas, radio de manivela, qué radio me compro, qué radio tener, radio sin luz, radio sin internet, escuchar la radio, radio del coche, RNE, Radio Nacional, frecuencia de la radio, qué emisora pongo, noticias en un apagón, enterarme de las noticias sin luz, cómo me entero de lo que está pasando, no hay internet ni tele, sin internet, bulos, sirenas, qué significa la sirena, toques de sirena, sirena de fin de alerta
 ---

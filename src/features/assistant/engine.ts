@@ -1,5 +1,5 @@
 // One interface over the two local inference backends:
-//  - the OS model (Apple Foundation Models, iOS only) via modules/nomad-llm
+//  - the OS model (Apple Foundation Models, iOS only) via modules/offgrid-llm
 //  - downloaded GGUF models via llama.rn (llama.cpp, chat template from the GGUF)
 // Engines load lazily, stream text, can be stopped, and are released when the
 // app goes to the background or after a few idle minutes (GGUF contexts hold
@@ -12,7 +12,7 @@ import { AppState, Platform } from 'react-native';
 import { getItem, type InstalledItem } from '@/features/content/items';
 import { contentFile, toNativePath } from '@/lib/storage';
 
-import * as SystemLLM from '../../../modules/nomad-llm';
+import * as SystemLLM from '../../../modules/offgrid-llm';
 import { getModel, SYSTEM_MODEL_ID } from './models';
 import { stripThinking, stripToolCalls, type Turn } from './rag-core';
 
@@ -48,7 +48,7 @@ export type GenerateResult = {
   toolName?: string;
 };
 
-/** The router's call: search the library (with what keywords), and/or a map question (nomad-llm SearchDecision). */
+/** The router's call: search the library (with what keywords), and/or a map question (offgrid-llm SearchDecision). */
 export type RouteDecision = {
   search: boolean;
   query: string;

@@ -10,7 +10,7 @@ source: NHS (Reino Unido) | Grief after bereavement or loss (Symptoms; Things yo
 source: NHS Just One Norfolk (Reino Unido) | Bereavement (children and young people) | https://www.justonenorfolk.nhs.uk/emotional-health/children-young-peoples-emotional-health/bereavement/ | sin fecha (consultada 01/11/2026)
 source: Department of Veterans Affairs (EE. UU.) | Coping with Grief (Whole Health Library) | https://www.va.gov/WHOLEHEALTHLIBRARY/overviews/coping-with-grief.asp | sin fecha (consultada 01/11/2026)
 source: Ministerio de Sanidad (España) | Línea 024 de atención a la conducta suicida | https://www.sanidad.gob.es/linea024/home.htm | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según NHS, NHS Just One Norfolk, el Departamento de Asuntos de los Veteranos de EE. UU. y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NHS, NHS Just One Norfolk, el Departamento de Asuntos de los Veteranos de EE. UU. y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: coping, children-after-disaster, suicidal-thoughts, death-at-home
 keywords: duelo, se ha muerto mi madre, ha muerto mi padre, ha muerto un familiar, he perdido a un ser querido, pérdida, no me dejaron despedirme, no pude despedirme, no he podido despedirme, no puedo con esto, no puedo más, no paro de llorar, culpa por no estar, estoy en shock, me siento vacío, rabia por la muerte, muerte en el hospital, funeral sin despedida, cómo superar la muerte de, ayuda con el duelo, hablar con un niño de la muerte, teléfono de la esperanza, psicólogo
 ---

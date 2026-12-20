@@ -21,7 +21,7 @@ SI ESTÁ BAJO AVISO DE TSUNAMI:
 ## AHORA: Prepararse
 
 - Aprenda sobre los signos de posibles tsunamis, tales como un terremoto, un bramido fuerte del océano, o comportamiento oceánico poco usual, tal como una subida repentina, un muro de agua, o un vaciado repentino del agua que permite ver el fondo del océano.
-- Escoja refugios que estén un mínimo de 100 pies [≈ 30 m, nota de Nomad] por encima del nivel del mar o que queden más de una milla [≈ 1,6 km, nota de Nomad] de la costa.
+- Escoja refugios que estén un mínimo de 100 pies [≈ 30 m, nota de Offgrid] por encima del nivel del mar o que queden más de una milla [≈ 1,6 km, nota de Offgrid] de la costa.
 
 ## DURANTE: Sobrevivir
 

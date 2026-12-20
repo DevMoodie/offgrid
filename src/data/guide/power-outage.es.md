@@ -30,14 +30,14 @@ Haga un inventario de los artículos necesarios que dependen de la electricidad.
 
 ### Uso de electrodomésticos durante apagones
 
-Instale detectores de monóxido de carbono con batería auxiliar en lugares centrales en cada nivel de su vivienda. Evite la intoxicación por monóxido de carbono. Los generadores, las estufas de campamento o las parrillas de carbón siempre deben usarse al aire libre y a por lo menos a 20 pies [≈ 6 m, nota de Nomad] de distancia de las ventanas. Nunca use una estufa de gas o un horno para calentar su hogar.
+Instale detectores de monóxido de carbono con batería auxiliar en lugares centrales en cada nivel de su vivienda. Evite la intoxicación por monóxido de carbono. Los generadores, las estufas de campamento o las parrillas de carbón siempre deben usarse al aire libre y a por lo menos a 20 pies [≈ 6 m, nota de Offgrid] de distancia de las ventanas. Nunca use una estufa de gas o un horno para calentar su hogar.
 
 ### Almacenamiento de alimentos
 
-El refrigerador mantendrá los alimentos fríos durante unas cuatro horas. Un congelador lleno mantendrá la temperatura durante unas 48 horas. Use hieleras portátiles con hielo si es necesario. Monitoree la temperatura con un termómetro. Deseche los alimentos si la temperatura llega a 40 grados Fahrenheit [≈ 4 °C, nota de Nomad] o más.
+El refrigerador mantendrá los alimentos fríos durante unas cuatro horas. Un congelador lleno mantendrá la temperatura durante unas 48 horas. Use hieleras portátiles con hielo si es necesario. Monitoree la temperatura con un termómetro. Deseche los alimentos si la temperatura llega a 40 grados Fahrenheit [≈ 4 °C, nota de Offgrid] o más.
 
 […]
 
 ## Regresando después de un apagón
 
-- Cuando tenga duda, ¡deséchelo! Deseche cualquier alimento que haya estado expuesto a temperaturas de 40 grados Fahrenheit [≈ 4 °C, nota de Nomad] o más durante dos horas o más, o que tenga un olor, color o textura inusual.
+- Cuando tenga duda, ¡deséchelo! Deseche cualquier alimento que haya estado expuesto a temperaturas de 40 grados Fahrenheit [≈ 4 °C, nota de Offgrid] o más durante dos horas o más, o que tenga un olor, color o textura inusual.

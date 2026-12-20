@@ -12,7 +12,7 @@ keywords: generador, grupo electrógeno, generador de gasolina, generador diése
 ---
 ## Uso de electrodomésticos durante apagones
 
-Instale detectores de monóxido de carbono con batería auxiliar en lugares centrales en cada nivel de su vivienda. Evite la intoxicación por monóxido de carbono. Los generadores, las estufas de campamento o las parrillas de carbón siempre deben usarse al aire libre y a por lo menos a 20 pies [≈ 6 m, nota de Nomad] de distancia de las ventanas. Nunca use una estufa de gas o un horno para calentar su hogar.
+Instale detectores de monóxido de carbono con batería auxiliar en lugares centrales en cada nivel de su vivienda. Evite la intoxicación por monóxido de carbono. Los generadores, las estufas de campamento o las parrillas de carbón siempre deben usarse al aire libre y a por lo menos a 20 pies [≈ 6 m, nota de Offgrid] de distancia de las ventanas. Nunca use una estufa de gas o un horno para calentar su hogar.
 
 […]
 

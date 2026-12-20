@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: Personal safety advice from the Policía Nacional and the Guardia Civil (Spanish Ministry of the Interior); 016 service of the Ministry of Equality
 source: Ministerio del Interior (Policía Nacional and Guardia Civil) and Ministerio de Igualdad | Personal safety advice and the 016 service | https://www.policia.es | 2026
-licence: Written by Nomad Pocket following advice from the Policía Nacional, the Guardia Civil and the Ministry of Equality; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following advice from the Policía Nacional, the Guardia Civil and the Ministry of Equality; our own text, GPL-3.0-or-later like the app.
 see: calling-112, intruder, help-without-voice-call, drink-spiking
 keywords: someone is following me in the street, a man is following me, someone is chasing me, followed at night, I am scared, street harassment, they harass me, I am being followed, walking alone at night, I am afraid to go home, what to do if someone follows me, go into a bar, ask for help, call the police, 091, 016, gender violence, share my location, empty street, a car is following me
 ---

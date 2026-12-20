@@ -11,7 +11,7 @@ source: Boletín Oficial del Estado | Real Decreto 1428/2003, Reglamento General
 source: Gobierno de La Rioja, SOS Rioja 112 | Uso del 112 | https://www.larioja.org/emergencias-112/es/sos-rioja/uso-112 | sin fecha (consultada 31/10/2026)
 source: National Weather Service (NOAA, EE. UU.) | Winter Weather Safety: During (In Vehicles) | https://www.weather.gov/safety/winter-during | sin fecha (consultada 31/10/2026)
 source: Bureau of Land Management (EE. UU.) | Black Rock Desert-High Rock Canyon NCA, visitor information (Vehicle Breakdowns; Leave an Itinerary) | https://www.blm.gov/sites/blm.gov/files/documents/files/NV_Black%20Rock%20Desert_Visitor%20Info.pdf | sin fecha (consultada 31/10/2026)
-licence: Redactado por Nomad Pocket según el Reglamento General de Circulación, la DGT, el 112, el National Weather Service y el BLM; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Reglamento General de Circulación, la DGT, el 112, el National Weather Service y el BLM; texto propio, GPL-3.0-or-later como la app.
 see: road-accident, winter-storm, carbon-monoxide, hypothermia, phones-batteries, calling-112, signalling-rescue, car-floodwater
 keywords: me he quedado sin gasolina, sin gasolina, sin combustible, me he quedado tirado, coche averiado, avería en la carretera, se ha parado el coche, el coche no arranca, carretera comarcal, no hay cobertura, sin cobertura, no puedo llamar, baliza V-16, triángulos, chaleco reflectante, luces de emergencia, grúa, asistencia en carretera, seguro del coche, atrapado en la nieve, atrapado en el coche, nevada en la carretera, tubo de escape, pasar la noche en el coche
 ---

@@ -8,7 +8,7 @@ kind: translation
 translatedFrom: en
 source: National Park Service (NPS) | Outdoor Emergency Plan (What to do if you get lost: 3. Wait for help) | https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf | 06/2023
 source: US Army | ATP 3-50.21, Survival (ch. 5, Fire: ¶5-6, 5-9, 5-10, 5-14, 5-20, 5-21, 5-31, 5-32, 5-35) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
-licence: Dominio público (obras del Gobierno de EE. UU.); ATP 3-50.21: publicación autorizada, distribución ilimitada. Fuentes: Ejército de EE. UU. (US Army), ATP 3-50.21; Servicio de Parques Nacionales de EE. UU. (NPS). Traducción de Nomad Pocket, sin respaldo del Ejército de EE. UU. ni del NPS.
+licence: Dominio público (obras del Gobierno de EE. UU.); ATP 3-50.21: publicación autorizada, distribución ilimitada. Fuentes: Ejército de EE. UU. (US Army), ATP 3-50.21; Servicio de Parques Nacionales de EE. UU. (NPS). Traducción de Offgrid, sin respaldo del Ejército de EE. UU. ni del NPS.
 see: wildfire, improvised-shelter, cooking-without-power, boiling-water, burns, hypothermia, signalling-rescue
 keywords: hacer fuego, encender fuego, encender una hoguera, cómo hacer fuego, hoguera, fogata, leña, yesca, astillas, cerillas, mechero, leña seca, calentarse en el campo, apagar el fuego, prohibido hacer fuego, riesgo de incendio forestal, acampada, perdido en la montaña, noche fría a la intemperie, fuego en el bosque
 ---

@@ -12,7 +12,7 @@ source: Centers for Disease Control and Prevention (CDC) | Improving Social Conn
 source: Ministerio de Sanidad (Spain) | 024. Línea de atención a la conducta suicida | https://www.sanidad.gob.es/linea024/home.htm | accessed 31/10/2026
 source: Servicio Murciano de Salud (Spain) | Prevención suicida: buscar ayuda (Teléfono de la Esperanza) | https://www.murciasalud.es/en/web/prevencion-suicida/buscar-ayuda | accessed 31/10/2026
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Get Tech Ready (Make A Plan) | https://www.ready.gov/get-tech-ready | 13/03/2026
-licence: Written by Nomad Pocket following WHO, the CDC, Ready.gov (FEMA), Spain's Ministerio de Sanidad and the Servicio Murciano de Salud; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following WHO, the CDC, Ready.gov (FEMA), Spain's Ministerio de Sanidad and the Servicio Murciano de Salud; our own text, GPL-3.0-or-later like the app.
 see: coping, panic-attack, texts-not-calls, suicidal-thoughts
 keywords: loneliness, lonely, I feel lonely, alone for days, haven't seen anyone, isolated, cut off, alone and snowed in, very sad, stuck at home, lockdown, I have no one, nobody calls me, I live alone, overwhelmed, anxiety, someone to talk to, alone in the blackout, bored, depressed
 ---

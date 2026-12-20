@@ -12,7 +12,7 @@ source: Spanish Agency of Medicines and Medical Devices, AEMPS (CIMA) | Bisoprol
 source: Spanish Agency of Medicines and Medical Devices, AEMPS (CIMA) | Levetiracetam cinfa 100 mg/ml: package leaflet (Si interrumpe el tratamiento) | https://cima.aemps.es/cima/pdfs/p/76440/P_76440.pdf | accessed 31/10/2026
 source: Centers for Disease Control and Prevention (CDC) | Diabetic Ketoacidosis (Signs and symptoms; Testing) | https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html | 15/05/2024
 source: Centers for Disease Control and Prevention (CDC) | First Aid for Seizures (When to call 911) | https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html | accessed 31/10/2026
-licence: Written by Nomad Pocket following the Spanish Ministry of Health, Your Europe (European Commission), the AEMPS package leaflets and the CDC; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Spanish Ministry of Health, Your Europe (European Commission), the AEMPS package leaflets and the CDC; our own text, GPL-3.0-or-later like the app.
 see: medicine-reserve, insulin-no-power, low-blood-sugar, seizures, heart-attack, stroke, medicines-after-disaster
 keywords: running out of pills, run out of my tablets, blood pressure pills, pharmacy is closed, duty pharmacy, farmacia de guardia, can I take half a pill, split the pill to make it last, stretch my medication, two days of pills left, epilepsy pills, forgot my insulin, insulin without prescription, buy without prescription, e-prescription down, receta electrónica not working, how do I get a prescription, renew prescription, can't go to the doctor, sick note, left my medicines behind, evacuated without medicines, foreign prescription, tarjeta sanitaria, long-term medication
 ---

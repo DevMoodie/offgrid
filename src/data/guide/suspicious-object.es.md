@@ -7,7 +7,7 @@ health: no
 kind: translation
 translatedFrom: en
 source: Cybersecurity and Infrastructure Security Agency (CISA), Office for Bombing Prevention | Suspicious or Unattended? (Suspicious or Unattended Item Postcard) | https://www.cisa.gov/sites/default/files/2025-08/Suspicious_or_Unattended_Item_Postcard_082025_508.pdf | 08/2025
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Agencia de Ciberseguridad y Seguridad de las Infraestructuras de EE. UU. (CISA), Oficina de Prevención de Atentados con Bomba. Traducción de Nomad Pocket, sin respaldo de la CISA.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Agencia de Ciberseguridad y Seguridad de las Infraestructuras de EE. UU. (CISA), Oficina de Prevención de Atentados con Bomba. Traducción de Offgrid, sin respaldo de la CISA.
 note: HOT, R.A.I.N. y SALTY son las siglas en inglés del original (Hidden, Obviously suspicious, not Typical; Recognize, Avoid, Isolate, Notify; Suspicious, Actions, Location, Time, Your actions).
 see: explosion, active-attacker, unexploded-ordnance
 keywords: paquete sospechoso, bolsa sospechosa, bolso abandonado, mochila abandonada, maleta abandonada, equipaje olvidado, bomba, posible bomba, artefacto explosivo, cables que salen, paquete raro, lo toco, avisar de un paquete, policía, desalojar la zona, estación de tren, aeropuerto, estación de autobuses, metro, qué hago, mochila abandonada en la terminal

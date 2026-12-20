@@ -12,7 +12,7 @@ source: NHS (Reino Unido) | Reduce the risk of sudden infant death syndrome (SID
 source: NHS (Reino Unido) | Hypothermia | https://www.nhs.uk/conditions/hypothermia/ | 09/06/2023
 source: The Lullaby Trust (Reino Unido) | Safer sleep in cold weather | https://www.lullabytrust.org.uk/baby-safety/travel-and-weather/cold-weather/ | 03/08/2026
 source: CDC (EE. UU.) | Preventing Hypothermia | https://www.cdc.gov/winter-weather/prevention/index.html | 25/08/2026
-licence: Redactado por Nomad Pocket según NICHD (Safe to Sleep), la AAP, el NHS, The Lullaby Trust, los CDC y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NICHD (Safe to Sleep), la AAP, el NHS, The Lullaby Trust, los CDC y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: hypothermia, carbon-monoxide, heating-without-power, staying-warm-cold-home, feeding-babies, fever-children
 keywords: bebé con frío, mantener caliente al bebé, bebé de noche sin calefacción, no tenemos calefacción y hace frío, cómo abrigar al bebé para dormir, cuánta ropa ponerle al bebé, saco de dormir bebé, manta en la cuna, gorro para dormir bebé, bolsa de agua caliente bebé, manta eléctrica bebé, estufa en el cuarto del bebé, dormir con el bebé, colecho, bebé en la cama, bebé en el sofá, el bebé tiene las manos frías, bebé frío, recién nacido frío, bebé sudado, muerte súbita, sueño seguro, hipotermia bebé, calentar al bebé, piel con piel
 ---

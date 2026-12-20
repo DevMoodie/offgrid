@@ -11,7 +11,7 @@ source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Use Te
 source: Administración Federal de Aviación (FAA, EE. UU.) | PackSafe: Lithium Batteries | https://www.faa.gov/hazmat/packsafe/lithium-batteries | 11/08/2026
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Carbon Monoxide Poisoning Basics (Automobile) | https://www.cdc.gov/carbon-monoxide/about/index.html | 26/10/2026
 source: Gobierno del Reino Unido | Be Ready: Power cuts | https://prepare.campaign.gov.uk/emergencies-and-what-to-do/power-cut/ | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según Ready.gov (FEMA), FAA, CDC y la guía Be Ready del Gobierno del Reino Unido; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ready.gov (FEMA), FAA, CDC y la guía Be Ready del Gobierno del Reino Unido; texto propio, GPL-3.0-or-later como la app.
 see: phones-batteries, power-outage, texts-not-calls, carbon-monoxide, lithium-batteries, radio-alerts
 keywords: cargar el móvil sin luz, cómo cargo el móvil, se me acaba la batería, que dure la batería, ahorrar batería, batería externa, power bank, powerbank, cuántas cargas da una power bank, mAh, placa solar, panel solar, cargador solar, placa solar de camping, cargar con placa solar nublado, cargar el móvil en el coche, cargador del coche, quedarme sin batería en el coche, no arranca el coche, cargador de manivela, dinamo, merece la pena una power bank, apagón largo, modo avión, modo bajo consumo
 ---

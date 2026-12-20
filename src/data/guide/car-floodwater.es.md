@@ -12,7 +12,7 @@ source: Ready.gov (FEMA) | Floods (During a Flood) | https://www.ready.gov/flood
 source: National Weather Service (EE. UU.) | Flood Safety: During a Flood | https://www.weather.gov/safety/flood-during | sin fecha (consultada 31/10/2026)
 source: Giesbrecht GG, McDonald GK (Universidad de Manitoba) | My car is sinking: automobile submersion, lessons in vehicle escape. Aviat Space Environ Med 2010;81(8):779–84 | https://pubmed.ncbi.nlm.nih.gov/20681239/ | 2010
 source: Kids and Car Safety | Surviving Vehicle Submersion in 60 Seconds (SWOC) | https://kidsandcars.org/vehicle-submersion/safety-tips | sin fecha (consultada 31/10/2026)
-licence: Redactado por Nomad Pocket según Protección Civil, Ready.gov (FEMA), el NWS y el protocolo SWOC (Giesbrecht y McDonald 2010); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Protección Civil, Ready.gov (FEMA), el NWS y el protocolo SWOC (Giesbrecht y McDonald 2010); texto propio, GPL-3.0-or-later como la app.
 see: flood, drowning, hypothermia, calling-112, signalling-rescue, river-crossing, stranded-car
 keywords: coche atrapado en el agua, coche en una inundación, el coche se ha calado, se me ha calado el coche, el agua me llega por las ruedas, el agua llega a los ejes, me salgo o me quedo dentro, salir del coche, el coche flota, el coche se hunde, coche arrastrado por el agua, riada con el coche, dana en el coche, cruzar con el coche, carretera inundada, calle inundada, paso inundado, no se abre la puerta, salir por la ventanilla, romper la ventanilla, martillo rompecristales, cinturón atascado, niños en el coche, subirse al techo del coche
 ---

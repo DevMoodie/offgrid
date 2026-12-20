@@ -30,7 +30,7 @@ Deseche las tablas para cortar de madera, las tetinas de los biberones y los chu
 
 1. Lávelos con agua caliente y jabonosa.
 2. Enjuáguelos con agua limpia y segura.
-3. Desinféctelos: haga una solución de 1 taza (8 oz/ 240 mL) de blanqueador con cloro (bleach) sin aroma de uso doméstico en 5 galones [≈ 19 L, nota de Nomad] de agua limpia. Remoje los artículos en la solución de blanqueador con cloro durante 1 minuto (la solución debe cubrir completamente los artículos). Para lo que no pueda colocar en la solución (como los mesones) aplique la solución con un trapo.
+3. Desinféctelos: haga una solución de 1 taza (8 oz/ 240 mL) de blanqueador con cloro (bleach) sin aroma de uso doméstico en 5 galones [≈ 19 L, nota de Offgrid] de agua limpia. Remoje los artículos en la solución de blanqueador con cloro durante 1 minuto (la solución debe cubrir completamente los artículos). Para lo que no pueda colocar en la solución (como los mesones) aplique la solución con un trapo.
 4. Déjelos secarse al aire.
 
 ### Cómo recuperar las latas y las bolsas de plástico o metálicas (como los paquetes flexibles no perecederos de jugo) de alimentos preparados comercialmente:
@@ -39,5 +39,5 @@ Deseche las tablas para cortar de madera, las tetinas de los biberones y los chu
 2. Limpie con un cepillo o trapo el polvo o el sedimento.
 3. Lave las latas y las bolsas con agua jabonosa caliente.
 4. Enjuague las latas y bolsas con agua limpia y segura.
-5. Desinfecte las latas y las bolsas en una de estas dos maneras: a. Colóquelas en una solución de 1 taza (8 oz o 240 mL) de blanqueador con cloro (bleach) de uso doméstico sin aroma en 5 galones [≈ 19 L, nota de Nomad] de agua durante 15 minutos, O b. Colóquelas en una olla con agua, haga hervir el agua y continúe el hervor por 2 minutos.
+5. Desinfecte las latas y las bolsas en una de estas dos maneras: a. Colóquelas en una solución de 1 taza (8 oz o 240 mL) de blanqueador con cloro (bleach) de uso doméstico sin aroma en 5 galones [≈ 19 L, nota de Offgrid] de agua durante 15 minutos, O b. Colóquelas en una olla con agua, haga hervir el agua y continúe el hervor por 2 minutos.
 6. Consuma los alimentos que estén en las latas o bolsas lo antes posible.

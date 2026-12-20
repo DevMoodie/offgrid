@@ -9,7 +9,7 @@ translatedFrom: en
 source: Centers for Disease Control and Prevention (CDC) | Caring for Someone Sick (Steps to take if you get flu; When caring for people who have flu; Emergency Warning Signs of Flu Complications) | https://www.cdc.gov/flu/takingcare/caring-for-someone.html | 22/03/2024
 source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. | Fever (Summary: treatment) | https://medlineplus.gov/fever.html | 27/07/2025
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Flu: What To Do If You Get Sick (Avoid giving aspirin to children and teenagers) | https://www.cdc.gov/flu/takingcare/index.html | 30/08/2024
-licence: Dominio público (obras del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC); el párrafo sobre la fiebre, cortesía de MedlinePlus, de la Biblioteca Nacional de Medicina. Traducción de Nomad Pocket, sin respaldo de los CDC ni de MedlinePlus.
+licence: Dominio público (obras del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC); el párrafo sobre la fiebre, cortesía de MedlinePlus, de la Biblioteca Nacional de Medicina. Traducción de Offgrid, sin respaldo de los CDC ni de MedlinePlus.
 note: En España, las urgencias sanitarias atienden en el 112 en toda España y también en el 061 en Andalucía, Aragón, Baleares, Cantabria, Cataluña, Galicia, Murcia, La Rioja, Ceuta y Melilla (Ministerio de Sanidad, 2022).
 see: handwashing, masks, disinfecting-surfaces, fever-children, pain-relievers, dehydration, diarrhoea-vomiting, seizures
 keywords: cuidar a un enfermo, enfermo en casa, aspirina, gripe, fiebre, fiebre alta, bajar la fiebre, beber líquidos, tos, niño enfermo, no contagiarse, signos de alarma, cuándo ir al hospital, cuándo ir a urgencias, le cuesta respirar, labios morados, dolor en el pecho, no orina, deshidratación, está confuso, aislar en casa, 39 de fiebre, fiebre y tos, el centro de salud no coge el teléfono, mi padre tiene fiebre
@@ -54,7 +54,7 @@ Las personas que tengan estos signos de alarma deben recibir atención médica d
 - Deshidratación (no orina en 8 horas, boca seca, no le salen lágrimas al llorar)
 - No está alerta o no interactúa cuando está despierto
 - Convulsiones
-- Fiebre de más de 104 grados Fahrenheit [≈ 40 °C, nota de Nomad] que no se controla con medicamentos para bajar la fiebre
+- Fiebre de más de 104 grados Fahrenheit [≈ 40 °C, nota de Offgrid] que no se controla con medicamentos para bajar la fiebre
 - En los niños menores de 12 semanas, cualquier fiebre
 - Fiebre o tos que mejoran pero luego vuelven o empeoran
 - Empeoramiento de enfermedades crónicas

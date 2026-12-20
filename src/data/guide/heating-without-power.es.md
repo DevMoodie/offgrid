@@ -24,7 +24,7 @@ Si tiene planeado usar una estufa (cocina) de leña, una chimenea o un calentado
 ### Use los calentadores de área de forma segura.
 
 - Use calentadores de ambiente eléctricos con mecanismos de apagado automático y sin elementos incandescentes.
-- Mantenga las fuentes de calor como los calentadores de ambiente al menos a 3 pies [≈ 1 m, nota de Nomad] de las cortinas, los muebles, la ropa de cama u otros materiales inflamables. Nunca cubra el calentador de ambiente.
+- Mantenga las fuentes de calor como los calentadores de ambiente al menos a 3 pies [≈ 1 m, nota de Offgrid] de las cortinas, los muebles, la ropa de cama u otros materiales inflamables. Nunca cubra el calentador de ambiente.
 - Nunca coloque un calentador de ambiente encima de un mueble o cerca de agua.
 - Nunca deje que los niños estén cerca de un calentador de ambiente sin supervisarlos.
 - Evite usar extensiones para enchufar el calentador.

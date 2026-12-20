@@ -1,4 +1,4 @@
-// Schemas of the app's two SQLite files: nomad.db (the user's data and the content
+// Schemas of the app's two SQLite files: offgrid.db (the user's data and the content
 // registry, backed up) and the index file (Documents/content/index/search.db: the map
 // search index and the emergency points, derived from downloaded content or fetched again,
 // so out of backups). Append a step to change one; never edit one.
@@ -213,13 +213,13 @@ export const MIGRATIONS: string[] = [
 /**
  * Run on every open of the index file, before its ladder. auto_vacuum only takes on a file
  * without tables: a fresh one gives a removed map's space back (places.ts runs
- * incremental_vacuum); a retired nomad.db keeps its free pages for the next import.
+ * incremental_vacuum); a retired offgrid.db keeps its free pages for the next import.
  */
 export const INDEX_OPEN = 'PRAGMA auto_vacuum = INCREMENTAL; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;';
 
-/** The index file. Every step creates only what is missing: a retired nomad.db has it all. */
+/** The index file. Every step creates only what is missing: a retired offgrid.db has it all. */
 export const INDEX_MIGRATIONS: string[] = [
-  // v1: what nomad.db v2-v3 held, with map_sources split into index_sources (the index
+  // v1: what offgrid.db v2-v3 held, with map_sources split into index_sources (the index
   // state) and map_sources (the emergency point state).
   `
   -- Search index built from installed maps' tiles, country files and emergency points.
@@ -284,7 +284,7 @@ export const INDEX_MIGRATIONS: string[] = [
   CREATE INDEX IF NOT EXISTS map_pois_category ON map_pois(category);
   CREATE INDEX IF NOT EXISTS map_pois_lat ON map_pois(lat);
 
-  -- Per map item or pack: emergency point state. A retired nomad.db's table also has the
+  -- Per map item or pack: emergency point state. A retired offgrid.db's table also has the
   -- old index columns, always NULL (see ADOPT_INDEX_STATE).
   CREATE TABLE IF NOT EXISTS map_sources (
     item_id TEXT PRIMARY KEY NOT NULL,

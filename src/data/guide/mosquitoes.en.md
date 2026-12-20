@@ -14,7 +14,7 @@ source: Centers for Disease Control and Prevention (CDC) | Dengue: Treatment | h
 source: European Centre for Disease Prevention and Control (ECDC) | Factsheet about West Nile virus infection | https://www.ecdc.europa.eu/en/west-nile-fever/facts | undated (accessed 01/11/2026)
 source: European Centre for Disease Prevention and Control (ECDC) | Aedes albopictus - Factsheet for experts | https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-albopictus | undated (accessed 01/11/2026)
 source: Ministerio de Sanidad (Spain) | Preguntas frecuentes sobre salud pública tras inundaciones (4. other risks) | https://www.sanidad.gob.es/areas/alertasEmergenciasSanitarias/alertasActuales/infoDana/riesgoParaLaSalud/docs/Recomendaciones_ante_inundaciones_para_poblacion_general.pdf | 03/11/2024
-licence: Written by Nomad Pocket following the CDC, the ECDC and the Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the CDC, the ECDC and the Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
 see: flood-cleanup-health, stings-ticks, fever-children, pain-relievers, flood
 keywords: mosquitoes, lots of mosquitoes, mosquito plague, standing water, can they spread anything, mosquito diseases, tiger mosquito, West Nile virus, West Nile fever, dengue, chikungunya, mosquito bites, bitten by mosquitoes, insect repellent, mosquito spray, DEET, icaridin, picaridin, mosquito net, repellent for children, repellent in pregnancy, fever after bites, rash, mosquitoes after the flood, plant pots with water
 ---

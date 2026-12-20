@@ -10,7 +10,7 @@ source: La Moncloa, Presidencia del Gobierno | Declaración del presidente del G
 source: Boletín Oficial del Estado | Real Decreto 1428/2003, Reglamento General de Circulación (arts. 57, 65 y 133) | https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514 | 26/06/2026
 source: Gobierno del Reino Unido | Be Ready: Power cuts | https://prepare.campaign.gov.uk/emergencies-and-what-to-do/power-cut/ | consultada 31/10/2026
 source: Ready.gov, Agencia Federal para el Manejo de Emergencias (FEMA) | Power Outages | https://www.ready.gov/power-outages | 04/06/2026
-licence: Redactado por Nomad Pocket según la Presidencia del Gobierno, el Reglamento General de Circulación, la guía Be Ready del Gobierno del Reino Unido y Ready.gov (FEMA); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Presidencia del Gobierno, el Reglamento General de Circulación, la guía Be Ready del Gobierno del Reino Unido y Ready.gov (FEMA); texto propio, GPL-3.0-or-later como la app.
 see: power-outage, texts-not-calls, charging-without-mains, stuck-in-lift, metro-train-emergency, cant-reach-relative
 keywords: apagón general, se ha ido la luz en toda la ciudad, estoy en el trabajo, cómo vuelvo a casa, volver a casa sin metro, no funciona el metro, no hay trenes, transporte parado, ir andando a casa, semáforos apagados, no funcionan los semáforos, quién tiene prioridad sin semáforos, conducir en un apagón, cruzar sin semáforos, me quedo en el trabajo, ascensor sin luz, oscuras por la calle, sin farolas, avisar a casa, apagón en Madrid, apagón 28 de abril, cero eléctrico, sin luz en la calle
 ---

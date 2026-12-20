@@ -7,7 +7,7 @@ health: yes
 kind: own
 basis: ERC Guidelines 2025: Paediatric Life Support (paediatric basic life support; foreign body airway obstruction, figs. 16 and 22)
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Paediatric Life Support (Paediatric basic life support; Foreign body airway obstruction) | https://doi.org/10.1016/j.resuscitation.2025.110767 | 2025
-licence: Written by Nomad Pocket following ERC Guidelines 2025 (Paediatric Life Support); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2025 (Paediatric Life Support); our own text, GPL-3.0-or-later like the app.
 see: cpr-child, choking, recovery-position
 keywords: my baby is choking, baby choking, infant choking, newborn choking, baby can't breathe, baby can't cry, baby choking on milk, baby swallowed something, something stuck in baby's throat, baby turning blue, baby turning purple, back blows baby, chest thrusts baby, heimlich baby, infant airway obstruction, baby gagging, choking on food baby
 ---

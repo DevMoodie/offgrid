@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: IDIGER, Instituto Distrital de Gestión de Riesgos y Cambio Climático de Bogotá (Colombia), recomendaciones si quedas atrapado en un ascensor (publicadas en bogota.gov.co); la tranquilidad sobre el aire y el teléfono de la cabina son orientación general nuestra, no de esa fuente
 source: Alcaldía de Bogotá (Colombia) con IDIGER | ¿Qué hacer en caso de quedar atrapado en un ascensor? | https://bogota.gov.co/mi-ciudad/seguridad/personas-atrapadas-en-un-ascensor | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según IDIGER (Bogotá, Colombia); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según IDIGER (Bogotá, Colombia); texto propio, GPL-3.0-or-later como la app.
 keywords: atrapado en el ascensor, encerrado en el ascensor, me he quedado en el ascensor, el ascensor se ha parado, ascensor parado, ascensor averiado, se ha ido la luz y el ascensor, apagón ascensor, vecino encerrado en el ascensor, cómo sacar a alguien del ascensor, botón de alarma, ascensor entre dos pisos, claustrofobia, bomberos ascensor, empresa de ascensores, abrir las puertas del ascensor
 see: power-outage, panic-attack, high-rise-fire
 ---

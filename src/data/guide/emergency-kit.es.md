@@ -18,7 +18,7 @@ Para preparar su kit, guarde los artículos en bolsas de plástico herméticas y
 
 El kit de suministros básicos de emergencia podría incluir los siguientes artículos recomendados:
 
-- Agua: un galón [≈ 3,8 L, nota de Nomad] por persona y día durante varios días, para beber y saneamiento
+- Agua: un galón [≈ 3,8 L, nota de Offgrid] por persona y día durante varios días, para beber y saneamiento
 - Alimentos: un suministro de alimentos no perecederos para, al menos, tres días
 - Una radio a pilas o a manivela, y una radio meteorológica de la Oficina Nacional de Administración Oceánica y Atmosférica (NOAA, por sus siglas en ingles) con tono de alerta
 - Linterna

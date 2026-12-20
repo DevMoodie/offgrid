@@ -9,7 +9,7 @@ basis: Ley 20/2011, de 21 de julio, del Registro Civil (arts. 62, 63, 65 y 66, t
 source: Boletín Oficial del Estado | Ley 20/2011, de 21 de julio, del Registro Civil (arts. 62, 63, 65 y 66) | https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628 | texto consolidado (arts. 64 y 66 en la redacción del 14/07/2015)
 source: Ministerio de Justicia | Inscripción de Defunción | https://www.mjusticia.gob.es/es/ciudadania/tramites/inscripcion-defuncion | sin fecha (consultada 01/11/2026)
 source: Comité Internacional de la Cruz Roja, OPS/OMS e IFRC | Management of Dead Bodies after Disasters: A Field Manual for First Responders (2.ª ed.) | https://www.icrc.org/en/publication/0880-management-dead-bodies-after-disasters-field-manual-first-responders | 2016
-licence: Redactado por Nomad Pocket según la Ley 20/2011 del Registro Civil, el Ministerio de Justicia y el manual de gestión de cadáveres tras desastres del CICR, la OPS/OMS y la IFRC; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según la Ley 20/2011 del Registro Civil, el Ministerio de Justicia y el manual de gestión de cadáveres tras desastres del CICR, la OPS/OMS y la IFRC; texto propio, GPL-3.0-or-later como la app.
 see: grief-loss, calling-112, cpr-adult, handwashing
 keywords: ha muerto en casa, se ha muerto mi abuelo, ha fallecido en casa, fallecimiento en casa, muerte en casa, qué hago con el cuerpo, cadáver en casa, no viene nadie, a quién llamo, médico para certificar la muerte, certificado de defunción, certificado médico de defunción, funeraria, Registro Civil, inscribir la defunción, licencia de entierro, enterrar, incineración, muerte repentina, lo he encontrado muerto, no sé si está muerto, no respira y está frío, muerte tras un desastre
 ---

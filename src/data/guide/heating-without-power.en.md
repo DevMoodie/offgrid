@@ -24,7 +24,7 @@ Turning on the stove for heat is not safe!
 ### Use space heaters safely.
 
 - Use electric space heaters with automatic shut-off switches and non-glowing elements.
-- Keep heat sources, like space heaters, at least 3 feet [≈ 1 m, Nomad note] away from drapes, furniture, bedding, or other flammable materials. Never cover your space heater.
+- Keep heat sources, like space heaters, at least 3 feet [≈ 1 m, Offgrid note] away from drapes, furniture, bedding, or other flammable materials. Never cover your space heater.
 - Never place a space heater on top of furniture or near water.
 - Never leave children unattended near a space heater.
 - Avoid using extension cords to plug in your space heater.

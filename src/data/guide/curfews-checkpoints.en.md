@@ -10,7 +10,7 @@ source: Agencia Estatal Boletín Oficial del Estado (Spain) | Ley Orgánica 4/19
 source: Agencia Estatal Boletín Oficial del Estado (Spain) | Real Decreto 926/2020, de 25 de octubre, por el que se declara el estado de alarma para contener la propagación de infecciones causadas por el SARS-CoV-2 (art. 5) | https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-12898 | 25/10/2020
 source: Agencia Estatal Boletín Oficial del Estado (Spain) | Ley Orgánica 4/2015, de 30 de marzo, de protección de la seguridad ciudadana (arts. 9, 13, 16 and 36) | https://www.boe.es/buscar/act.php?id=BOE-A-2015-3442 | 23/02/2021
 source: Ready.gov, FEMA (US) | Mass Gathering Incidents (When Law Enforcement Arrives) | https://www.ready.gov/mass-gatherings-incidents | 13/05/2026
-licence: Written by Nomad Pocket following Spain's Organic Law 4/1981, Royal Decree 926/2020 and Organic Law 4/2015 (BOE), and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Spain's Organic Law 4/1981, Royal Decree 926/2020 and Organic Law 4/2015 (BOE), and Ready.gov (FEMA); our own text, GPL-3.0-or-later like the app.
 see: calling-112, radio-alerts, documents-money, evacuation
 keywords: curfew, state of alarm, state of emergency, state of exception, martial law, lockdown, movement restrictions, can I go out, going out at night, I have to go out for an emergency, emergency, going to hospital, buying medicine, police checkpoint, roadblock, stopped by the police, Guardia Civil, soldiers in the street, army, fine, permit, ID card, DNI, NIE, papers
 ---

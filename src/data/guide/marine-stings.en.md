@@ -9,7 +9,7 @@ basis: Spanish Ministry of Health (Ministerio de Sanidad), Precaución ante pica
 source: Ministerio de Sanidad (Spain) | Precaución ante picaduras de medusas (Plan Nacional de actuaciones preventivas de los efectos del exceso de temperatura sobre la salud) | https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/publicaciones/docs/precaucionMedusas.pdf | 06/2024
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 16, ¶16-11 and caution) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
 source: Servicio Andaluz de Salud (Spain) | Protocolo asistencial Picaduras. Consulta de reorientación de la demanda (exclusion criteria; interventions: weever fish) | https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/sites/default/files/sincfiles/wsas-media-mediafile_sasdocumento/2020/PICADURAS.pdf | 2020
-licence: Written by Nomad Pocket following the Spanish Ministry of Health, the US Army (ATP 4-02.11) and the Andalusian Health Service; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Spanish Ministry of Health, the US Army (ATP 4-02.11) and the Andalusian Health Service; our own text, GPL-3.0-or-later like the app.
 see: anaphylaxis, stings-ticks, wounds, burns
 keywords: jellyfish, jellyfish sting, stung by a jellyfish, a jellyfish stung me, my arm hurts a lot, it burns, jellyfish burn, tentacles, Portuguese man o' war, bluebottle, weever fish, weever, stepped on something at the beach, stepped on a fish, my foot hurts a lot, stung in the sea, sea sting, hot water, sea water, fresh water, lifeguard, beach first aid, what do I do
 ---

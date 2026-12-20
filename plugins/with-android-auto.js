@@ -1,5 +1,5 @@
-// Android Auto navigation (modules/nomad-carplay's Android side, docs/ANDROID_AUTO_PLAN.md) in the generated
-// Android project. Off unless the `enabled` option is true or ANDROID_AUTO=1 at prebuild: then nomad-carplay is
+// Android Auto navigation (modules/offgrid-carplay's Android side, docs/ANDROID_AUTO_PLAN.md) in the generated
+// Android project. Off unless the `enabled` option is true or ANDROID_AUTO=1 at prebuild: then offgrid-carplay is
 // left out of Android autolinking, so the APK has no car service, no car permissions and no Car App Library;
 // src/features/carplay finds no native module and does nothing. On: the module links as any other, and its own
 // manifest brings the service (navigation category), the two car permissions and automotive_app_desc.
@@ -13,10 +13,10 @@ const fs = require('fs');
 const path = require('path');
 const { AndroidConfig, withAndroidManifest, withAppBuildGradle, withSettingsGradle } = require('expo/config-plugins');
 
-const MODULE = 'nomad-carplay';
+const MODULE = 'offgrid-carplay';
 const AUTOLINKING = 'expoAutolinking.useExpoModules()';
 const MARK = '// with-android-auto';
-const CAR_APP_VERSION = '1.7.0'; // as modules/nomad-carplay/android/build.gradle
+const CAR_APP_VERSION = '1.7.0'; // as modules/offgrid-carplay/android/build.gradle
 const CAR_ACTIVITY = 'androidx.car.app.activity.CarAppActivity';
 
 function packageExcludes(projectRoot) {

@@ -10,7 +10,7 @@ source: NHS (UK) | Signs that labour has begun | https://www.nhs.uk/pregnancy/la
 source: NHS (UK) | The stages of labour and birth (Latent stage; Established labour; Pushing your baby out) | https://www.nhs.uk/pregnancy/labour-and-birth/the-stages-of-labour-and-birth/ | 02/05/2023
 source: NHS (UK) | Premature labour and birth (If your waters have broken) | https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/ | 10/01/2024
 source: Spanish Ministry of Health, Social Policy and Equality | Guía de Práctica Clínica sobre la Atención al Parto Normal: guía para mujeres embarazadas, futuros padres y madres (Dilatación; Segunda etapa del parto) | https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf | 2010
-licence: Written by Nomad Pocket following the NHS (Signs that labour has begun, The stages of labour and birth) and the Spanish Ministry of Health (women's guide to normal birth care); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the NHS (Signs that labour has begun, The stages of labour and birth) and the Spanish Ministry of Health (women's guide to normal birth care); our own text, GPL-3.0-or-later like the app.
 see: childbirth, pregnancy-late-warning-signs, pregnancy-crisis-prep
 keywords: contractions, contractions every 5 minutes, how long until the baby is born, how long does labour last, how long does labor last, am I in labour, am I in labor, signs of labour, labour is near, my waters broke, water broke, mucus plug, show, lost my mucus plug, Braxton Hicks, false contractions, when to go to hospital, when to go to the maternity unit, back pain pregnant, green fluid, urge to push, first baby, dilation, pushing stage
 ---

@@ -1,5 +1,5 @@
 // Spoken prompts while navigating: voice-core's cues for the route being followed, said with the
-// system's offline voices (modules/nomad-voice), on the phone or through the car. They start with
+// system's offline voices (modules/offgrid-voice), on the phone or through the car. They start with
 // "Iniciar" (the navigation view), keep going with the screen locked (guidance watches the GPS in
 // the background), and stop with the trip. The speaker button mutes them (setting navVoice). A reroute
 // that sends the user another way chimes first, like Google Maps' and Waze's (muted with the voice).
@@ -11,7 +11,7 @@ import { measurementSystem } from '@/lib/format';
 import { scaleSpeed, scaleSpeedLimit } from '@/lib/units';
 import { useSettings } from '@/stores/settings';
 
-import NomadVoice from '../../../modules/nomad-voice';
+import OffgridVoice from '../../../modules/offgrid-voice';
 import { useGuidance } from './guidance';
 import { speedLimitAt, directionsLocale, type Route } from './routing-core';
 import { SPEED_WATCH, watchSpeed } from './speed-core';
@@ -35,7 +35,7 @@ const voiceLng = () => voiceLanguage().slice(0, 2);
 
 /** One sentence spoken now (the assistant's map answer to a dictated question). Silent without a voice for the language. */
 export function speak(text: string) {
-  NomadVoice.speak(text, voiceLanguage()).catch((e) => console.warn('[maps] voice', e));
+  OffgridVoice.speak(text, voiceLanguage()).catch((e) => console.warn('[maps] voice', e));
 }
 
 function say(text: string) {
@@ -44,7 +44,7 @@ function say(text: string) {
     setTimeout(() => say(text), wait);
     return;
   }
-  NomadVoice.speak(text, voiceLanguage()).catch((e) => console.warn('[maps] voice', e));
+  OffgridVoice.speak(text, voiceLanguage()).catch((e) => console.warn('[maps] voice', e));
 }
 
 function distanceWords(meters: number): string {
@@ -63,7 +63,7 @@ function checkSpeed(s: ReturnType<typeof useGuidance.getState>) {
   speedWatch = r.watch;
   if (!r.warn) return;
   useSpeedWarning.setState({ at: now });
-  if (useSettings.getState().navVoice) NomadVoice.chime('speed').catch((e) => console.warn('[maps] speed chime', e));
+  if (useSettings.getState().navVoice) OffgridVoice.chime('speed').catch((e) => console.warn('[maps] speed chime', e));
 }
 
 /** Started once by the maps init. */
@@ -73,7 +73,7 @@ export function watchVoice() {
   useGuidance.subscribe((s, prev) => {
     if (!s.navigating) {
       if (prev.navigating) {
-        NomadVoice.stop().catch(() => {});
+        OffgridVoice.stop().catch(() => {});
         spoken = new Set();
         routeSeen = null;
         speedWatch = SPEED_WATCH;
@@ -86,7 +86,7 @@ export function watchVoice() {
       // A reroute mid-trip: no "head north on…" again, only what comes next; a chime when it changes the way.
       if (routeSeen && useSettings.getState().navVoice && isNewWay(routeSeen.shape, s.route.shape)) {
         chimedAt = Date.now();
-        NomadVoice.chime('reroute').catch((e) => console.warn('[maps] chime', e));
+        OffgridVoice.chime('reroute').catch((e) => console.warn('[maps] chime', e));
       }
       spoken = routeSeen ? new Set([START_KEY]) : new Set();
       routeSeen = s.route;
@@ -107,6 +107,6 @@ export function watchVoice() {
   });
   // Muted mid-prompt: silence now.
   useSettings.subscribe((s, prev) => {
-    if (prev.navVoice && !s.navVoice) NomadVoice.stop().catch(() => {});
+    if (prev.navVoice && !s.navVoice) OffgridVoice.stop().catch(() => {});
   });
 }

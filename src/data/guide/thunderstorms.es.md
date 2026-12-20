@@ -20,7 +20,7 @@ Si está bajo una advertencia de tormenta eléctrica:
 - Preste atención a las alertas y advertencias.
 - Evite utilizar dispositivos electrónicos conectados a un tomacorriente.
 - Evite el agua de la llave.
-- Dé la vuelta. ¡No se ahogue! No conduzca en calles y carreteras inundadas. Solo bastan seis pulgadas [≈ 15 cm, nota de Nomad] de aguas rápidas para derribarle, y un pie [≈ 30 cm, nota de Nomad] de agua en movimiento puede arrastrar su vehículo.
+- Dé la vuelta. ¡No se ahogue! No conduzca en calles y carreteras inundadas. Solo bastan seis pulgadas [≈ 15 cm, nota de Offgrid] de aguas rápidas para derribarle, y un pie [≈ 30 cm, nota de Offgrid] de agua en movimiento puede arrastrar su vehículo.
 
 ## Manténgase a salvo después de las tormentas eléctricas y rayos
 

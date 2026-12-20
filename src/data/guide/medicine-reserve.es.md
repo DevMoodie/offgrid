@@ -10,7 +10,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC) | Prepare
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Prepare Your Health: Prescriptions (The Basics) | https://www.cdc.gov/prepare-your-health/take-action/prescriptions.html | 18/04/2024
 source: Administración de Alimentos y Medicamentos de EE. UU. (FDA) | Don't Be Tempted to Use Expired Medicines | https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines | 31/10/2024
 source: Agencia Española de Medicamentos y Productos Sanitarios (CIMA) | Bisoprolol cinfa 10 mg: prospecto (Si interrumpe el tratamiento; Conservación) | https://cima.aemps.es/cima/pdfs/p/78905/P_78905.pdf | consultado 31/10/2026
-licence: Redactado por Nomad Pocket según los CDC, la FDA, los prospectos de la AEMPS y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según los CDC, la FDA, los prospectos de la AEMPS y el Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: running-out-medicines, insulin-no-power, medicines-after-disaster, emergency-kit, first-aid-kit, disabilities-older
 keywords: reserva de medicación, reserva de medicamentos, hacer reserva de pastillas, pastillas de la tensión, mi madre toma pastillas para la tensión, medicación de mi madre, medicación crónica, tener medicinas de más, cuántos días de medicación, receta electrónica, médico de cabecera, médico de familia, lista de medicamentos, hoja de tratamiento, informe médico, caducidad, medicamentos caducados, dónde guardar las medicinas, guardar medicamentos, pastillero, prepararse para una emergencia, medicinas para el kit de emergencia, persona mayor medicación
 ---

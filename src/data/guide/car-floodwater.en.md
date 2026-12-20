@@ -12,7 +12,7 @@ source: Ready.gov (FEMA) | Floods (During a Flood) | https://www.ready.gov/flood
 source: National Weather Service (US) | Flood Safety: During a Flood | https://www.weather.gov/safety/flood-during | undated (accessed 31/10/2026)
 source: Giesbrecht GG, McDonald GK (University of Manitoba) | My car is sinking: automobile submersion, lessons in vehicle escape. Aviat Space Environ Med 2010;81(8):779–84 | https://pubmed.ncbi.nlm.nih.gov/20681239/ | 2010
 source: Kids and Car Safety | Surviving Vehicle Submersion in 60 Seconds (SWOC) | https://kidsandcars.org/vehicle-submersion/safety-tips | undated (accessed 31/10/2026)
-licence: Written by Nomad Pocket following Protección Civil, Ready.gov (FEMA), the NWS and the SWOC protocol (Giesbrecht and McDonald 2010); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Protección Civil, Ready.gov (FEMA), the NWS and the SWOC protocol (Giesbrecht and McDonald 2010); our own text, GPL-3.0-or-later like the app.
 see: flood, drowning, hypothermia, calling-112, signalling-rescue, river-crossing, stranded-car
 keywords: car stuck in floodwater, car in a flood, car stalled in water, my car has stalled, water up to the wheels, water above the axles, should I get out or stay inside, get out of the car, car is floating, car is sinking, car swept away, driving through floodwater, flooded road, flooded street, flooded ford, door won't open, escape through the window, break the car window, window breaker, seatbelt stuck, children in the car, get on the car roof, turn around don't drown
 ---

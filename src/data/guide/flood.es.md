@@ -14,7 +14,7 @@ keywords: inundación, inundaciones, riada, crecida, dana, gota fría, sube el a
 
 - Busque refugio seguro de inmediato.
 - No camine, nade o maneje a través de aguas de inundación. ¡Dé la vuelta, no se ahogue!
-- Recuerde, solo seis pulgadas [≈ 15 cm, nota de Nomad] de agua en movimiento pueden derribarlo mientras un pie [≈ 30 cm, nota de Nomad] de agua en movimiento puede arrastrar su vehículo.
+- Recuerde, solo seis pulgadas [≈ 15 cm, nota de Offgrid] de agua en movimiento pueden derribarlo mientras un pie [≈ 30 cm, nota de Offgrid] de agua en movimiento puede arrastrar su vehículo.
 - No cruce puentes sobre aguas en movimiento rápido.
 - Dependiendo del tipo de inundación:
   - Desaloje si le indican que lo haga.

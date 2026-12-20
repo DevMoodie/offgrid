@@ -12,7 +12,7 @@ keywords: generator, portable generator, petrol generator, gas generator, diesel
 ---
 ## Using Appliances During Power Outages
 
-Install carbon monoxide detectors with battery backup in central locations on every level of your home. Avoid carbon monoxide poisoning. Generators, camp stoves or charcoal grills should always be used outdoors and at least 20 feet [≈ 6 m, Nomad note] away from windows. Never use a gas stovetop or oven to heat your home.
+Install carbon monoxide detectors with battery backup in central locations on every level of your home. Avoid carbon monoxide poisoning. Generators, camp stoves or charcoal grills should always be used outdoors and at least 20 feet [≈ 6 m, Offgrid note] away from windows. Never use a gas stovetop or oven to heat your home.
 
 […]
 
@@ -20,7 +20,7 @@ Install carbon monoxide detectors with battery backup in central locations on ev
 
 Generators can be helpful when the power goes out. It is important to know how use them safely to prevent carbon monoxide (CO) poisoning and other hazards.
 
-- Generators and fuel should always be used outdoors and at least 20 feet [≈ 6 m, Nomad note] away from windows, doors and attached garages.
+- Generators and fuel should always be used outdoors and at least 20 feet [≈ 6 m, Offgrid note] away from windows, doors and attached garages.
 - **Install working carbon monoxide detectors on every level of your home.** Carbon monoxide is a colorless, odorless gas that can kill you, your family and pets.
 - Keep the generator dry and protected from rain or flooding. Touching a wet generator or devices connected to one can cause electrical shock.
 - Always connect the generator to appliances with heavy-duty extension cords.

@@ -9,7 +9,7 @@ basis: ACNM, Giving Birth «In Place» (2004): What if the baby is coming bottom
 source: American College of Nurse-Midwives | Giving Birth "In Place": A Guide to Emergency Preparedness for Childbirth (What if the baby is coming bottom first?) (J Midwifery Womens Health 49(4) Suppl 1) | https://legacy.midwife.org/acnm/files/cclibraryfiles/filename/000000007806/giving_birth_in_place.pdf | 2004
 source: INGESA, Ministerio de Sanidad | Manual de atención al parto en el ámbito extrahospitalario (6.5 Presentación podálica) | https://ingesa.sanidad.gob.es/dam/jcr:89da17f1-efb2-4d26-99ad-b2c00ea46397/Parto_extrahospitalario.pdf | 2014
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Newborn Resuscitation and Support of Transition of Infants at Birth (Thermal control; Initial assessment; Airway; Assisted ventilation) | https://doi.org/10.1016/j.resuscitation.2025.110766 | 2025
-licence: Redactado por Nomad Pocket según ACNM, INGESA y ERC Guidelines 2025 (Newborn Life Support); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según ACNM, INGESA y ERC Guidelines 2025 (Newborn Life Support); texto propio, GPL-3.0-or-later como la app.
 see: childbirth, cpr-child
 keywords: viene de nalgas, parto de nalgas, sale de culo, sale de pies, asoman los pies, veo los pies del bebé, veo el culito, el bebé viene al revés, viene sentado, viene de pie, presentación de nalgas, parto podálico, no sale la cabeza, la cabeza se ha quedado atascada, ha salido el cuerpo pero no la cabeza, parto de nalgas en casa, qué hago si viene de nalgas, sale primero el culo, no tirar del bebé
 ---

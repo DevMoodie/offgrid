@@ -10,7 +10,7 @@ source: MedlinePlus, US National Library of Medicine | Pressure Sores | https://
 source: MedlinePlus, US National Library of Medicine | Preventing pressure injuries (Self-care; When you are in bed; When to call the doctor) | https://medlineplus.gov/ency/patientinstructions/000147.htm | 09/04/2026
 source: NHS (UK) | Pressure ulcers (pressure sores) | https://www.nhs.uk/conditions/pressure-sores/ | 06/07/2023
 source: NHS (UK) | DVT (deep vein thrombosis) | https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ | 30/04/2026
-licence: Written by Nomad Pocket following MedlinePlus (NLM) and NHS; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following MedlinePlus (NLM) and NHS; our own text, GPL-3.0-or-later like the app.
 see: blood-clot-leg, caring-sick-person, disabilities-older, wounds, dehydration, medical-devices
 keywords: bedridden, bedbound, confined to bed, bed sores, bedsores, pressure sores, pressure ulcers, pressure injuries, how often to turn him, how often to change position, repositioning, turning in bed, lying down for hours, can't move, can't move him, grandad in bed, red heels, red patch on the tailbone, sore on the bottom, red skin that won't fade, pillows under heels, pressure mattress, incontinence pads, incontinence, caring for someone in bed
 ---

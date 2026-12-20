@@ -13,7 +13,7 @@ source: American College of Nurse-Midwives | Giving Birth "In Place": A Guide to
 source: INGESA, Spanish Ministry of Health | Manual de atención al parto en el ámbito extrahospitalario (3. Actuación in situ) | https://ingesa.sanidad.gob.es/dam/jcr:89da17f1-efb2-4d26-99ad-b2c00ea46397/Parto_extrahospitalario.pdf | 2014
 source: CDC (US) | Urgent Maternal Warning Signs and Symptoms (Vaginal bleeding or discharge after pregnancy) | https://www.cdc.gov/hearher/maternal-warning-signs/index.html | 15/05/2024
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 7, ¶7-15) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
-licence: Written by Nomad Pocket following ERC Guidelines 2025 (Newborn Life Support), NICE NG235, NHS, ACNM, INGESA, CDC and US Army; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2025 (Newborn Life Support), NICE NG235, NHS, ACNM, INGESA, CDC and US Army; our own text, GPL-3.0-or-later like the app.
 see: cpr-child, shock, breech-birth, after-birth-warning-signs
 keywords: giving birth, she's giving birth, she's in labour, she's in labor, the baby is coming, emergency birth, emergency delivery, deliver a baby, birth at home, birth in the car, waters broke, water broke, contractions close together, I can see the head, the baby is being born, can't get to the hospital, no doctor, no midwife, umbilical cord, cut the cord, cord around the neck, placenta, afterbirth, newborn not breathing, baby not crying, heavy bleeding after birth, postpartum haemorrhage, postpartum hemorrhage, soaking a pad, clots after birth
 ---

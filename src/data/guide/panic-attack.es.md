@@ -15,7 +15,7 @@ source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. | Panic disorder
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Coping with a Disaster or Traumatic Event (Avoid) | https://www.cdc.gov/natural-disasters/media/pdfs/2024/08/Coping_with_Disaster_2_English.pdf | 24/04/2024
 source: American College of Nurse-Midwives | Giving Birth "In Place": A Guide to Emergency Preparedness for Childbirth (Call for help) | https://legacy.midwife.org/acnm/files/cclibraryfiles/filename/000000007806/giving_birth_in_place.pdf | 2004
 source: Ministerio de Sanidad | Línea 024 de atención a la conducta suicida | https://www.sanidad.gob.es/linea024/ | consultada 01/11/2026
-licence: Redactado por Nomad Pocket según NHS, MedlinePlus, CDC, ACNM y Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según NHS, MedlinePlus, CDC, ACNM y Ministerio de Sanidad; texto propio, GPL-3.0-or-later como la app.
 see: heart-attack, coping, suicidal-thoughts, breathing-difficulty-signs, pregnancy-crisis-prep, labour-signs, childbirth
 keywords: ataque de pánico, ataque de ansiedad, crisis de ansiedad, ansiedad, me ahogo, siento que me ahogo, no puedo respirar, me falta el aire, el corazón me va a mil, taquicardia, palpitaciones, hormigueo en las manos, me voy a morir, miedo a morir, nervios, angustia, agobio, estoy muy agobiada, no paro de llorar, no puedo dormir, llevo días sin dormir, insomnio, ¿es un infarto o ansiedad?, dolor en el pecho y ansiedad, miedo a parir sola
 ---

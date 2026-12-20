@@ -9,7 +9,7 @@ basis: Spanish Civil Registry Act, Ley 20/2011 de 21 de julio del Registro Civil
 source: Boletín Oficial del Estado (Spain) | Ley 20/2011, de 21 de julio, del Registro Civil (arts. 62, 63, 65 and 66) | https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628 | consolidated text (arts. 64 and 66 as worded on 14/07/2015)
 source: Spanish Ministry of Justice | Inscripción de Defunción | https://www.mjusticia.gob.es/es/ciudadania/tramites/inscripcion-defuncion | undated (accessed 01/11/2026)
 source: International Committee of the Red Cross, PAHO/WHO and IFRC | Management of Dead Bodies after Disasters: A Field Manual for First Responders (2nd ed.) | https://www.icrc.org/en/publication/0880-management-dead-bodies-after-disasters-field-manual-first-responders | 2016
-licence: Written by Nomad Pocket following Spain's Civil Registry Act (Ley 20/2011), the Spanish Ministry of Justice and the ICRC, PAHO/WHO and IFRC manual on dead bodies after disasters; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Spain's Civil Registry Act (Ley 20/2011), the Spanish Ministry of Justice and the ICRC, PAHO/WHO and IFRC manual on dead bodies after disasters; our own text, GPL-3.0-or-later like the app.
 see: grief-loss, calling-112, cpr-adult, handwashing
 keywords: died at home, my grandfather has died, death at home, someone died at home, what do I do with the body, body at home, nobody is coming, who do I call, doctor to certify the death, death certificate, medical certificate of death, funeral home, undertaker, Civil Registry, Registro Civil, register the death, burial licence, burial, cremation, sudden death, found him dead, not sure if dead, not breathing and cold, death after a disaster
 ---

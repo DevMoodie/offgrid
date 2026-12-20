@@ -12,7 +12,7 @@ source: NHS (UK) | Poisoning (Immediate action required; While you're waiting fo
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Special Circumstances in Resuscitation (Toxic agents) | https://doi.org/10.1016/j.resuscitation.2025.110753 | 2025
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: First Aid (Recovery position) | https://doi.org/10.1016/j.resuscitation.2025.110752 | 2025
 source: Instituto Nacional de Toxicología y Ciencias Forenses (Spain) | Servicio de Información Toxicológica (phone number only, as a fact) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | accessed 31/10/2026
-licence: Written by Nomad Pocket following EPA (First Aid in Case of Pesticide Exposure, 2025; Recognition and Management of Pesticide Poisonings, 2013), NHS "Poisoning" (2025) and ERC Guidelines 2025; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following EPA (First Aid in Case of Pesticide Exposure, 2025; Recognition and Management of Pesticide Poisonings, 2013), NHS "Poisoning" (2025) and ERC Guidelines 2025; our own text, GPL-3.0-or-later like the app.
 see: poisoning, chemical-burns, recovery-position, cpr-adult, chemical-release
 keywords: pesticide poisoning, pesticide, pesticides, crop spray, farm chemicals, spraying without a mask, sprayed crops, fumigating, insecticide, weedkiller, herbicide, bug spray poisoning, organophosphate, vomiting and sweating, sweating a lot, drooling, pinpoint pupils, small pupils, muscle twitching, got it on my skin, splashed in my eyes, breathed in spray, poison line
 ---

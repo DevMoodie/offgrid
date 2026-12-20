@@ -14,7 +14,7 @@ source: NHS (Reino Unido) | Itching in pregnancy (Urgent advice) | https://www.n
 source: Health Service Executive (Irlanda) | Dizziness and fainting in pregnancy | https://www2.hse.ie/conditions/dizziness-and-fainting-pregnancy/ | 09/03/2026
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Urgent Maternal Warning Signs and Symptoms | https://www.cdc.gov/hearher/maternal-warning-signs/index.html | 15/05/2024
 source: St John Ambulance Cymru | Recovery Position (Note: pregnant casualty) | https://www.sjacymru.org.uk/en/page/recovery-position | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según el NHS, MedlinePlus, el HSE de Irlanda, los CDC y St John Ambulance Cymru; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el NHS, MedlinePlus, el HSE de Irlanda, los CDC y St John Ambulance Cymru; texto propio, GPL-3.0-or-later como la app.
 see: seizures, recovery-position, cpr-adult, childbirth, labour-signs, pregnancy-early-emergencies
 keywords: cara hinchada embarazada, manos hinchadas, pies hinchados, me duele la cabeza embarazada, veo borroso, veo lucecitas, preeclampsia, eclampsia, tensión alta embarazo, convulsión embarazada, contracciones antes de tiempo, parto prematuro, estoy de 30 semanas y tengo contracciones, cómo paro las contracciones, embarazada desmayada, mi pareja embarazada se ha desmayado, el bebé se mueve menos, no noto al bebé, pierdo líquido, me pica todo el cuerpo, picor en manos y pies, colestasis, fiebre embarazada, dolor debajo de las costillas
 ---

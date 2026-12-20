@@ -1,5 +1,5 @@
 // Road routing over Valhalla: the config and requests the native engine
-// (modules/nomad-route) takes, reading its answers, choosing a routing pack, and
+// (modules/offgrid-route) takes, reading its answers, choosing a routing pack, and
 // following a route from GPS fixes. Pure TypeScript (no `@/` aliases) so node's test
 // runner loads it.
 import { chineseDirections, type DirectionsInput } from './directions-zh.ts';
@@ -406,7 +406,7 @@ const isRelease = (v: unknown): v is string => typeof v === 'string' && /^[\w.-]
 const isBaseUrl = (v: unknown): v is string => typeof v === 'string' && /^https?:\/\/[^\s]+$/i.test(v);
 
 /**
- * The Valhalla inside modules/nomad-route (valhalla-mobile 0.6.4). Packs only load in the
+ * The Valhalla inside modules/offgrid-route (valhalla-mobile 0.6.4). Packs only load in the
  * version that built them: keep in step with VALHALLA_IMAGE (country-packages.yml,
  * scripts/routing/build-country.sh) and the "valhalla" scripts/routing/manifest.py writes.
  */

@@ -10,7 +10,7 @@ source: Guardia Civil, Servicio de Montaña (Ministerio del Interior, Spain) | R
 source: U.S. National Park Service (NPS) | Outdoor Emergency Plan (What to do if you get lost) | https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf | undated (PDF of 21/06/2023)
 source: US Army | ATP 3-50.21, Survival (ch. 6: ¶6-14, 6-16) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
 source: Federal Aviation Administration (FAA) | Aeronautical Information Manual, 6-2-7 Search and Rescue (Body Signal Illustrations) | https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html | accessed 31/10/2026
-licence: Written by Nomad Pocket following the Guardia Civil (mountain service), the NPS, the US Army's ATP 3-50.21 and the FAA; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the Guardia Civil (mountain service), the NPS, the US Army's ATP 3-50.21 and the FAA; our own text, GPL-3.0-or-later like the app.
 see: distress-signals, signalling-rescue, improvised-shelter, shelter-lean-to-debris-hut, hypothermia, making-fire, calling-112
 keywords: lost at night, getting dark, nightfall, stay put or keep walking, lost in the mountains, lost in the woods, night outdoors, spend the night outside, cold at night, insulate from the ground, save battery, rescue helicopter, signal a helicopter, helicopter can't see me, arms in a Y, I need help, no help needed, make myself visible, whistle, torch, flashlight, reflective vest, mountain rescue, waiting for rescue
 ---

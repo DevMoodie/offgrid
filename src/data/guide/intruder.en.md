@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: Home security advice from the Policía Nacional and the Guardia Civil (Spanish Ministry of the Interior); emergency number 112
 source: Ministerio del Interior (Policía Nacional and Guardia Civil) | Citizen security advice for the home | https://www.policia.es | 2026
-licence: Written by Nomad Pocket following advice from the Policía Nacional and the Guardia Civil; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following advice from the Policía Nacional and the Guardia Civil; our own text, GPL-3.0-or-later like the app.
 see: calling-112, broken-window, power-outage, shelter-in-place
 keywords: someone is trying to break in, trying to force the door, intruder, burglar, burglars, break-in, attempted burglary, someone is opening my front door, forcing the building door, someone has entered my house, someone is in the house, I hear noises at home, protect my house, what to do if a burglar comes, call the police, 091, 062, looting, blackout and thefts, neighbourhood watch, not someone from my family
 ---

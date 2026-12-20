@@ -11,7 +11,7 @@ source: Asthma + Lung UK | What to do if your child has an asthma attack | https
 source: Sociedad Española de Urgencias de Pediatría (SEUP) | Crisis asmática: información para padres | https://seup.org/wp-content/uploads/2025/05/11_Crisisasma.pdf | 2025
 source: Centers for Disease Control and Prevention (CDC) | Wildfire Smoke and Children | https://www.cdc.gov/wildfires/risk-factors/wildfire-smoke-and-children.html | 24/08/2026
 source: Global Asthma Network | The Global Asthma Report 2018: Spacers | https://www.globalasthmareport.org/2018/management/spacers.php | 2018
-licence: Written by Nomad Pocket following NHS "Asthma" (2025), Asthma + Lung UK (2025), SEUP (2025), CDC (2026) and the Global Asthma Report 2018; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NHS "Asthma" (2025), Asthma + Lung UK (2025), SEUP (2025), CDC (2026) and the Global Asthma Report 2018; our own text, GPL-3.0-or-later like the app.
 see: breathing-difficulty-signs, anaphylaxis, wildfire-smoke-ash, masks, running-out-medicines
 keywords: asthma attack, asthma, asthmatic, my child has asthma, having an attack, can't breathe, struggling to breathe, wheezing, wheezy, reliever, blue inhaler, inhaler, salbutamol, albuterol, ventolin, ran out of inhaler, no inhaler, how many puffs, spacer, inhaler spacer, wildfire smoke, lots of smoke, asthma and smoke, tight chest, inhaler not working
 ---

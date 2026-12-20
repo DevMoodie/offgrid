@@ -31,13 +31,13 @@ Use the measurements below to make water safe to use. If the water is cloudy, mu
 - If you have something that measures in milliliters (mL): Add 0.1 mL of bleach
 - If you have a measuring spoon: Add a tiny amount (too small to measure)
 
-**1 gallon of water** [≈ 3.8 L, Nomad note]
+**1 gallon of water** [≈ 3.8 L, Offgrid note]
 
 - If you have a dropper: Add 8 drops of bleach
 - If you have something that measures milliliters (mL): Add ½ mL of bleach
 - If you have a measuring spoon: Add a little less than ⅛ teaspoon
 
-**5 gallons of water** [≈ 19 L, Nomad note]
+**5 gallons of water** [≈ 19 L, Offgrid note]
 
 - If you have a dropper: Add 40 drops of bleach
 - If you have something that measures milliliters (mL): Add 2½ mL of bleach
@@ -53,13 +53,13 @@ Use the measurements below to make water safe to use. If the water is cloudy, mu
 - If you have something that measures milliliters (mL): Add ½ mL of bleach
 - If you have a measuring spoon: Add ⅛ teaspoon of bleach
 
-**1 gallon of water** [≈ 3.8 L, Nomad note]
+**1 gallon of water** [≈ 3.8 L, Offgrid note]
 
 - If you have a dropper: Add 40 drops of bleach
 - If you have something that measures milliliters (mL): Add 2½ mL of bleach
 - If you have a measuring spoon: Add ½ teaspoon of bleach
 
-**5 gallons of water** [≈ 19 L, Nomad note]
+**5 gallons of water** [≈ 19 L, Offgrid note]
 
 - If you have a dropper: Add 200 drops of bleach
 - If you have something that measures milliliters (mL): Add 12½ mL of bleach

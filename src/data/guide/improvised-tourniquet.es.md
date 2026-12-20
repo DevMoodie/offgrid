@@ -8,7 +8,7 @@ kind: translation
 translatedFrom: en
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 4, ¶4-40, 4-79–4-83; ch. 7, ¶7-14) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
 source: US Army | ATP 3-50.21, Survival (ch. 2, Survival Medicine: Bleeding) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
-licence: Dominio público (obras del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 4-02.11 y ATP 3-50.21. Traducción de Nomad Pocket, sin respaldo del Ejército de EE. UU.
+licence: Dominio público (obras del Gobierno de EE. UU.); publicación autorizada, distribución ilimitada. Fuente: Ejército de EE. UU. (US Army), ATP 4-02.11 y ATP 3-50.21. Traducción de Offgrid, sin respaldo del Ejército de EE. UU.
 see: tourniquet, bleeding, shock
 note: Llame al 112 (o pida a alguien que llame) mientras presiona.
 keywords: torniquete improvisado, torniquete casero, hacer un torniquete, no tengo torniquete, torniquete con un trapo, torniquete con un palo, torniquete con un pañuelo, torniquete con una camiseta, cinturón como torniquete, qué uso como torniquete, con lo que tenga en casa, cómo atar un torniquete, molinete, no para de sangrar, sangra la pierna, sangra el muslo, herida en el muslo, sangra el brazo, segundo torniquete, puedo quitar el torniquete
@@ -19,11 +19,11 @@ Si no hay un torniquete, tapone la herida y mantenga una presión directa sobre 
 
 ## Cómo hacerlo
 
-Para hacerlo, se recomienda doblar un pañuelo triangular (u otro material flexible) hasta un ancho de aproximadamente 1 ½ a 2 pulgadas [≈ 4–5 cm, nota de Nomad] y apretarlo con algún tipo de varilla de molinete (una varilla recta con la que se pueda retorcer el material para apretarlo más). Después, fije la varilla para que no se afloje.
+Para hacerlo, se recomienda doblar un pañuelo triangular (u otro material flexible) hasta un ancho de aproximadamente 1 ½ a 2 pulgadas [≈ 4–5 cm, nota de Offgrid] y apretarlo con algún tipo de varilla de molinete (una varilla recta con la que se pueda retorcer el material para apretarlo más). Después, fije la varilla para que no se afloje.
 
 ## Cómo atarlo
 
-Con la banda ancha de material se hace un lazo que rodee la extremidad herida, a 2-3 pulgadas [≈ 5–7,5 cm, nota de Nomad] por encima del punto de la hemorragia arterial, y se ata con fuerza con un nudo simple. A continuación, coloque la varilla atravesada sobre el nudo simple. Con los extremos libres del lazo se ata otro nudo simple encima de la varilla, de modo que se forma un nudo llano con la varilla en el centro del nudo. Después se gira la varilla, aplicando presión alrededor de toda la extremidad, con la fuerza suficiente para detener la hemorragia arterial. No apriete el torniquete más de lo necesario para detener la hemorragia. En caso de amputación, puede seguir rezumando sangre oscura durante un breve tiempo. Es la sangre que ha quedado atrapada en la zona entre la herida y el torniquete. Sujete el torniquete a la extremidad pasando los extremos libres del torniquete alrededor de las puntas del palo. Después, lleve los extremos alrededor de la extremidad para que el palo no se afloje. Átelos entre sí en un lado de la extremidad.
+Con la banda ancha de material se hace un lazo que rodee la extremidad herida, a 2-3 pulgadas [≈ 5–7,5 cm, nota de Offgrid] por encima del punto de la hemorragia arterial, y se ata con fuerza con un nudo simple. A continuación, coloque la varilla atravesada sobre el nudo simple. Con los extremos libres del lazo se ata otro nudo simple encima de la varilla, de modo que se forma un nudo llano con la varilla en el centro del nudo. Después se gira la varilla, aplicando presión alrededor de toda la extremidad, con la fuerza suficiente para detener la hemorragia arterial. No apriete el torniquete más de lo necesario para detener la hemorragia. En caso de amputación, puede seguir rezumando sangre oscura durante un breve tiempo. Es la sangre que ha quedado atrapada en la zona entre la herida y el torniquete. Sujete el torniquete a la extremidad pasando los extremos libres del torniquete alrededor de las puntas del palo. Después, lleve los extremos alrededor de la extremidad para que el palo no se afloje. Átelos entre sí en un lado de la extremidad.
 
 Si la hemorragia continúa, coloque un segundo torniquete al lado del primero.
 

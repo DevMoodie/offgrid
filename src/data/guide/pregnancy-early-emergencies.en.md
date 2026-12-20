@@ -10,7 +10,7 @@ source: NHS (UK) | Miscarriage (Symptoms of a miscarriage; Treatments; What happ
 source: NHS (UK) | Vaginal bleeding in pregnancy (Signs; Call 999 if) | https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vaginal-bleeding/ | 17/02/2026
 source: NHS (UK) | Ectopic pregnancy: Symptoms (Tummy pain; Shoulder tip pain; Symptoms of a rupture) | https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/ | 23/08/2022
 source: Royal Wolverhampton NHS Trust (UK) | Bleeding in Early Pregnancy (Threatened Miscarriage) (What should I do in the next few days?) | https://royalwolverhampton.nhs.uk/wp-content/uploads/2025/05/Bleeding_in_Early_Pregnancy_Threatened_Miscarriage.pdf | review 01/09/2026
-licence: Written by Nomad Pocket following the NHS (Miscarriage, Vaginal bleeding in pregnancy, Ectopic pregnancy) and the Royal Wolverhampton NHS Trust; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the NHS (Miscarriage, Vaginal bleeding in pregnancy, Ectopic pregnancy) and the Royal Wolverhampton NHS Trust; our own text, GPL-3.0-or-later like the app.
 see: shock, recovery-position, grief-loss, coping, pregnancy-late-warning-signs
 keywords: spotting, spotting blood, bleeding in pregnancy, pregnant and bleeding, am I having a miscarriage, miscarriage, losing the baby, threatened miscarriage, pregnancy loss, bleeding at 8 weeks, a few weeks pregnant, pain on one side of my tummy, one-sided belly pain, severe stomach pain pregnant, ectopic pregnancy, pregnancy outside the womb, shoulder pain pregnant, dizzy and bleeding, blood clots, soaking a pad, first trimester, period pain pregnant, lost the baby, how do I know if it's a miscarriage
 ---

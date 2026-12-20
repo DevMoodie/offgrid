@@ -15,7 +15,7 @@ source: Centers for Disease Control and Prevention (CDC) | Newborn Breastfeeding
 source: MedlinePlus, US National Library of Medicine | Dehydration (symptoms in babies and young children) | https://medlineplus.gov/dehydration.html | 29/12/2023
 source: IFE Core Group | Supporting infants dependent on artificial feeding during emergencies (infographic of the Operational Guidance v3.0, Spanish edition) | https://ennonline.net/sites/default/files/2024-01/supporting-infants-dependent-on-artificial-feeding-during-emergencies-spanish.pdf | 10/2017
 source: Asociación Española de Bancos de Leche Humana | Home (what a milk bank is) | https://aeblh.org/ | accessed 31/10/2026
-licence: Written by Nomad Pocket following the CDC, the FDA and the IFE Core Group's Operational Guidance (infant feeding in emergencies); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the CDC, the FDA and the IFE Core Group's Operational Guidance (infant feeding in emergencies); our own text, GPL-3.0-or-later like the app.
 see: feeding-babies, breastfeeding-stress, dehydration, boiling-water, calling-112
 keywords: formula has run out, we've run out of formula, no formula left, can't find baby formula, no powdered milk, first infant milk, baby milk, what can I give my baby, what to give a 5 month old, baby with no milk, can I give cow's milk, cow's milk for baby, whole milk for baby, homemade formula, water down formula, add more water to the bottle, stretch formula, oat milk for baby, soya milk baby, different brand of formula, late-night pharmacy, start breastfeeding again, relactation, donor breast milk, baby food instead of milk
 ---

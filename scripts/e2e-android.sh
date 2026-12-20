@@ -80,9 +80,9 @@ export EXPO_PUBLIC_ALERTS_API="http://localhost:$ROUTING_PORT/no-alerts-server"
 
 if [[ $BUILD -eq 1 || ! -f "$APK" ]]; then
   echo "Building ${APK}…"
-  # NOMAD_E2E=1: plain http to localhost and a debuggable app (plugins/with-e2e-local-network.js). A store
-  # prebuild (NOMAD_STORE_BUILD=1, docs/ANDROID_PLAY.md) takes both out again.
-  (cd "$ROOT" && NOMAD_E2E=1 npx expo prebuild --platform android --no-install >/dev/null)
+  # OFFGRID_E2E=1: plain http to localhost and a debuggable app (plugins/with-e2e-local-network.js). A store
+  # prebuild (OFFGRID_STORE_BUILD=1, docs/ANDROID_PLAY.md) takes both out again.
+  (cd "$ROOT" && OFFGRID_E2E=1 npx expo prebuild --platform android --no-install >/dev/null)
   (cd "$ROOT/android" && JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" \
     ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a -q)
 fi
@@ -126,7 +126,7 @@ if ! java -version >/dev/null 2>&1; then
 fi
 
 # Fixtures go to the emulator once; each flow copies what its tags ask for into the app's files.
-STAGE=/data/local/tmp/nomad-e2e
+STAGE=/data/local/tmp/offgrid-e2e
 adb_ shell "rm -rf $STAGE && mkdir -p $STAGE/zim $STAGE/maps $STAGE/routing $STAGE/stitch $STAGE/models $STAGE/country"
 adb_ push "$ROOT"/e2e/fixtures/*.zim "$STAGE/zim/" >/dev/null
 adb_ push "$ROOT"/e2e/fixtures/*.pmtiles "$STAGE/maps/" >/dev/null

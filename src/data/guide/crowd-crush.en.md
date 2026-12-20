@@ -12,7 +12,7 @@ source: Mehdi Moussaïd, The Conversation | Ten tips for surviving a crowd crush
 source: Milad Haghani, The Conversation | How to stay safe in a New Year's Eve crowd | https://theconversation.com/how-to-stay-safe-in-a-new-years-eve-crowd-239200 | 30/12/2024
 source: Jack L. Rozdilsky, The Conversation | Tips for concertgoers on staying safe when attending Taylor Swift's Eras tour (exits and meeting place) | https://theconversation.com/tips-for-concertgoers-on-staying-safe-when-attending-taylor-swifts-eras-tour-239055 | 27/10/2024
 source: The Guardian (Leo Benedictus) | Hajj crush: how crowd disasters happen, and how they can be avoided (G. Keith Still and Ed Galea quoted) | https://www.theguardian.com/world/2015/oct/03/hajj-crush-how-crowd-disasters-happen-and-how-they-can-be-avoided | 03/10/2015
-licence: Written by Nomad Pocket following Protección Civil, Ready.gov (FEMA) and crowd safety research (Moussaïd, Haghani, Rozdilsky, Still, Galea); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Protección Civil, Ready.gov (FEMA) and crowd safety research (Moussaïd, Haghani, Rozdilsky, Still, Galea); our own text, GPL-3.0-or-later like the app.
 see: active-attacker, explosion, lost-child, calling-112, crush-injury
 keywords: crowd crush, crowd surge, stampede, panic, people running, people screaming, everyone started running, where do I go, crowd, too many people, being crushed, I'm being squashed, can't breathe, pushing, being pushed, shopping centre, mall, concert, stadium, festival, nightclub, New Year's Eve, emergency exit, I fell in the crowd, children in a crowd
 ---

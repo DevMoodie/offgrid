@@ -9,7 +9,7 @@ basis: Consorcio de Compensación de Seguros, Guía rápida de solicitud de inde
 source: Consorcio de Compensación de Seguros | Seguro de riesgos extraordinarios: Guía rápida de solicitud de indemnización | https://www.consorseguros.es/ambitos-de-actividad/seguros-de-riesgos-extraordinarios/guia-rapida-de-solicitud-de-indemnizacion | sin fecha (consultada 01/11/2026)
 source: Consorcio de Compensación de Seguros | Seguro de riesgos extraordinarios: Solicitud de indemnización | https://www.consorseguros.es/ambitos-de-actividad/seguros-de-riesgos-extraordinarios/solicitud-de-indemnizacion | sin fecha (consultada 01/11/2026)
 source: Protección Civil, Ministerio del Interior | Ayudas en situaciones de emergencia o de naturaleza catastrófica | https://www.proteccioncivil.es/ayudas-emergencia | sin fecha (consultada 01/11/2026)
-licence: Redactado por Nomad Pocket según el Consorcio de Compensación de Seguros y Protección Civil (Ministerio del Interior); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el Consorcio de Compensación de Seguros y Protección Civil (Ministerio del Interior); texto propio, GPL-3.0-or-later como la app.
 see: documents-money, replacing-documents, flood-cleanup-health, fake-workers-scams, flood-return-home
 keywords: consorcio de compensación de seguros, consorcio, seguro, seguros, reclamar daños, daños de la casa, daños del coche, dana, inundación, terremoto, indemnización, póliza, perito, el perito, fotos de los daños, ayudas, ayudas dana, lo hemos perdido todo, subvención, delegación del gobierno, subdelegación, ayuntamiento, qué ayudas hay, dónde se piden, 900 222 665, cómo reclamo
 ---

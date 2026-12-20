@@ -341,10 +341,10 @@ test('packs built by another Valhalla are not offered', () => {
 
 test('assetUrl and packsCovering', () => {
   const m = parseManifest(MANIFEST)!;
-  assert.equal(assetUrl(m, m.packs[0], 'ad.tar', 'franlindebl/nomad-pocket'), 'https://github.com/franlindebl/nomad-pocket/releases/download/routing-20261024/ad.tar');
+  assert.equal(assetUrl(m, m.packs[0], 'ad.tar', 'DevMoodie/offgrid'), 'https://github.com/DevMoodie/offgrid/releases/download/routing-20261024/ad.tar');
   assert.equal(
-    assetUrl(m, { release: 'routing-20260905' }, 'pt.tar', 'franlindebl/nomad-pocket'),
-    'https://github.com/franlindebl/nomad-pocket/releases/download/routing-20260905/pt.tar',
+    assetUrl(m, { release: 'routing-20260905' }, 'pt.tar', 'DevMoodie/offgrid'),
+    'https://github.com/DevMoodie/offgrid/releases/download/routing-20260905/pt.tar',
   );
   assert.equal(assetUrl({ ...m, baseUrl: 'http://localhost:8765/' }, m.packs[0], 'ad.tar', 'x/y'), 'http://localhost:8765/ad.tar');
   assert.deepEqual(

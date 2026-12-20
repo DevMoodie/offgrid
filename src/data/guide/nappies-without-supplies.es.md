@@ -9,7 +9,7 @@ basis: NHS, Nappy rash (revisada 28/08/2026); MedlinePlus (A.D.A.M.), Diaper ras
 source: NHS (Reino Unido) | Nappy rash | https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/ | 28/08/2026
 source: MedlinePlus (A.D.A.M.), Biblioteca Nacional de Medicina de EE. UU. | Diaper rash (Treatment; When to Contact a Medical Professional) | https://medlineplus.gov/ency/article/000964.htm | consultada 01/11/2026
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Healthy Habits: Diaper Changing at Home | https://www.cdc.gov/hygiene/about/healthy-habits-diaper-changing-steps-at-home.html | 19/03/2025
-licence: Redactado por Nomad Pocket según el NHS, MedlinePlus y los CDC; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según el NHS, MedlinePlus y los CDC; texto propio, GPL-3.0-or-later como la app.
 see: toilets-no-water, handwashing, sterilizing-without-water, diarrhoea-vomiting, dehydration, fever-children
 keywords: se han acabado los pañales, no hay pañales, sin pañales, cómo improviso unos pañales, pañal casero, pañal de tela, pañal con una toalla, lavar pañales de tela, culito rojo, el culito en carne viva, culito irritado, rozadura del pañal, escocido, dermatitis del pañal, irritación del pañal, sin cremas, no tengo crema para el culito, crema del pañal, toallitas, granitos en el culo, ampollas en el culito, el bebé llora al cambiarle, pañal mojado
 ---

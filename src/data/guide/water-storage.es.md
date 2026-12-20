@@ -13,7 +13,7 @@ keywords: guardar agua, almacenar agua, reserva de agua, agua de emergencia, cu�
 ---
 ## Cuánta agua de emergencia almacenar
 
-Almacene mínimo 1 galón [≈ 3,8 L, nota de Nomad] de agua por persona, por día para 3 días. Puede usar esta agua durante una emergencia para beber, cocinar, lavarse los dientes y otros usos. Trate de tener una reserva de agua suficiente para 2 semanas si es posible.
+Almacene mínimo 1 galón [≈ 3,8 L, nota de Offgrid] de agua por persona, por día para 3 días. Puede usar esta agua durante una emergencia para beber, cocinar, lavarse los dientes y otros usos. Trate de tener una reserva de agua suficiente para 2 semanas si es posible.
 
 Considere almacenar más agua que esta cantidad para las mujeres embarazadas, las que estén enfermas, las mascotas o si usted vive en un lugar de clima cálido.
 
@@ -39,7 +39,7 @@ Si no puede usar un recipiente de uso alimentario para almacenar el agua, asegú
 ## Limpiar recipientes para almacenar agua
 
 1. Lave los recipientes de almacenamiento con jabón y enjuáguelos bien con agua.
-2. Desinfecte los recipientes usando una solución hecha con 1 cucharadita [≈ 5 mL, nota de Nomad] de blanqueador con cloro (bleach) líquido de uso doméstico sin aroma mezclada con 1 cuarto de galón (4 tazas) [≈ 0,95 L, nota de Nomad] de agua. Use blanqueador con cloro que contenga entre un 5 y un 9 % de hipoclorito de sodio.
+2. Desinfecte los recipientes usando una solución hecha con 1 cucharadita [≈ 5 mL, nota de Offgrid] de blanqueador con cloro (bleach) líquido de uso doméstico sin aroma mezclada con 1 cuarto de galón (4 tazas) [≈ 0,95 L, nota de Offgrid] de agua. Use blanqueador con cloro que contenga entre un 5 y un 9 % de hipoclorito de sodio.
 3. Tape y agite bien el recipiente. Asegúrese de que la solución desinfectante entre en contacto con todas las superficies internas del recipiente.
 4. Espere al menos 30 segundos y vacíe la solución desinfectante del recipiente.
 5. Deje que el recipiente vacío se seque al aire antes de usarlo.

@@ -10,7 +10,7 @@ source: Ready.gov, Federal Emergency Management Agency (FEMA) | Evacuation (Befo
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Build a Kit (Additional Emergency Supplies) | https://www.ready.gov/kit | 01/07/2026
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Prepare Your Pets for Disasters | https://www.ready.gov/pets | 20/03/2026
 source: Swedish Civil Defence and Resilience Agency (MCF, formerly MSB) | In case of crisis or war (Evacuation: things to bring), MCF0180 | https://rib.msb.se/filer/pdf/31523.pdf | June 2026
-licence: Written by Nomad Pocket following Ready.gov (FEMA) and MCF (Sweden); our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Ready.gov (FEMA) and MCF (Sweden); our own text, GPL-3.0-or-later like the app.
 see: emergency-kit, evacuation, documents-money, papers-cash-spain, pets, phones-batteries, medicine-reserve, utility-shutoffs, family-plan
 keywords: we have to leave, leave in ten minutes, leave the house now, what do I put in the bag, what do I take, what to grab, go bag, grab bag, emergency backpack, evacuation order, medicines, ID, passport, papers, charger, power bank, cash, glasses, baby things, nappies, the dog, the cat, pet carrier, turn off the gas, leave a note
 ---

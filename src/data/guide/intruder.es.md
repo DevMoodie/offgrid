@@ -7,7 +7,7 @@ health: no
 kind: own
 basis: Consejos de seguridad en el hogar de la Policía Nacional y la Guardia Civil (Ministerio del Interior); número 112 de emergencias
 source: Ministerio del Interior (Policía Nacional y Guardia Civil) | Consejos de seguridad ciudadana para el hogar | https://www.policia.es | 2026
-licence: Redactado por Nomad Pocket según los consejos de la Policía Nacional y la Guardia Civil; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según los consejos de la Policía Nacional y la Guardia Civil; texto propio, GPL-3.0-or-later como la app.
 see: calling-112, broken-window, power-outage, shelter-in-place
 keywords: intentan forzar la puerta, alguien intenta entrar en casa, intruso, ladrón, ladrones en casa, robo en casa, intento de robo, alguien abre la puerta de casa, forzar la puerta del portal, han entrado en casa, hay alguien en casa, oigo ruidos en casa, protejo mi casa, qué hago si entran a robar, llamar a la policía, 091, 062, saqueo, apagón y robos, vecinos vigilando, no es nadie de mi familia
 ---

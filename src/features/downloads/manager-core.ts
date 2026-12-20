@@ -63,7 +63,7 @@ const MAX_NAME = 200;
 
 /**
  * A file name taken from a remote catalog, reduced to one plain name inside a content dir:
- * no path separators or leading dots (a decoded "..%2F..%2FSQLite%2Fnomad.db" must not climb
+ * no path separators or leading dots (a decoded "..%2F..%2FSQLite%2Foffgrid.db" must not climb
  * out of content/zim), only characters every file system takes. `fallback` is cleaned the
  * same way and used when nothing is left.
  */

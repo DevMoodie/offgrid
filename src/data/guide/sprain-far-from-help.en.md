@@ -8,7 +8,7 @@ kind: own
 basis: US Army ATP 3-50.21 Survival (2018), ch. 2, Sprains (RICE; leave the boot on unless circulation is compromised); NIAMS, Sports Injuries (09/2024); Ottawa ankle rules (Stiell et al., JAMA 1993; Bachmann et al., BMJ 2003); INSST NTP 546 (2001), fractures and sprains (sprain: local cold, immobilise, evacuate). Note: using Ottawa for the walk/no-walk decision is our inference (it was built to decide on an X-ray)
 source: US Army | ATP 3-50.21, Survival (ch. 2, Survival Medicine: Bone and Joint Trauma, Sprains) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf | 18/09/2018
 source: National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS), NIH | Sports Injuries: Diagnosis, Treatment, and Steps to Take | https://www.niams.nih.gov/health-topics/sports-injuries/diagnosis-treatment-and-steps-to-take | 09/2024
-licence: Written by Nomad Pocket following US Army ATP 3-50.21, NIAMS and the Ottawa ankle rules; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following US Army ATP 3-50.21, NIAMS and the Ottawa ankle rules; our own text, GPL-3.0-or-later like the app.
 see: sprains, fractures, signalling-rescue, distress-signals, calling-112, hypothermia
 keywords: I twisted my ankle, twisted ankle on a hike, sprained ankle in the mountains, can I keep walking, walking on a sprain, walk out, far from the car, miles from anywhere, hiking, trail, rolled my ankle going downhill, strap the ankle, keep the boot on, take my boot off, broken ankle, is it broken, can't put weight on my foot, mountain rescue, call 112 in the mountains, come and get me, rescue helicopter
 ---

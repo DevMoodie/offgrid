@@ -1,6 +1,6 @@
 # Development
 
-How to set up, build, run and check Nomad Pocket. Architecture is in
+How to set up, build, run and check Offgrid. Architecture is in
 `ARCHITECTURE.md`, functional tests in `E2E.md`, store builds in `RELEASE.md`.
 
 ## Prerequisites (macOS)
@@ -27,13 +27,13 @@ npm install
   fails with `'rnllama/rn-llama.h' file not found`. Run a normal `npm install` / `npm ci`.
 
 - `postinstall` runs `scripts/postinstall.mjs` (no bash needed; it skips both iOS fetches off
-  macOS): `modules/nomad-zim/scripts/fetch-ios-libs.sh` downloads the pinned
+  macOS): `modules/offgrid-zim/scripts/fetch-ios-libs.sh` downloads the pinned
   libkiwix xcframework (14.2.1-2, sha256-checked, ~200 MB unpacked) into
-  `modules/nomad-zim/ios/Frameworks/` (gitignored). Skipped with
-  `NOMAD_ZIM_SKIP_FETCH=1`. Then `modules/nomad-route/scripts/fetch-ios-libs.sh`: the
+  `modules/offgrid-zim/ios/Frameworks/` (gitignored). Skipped with
+  `OFFGRID_ZIM_SKIP_FETCH=1`. Then `modules/offgrid-route/scripts/fetch-ios-libs.sh`: the
   Valhalla routing engine (Rallista valhalla-mobile 0.6.4 xcframework, ~22 MB download,
-  + `tzdata.tar`, sha256-checked) into `modules/nomad-route/ios/Frameworks/`
-  (`NOMAD_ROUTE_SKIP_FETCH=1` skips it). Android gets it from Maven Central.
+  + `tzdata.tar`, sha256-checked) into `modules/offgrid-route/ios/Frameworks/`
+  (`OFFGRID_ROUTE_SKIP_FETCH=1` skips it). Android gets it from Maven Central.
 - Routing packs for testing: `scripts/routing/build-country.sh <country> <dir>` builds a
   country's packs. Only the Valhalla calls run in Docker (`ghcr.io/valhalla/valhalla:3.9.1`); the host
   also needs `python3`, `osmium-tool` and `pyosmium` (and, for maps, `go-pmtiles` and `shapely`),
@@ -77,7 +77,7 @@ npx expo run:android             # same for the emulator / a USB device
 npm start                        # Metro only, for an already installed dev client
 ```
 
-Expo Go does not work: the app needs its own native modules (nomad-zim, nomad-llm,
+Expo Go does not work: the app needs its own native modules (offgrid-zim, offgrid-llm,
 llama.rn, MapLibre).
 
 Release build on the iOS simulator (what the E2E suite and most manual checks use — no
@@ -130,7 +130,7 @@ Unit tests import with `.ts` extensions and no `@/` aliases (Node loads them dir
 
 - iOS simulator logs: `xcrun simctl spawn booted log stream --predicate 'process == "Offgrid"'`;
   JS `console.*` shows there in Release builds too.
-- Android: `adb logcat | grep -E "ReactNativeJS|nomad|kiwix|AndroidRuntime"`.
+- Android: `adb logcat | grep -E "ReactNativeJS|offgrid|kiwix|AndroidRuntime"`.
 - A physical iPhone with a TestFlight build (no Developer Mode needed): `brew install
   libimobiledevice`, plug it in and unlock it. `idevicecrashreport -k <dir>` copies the crash and
   jetsam reports (`-k` keeps them on the phone); `idevicesyslog > log.txt` records the live system
@@ -150,7 +150,7 @@ Unit tests import with `.ts` extensions and no `@/` aliases (Node loads them dir
   dltrace`. CFNetwork's `summary for task` lines in the same log give each request's TCP
   connection and protocol (how the HTTP/2 multiplexing of GitHub ranges was found).
 - Simulator app data: `xcrun simctl get_app_container booted com.deenod.offgrid data`
-  → `Documents/content/…`; the databases are in `Library/Application Support/SQLite/nomad.db` (user data;
+  → `Documents/content/…`; the databases are in `Library/Application Support/SQLite/offgrid.db` (user data;
   open it with `sqlite3`) and `Documents/content/index/search.db` (map search index and emergency points). Drop a
   `.zim` into `Documents/content/zim/` or a `.pmtiles` (named after a region id) into
   `Documents/content/maps/` and relaunch: they are registered at startup.

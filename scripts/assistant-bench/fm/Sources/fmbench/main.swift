@@ -1,4 +1,4 @@
-// Apple Foundation Models bench, mirroring modules/nomad-llm (router + generate).
+// Apple Foundation Models bench, mirroring modules/offgrid-llm (router + generate).
 //   fmbench route <in.jsonl {id, instructions, prompt}> <out.jsonl>
 //   fmbench generate <in.jsonl {id, system, prompt}> <out.jsonl> [default|permissive]
 import Foundation
@@ -10,7 +10,7 @@ struct SearchDecision {
   var search: Bool
   @Guide(description: "If search is true: self-contained search keywords in the user's language, including the conversation topic when the message omits it (e.g. \"tratamiento hipotermia\"). Otherwise empty.")
   var query: String
-  // Same as the app's (modules/nomad-llm SearchDecision): the map fields of phase 1b.
+  // Same as the app's (modules/offgrid-llm SearchDecision): the map fields of phase 1b.
   @Guide(description: "true only if the message asks to find a kind of place near somewhere, directions or travel time to a place, or where the user is; otherwise false")
   var map: Bool
   @Guide(description: "If map is true: nearby, go_nearest, route or where_am_i. Otherwise empty.")
@@ -73,7 +73,7 @@ for line in lines {
       let session = LanguageModelSession(model: model, tools: [], instructions: item["system"] as! String)
       var text = ""
       do {
-        // Streamed, as the app does (modules/nomad-llm): guardrails also judge the partial output.
+        // Streamed, as the app does (modules/offgrid-llm): guardrails also judge the partial output.
         for try await snapshot in session.streamResponse(to: item["prompt"] as! String, options: GenerationOptions(temperature: 0.5, maximumResponseTokens: 600)) {
           text = snapshot.content
         }

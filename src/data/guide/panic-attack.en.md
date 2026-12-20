@@ -15,7 +15,7 @@ source: MedlinePlus, US National Library of Medicine | Panic disorder | https://
 source: Centers for Disease Control and Prevention (CDC) | Coping with a Disaster or Traumatic Event (Avoid) | https://www.cdc.gov/natural-disasters/media/pdfs/2024/08/Coping_with_Disaster_2_English.pdf | 24/04/2024
 source: American College of Nurse-Midwives | Giving Birth "In Place": A Guide to Emergency Preparedness for Childbirth (Call for help) | https://legacy.midwife.org/acnm/files/cclibraryfiles/filename/000000007806/giving_birth_in_place.pdf | 2004
 source: Ministerio de Sanidad (Spain) | Línea 024 de atención a la conducta suicida | https://www.sanidad.gob.es/linea024/ | accessed 01/11/2026
-licence: Written by Nomad Pocket following NHS, MedlinePlus, CDC, ACNM and the Spanish Ministry of Health; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NHS, MedlinePlus, CDC, ACNM and the Spanish Ministry of Health; our own text, GPL-3.0-or-later like the app.
 see: heart-attack, coping, suicidal-thoughts, breathing-difficulty-signs, pregnancy-crisis-prep, labour-signs, childbirth
 keywords: panic attack, anxiety attack, anxiety, I'm suffocating, I can't breathe, short of breath, my heart is racing, heart pounding, palpitations, tingling hands, I'm going to die, fear of dying, nerves, overwhelmed, can't stop crying, can't sleep, haven't slept for days, insomnia, is it a heart attack or anxiety, chest pain and anxiety, scared of giving birth alone, freaking out, calm down
 ---

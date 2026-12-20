@@ -15,7 +15,7 @@ source: Centros para el Control y la Prevención de Enfermedades (CDC) | Newborn
 source: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU. | Deshidratación (síntomas en bebés y niños pequeños) | https://medlineplus.gov/spanish/dehydration.html | 09/01/2024
 source: IFE Core Group | Atención de lactantes que dependen de la alimentación artificial en emergencias (infografía de la Guía operativa v3.0) | https://ennonline.net/sites/default/files/2024-01/supporting-infants-dependent-on-artificial-feeding-during-emergencies-spanish.pdf | 10/2017
 source: Asociación Española de Bancos de Leche Humana | Inicio (qué es un banco de leche) | https://aeblh.org/ | consultada 31/10/2026
-licence: Redactado por Nomad Pocket según los CDC, la FDA y la Guía operativa del IFE Core Group (alimentación de lactantes en emergencias); texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según los CDC, la FDA y la Guía operativa del IFE Core Group (alimentación de lactantes en emergencias); texto propio, GPL-3.0-or-later como la app.
 see: feeding-babies, breastfeeding-stress, dehydration, boiling-water, calling-112
 keywords: se ha acabado la leche de fórmula, se nos ha acabado la leche, no queda leche para el bebé, no encuentro leche de fórmula, no hay leche en polvo, leche de inicio, leche para bebés, qué le doy al bebé, qué le doy a un bebé de 5 meses, bebé de meses sin leche, puedo darle leche de vaca, leche de vaca al bebé, leche entera al bebé, fórmula casera, leche casera para bebé, aguar la leche, poner más agua al biberón, estirar la leche del bebé, bebida de avena para el bebé, leche de soja bebé, otra marca de leche, farmacia de guardia, volver a dar el pecho, relactación, leche materna donada
 ---

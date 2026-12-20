@@ -11,7 +11,7 @@ source: European Resuscitation Council | European Resuscitation Council Guidelin
 source: American Heart Association | 2025 AHA Guidelines for CPR and ECC, Part 7: Adult Basic Life Support (Adult FBAO: Relief of FBAO in special circumstances) | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support | 2025
 source: St John Ambulance | Choking (What to do, step 3: back blows) | https://www.sja.org.uk/first-aid-advice/choking/ | reviewed 28/04/2025
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 5, ¶5-31, 5-34: chest thrusts) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
-licence: Written by Nomad Pocket following ERC Guidelines 2025 (First Aid; Paediatric Life Support), AHA 2025 (Adult Basic Life Support), St John Ambulance and ATP 4-02.11; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2025 (First Aid; Paediatric Life Support), AHA 2025 (Adult Basic Life Support), St John Ambulance and ATP 4-02.11; our own text, GPL-3.0-or-later like the app.
 see: cpr-adult, choking-infant, cpr-child
 keywords: choking, choked on food, something stuck in throat, food stuck in throat, can't breathe, can't speak, can't cough, Heimlich, Heimlich maneuver, abdominal thrusts, back blows, chest thrusts, airway obstruction, child choking, pregnant woman choking, large person choking, hands on throat, swallowed a bone, went down the wrong way, coughing and gasping
 ---

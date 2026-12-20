@@ -9,7 +9,7 @@ basis: CDC, Blast injuries: fact sheets for professionals (h. 2006–2008): Esse
 source: Centros para el Control y la Prevención de Enfermedades (CDC) | Blast injuries: fact sheets for professionals (Essential Facts; Ear Blast Injuries; Blast Extremity Injuries) | https://stacks.cdc.gov/view/cdc/21571 | h. 2006–2008
 source: National Institute on Deafness and Other Communication Disorders (NIDCD), Institutos Nacionales de la Salud de EE. UU. | Noise-Induced Hearing Loss | https://www.nidcd.nih.gov/health/noise-induced-hearing-loss | 16/04/2025
 source: NHS (Reino Unido) | Perforated eardrum (Things you can do) | https://www.nhs.uk/conditions/perforated-eardrum/ | 19/04/2023
-licence: Redactado por Nomad Pocket según los CDC (Blast injuries), el NIDCD y el NHS; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según los CDC (Blast injuries), el NIDCD y el NHS; texto propio, GPL-3.0-or-later como la app.
 see: bleeding, shock, head-injury, eye-injuries, wounds, explosion, carbon-monoxide
 keywords: explosión, después de la explosión, onda expansiva, bombardeo, bomba, no oigo bien, oigo apagado, me pita el oído, pitido en el oído, zumbido, acúfenos, sordo tras la explosión, me duele el oído, me sale sangre del oído, sale líquido del oído, tímpano roto, tímpano perforado, mareo, me falta el aire, toso sangre, dolor en el pecho, dolor de barriga, heridas pequeñas, metralla, es grave
 ---

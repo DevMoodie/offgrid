@@ -13,7 +13,7 @@ source: SVIsual, Spanish Confederation of Deaf People (CNSE) | Características 
 source: ONCE | ¿Sabes cómo pedir ayuda si eres mujer con discapacidad y sufres violencia de género? | https://portal.once.es/empleado/publicaciones/asi-somos/asi-somos-1/asi-somos-304/igualdad/como-pedir-ayuda-si-eres-mujer-con-discapacidad-y-sufres-violencia-de-genero | undated (accessed 31/10/2026)
 source: Madrid City Council | Teleasistencia (e-office) | https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextoid=91316cf6eed2f310VgnVCM1000000b205a0aRCRD&vgnextchannel=61eba38813180210VgnVCM100000c90da8c0RCRD&vgnextfmt=default | undated (accessed 31/10/2026)
 source: European Commission | 112 - the EU's emergency phone number | https://digital-strategy.ec.europa.eu/en/policies/112 | 23/06/2026
-licence: Written by Nomad Pocket following the 112 services of Madrid and Castilla-La Mancha, SVIsual (CNSE), ONCE and the European Commission; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following the 112 services of Madrid and Castilla-La Mancha, SVIsual (CNSE), ONCE and the European Commission; our own text, GPL-3.0-or-later like the app.
 see: calling-112, disabilities-older, bedridden-care, distress-signals, texts-not-calls, phones-batteries
 keywords: I'm deaf, hard of hearing, deaf in one ear, hard for me to talk on the phone, can't speak, text 112, SMS to 112, message 112, accessible 112, sign language, video interpreting, SVIsual, AlertCops, I'm blind, my phone died, no phone, I don't know where I am, ask for help in the street, my carer fainted, my carer is on the floor, I can't get out of bed, bedridden, personal alarm, Hey Siri call 112
 ---

@@ -9,7 +9,7 @@ translatedFrom: en
 source: National Park Service, Olympic National Park | Wilderness Safety (Stream Crossings) | https://www.nps.gov/olym/planyourvisit/wilderness-safety.htm | 19/03/2025
 source: National Park Service, Alaska | River Crossing | https://www.nps.gov/locations/alaska/river-crossing.htm | 22/04/2022
 source: National Park Service, Yosemite National Park | Water Safety (How do I survive?) | https://www.nps.gov/yose/planyourvisit/watersafety.htm | 18/05/2023
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Servicio de Parques Nacionales de EE. UU. (Parque Nacional Olympic, parques de Alaska y Parque Nacional de Yosemite). Traducción de Nomad Pocket.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Servicio de Parques Nacionales de EE. UU. (Parque Nacional Olympic, parques de Alaska y Parque Nacional de Yosemite). Traducción de Offgrid.
 see: flash-flood-camping, car-floodwater, flood, drowning, hypothermia, signalling-rescue, distress-signals
 note: Si alguien se lo lleva la corriente, llama al número de emergencias y no entres en el agua a rescatarlo; mira la tarjeta de ahogamiento.
 keywords: cruzar un río, cruzar el río, cruzar un arroyo, vadear, vadear un río, río crecido, arroyo crecido, riachuelo crecido, barranco con agua, mucha corriente, corriente fuerte, que no me arrastre la corriente, me arrastra la corriente, cómo cruzo un río crecido, sube el agua, no hay puente, cruzar con la mochila, correas de la mochila, bastón, cruzar en grupo, me he caído al río, se lo ha llevado el río, esperar a que baje el agua, darse la vuelta, atrapado al otro lado del río

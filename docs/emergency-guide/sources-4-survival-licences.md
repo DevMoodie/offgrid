@@ -179,7 +179,7 @@ Guardia Civil is the exception (see the last bullet).
 - **CC BY 4.0 inside a GPL app.** It works as separately licensed content. A translation counts as a change,
   so mark it.
 - **Attribution:** "© European Union, <year>. Source: European Commission, <title>, <URL>. Licence CC BY 4.0.
-  Translated/excerpted by Nomad Pocket."
+  Translated/excerpted by Offgrid."
 - **Not checked:** I didn't open the 2025 Preparedness Union Strategy page itself. Confirm that the 72-hour
   text is Commission-owned (not a member-state or third-party graphic) when that card is sourced.
 
@@ -218,7 +218,7 @@ Guardia Civil is the exception (see the last bullet).
 - Check the *current* marking on armypubs. FM 3-05.70 is now distribution C/NOFORN even though older copies
   circulate freely.
 - **Attribution:** "Source: Headquarters, Department of the Army, ATP 3-50.21 *Survival* (September 2018),
-  ¶<x-y>. Approved for public release; distribution is unlimited. Unofficial Spanish translation by Nomad
+  ¶<x-y>. Approved for public release; distribution is unlimited. Unofficial Spanish translation by Offgrid
   Pocket."
 
 ## Not verified (pages refused automated access, or not opened)

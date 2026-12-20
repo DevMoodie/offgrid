@@ -108,8 +108,8 @@ export default function SettingsScreen() {
               {formatBytes(used, undefined, lang)}
             </Text>
           </Row>
-          {/* The whole phone: Nomad, everything else on it, and what's free (the track). It used to fill the phone's
-              whole used share under "Used by Nomad", so its numbers never added up. */}
+          {/* The whole phone: Offgrid, everything else on it, and what's free (the track). It used to fill the phone's
+              whole used share under "Used by Offgrid", so its numbers never added up. */}
           <StackedBar
             parts={[
               { value: total ? used / total : 0, color: colors.accent },

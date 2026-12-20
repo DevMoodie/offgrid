@@ -1,5 +1,5 @@
 // Delivering pushes: APNs for iPhones (apns.ts, HTTP/2 + JWT) and FCM for Android phones that registered through
-// modules/nomad-push (data-only, priority high, shown by the app's own receiver). Returns the registrations whose
+// modules/offgrid-push (data-only, priority high, shown by the app's own receiver). Returns the registrations whose
 // token is dead for good, to delete.
 import { getMessaging, type Message } from 'firebase-admin/messaging';
 import { logger } from 'firebase-functions';

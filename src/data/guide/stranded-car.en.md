@@ -11,7 +11,7 @@ source: Boletín Oficial del Estado | Real Decreto 1428/2003, Reglamento General
 source: Government of La Rioja, SOS Rioja 112 | Uso del 112 | https://www.larioja.org/emergencias-112/es/sos-rioja/uso-112 | undated (accessed 31/10/2026)
 source: National Weather Service (NOAA, US) | Winter Weather Safety: During (In Vehicles) | https://www.weather.gov/safety/winter-during | undated (accessed 31/10/2026)
 source: Bureau of Land Management (US) | Black Rock Desert-High Rock Canyon NCA, visitor information (Vehicle Breakdowns; Leave an Itinerary) | https://www.blm.gov/sites/blm.gov/files/documents/files/NV_Black%20Rock%20Desert_Visitor%20Info.pdf | undated (accessed 31/10/2026)
-licence: Written by Nomad Pocket following Spain's General Traffic Regulations, the DGT, 112, the National Weather Service and the BLM; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Spain's General Traffic Regulations, the DGT, 112, the National Weather Service and the BLM; our own text, GPL-3.0-or-later like the app.
 see: road-accident, winter-storm, carbon-monoxide, hypothermia, phones-batteries, calling-112, signalling-rescue, car-floodwater
 keywords: ran out of petrol, out of fuel, ran out of gas, stranded, broken down, car broke down, breakdown on the road, car won't start, country road, rural road, no signal, no coverage, can't call, V-16 beacon, warning triangles, hi-vis vest, hazard lights, tow truck, roadside assistance, car insurance, stuck in snow, stuck in the car, snow on the road, exhaust pipe, spend the night in the car
 ---

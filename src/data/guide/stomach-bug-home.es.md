@@ -36,7 +36,7 @@ Tenga en cuenta que:
 Después de que alguien tenga diarrea o vomite, siempre limpie bien y desinfecte toda el área de inmediato.
 
 - Use guantes de goma o desechables y limpie toda el área con toallas de papel y bótelas en una bolsa de plástico para basura.
-- Para desinfectar, use una solución de blanqueador con cloro con una concentración de 1000 a 5000 ppm (entre 5 y 25 cucharadas [≈ 75–375 mL, nota de Nomad] de blanqueador con cloro de uso doméstico [con una concentración del 5 al 8 %] por cada galón [≈ 3,8 L, nota de Nomad] de agua) u otro desinfectante registrado en la Agencia de Protección Ambiental (EPA) contra los norovirus.
+- Para desinfectar, use una solución de blanqueador con cloro con una concentración de 1000 a 5000 ppm (entre 5 y 25 cucharadas [≈ 75–375 mL, nota de Offgrid] de blanqueador con cloro de uso doméstico [con una concentración del 5 al 8 %] por cada galón [≈ 3,8 L, nota de Offgrid] de agua) u otro desinfectante registrado en la Agencia de Protección Ambiental (EPA) contra los norovirus.
 - Deje el desinfectante a base de blanqueador con cloro sobre el área afectada por lo menos 5 minutos.
 - Limpie toda el área otra vez con jabón y agua caliente.
 - Lave la ropa, saque la basura y lávese las manos.

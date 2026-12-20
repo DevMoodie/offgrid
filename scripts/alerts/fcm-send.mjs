@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Sends one FCM HTTP v1 data message to an Android registration token (docs/ALERTS_PLAN.md, "Android: FCM over
 // IPC", spike). Data-only with priority HIGH, like the alerts server will: the app's own receiver
-// (modules/nomad-push) shows it, so it looks the same whether the app is open, in the background or swiped away.
+// (modules/offgrid-push) shows it, so it looks the same whether the app is open, in the background or swiped away.
 //
 //   FCM_SERVICE_ACCOUNT=~/.offgrid/secrets/fcm-service-account.json \
 //     node scripts/alerts/fcm-send.mjs <token|@file> [title] [body]

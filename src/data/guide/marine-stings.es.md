@@ -9,7 +9,7 @@ basis: Ministerio de Sanidad, Precaución ante picaduras de medusas (Plan Nacion
 source: Ministerio de Sanidad | Precaución ante picaduras de medusas (Plan Nacional de actuaciones preventivas de los efectos del exceso de temperatura sobre la salud) | https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/publicaciones/docs/precaucionMedusas.pdf | 06/2024
 source: US Army | ATP 4-02.11, Casualty Response, Tactical Combat Casualty Care, and First Aid (ch. 16, ¶16-11 y advertencia) | https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf | 23/03/2026
 source: Servicio Andaluz de Salud | Protocolo asistencial Picaduras. Consulta de reorientación de la demanda (criterios de exclusión; intervenciones: pez araña) | https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/sites/default/files/sincfiles/wsas-media-mediafile_sasdocumento/2020/PICADURAS.pdf | 2020
-licence: Redactado por Nomad Pocket según Ministerio de Sanidad, US Army (ATP 4-02.11) y Servicio Andaluz de Salud; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según Ministerio de Sanidad, US Army (ATP 4-02.11) y Servicio Andaluz de Salud; texto propio, GPL-3.0-or-later como la app.
 see: anaphylaxis, stings-ticks, wounds, burns
 keywords: medusa, me ha picado una medusa, me pica una medusa, picadura de medusa, me duele mucho el brazo, me escuece, quemadura de medusa, agua mala, tentáculos, carabela portuguesa, botella azul, pez araña, escorpión de mar, faneca brava, me ha picado algo en la playa, he pisado algo en la orilla, me duele mucho el pie, agua caliente, agua de mar, agua dulce, socorrista, picadura en el mar, qué hago
 ---

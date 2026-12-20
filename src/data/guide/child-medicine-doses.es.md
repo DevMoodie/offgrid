@@ -11,7 +11,7 @@ source: Agencia Española de Medicamentos y Productos Sanitarios (CIMA) | Dalsy 
 source: Agencia Española de Medicamentos y Productos Sanitarios (CIMA) | Dalsy 40 mg/ml suspensión oral: prospecto (3. Cómo tomar Dalsy) | https://cima.aemps.es/cima/pdfs/p/69726/P_69726.pdf | 01/2026
 source: Agencia Española de Medicamentos y Productos Sanitarios (CIMA) | Aspirina 500 mg comprimidos: prospecto (2. Qué necesita saber; Uso en niños) | https://cima.aemps.es/cima/pdfs/p/2011/P_2011.pdf | 03/2026
 source: NHS (Reino Unido) | High temperature (fever) in children (What to do; Urgent advice; Immediate action required) | https://www.nhs.uk/conditions/fever-in-children/ | 03/01/2024
-licence: Redactado por Nomad Pocket según los prospectos de la AEMPS (Apiretal, Dalsy, Aspirina) y la guía del NHS sobre fiebre en niños; texto propio, GPL-3.0-or-later como la app.
+licence: Redactado por Offgrid según los prospectos de la AEMPS (Apiretal, Dalsy, Aspirina) y la guía del NHS sobre fiebre en niños; texto propio, GPL-3.0-or-later como la app.
 see: fever-children, pain-relievers, dehydration, seizures, poisoning
 keywords: cuánto paracetamol le doy, cuánto paracetamol le puedo dar a un niño de 12 kilos, dosis de paracetamol niños, dosis de ibuprofeno niños, dosis por peso, dosis por kilo, cuántos ml de Apiretal, cuántos ml de Dalsy, Apiretal, Dalsy, Junifen, jarabe para la fiebre, gotas de paracetamol, mi hijo tiene 39 de fiebre, fiebre alta niño, no puedo llamar al pediatra, se puede alternar paracetamol e ibuprofeno, alternar, aspirina niños, me he pasado de dosis, le he dado de más, jeringa dosificadora, cada cuántas horas, bebé con fiebre, Dalsy 20 o 40
 ---

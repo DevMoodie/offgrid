@@ -11,7 +11,7 @@ source: Agencia Española de Medicamentos y Productos Sanitarios (CIMA, Spain) |
 source: Ready.gov, Federal Emergency Management Agency (FEMA) | Build a Kit (Additional Emergency Supplies) | https://www.ready.gov/kit | 01/07/2026
 source: MedlinePlus, US National Library of Medicine | First Aid (Summary) | https://medlineplus.gov/firstaid.html | 22/07/2026
 source: Instituto Nacional de Toxicología y Ciencias Forenses (Spain) | Servicio de Información Toxicológica (the phone number only, as a fact) | https://www.mjusticia.gob.es/es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/servicio-informacion1 | accessed 31/10/2026
-licence: Written by Nomad Pocket following Clínica Universidad de Navarra ("Botiquín"), the AEMPS package leaflet, Ready.gov and MedlinePlus; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following Clínica Universidad de Navarra ("Botiquín"), the AEMPS package leaflet, Ready.gov and MedlinePlus; our own text, GPL-3.0-or-later like the app.
 see: first-aid-kit, medicine-reserve, pain-relievers, child-medicine-doses, dehydration, emergency-kit
 keywords: full first aid kit, complete first aid kit, home first aid kit, family first aid kit, what medicines to keep at home, basic medicines at home, what should a first aid kit have, medicine cabinet, thermometer, saline, sterile saline, bandages, tweezers, face masks, paracetamol, antihistamine, allergy tablets, oral rehydration salts, rehydration sachets, everyone's medicines, emergency phone numbers, where to store medicines, expired medicines, throw away old medicines, first aid kit for an emergency
 ---

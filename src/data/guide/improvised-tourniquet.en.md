@@ -18,11 +18,11 @@ If a TQ is not available, pack the wound and hold direct pressure over the sourc
 
 ## Making one
 
-In constructing one, it is recommended that you fold a cravat (or other pliable material) to a width of approximately 1 ½ to 2 inches [≈ 4–5 cm, Nomad note] and tighten it with some sort of windlass rod (a straight rod that can be used to twist the material tighter). Then secure the rod to ensure it does not loosen.
+In constructing one, it is recommended that you fold a cravat (or other pliable material) to a width of approximately 1 ½ to 2 inches [≈ 4–5 cm, Offgrid note] and tighten it with some sort of windlass rod (a straight rod that can be used to twist the material tighter). Then secure the rod to ensure it does not loosen.
 
 ## Tying it
 
-The wide band of material is made into a loop that fits over the damaged limb, 2-3 inches [≈ 5–7.5 cm, Nomad note] above the site of arterial bleeding, and tied tightly with an overhand knot. Next, lay the rod across the overhand knot. The running ends of the loop are then used to tie another overhand knot on top of the rod forming a square knot with the rod through the center of the knot. The rod is then twisted, applying pressure circumferentially around the limb tight enough to stop the arterial bleeding. Do not tighten the tourniquet more than necessary to stop the bleeding. In the case of amputation, dark oozing blood may continue for a short time. This is the blood trapped in the area between the wound and tourniquet. Fasten the tourniquet to the limb by looping the free ends of the tourniquet over the ends of the stick. Then bring the ends around the limb to prevent the stick from loosening. Tie them together on the side of the limb.
+The wide band of material is made into a loop that fits over the damaged limb, 2-3 inches [≈ 5–7.5 cm, Offgrid note] above the site of arterial bleeding, and tied tightly with an overhand knot. Next, lay the rod across the overhand knot. The running ends of the loop are then used to tie another overhand knot on top of the rod forming a square knot with the rod through the center of the knot. The rod is then twisted, applying pressure circumferentially around the limb tight enough to stop the arterial bleeding. Do not tighten the tourniquet more than necessary to stop the bleeding. In the case of amputation, dark oozing blood may continue for a short time. This is the blood trapped in the area between the wound and tourniquet. Fasten the tourniquet to the limb by looping the free ends of the tourniquet over the ends of the stick. Then bring the ends around the limb to prevent the stick from loosening. Tie them together on the side of the limb.
 
 If bleeding remains, place a second tourniquet side by side to the first tourniquet.
 

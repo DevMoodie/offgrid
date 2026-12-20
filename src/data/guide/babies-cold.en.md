@@ -12,7 +12,7 @@ source: NHS (UK) | Reduce the risk of sudden infant death syndrome (SIDS) | http
 source: NHS (UK) | Hypothermia | https://www.nhs.uk/conditions/hypothermia/ | 09/06/2023
 source: The Lullaby Trust (UK) | Safer sleep in cold weather | https://www.lullabytrust.org.uk/baby-safety/travel-and-weather/cold-weather/ | 03/08/2026
 source: CDC (US) | Preventing Hypothermia | https://www.cdc.gov/winter-weather/prevention/index.html | 25/08/2026
-licence: Written by Nomad Pocket following NICHD (Safe to Sleep), the AAP, the NHS, The Lullaby Trust, CDC and Spain's Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following NICHD (Safe to Sleep), the AAP, the NHS, The Lullaby Trust, CDC and Spain's Ministerio de Sanidad; our own text, GPL-3.0-or-later like the app.
 see: hypothermia, carbon-monoxide, heating-without-power, staying-warm-cold-home, feeding-babies, fever-children
 keywords: baby is cold, keep baby warm, baby at night without heating, no heating and it's cold, how to dress baby for sleep, how many layers for baby, baby sleeping bag, blanket in the cot, hat for sleeping baby, hot water bottle baby, electric blanket baby, heater in baby's room, sleeping with baby, co-sleeping, bed sharing, baby on the sofa, baby has cold hands, cold baby, cold newborn, sweaty baby, SIDS, safe sleep, baby hypothermia, warm up a baby, skin to skin
 ---

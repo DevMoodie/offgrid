@@ -29,7 +29,7 @@ Los siguientes son signos de advertencia de hipotermia:
 
 ## No espere, tome medidas
 
-La hipotermia es una emergencia médica. Si nota algunos de estos signos, tómele la temperatura a esa persona. Si está por debajo de 95 °F [≈ 35 °C, nota de Nomad], ¡busque atención médica inmediatamente!
+La hipotermia es una emergencia médica. Si nota algunos de estos signos, tómele la temperatura a esa persona. Si está por debajo de 95 °F [≈ 35 °C, nota de Offgrid], ¡busque atención médica inmediatamente!
 
 ### Si no puede conseguir atención médica inmediatamente, intente que la persona recupere el calor corporal.
 

@@ -7,7 +7,7 @@ health: yes
 kind: translation
 translatedFrom: en
 source: Centers for Disease Control and Prevention (CDC) | About Venous Thromboembolism (Blood Clots) (Key points; Signs and symptoms; Prevention; Testing and diagnosis) | https://www.cdc.gov/blood-clots/about/index.html | 05/03/2025
-licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Nomad Pocket, sin respaldo de los CDC.
+licence: Dominio público (obra del Gobierno de EE. UU.). Fuente: Centros para el Control y la Prevención de Enfermedades (CDC). Traducción de Offgrid, sin respaldo de los CDC.
 note: En España llame al 112 si hay falta de aire, dolor en el pecho, tos con sangre o desmayo (posible embolia pulmonar), y no conduzca usted mismo. Si solo hay signos de trombo en la pierna, vaya al médico el mismo día.
 see: breathing-difficulty-signs, heart-attack, bedridden-care, after-birth-warning-signs, caring-sick-person
 keywords: trombo, trombo en la pierna, coágulo en la pierna, trombosis, trombosis venosa profunda, TVP, flebitis, se me ha hinchado una pierna, pierna hinchada, una pierna más gorda que la otra, me duele la pantorrilla, dolor en el gemelo, gemelo hinchado, pierna caliente y roja, llevo días en la cama, encamado, después de una operación, viaje largo, embarazada con la pierna hinchada, embolia pulmonar, me falta el aire, dolor en el pecho al respirar, tos con sangre, cómo evitar trombos, ejercicios de piernas en la cama

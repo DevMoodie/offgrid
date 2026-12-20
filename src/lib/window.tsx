@@ -5,7 +5,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
 
-import { FoldView } from '../../modules/nomad-fold';
+import { FoldView } from '../../modules/offgrid-fold';
 import { windowLayout, type Fold, type WindowLayout } from './window-core';
 
 const useFold = create<{ fold: Fold | null }>(() => ({ fold: null }));

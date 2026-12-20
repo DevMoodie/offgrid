@@ -31,4 +31,4 @@ NEVER turn power on or off yourself or use an electric tool or appliance while s
 
 All electrical equipment and appliances must be completely dry before returning them to service. Have a certified electrician check these items if there is any question.
 
-Never use a generator, pressure washer, or any gasoline-powered engine inside your home, basement, or garage or less than 20 feet [≈ 6 m, Nomad note] from any window, door, or vent.
+Never use a generator, pressure washer, or any gasoline-powered engine inside your home, basement, or garage or less than 20 feet [≈ 6 m, Offgrid note] from any window, door, or vent.

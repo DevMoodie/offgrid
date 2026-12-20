@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.offgridcarplay'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.offgridcarplay"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  // The car starts the app's JS without an activity (CarJs: React host, headless task).
+  implementation 'com.facebook.react:react-android'
+  // Android Auto's Car App Library (AndroidX, Apache-2.0: no Google Play services).
+  implementation "androidx.car.app:app:1.7.0"
+  // The car's map: the same MapLibre Native maplibre-react-native ships (its gradle.properties, nativeVersion).
+  implementation "org.maplibre.gl:android-sdk-opengl:13.6.1"
+}

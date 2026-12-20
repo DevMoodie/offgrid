@@ -10,7 +10,7 @@ source: European Resuscitation Council | European Resuscitation Council Guidelin
 source: European Resuscitation Council | European Resuscitation Council Guidelines 2025: Paediatric Life Support (Paediatric basic life support: recovery position) | https://doi.org/10.1016/j.resuscitation.2025.110767 | 2025
 source: St John Ambulance | How to put someone in the recovery position (What to do, steps 2 and 8) | https://www.sja.org.uk/first-aid-advice/recovery-position/ | reviewed 28/04/2025
 source: St John Ambulance Cymru | Recovery Position (Note: pregnant casualty) | https://www.sjacymru.org.uk/en/page/recovery-position | accessed 31/10/2026
-licence: Written by Nomad Pocket following ERC Guidelines 2025 (First Aid; Paediatric Life Support) and St John Ambulance; our own text, GPL-3.0-or-later like the app.
+licence: Written by Offgrid following ERC Guidelines 2025 (First Aid; Paediatric Life Support) and St John Ambulance; our own text, GPL-3.0-or-later like the app.
 see: cpr-adult, cpr-child
 keywords: recovery position, unconscious but breathing, passed out, fainted, unresponsive, put on their side, lay on side, side position, won't wake up, breathing but not answering, vomiting while unconscious, drunk passed out, keep airway open, roll onto side, how do I put them on their side, pregnant woman unconscious, so they don't choke on vomit
 ---
