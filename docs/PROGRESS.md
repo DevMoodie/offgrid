@@ -439,13 +439,21 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Alerts server: the rate limit can't be dodged
+
+- The limits per IP read `req.ip`, the first `X-Forwarded-For` address, which the caller writes: a new made-up address
+  each time had no limit. `callerIp()` takes the last one, which Google's front end appends (checked on the deployed
+  server, on both its URLs); IPv6 counts by /64. Deployed and tried live: 63 requests with 63 made-up addresses, 60
+  let through, then 429.
+- The whole pushed history (541 commits, branches, tags) searched for keys: none, nor the real APNs, test-push or
+  Firebase values.
+
 ### 2026-12-20 — Setup counts only the steps it shows; "Complete" leads to what is missing
 
 - With official alerts already on, a second run of the wizard went from step 3 to 5 of 5. The step isn't counted now
   (4 steps). With everything already downloaded, the last step no longer talks about completing the downloads.
 - Home's "Complete" always opened the wizard, also with only the family plan and the emergency bag missing, which the
   wizard can't fill in. `features/home/complete-core.ts` (tested) sends each case to its own screen.
-
 
 ### 2026-12-20 — Android's health gate in the app's other ten languages
 
@@ -477,16 +485,6 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 **Pending:** not tried with a real model (Apple's was unavailable on the Mac, no `llama-server`) or in the app. Outside es/en, checked and left as it is:
 - Map questions: none of 50 typed ones is understood, and a model's map call is dropped too (`intentFromModel` wants es/en words).
-
-### 2026-12-20 — Alerts server: the rate limit can't be dodged
-
-- The limits per IP read `req.ip`, the first `X-Forwarded-For` address, which the caller writes: a new made-up address
-  each time had no limit. `callerIp()` takes the last one, which Google's front end appends (checked on the deployed
-  server, on both its URLs); IPv6 counts by /64. Deployed and tried live: 63 requests with 63 made-up addresses, 60
-  let through, then 429.
-- The whole pushed history (541 commits, branches, tags) searched for keys: none, nor the real APNs, test-push or
-  Firebase values.
-
 
 ### 2026-12-20 — Guide and assistant: nested bullets on their own indented lines
 
