@@ -13,6 +13,7 @@ import { Badge, Button, Card, Chip, IconBadge, IconButton, ListGroup, ListRow, T
 import { callPhones } from '@/features/maps/call';
 import { compassSector, formatLatLon, formatUtm, toUtm, type LatLon } from '@/features/maps/geo';
 import { addMarker } from '@/features/maps/markers';
+import { openFromTab } from '@/features/maps/open-sheet';
 import { TowardArrow } from '@/features/maps/TowardArrow';
 import { startGuidance, useGuidance } from '@/features/maps/guidance';
 import { distanceWithDirection, kindColor, kindIcon, kindLabel } from '@/features/maps/labels';
@@ -512,7 +513,7 @@ export function MapAnswerCard({ card, messageId }: { card: MapCard; messageId?: 
                 title={t('map.tripDownload', { name: card.region.name })}
                 icon={Download}
                 variant="accent"
-                onPress={() => router.push({ pathname: '/maps/download', params: { regionId: card.region.id } }, { withAnchor: true })}
+                onPress={() => openFromTab({ pathname: '/maps/download', params: { regionId: card.region.id } })}
               />
             </View>
           ) : null}
@@ -619,7 +620,7 @@ export function MapAnswerCard({ card, messageId }: { card: MapCard; messageId?: 
         ) : card.reason === 'noMeeting' ? (
           <Button title={t('map.setMeeting')} icon={MapPin} variant="secondary" size="sm" onPress={() => router.push('/prepare/plan')} />
         ) : card.reason === 'noIndex' || card.reason === 'noPoints' ? (
-          <Button testID="map-answer-maps" title={t('map.openMaps')} icon={MapPin} variant="secondary" size="sm" onPress={() => router.navigate('/maps/regions', { withAnchor: true })} />
+          <Button testID="map-answer-maps" title={t('map.openMaps')} icon={MapPin} variant="secondary" size="sm" onPress={() => openFromTab('/maps/regions')} />
         ) : null;
       return (
         <View style={styles.card} testID="map-answer">

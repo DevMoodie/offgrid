@@ -439,6 +439,17 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Android: a map sheet opened from another tab no longer stays a sliver
+
+- Home's "Emergency services nearby" opened the Maps tab with only a strip of its sheet showing, and the setup's map
+  download opens the same way. react-native-screens sizes a sheet once, as it is created, from its stack's height, and
+  a tab still hidden has none (4.30.0; the same code on its main branch). `openFromTab` (features/maps/open-sheet.ts)
+  opens the map first and the sheet once the map is in front and has a size. Use it for any new link to `/maps/…` from
+  another tab. iPhone goes as before.
+- Seen on an Android phone screen: the sheet four times in a row, with Maps never opened, opened before and left with
+  its sheet open; back to the map; the country download from Home's list. Not seen: the two links in the assistant's
+  map answers, which use the same function.
+
 ### 2026-12-20 — Side bar and two columns on iPad, Android tablets and folding phones
 
 - On a wide window the tab bar stands at the side, with Downloads and Settings at its foot, and the screens use two
@@ -451,8 +462,8 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 - iPhone Duo keeps its camera and clock in a strip down the right side (an 84 pt right inset, no top one). It covered
   the settings button on Home, text in the setup and the map's first buttons. `components/screen-layout.tsx`, the
   `screenLayout` of every stack, keeps screens clear of it, measured where each one really is; the map runs under it and
-  moves only its buttons and cards. **Not seen yet with that wrapper: an ordinary iPhone, an iPad and Android**, and the
-  Library on the Duo.
+  moves only its buttons and cards. Seen since on an iPad on its side and an Android phone. **Not seen yet with that
+  wrapper: an ordinary iPhone**, and the Library on the Duo.
 - Bugs found on the way, on phones too:
   - Home kept the old emergency number after a change of country until a restart: the React Compiler caches a call
     without arguments for good. `emergencyNumber()` now gets the two countries it depends on.

@@ -41,6 +41,7 @@ import { PlaceCard } from '@/features/maps/PlaceCard';
 import { useRoutePreview } from '@/features/maps/route-preview';
 import { RoutePreviewCard } from '@/features/maps/RoutePreviewCard';
 import { PointsGlyph } from '@/features/maps/PointDot';
+import { openWaitingSheet } from '@/features/maps/open-sheet';
 import { getRegion, regionName, type Region } from '@/features/maps/regions';
 import { SpeedBadge } from '@/features/maps/SpeedBadge';
 import { showPlace, useMapUi } from '@/features/maps/store';
@@ -189,6 +190,10 @@ export default function MapScreen() {
     [],
   );
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const laidOut = size.height > 0;
+  useEffect(() => {
+    if (tabFocused && laidOut) openWaitingSheet();
+  }, [tabFocused, laidOut]);
   const [panelHeight, setPanelHeight] = useState(0);
   const [bannerHeight, setBannerHeight] = useState(0);
 

@@ -54,6 +54,7 @@ import { useReadiness, type ReadinessItem, type ReadinessKey } from '@/features/
 import { callPhones } from '@/features/maps/call';
 import { usePreparingCountries } from '@/features/maps/countries';
 import { useEmergencyNumber } from '@/features/maps/emergency';
+import { openFromTab } from '@/features/maps/open-sheet';
 import { formatLatLon, type LatLon } from '@/features/maps/geo';
 import { useUpdates } from '@/features/updates/updates';
 import { formatBytes } from '@/lib/format';
@@ -331,7 +332,7 @@ export default function HomeScreen() {
       </View>
     </Tile>
   );
-  const nearby = <SmallTile testID="home-emergency" icon={Siren} title={t('crisis.nearby')} onPress={() => router.navigate(columns ? '/maps' : '/maps/emergency', { withAnchor: true })} />;
+  const nearby = <SmallTile testID="home-emergency" icon={Siren} title={t('crisis.nearby')} onPress={() => (columns ? router.navigate('/maps') : openFromTab('/maps/emergency'))} />;
   const guide = HEALTH_FEATURES ? (
     <SmallTile testID="home-first-aid" icon={HeartPulse} title={t('crisis.firstAid')} onPress={() => router.push('/guide')} />
   ) : (
@@ -377,7 +378,7 @@ export default function HomeScreen() {
             <ChevronForward size={18} color={colors.textTertiary} />
           )
         }
-        onPress={() => router.push(i.href as Href, { withAnchor: true })}
+        onPress={() => openFromTab(i.href as Href)}
       />
     );
   };
@@ -407,7 +408,7 @@ export default function HomeScreen() {
           </Text>
         )}
       </View>
-      {complete ? <Button testID="home-complete" title={t('ready.complete')} size="sm" onPress={() => router.push(complete, { withAnchor: true })} /> : null}
+      {complete ? <Button testID="home-complete" title={t('ready.complete')} size="sm" onPress={() => openFromTab(complete)} /> : null}
     </Row>
   );
 
@@ -518,7 +519,7 @@ export default function HomeScreen() {
               </Text>
             </Row>
             {complete ? (
-              <Button testID="home-complete" title={t('ready.complete')} size="sm" onPress={() => router.push(complete, { withAnchor: true })} />
+              <Button testID="home-complete" title={t('ready.complete')} size="sm" onPress={() => openFromTab(complete)} />
             ) : (
               <Text variant="caption" color="textSecondary" numberOfLines={2}>
                 {readyHint}
