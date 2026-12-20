@@ -1,5 +1,6 @@
 /// <reference types="node" />
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
 import {
@@ -17,13 +18,17 @@ import {
   extractKeywords,
   followUpTopic,
   formatSources,
+  answerLanguage,
   guardNotFound,
   guessIntent,
+  isEnglishQuery,
   isHealthQuestion,
+  latinLength,
   mergeRanked,
   noHealthAnswer,
   nominalize,
   normalize,
+  NO_LIBRARY_ANSWER,
   NOT_FOUND_ANSWER,
   packContext,
   parseToolArgs,
@@ -44,6 +49,7 @@ import {
   systemPrompt,
   tokenize,
   trimHistory,
+  type AnswerLang,
   type Chunk,
   type SourceRef,
   type Turn,
@@ -516,11 +522,12 @@ describe('relevance', () => {
 });
 
 describe('tool calls', () => {
-  test('searchToolSpec describes search_library with a query, plus an English one for Spanish', () => {
+  test('searchToolSpec describes search_library with a query, plus an English one unless the question is in English', () => {
     const es = searchToolSpec('es');
     assert.equal(es.function.name, SEARCH_TOOL_NAME);
     assert.deepEqual(es.function.parameters.required, ['query', 'query_en']);
     assert.deepEqual(searchToolSpec('en').function.parameters.required, ['query']);
+    assert.deepEqual(searchToolSpec('ko').function.parameters.required, ['query', 'query_en']);
   });
 
   test('parseToolArgs adds the English query when there is one', () => {
@@ -684,5 +691,69 @@ describe('guardNotFound: no answers from memory after a search', () => {
   test('the fixed answer reads as "not found" itself (no sources attached)', () => {
     assert.deepEqual(sourcesToShow(NOT_FOUND_ANSWER.es, [{ n: 1 }]), []);
     assert.deepEqual(sourcesToShow(NOT_FOUND_ANSWER.en, [{ n: 1 }]), []);
+  });
+});
+
+describe('the app’s other languages', () => {
+  const LANGS = Object.keys(NOT_FOUND_ANSWER) as AnswerLang[];
+
+  test('every language has its fixed answers', () => {
+    assert.equal(LANGS.length, 12);
+    for (const lang of LANGS) {
+      assert.deepEqual(sourcesToShow(NOT_FOUND_ANSWER[lang], [{ n: 1 }]), [], lang);
+      assert.equal(guardNotFound(`${NOT_FOUND_ANSWER[lang]} X`, lang), NOT_FOUND_ANSWER[lang], lang);
+      // It names the switch as the app does.
+      const { composer } = JSON.parse(readFileSync(new URL(`../../i18n/locales/${lang}/assistant.json`, import.meta.url), 'utf8'));
+      assert.ok(NO_LIBRARY_ANSWER[lang].includes(composer.useLibrary), lang);
+      assert.ok(noHealthAnswer(lang, '117').includes('117'), lang);
+    }
+    for (const answers of [NOT_FOUND_ANSWER, NO_LIBRARY_ANSWER]) assert.equal(new Set(Object.values(answers)).size, 12);
+    assert.equal(new Set(LANGS.map((l) => noHealthAnswer(l, '112'))).size, 12);
+  });
+
+  test('a model saying "not found" in its own words is cut too, an answer about not finding something is not', () => {
+    const said: Partial<Record<AnswerLang, string>> = {
+      fr: 'Je n’ai pas trouvé cela dans votre bibliothèque. Mais en général…',
+      de: 'Das habe ich nicht in deiner Bibliothek gefunden. Allgemein gilt…',
+      tr: 'Kitaplığınızda bu bilgi bulunamadı. Genel olarak…',
+      ru: 'Я не нашёл этого в вашей библиотеке. Обычно…',
+      ar: 'لم أعثر على ذلك في مكتبتك. عادةً…',
+      ur: 'مجھے یہ آپ کی لائبریری میں نہیں ملا۔ عام طور پر…',
+      hi: 'मुझे यह आपकी लाइब्रेरी में नहीं मिला। आम तौर पर…',
+      ja: 'ライブラリで見つかりませんでした。一般的には…',
+      ko: '라이브러리에서 찾을 수 없습니다. 일반적으로…',
+    };
+    for (const [lang, text] of Object.entries(said)) assert.equal(guardNotFound(text, lang as AnswerLang), NOT_FOUND_ANSWER[lang as AnswerLang], lang);
+    for (const text of ['Si vous n’avez pas trouvé d’abri, restez dans la voiture.', 'Если вы не нашли укрытие, лягте на землю.', '避難所が見つかりません。その場合は…']) assert.equal(guardNotFound(text, 'fr'), text);
+  });
+
+  test('a question is in the app’s language unless it plainly isn’t', () => {
+    // Their words would count as Spanish or English ones.
+    assert.equal(answerLanguage('Que mettre dans un sac d’urgence ?', 'fr'), 'fr');
+    assert.equal(answerLanguage('Was gehört in einen Notfallrucksack?', 'de'), 'de');
+    assert.equal(answerLanguage('应急包里要放什么？', 'zh'), 'zh');
+    assert.equal(answerLanguage('CPR', 'ja'), 'ja');
+    assert.equal(answerLanguage('How do I make a fire?', 'ko'), 'en');
+    assert.equal(answerLanguage('¿Cómo hago fuego?', 'fr'), 'es');
+    // Spanish and English as before: the message's, or the conversation's.
+    assert.equal(answerLanguage('How do I make a fire?', 'es'), 'en');
+    assert.equal(answerLanguage('ok', 'en', '¿Cómo hago fuego?'), 'es');
+    assert.ok(isEnglishQuery('emergency kit contents', 'zh'));
+    assert.ok(!isEnglishQuery('应急包', 'zh'));
+    assert.ok(!isEnglishQuery('emergency kit for the car', 'en'));
+  });
+
+  test('the prompt names the language to answer in', () => {
+    assert.match(systemPrompt('en', 'sources'), /Always answer in English/);
+    assert.match(systemPrompt('es', 'sources'), /Responde siempre en español/);
+    for (const lang of LANGS.filter((l) => l !== 'es' && l !== 'en')) assert.doesNotMatch(systemPrompt(lang, 'sources'), /answer in English/);
+    assert.match(systemPrompt('ja', 'tools'), /Always answer in Japanese/);
+  });
+
+  test('denser scripts take more of the budget', () => {
+    assert.equal(latinLength('Información útil'), 16);
+    assert.equal(latinLength('应急包'), 11);
+    const ranked = [{ item: { sourceKey: 'a', title: '水', text: '水'.repeat(300), index: 0 }, score: 1 }];
+    assert.equal(packContext(ranked, () => ({ itemId: 'a', path: 'a', title: '水' }), 700).sources.length, 0);
   });
 });

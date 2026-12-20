@@ -40,6 +40,15 @@ export const SUGGESTIONS: Suggestion[] = [
   { key: 'water', card: 'boiling-water', vital: false },
 ];
 
+/**
+ * The card of a question that is one of these, word for word (`text`: a key's text in the app's language). In the
+ * languages whose search matches pieces of words (guide/extra-terms.ts) the tap must land on it too, also when
+ * the card is only in English.
+ */
+export function suggestedCard(question: string, text: (key: string) => string): string | undefined {
+  return SUGGESTIONS.find((s) => text(s.key) === question)?.card;
+}
+
 /** The suggestions this screen can offer: cards this build shows, only vital ones without a model, none about another number. */
 export function availableSuggestions(hasCard: (id: string, key: string) => boolean, modelReady: boolean, emergencyNumber: string): Suggestion[] {
   return SUGGESTIONS.filter((s) => hasCard(s.card, s.key) && (modelReady || s.vital) && (!s.number || s.number === emergencyNumber));

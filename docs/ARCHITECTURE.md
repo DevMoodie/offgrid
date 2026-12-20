@@ -1375,9 +1375,9 @@ started on the phone shows in the car and the other way round.
   (the round-robin used to stop at 8 in all, leaving the oldest installs out) → up to 8 distinct articles
   (redirects counted once, one copy of a title found in two archives) → chunks of 650 chars → BM25 (with title and search-rank
   boosts) → drop chunks sharing too few question terms (`relevantChunks`) → pack the
-  best chunks into the model's budget as numbered sources. **Bilingual**: a Spanish question's tool call
-  carries `query_en` too (`searchToolSpec`, `parseToolArgs`; Apple's router query counts when it is English);
-  then archives whose item language is English (`archiveLanguage`) are searched with it, as a separate half
+  best chunks into the model's budget as numbered sources. **Bilingual**: the tool call of a question that isn't in English
+  carries `query_en` too (`searchToolSpec`, `parseToolArgs`; Apple's router query counts when it is English, `isEnglishQuery`);
+  for Spanish, archives whose item language is English (`archiveLanguage`) are searched with it, as a separate half
   (`gather`) ranked against the English query, without the lead fallback, and the two rankings are merged scaled
   to each one's best chunk (`mergeRanked`: 8 at most, under 0.4 of the best dropped; with 16 the 4B model
   garbled more sources into harmful advice). Before, Spanish
@@ -1484,8 +1484,8 @@ started on the phone shows in the car and the other way round.
   official source published in that language with a licence that allows it (`docs/GUIDE_SOURCES.md`, `docs/guide-review/`).
   `cardText` gives the reader's language or falls back to English, and the guide screens say so. In those
   languages the assistant answers with a vital card only when the question names its emergency (`vital-terms.ts`, strict
-  patterns per language: no symptoms alone, no preparing, no baby or child for the adult CPR card); there's no search
-  index for them, so the model gets no card as a source. Such an answer keeps "Search my library" under it.
+  patterns per language: no symptoms alone, no preparing, no baby or child for the adult CPR card). Other questions give the
+  model cards as sources (below). Such an answer keeps "Search my library" under it.
   When no model is ready and the language lacks the card, the English one answers (`englishVitalCard`), under the
   guide's "these are in English" line. Its terms are in `english-terms.ts`: a new vital card needs a pattern there for each
   language that lacks it (a test fails otherwise), placed before any more general card.
@@ -1516,7 +1516,11 @@ started on the phone shows in the car and the other way round.
   alone the same way (bench `--cards=all`); the app uses `'vital'` (on 65 unseen questions `'all'` picked a wrong
   card 4 times in 16).
 - **As sources** (`rag.ts`). Otherwise up to two cards with coverage ≥ 0.2 are chunked and ranked as their own
-  list, which leads `mergeRanked`, so the model sees them first among the library's passages. A guide chip
+  list, which leads `mergeRanked`, so the model sees them first among the library's passages. In the other ten languages
+  (`extraGuideRanked`) a suggested question gives its own card (`suggestedCard`); any other searches the cards of that language,
+  indexed by pieces of words (`extra-terms.ts`: pairs of characters in Chinese, Japanese and Korean, five letters in the rest), then the
+  English ones with the model's `query_en` (`extraSourceCards`), never a vital card only in English (`mayBeSource`). On Android only
+  suggested questions do, until `isHealthQuestion` reads those languages. A guide chip
   (or [n]) opens `/guide/[id]`. `hasLibrary()` counts the guide, so a question is searched even with no archive.
 - **UI.** `/guide` (Home's "Primeros auxilios" on iOS): sections, search, vital badge. `/guide/[id]`: the text,
   Nomad's notes in a card, provenance, URLs and licence, related cards.

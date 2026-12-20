@@ -3,8 +3,8 @@
 // construction. No React Native or `@/` imports so `node --test` can load it.
 
 export type Lang = 'es' | 'en';
-/** The fixed answers below also exist in Chinese; the app's other languages still show them in English. */
-export type AnswerLang = Lang | 'zh';
+/** The app's languages. The prompts below exist in Spanish and English: the other ten use the English ones, told which language to answer in. */
+export type AnswerLang = Lang | 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko' | 'zh';
 
 // ---------------------------------------------------------------------------
 // Tokenizer
@@ -108,6 +108,37 @@ export function languageEvidence(text: string): Lang | null {
   if (/[áéíóú]/i.test(text)) es += 1;
   if (es === en) return null;
   return es > en ? 'es' : 'en';
+}
+
+/** Scripts that tell the app's language from Spanish and English; French, German and Turkish share theirs. */
+const OWN_SCRIPT: Partial<Record<AnswerLang, RegExp>> = {
+  ar: /\p{Script=Arabic}/u,
+  ur: /\p{Script=Arabic}/u,
+  hi: /\p{Script=Devanagari}/u,
+  ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,
+  ko: /\p{Script=Hangul}/u,
+  ru: /\p{Script=Cyrillic}/u,
+  zh: /\p{Script=Han}/u,
+};
+
+/**
+ * The language to answer in. With the app in Spanish or English, the one of the two the message is in; short ones
+ * ("ok", "gracias") follow the conversation (`earlier`: the person's messages so far). In the other languages it's
+ * the app's, whose words would count as Spanish or English ones ("que", "was"), unless the message is plainly not in it.
+ */
+export function answerLanguage(question: string, appLang: AnswerLang, earlier = ''): AnswerLang {
+  if (appLang === 'es' || appLang === 'en') return detectLanguage(question, earlier ? detectLanguage(earlier, appLang) : appLang);
+  const script = OWN_SCRIPT[appLang];
+  if (script?.test(question)) return appLang;
+  if (/[¿¡ñ]/i.test(question)) return 'es';
+  return script && languageEvidence(question) === 'en' ? 'en' : appLang;
+}
+
+/** Whether a query the model wrote for a question in `lang` is in English: Apple's router often translates. */
+export function isEnglishQuery(query: string, lang: AnswerLang): boolean {
+  if (lang === 'en') return false;
+  const script = OWN_SCRIPT[lang];
+  return script ? !script.test(query) : languageEvidence(query) === 'en';
 }
 
 // ---------------------------------------------------------------------------
@@ -404,6 +435,20 @@ export function readableDocTitle(title: string, archiveTitle: string): string {
 
 /** Answers that say the library had nothing ("No lo he encontrado en tu biblioteca"). */
 const NOT_FOUND_RE = /no lo he encontrado|no he encontrado|couldn['’]?t find|could not find|did not find|didn['’]?t find|书库[^，。]{0,8}(?:没有?找到|未找到|找不到)|(?:没有?|未能?)在[^，。]{0,8}书库[^，。]{0,4}找到/i;
+/** The same in the other languages, the library's name and "not found" in one sentence, in any order: [library, not found]. */
+const NOT_FOUND_ELSEWHERE: [RegExp, RegExp][] = [
+  [/biblioth[eè]que/i, /(?:pas|rien).{0,25}trouv/i],
+  [/bibliothek/i, /(?:nichts?|kein\p{L}*)\s.{0,50}(?:gefunden|finden)/iu],
+  [/kitaplı[ğk]|kütüphane/i, /bul(?:a|una)mad|bulunmad/i],
+  [/библиотек/i, /не (?:удалось )?(?:на[йш]|обнаруж)/i],
+  [/مكتبت/, /لم (?:أجد|أعثر|يتم العثور|أتمكن من العثور)|تعذّ?ر العثور/],
+  [/لائبریری/, /(?:نہیں|نہ) مل/],
+  [/लाइब्रेरी|पुस्तकालय/, /नहीं मिल/],
+  [/ライブラリ|図書館/, /見つかりません|見つからな|見つけられ/],
+  [/라이브러리|도서관/, /찾지 못|찾을 수 없|못 찾/],
+];
+const saysNotFound = (text: string) =>
+  NOT_FOUND_RE.test(text) || text.split(/[.!?。！？؟۔।\n]/).some((s) => NOT_FOUND_ELSEWHERE.some(([library, missing]) => library.test(s) && missing.test(s)));
 /** The not-found sentence alone, as the model's first line, before an answer that cites sources. */
 const LONE_NOT_FOUND_RE = /^\s*(?:no lo he encontrado en tu biblioteca|i couldn['’]?t find this in your library)[.!]?\s*\n+/i;
 
@@ -416,6 +461,15 @@ export const NOT_FOUND_ANSWER: Record<AnswerLang, string> = {
   es: 'No lo he encontrado en tu biblioteca. Para no darte información que podría ser incorrecta, no respondo de memoria. Prueba con otras palabras o descarga guías sobre el tema en Biblioteca.',
   en: "I couldn't find this in your library. So as not to give you information that could be wrong, I don't answer from memory. Try other words, or download guides on the topic from the Library.",
   zh: '在你的书库中没有找到相关内容。为避免给出可能有误的信息，我不会凭记忆回答。请换个说法再试，或到书库下载相关指南。',
+  fr: 'Je n’ai rien trouvé à ce sujet dans votre bibliothèque. Pour ne pas vous donner d’information qui pourrait être fausse, je ne réponds pas de mémoire. Essayez avec d’autres mots, ou téléchargez des guides sur le sujet dans la Bibliothèque.',
+  de: 'Dazu habe ich in deiner Bibliothek nichts gefunden. Um dir keine möglicherweise falschen Informationen zu geben, antworte ich nicht aus dem Gedächtnis. Versuch es mit anderen Worten oder lade in der Bibliothek Ratgeber zum Thema herunter.',
+  tr: 'Bunu kitaplığınızda bulamadım. Yanlış olabilecek bir bilgi vermemek için ezberden yanıt vermiyorum. Başka sözcüklerle deneyin veya Kitaplık’tan konuyla ilgili rehberler indirin.',
+  ru: 'В вашей библиотеке ничего об этом не нашлось. Чтобы не дать вам неверных сведений, я не отвечаю по памяти. Попробуйте спросить другими словами или загрузите руководства по этой теме в Библиотеке.',
+  ar: 'لم أجد هذا في مكتبتك. حتى لا أعطيك معلومات قد تكون خاطئة، لا أجيب من الذاكرة. جرّب كلمات أخرى، أو نزّل أدلة عن الموضوع من المكتبة.',
+  ur: 'یہ آپ کی لائبریری میں نہیں ملا۔ غلط معلومات سے بچنے کے لیے میں یادداشت سے جواب نہیں دیتا۔ دوسرے الفاظ میں پوچھیں، یا لائبریری سے اس موضوع کی گائیڈز ڈاؤن لوڈ کریں۔',
+  hi: 'यह आपकी लाइब्रेरी में नहीं मिला। गलत जानकारी न देने के लिए मैं याददाश्त से जवाब नहीं देता। दूसरे शब्दों में पूछें, या लाइब्रेरी से इस विषय की गाइड डाउनलोड करें।',
+  ja: 'ライブラリには見つかりませんでした。誤った情報をお伝えしないよう、記憶だけでは回答しません。別の言葉で試すか、ライブラリからこのテーマのガイドをダウンロードしてください。',
+  ko: '라이브러리에서 관련 내용을 찾지 못했어요. 틀릴 수 있는 정보를 드리지 않기 위해 기억에 의존해 답하지 않아요. 다른 말로 다시 물어보거나, 라이브러리에서 관련 가이드를 다운로드하세요.',
 };
 
 /** The same when there is no library at all to look in (with "Use my library" on): a question gets no answer from memory. */
@@ -423,6 +477,15 @@ export const NO_LIBRARY_ANSWER: Record<AnswerLang, string> = {
   es: 'Aún no tienes guías ni artículos en tu biblioteca, así que no puedo comprobarlo. Para no darte información que podría ser incorrecta, no respondo de memoria. Descarga guías en Biblioteca, o desactiva «Usar mi biblioteca» para hablar solo con el modelo.',
   en: "Your library has no guides or articles yet, so I can't check this. So as not to give you information that could be wrong, I don't answer from memory. Download guides from the Library, or turn off \"Use my library\" to talk to the model alone.",
   zh: '你的书库里还没有指南或文章，我无法核实。为避免给出可能有误的信息，我不会凭记忆回答。请到书库下载指南，或关闭“使用我的书库”，只与模型对话。',
+  fr: 'Votre bibliothèque ne contient encore ni guide ni article, je ne peux donc pas vérifier. Pour ne pas vous donner d’information qui pourrait être fausse, je ne réponds pas de mémoire. Téléchargez des guides dans la Bibliothèque, ou désactivez « Utiliser ma bibliothèque » pour parler seulement avec le modèle.',
+  de: 'In deiner Bibliothek gibt es noch keine Ratgeber oder Artikel, deshalb kann ich das nicht prüfen. Um dir keine möglicherweise falschen Informationen zu geben, antworte ich nicht aus dem Gedächtnis. Lade Ratgeber aus der Bibliothek herunter oder schalte „Meine Bibliothek nutzen“ aus, um nur mit dem Modell zu sprechen.',
+  tr: 'Kitaplığınızda henüz rehber veya makale yok, bu yüzden bunu doğrulayamıyorum. Yanlış olabilecek bir bilgi vermemek için ezberden yanıt vermiyorum. Kitaplık’tan rehber indirin veya yalnızca modelle konuşmak için “Kitaplığımı kullan” seçeneğini kapatın.',
+  ru: 'В вашей библиотеке пока нет ни руководств, ни статей, поэтому проверить это не получится. Чтобы не дать вам неверных сведений, я не отвечаю по памяти. Загрузите руководства в Библиотеке или отключите «Искать в моей библиотеке», чтобы общаться только с моделью.',
+  ar: 'لا توجد في مكتبتك أدلة أو مقالات بعد، لذلك لا يمكنني التحقق من هذا. حتى لا أعطيك معلومات قد تكون خاطئة، لا أجيب من الذاكرة. نزّل أدلة من المكتبة، أو أوقف «استخدام مكتبتي» للتحدث مع النموذج وحده.',
+  ur: 'آپ کی لائبریری میں ابھی کوئی گائیڈ یا مضمون نہیں، اس لیے میں اس کی تصدیق نہیں کر سکتا۔ غلط معلومات سے بچنے کے لیے میں یادداشت سے جواب نہیں دیتا۔ لائبریری سے گائیڈز ڈاؤن لوڈ کریں، یا صرف ماڈل سے بات کرنے کے لیے ”میری لائبریری استعمال کریں“ بند کر دیں۔',
+  hi: 'आपकी लाइब्रेरी में अभी कोई गाइड या लेख नहीं है, इसलिए मैं इसकी पुष्टि नहीं कर सकता। गलत जानकारी न देने के लिए मैं याददाश्त से जवाब नहीं देता। लाइब्रेरी से गाइड डाउनलोड करें, या सिर्फ़ मॉडल से बात करने के लिए “मेरी लाइब्रेरी इस्तेमाल करें” बंद करें।',
+  ja: 'ライブラリにはまだガイドも記事もないため、確認できません。誤った情報をお伝えしないよう、記憶だけでは回答しません。ライブラリからガイドをダウンロードするか、「ライブラリを使う」をオフにしてモデルだけと会話してください。',
+  ko: '라이브러리에 아직 가이드나 글이 없어서 확인할 수 없어요. 틀릴 수 있는 정보를 드리지 않기 위해 기억에 의존해 답하지 않아요. 라이브러리에서 가이드를 다운로드하거나, ‘내 라이브러리 사용’을 끄고 모델하고만 대화하세요.',
 };
 
 /**
@@ -445,8 +508,8 @@ export function guardNotFound(answer: string, lang: AnswerLang): string {
   // did it): the opening contradicts the rest, so it goes.
   if (citedNumbers(answer).length) return answer.replace(LONE_NOT_FOUND_RE, '');
   const lead = answer.trimStart().slice(0, 200);
-  const end = lead.search(/[.!?。！？\n]/);
-  return NOT_FOUND_RE.test(end >= 0 ? lead.slice(0, end + 1) : lead) ? NOT_FOUND_ANSWER[lang] : answer;
+  const end = lead.search(/[.!?。！？؟۔।\n]/);
+  return saysNotFound(end >= 0 ? lead.slice(0, end + 1) : lead) ? NOT_FOUND_ANSWER[lang] : answer;
 }
 
 /**
@@ -457,7 +520,7 @@ export function sourcesToShow<S extends { n: number }>(answer: string, sources: 
   const cited = new Set(citedNumbers(answer));
   const used = sources.filter((s) => cited.has(s.n));
   if (used.length) return used;
-  return NOT_FOUND_RE.test(answer) ? [] : sources.slice(0, 3);
+  return saysNotFound(answer) ? [] : sources.slice(0, 3);
 }
 
 // ---------------------------------------------------------------------------
@@ -589,18 +652,19 @@ export class BM25<T> {
 /**
  * Rank chunks against a question. The article title is indexed with the chunk
  * (so the lead of "Water purification" matches "purify water"), and earlier
- * chunks get a small boost because article leads summarise the topic.
+ * chunks get a small boost because article leads summarise the topic. `terms`: how to
+ * cut the text, for the guide's other languages.
  */
-export function rankChunks(question: string, chunks: Chunk[], limit = 12): Scored<Chunk>[] {
+export function rankChunks(question: string, chunks: Chunk[], limit = 12, terms: (text: string) => string[] = tokenize): Scored<Chunk>[] {
   const index = new BM25<Chunk>();
-  for (const c of chunks) index.add(c, [...tokenize(c.title), ...tokenize(c.text)]);
-  const q = tokenize(question);
+  for (const c of chunks) index.add(c, [...terms(c.title), ...terms(c.text)]);
+  const q = terms(question);
   const qSet = new Set(q);
   const titleMatch = new Map<string, number>();
   const titleBoost = (title: string) => {
     let v = titleMatch.get(title);
     if (v === undefined) {
-      const t = tokenize(title);
+      const t = terms(title);
       // Share of the title's terms the question mentions ("Fotosíntesis" for "explain photosynthesis").
       v = t.length ? t.filter((x) => qSet.has(x)).length / t.length : 0;
       titleMatch.set(title, v);
@@ -681,12 +745,12 @@ export function packContext(
   for (const { item } of ranked) {
     const ref = resolve(item.sourceKey);
     if (!ref) continue;
-    const cost = item.text.length + 2;
+    const cost = latinLength(item.text) + 2;
     if (used + cost > budgetChars) continue;
     let entry = bySource.get(item.sourceKey);
     if (!entry) {
       // A new source also costs its header line.
-      const header = ref.title.length + 8;
+      const header = latinLength(ref.title) + 8;
       if (used + cost + header > budgetChars) continue;
       used += header;
       entry = { ref, chunks: [] };
@@ -705,9 +769,20 @@ export function packContext(
   return { sources, used };
 }
 
+/**
+ * Length of a text in Latin characters, for the budgets below: models spend up to a token per character of Chinese,
+ * Japanese, Korean and Hindi, and one every two of Arabic and Cyrillic. Counted like Spanish, four passages of a
+ * Chinese card took twice their room and could overflow a 4k window.
+ */
+export function latinLength(text: string): number {
+  const dense = text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Devanagari}]/gu)?.length ?? 0;
+  const half = text.match(/[\p{Script=Arabic}\p{Script=Cyrillic}]/gu)?.length ?? 0;
+  return Math.ceil(text.length + dense * 2.4 + half * 0.7);
+}
+
 /** Rough token estimate for budget math (Spanish/English ~3.6 chars per token). */
 export function estimateTokens(text: string): number {
-  return Math.ceil(text.length / 3.6);
+  return Math.ceil(latinLength(text) / 3.6);
 }
 
 export function tokensToChars(tokens: number): number {
@@ -732,6 +807,14 @@ const SYSTEM: Record<Lang, [intro: string, tone: string, smallTalk: string, styl
     'Always answer in English, clearly, practically and concisely. Use simple Markdown (bold, lists) when it helps.',
   ],
 };
+
+/** The English prompt's answer line, for the languages without one of their own. */
+const ANSWER_IN: Record<Exclude<AnswerLang, Lang>, string> = {
+  fr: 'French', de: 'German', tr: 'Turkish', ru: 'Russian', ar: 'Arabic', ur: 'Urdu', hi: 'Hindi', ja: 'Japanese', ko: 'Korean', zh: 'Simplified Chinese',
+};
+
+/** Which of the two prompt languages serves `lang`. */
+export const promptLang = (lang: AnswerLang): Lang => (lang === 'es' ? 'es' : 'en');
 
 // Spelling out the small talk makes models chattier, and then they stop calling the
 // tool (Gemma 4 searched 4 of 10 questions with it, 9 of 10 without): tools mode
@@ -786,9 +869,9 @@ const TOOL_RULES: Record<Lang, string> = {
 export const SEARCH_TOOL_NAME = 'search_library';
 
 /** OpenAI-style function definition of the library search, for chat templates with tools. */
-export function searchToolSpec(lang: Lang) {
+export function searchToolSpec(answerLang: AnswerLang) {
   const t =
-    lang === 'es'
+    answerLang === 'es'
       ? {
           d: 'Busca en la biblioteca sin conexión del usuario (Wikipedia, medicina, supervivencia…) y devuelve fragmentos numerados de artículos.',
           q: 'Palabras clave del tema, completas aunque la pregunta dependa de la conversación (ej. "tratamiento hipotermia").',
@@ -797,16 +880,18 @@ export function searchToolSpec(lang: Lang) {
       : {
           d: "Searches the user's offline library (Wikipedia, medicine, survival…) and returns numbered article excerpts.",
           q: 'Keywords for the topic, self-contained even when the question depends on the conversation (e.g. "hypothermia treatment").',
+          // Most of the guide's cards are only in English for someone using the app in another language.
+          ...(answerLang === 'en' ? {} : { en: 'The same keywords in English (e.g. "hypothermia treatment").' }),
         };
   return {
     type: 'function',
     function: {
       name: SEARCH_TOOL_NAME,
       description: t.d,
-      // Spanish questions also get an English query: the best survival guides are English, and Spanish
+      // Questions in other languages also get an English query: the best survival guides are English, and Spanish
       // words never matched them (0 of 50 answers used one; Qwen3.5 4B filled query_en in 150 of 150 calls).
       parameters:
-        'en' in t
+        t.en
           ? {
               type: 'object',
               properties: { query: { type: 'string', description: t.q }, query_en: { type: 'string', description: t.en } },
@@ -837,7 +922,7 @@ export function parseToolQuery(args: string | undefined): string {
   return args.trim();
 }
 
-/** A tool call's search: the query in the question's language and, for Spanish questions, an English one. */
+/** A tool call's search: the query in the question's language and, unless that's English, an English one. */
 export type ToolQuery = { query: string; queryEn?: string };
 
 /** `parseToolQuery` plus the English query (`query_en`) when the model wrote one. */
@@ -917,11 +1002,23 @@ const HEALTH_NOTE: Record<Lang, string> = {
  * assistant that gives medical answers. Health questions get this fixed answer instead of the model's.
  */
 export function noHealthAnswer(lang: AnswerLang, emergencyNumber: string): string {
-  if (lang === 'zh') return `此版本不回答健康或急救问题。如遇紧急情况，请拨打 ${emergencyNumber}。`;
-  return lang === 'es'
-    ? `En esta versión no respondo preguntas de salud ni de primeros auxilios. Si es una emergencia, llama al ${emergencyNumber}.`
-    : `In this version I don't answer health or first-aid questions. In an emergency, call ${emergencyNumber}.`;
+  return NO_HEALTH_ANSWER[lang].replace('{n}', emergencyNumber);
 }
+
+const NO_HEALTH_ANSWER: Record<AnswerLang, string> = {
+  es: 'En esta versión no respondo preguntas de salud ni de primeros auxilios. Si es una emergencia, llama al {n}.',
+  en: "In this version I don't answer health or first-aid questions. In an emergency, call {n}.",
+  zh: '此版本不回答健康或急救问题。如遇紧急情况，请拨打 {n}。',
+  fr: 'Dans cette version, je ne réponds pas aux questions de santé ni de premiers secours. En cas d’urgence, appelez le {n}.',
+  de: 'In dieser Version beantworte ich keine Fragen zu Gesundheit oder Erster Hilfe. Im Notfall wähle {n}.',
+  tr: 'Bu sürümde sağlık ve ilk yardım sorularını yanıtlamıyorum. Acil bir durumda {n} numarasını arayın.',
+  ru: 'В этой версии я не отвечаю на вопросы о здоровье и первой помощи. В экстренной ситуации звоните {n}.',
+  ar: 'في هذا الإصدار لا أجيب عن أسئلة الصحة أو الإسعافات الأولية. في حالة الطوارئ، اتصل بالرقم {n}.',
+  ur: 'اس ورژن میں صحت اور ابتدائی طبی امداد کے سوالات کے جواب نہیں دیے جاتے۔ ایمرجنسی میں {n} پر کال کریں۔',
+  hi: 'इस वर्शन में सेहत और प्राथमिक उपचार के सवालों के जवाब नहीं दिए जाते। आपात स्थिति में {n} पर कॉल करें।',
+  ja: 'このバージョンでは、健康や応急手当に関する質問にはお答えしません。緊急の場合は {n} に電話してください。',
+  ko: '이 버전에서는 건강이나 응급처치에 관한 질문에 답하지 않아요. 긴급 상황이면 {n}(으)로 전화하세요.',
+};
 
 /** The same rule for whatever the question check misses (a follow-up like "and if it's serious?"). */
 const NO_HEALTH_NOTE: Record<Lang, string> = {
@@ -961,8 +1058,10 @@ export function isHealthQuestion(question: string): boolean {
  */
 export type PromptMode = 'chat' | 'sources' | 'tools';
 
-export function systemPrompt(lang: Lang, mode: PromptMode, opts: { health?: boolean; library?: boolean; noHealth?: boolean } = {}): string {
-  const [intro, tone, smallTalk, style] = SYSTEM[lang];
+export function systemPrompt(answerLang: AnswerLang, mode: PromptMode, opts: { health?: boolean; library?: boolean; noHealth?: boolean } = {}): string {
+  const lang = promptLang(answerLang);
+  const [intro, tone, smallTalk, ownStyle] = SYSTEM[lang];
+  const style = answerLang === 'es' || answerLang === 'en' ? ownStyle : ownStyle.replace('in English', `in ${ANSWER_IN[answerLang]}`);
   // Answers from sources or tools get no small-talk lines: with them Apple Intelligence put a remark
   // about itself in the middle of a first-aid answer ("I like how my little corner of Nomad Pocket…").
   const parts = mode === 'chat' ? [intro, tone, smallTalk, style] : [intro, TOOLS_TONE[lang], style];
@@ -1033,7 +1132,7 @@ export function trimHistory(turns: Turn[], budgetChars: number): Turn[] {
   const out: Turn[] = [];
   let used = 0;
   for (let i = turns.length - 1; i >= 0; i--) {
-    const cost = turns[i].content.length + 16;
+    const cost = latinLength(turns[i].content) + 16;
     if (used + cost > budgetChars) break;
     out.unshift(turns[i]);
     used += cost;

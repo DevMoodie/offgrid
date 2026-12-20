@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { GuideIndex, sourceCards, vitalCard, type GuideCard } from '../guide/guide-core.ts';
-import { guessIntent } from './rag-core.ts';
-import { availableSuggestions, rotate, shuffled, startRotation, SUGGESTIONS } from './suggestions.ts';
+import { extraPassages, extraSourceCards, GuideIndex, mayBeSource, sourceCards, vitalCard, type GuideCard, type GuideExtraLang, type GuideLang } from '../guide/guide-core.ts';
+import { guessIntent, NOT_FOUND_ANSWER } from './rag-core.ts';
+import { availableSuggestions, rotate, shuffled, startRotation, suggestedCard, SUGGESTIONS } from './suggestions.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const cards: GuideCard[] = read('../../data/guide.json').cards;
@@ -28,6 +28,36 @@ test('every suggestion lands on its card, in both languages', () => {
       }
     }
   }
+});
+
+const EXTRA = (Object.keys(NOT_FOUND_ANSWER) as GuideLang[]).filter((l): l is GuideExtraLang => l !== 'es' && l !== 'en');
+
+test('in the other languages a suggested question gives the model its card, in that language when there is one', () => {
+  assert.equal(EXTRA.length, 10);
+  for (const lang of EXTRA) {
+    const texts = read(`../../i18n/locales/${lang}/assistant.json`).suggestions;
+    for (const s of SUGGESTIONS.filter((s) => !s.vital)) {
+      const q = texts[s.key];
+      const card = byId.get(suggestedCard(q, (key) => texts[key]) ?? '')!;
+      assert.equal(card?.id, s.card, `${lang}: ${q}`);
+      assert.ok(mayBeSource(card, lang));
+      const [first] = extraPassages([card], lang, q, undefined, 650, 120);
+      assert.equal(first.item.title, (card[lang] ?? card.en).title, `${lang}: ${q}`);
+      assert.ok(first.item.text.length > 100);
+    }
+  }
+});
+
+test('the search alone finds that card too, in all but two', () => {
+  const missed: string[] = [];
+  for (const lang of EXTRA) {
+    const texts = read(`../../i18n/locales/${lang}/assistant.json`).suggestions;
+    const index = new GuideIndex(cards, lang);
+    for (const s of SUGGESTIONS.filter((s) => !s.vital && byId.get(s.card)![lang])) {
+      if (!extraSourceCards(() => index, lang, texts[s.key]).some((c) => c.id === s.card)) missed.push(`${lang}:${s.key}`);
+    }
+  }
+  assert.deepEqual(missed.sort(), ['de:kit', 'zh:water']);
 });
 
 test('the 112 question only where 112 is the number', () => {

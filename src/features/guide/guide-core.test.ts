@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
-import { cardBody, cardLang, cardNotes, cardText, findCards, GuideIndex, provenance, sourceCards, visibleCards, cardAnswer, vitalCard, type GuideCard, type GuideText } from './guide-core.ts';
+import { cardBody, cardLang, cardNotes, cardText, extraPassages, extraSourceCards, findCards, GuideIndex, provenance, sourceCards, visibleCards, cardAnswer, vitalCard, type GuideCard, type GuideLang, type GuideText } from './guide-core.ts';
 
 const text = (title: string, keywords: string[], body: string, extra: Partial<GuideText> = {}): GuideText => ({
   title,
@@ -279,6 +279,46 @@ describe('cards in the other app languages', () => {
     assert.deepEqual(findCards([flood, quake], '揺れ', 'ja').map((c) => c.id), ['earthquake']);
     assert.deepEqual(findCards([flood, quake], 'HIGHER ground', 'ja').map((c) => c.id), ['flood']);
     assert.deepEqual(findCards([flood, quake], '  ', 'ja'), []);
+  });
+});
+
+describe('cards for the model in the other languages', () => {
+  const cards: GuideCard[] = JSON.parse(readFileSync(new URL('../../data/guide.json', import.meta.url), 'utf8')).cards;
+  const indexes = new Map<GuideLang, GuideIndex>();
+  const index = (lang: GuideLang) => indexes.get(lang) ?? indexes.set(lang, new GuideIndex(cards, lang)).get(lang)!;
+  const ids = (lang: GuideLang, q: string, query?: string, queryEn?: string) => extraSourceCards(index, lang, q, query, queryEn).map((c) => c.id);
+
+  test('a question finds the card in its own language, however it is worded', () => {
+    const asks: [GuideLang, string, string][] = [
+      ['ar', 'كم لتر ماء يجب أن أخزن؟', 'water-storage'],
+      ['de', 'Was tun bei Stromausfall?', 'power-outage'],
+      ['fr', 'Que faire de mon chien pendant une évacuation ?', 'pets'],
+      ['hi', 'बाढ़ आने पर क्या करें?', 'flood'],
+      ['ja', '津波警報が出たらどうする', 'tsunami'],
+      ['ko', '물을 끓여서 소독하는 방법', 'boiling-water'],
+      ['ru', 'Как согреться без отопления?', 'heating-without-power'],
+      ['tr', 'Aile afet planı nasıl yapılır?', 'family-plan'],
+      ['ur', 'سیلاب کے بعد صفائی کیسے کریں؟', 'flood-cleanup-health'],
+      ['zh', '怎么储存饮用水？', 'water-storage'],
+    ];
+    for (const [lang, q, id] of asks) assert.equal(ids(lang, q)[0], id, q);
+    for (const [lang, q] of [['zh', '谁是塞万提斯？'], ['fr', 'Qui était Cervantès ?'], ['ar', 'ما هي عاصمة فرنسا؟']] as const) assert.deepEqual(ids(lang, q), [], q);
+  });
+
+  test('then the English ones, by the model’s English keywords, but no vital card it would have to translate', () => {
+    assert.ok(ids('zh', '哪种绳结最能承重？', undefined, 'strongest knots').includes('knots'));
+    assert.ok(cards.find((c) => c.id === 'tourniquet')!.vital);
+    assert.ok(!ids('zh', '怎么用止血带？', undefined, 'how to apply a tourniquet').includes('tourniquet'));
+    // The model's own words help a question that names nothing.
+    assert.equal(ids('zh', '那它们呢？', '宠物 撤离')[0], 'pets');
+  });
+
+  test('each card is cut in the language it shows in, the first one leading', () => {
+    const pick = (id: string) => cards.find((c) => c.id === id)!;
+    const passages = extraPassages([pick('water-storage'), pick('knots')], 'zh', '怎么储存饮用水？', 'storing water', 650, 120);
+    assert.equal(passages[0].item.title, pick('water-storage').zh!.title);
+    assert.ok(passages.some((p) => p.item.title === pick('knots').en.title));
+    assert.ok(passages.length <= 4 && passages.every((p) => p.score <= 1 && p.score > 0));
   });
 });
 

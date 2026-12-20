@@ -132,7 +132,10 @@ encyclopedia, like the Kiwix and Wikipedia apps); the reader's "not medical advi
   also catches emergencies that name no condition ("me he cortado", "swallowed bleach", fainting, choking,
   seizures…). Watch false positives: "vendaval", "corto leña", "potabilizo agua", "paint", "medición", "sangría",
   "picadillo", "burner" must stay **false** (asserted in `rag-core.test.ts`).
-- On Android a health question never reaches the model: `chats.ts` returns `noHealthAnswer(lang, emergencyNumber)`.
+- **It reads Spanish and English only**: in the app's other ten languages it catches 15 of 486 health questions (2026-12-20), so
+  the rest reach the model with only `NO_HEALTH_NOTE`. That's why typed questions there get no guide cards on Android
+  (`extraGuideRanked` in `rag.ts`) and their `query_en` doesn't search the English archives.
+- On Android a health question it recognizes never reaches the model: `chats.ts` returns `noHealthAnswer(lang, emergencyNumber)`.
 - Everything else gets `NO_HEALTH_NOTE` in the system prompt. Its wording matters: an earlier, broader one ("don't
   give health advice") made small models refuse water questions or append "see a doctor". The current one forbids
   only medical treatment and first-aid steps and says water, food, shelter, fire and hygiene are **not** health.

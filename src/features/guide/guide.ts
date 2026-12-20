@@ -3,13 +3,11 @@
 import rawGuide from '@/data/guide.json';
 import { HEALTH_FEATURES } from '@/lib/health';
 
-import { GuideIndex, visibleCards, type GuideCard } from './guide-core';
-
-type Lang = 'es' | 'en';
+import { GuideIndex, visibleCards, type GuideCard, type GuideLang } from './guide-core';
 
 const cards: GuideCard[] = visibleCards((rawGuide as { cards: GuideCard[] }).cards, HEALTH_FEATURES);
 const byId = new Map(cards.map((c) => [c.id, c]));
-const indexes = new Map<Lang, GuideIndex>();
+const indexes = new Map<GuideLang, GuideIndex>();
 
 export function guideCards(): GuideCard[] {
   return cards;
@@ -19,7 +17,7 @@ export function getGuideCard(id: string): GuideCard | undefined {
   return byId.get(id);
 }
 
-export function guideIndex(lang: Lang): GuideIndex {
+export function guideIndex(lang: GuideLang): GuideIndex {
   let index = indexes.get(lang);
   if (!index) {
     index = new GuideIndex(cards, lang);

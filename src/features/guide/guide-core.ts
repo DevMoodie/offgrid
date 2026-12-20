@@ -2,7 +2,8 @@
 // short official texts, bilingual, searched by the assistant before the library. Vital cards (CPR, choking,
 // bleeding, bleach doses…) answer a question on their own, word for word: the 4B model garbled them when it
 // paraphrased (CPR on the side, too little bleach). Pure (no `@/` imports) so `node --test` can load it.
-import { BM25, followUpTopic, tokenize, type Lang, type Turn } from '../assistant/rag-core.ts';
+import { BM25, chunkText, followUpTopic, rankChunks, tokenize, type AnswerLang, type Chunk, type Lang, type Scored, type Turn } from '../assistant/rag-core.ts';
+import { extraTerms } from './extra-terms.ts';
 
 export type GuideSource = { agency: string; title: string; url: string; date: string };
 export type GuideKind = 'copy' | 'excerpt' | 'translation' | 'own';
@@ -36,8 +37,8 @@ export type GuideCard = {
 } & Partial<Record<GuideExtraLang, GuideText>>;
 
 /** Languages a card may also have: official texts published in them (docs/GUIDE_SOURCES.md); else English. */
-export type GuideExtraLang = 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko' | 'zh';
-export type GuideLang = Lang | GuideExtraLang;
+export type GuideExtraLang = Exclude<AnswerLang, Lang>;
+export type GuideLang = AnswerLang;
 
 /** The language a card shows in for someone using the app in `lang`: theirs when the card has it, else English. */
 export function cardLang(card: GuideCard, lang: GuideLang): GuideLang {
@@ -126,22 +127,25 @@ function sameRoot(a: string, b: string): boolean {
 /** Whether a card's terms include `t` or a word of the same root. */
 const hasTerm = (terms: Set<string>, t: string) => terms.has(t) || [...terms].some((x) => sameRoot(t, x));
 
-/** Title terms weigh three times, keywords twice, the text once. */
+/** Title terms weigh three times, keywords twice, the text once. Holds the cards that exist in `lang`. */
 export class GuideIndex {
   private bm25 = new BM25<GuideCard>();
   private heads = new Map<string, Set<string>>();
   private titles = new Map<string, string[]>();
   private terms = new Map<string, Set<string>>();
   private vocabulary = new Set<string>();
-  readonly lang: Lang;
+  readonly lang: GuideLang;
+  private termsOf: (text: string) => string[];
 
-  constructor(cards: GuideCard[], lang: Lang) {
+  constructor(cards: GuideCard[], lang: GuideLang) {
     this.lang = lang;
+    this.termsOf = isExtra(lang) ? (text) => extraTerms(text, lang) : guideTerms;
     for (const c of cards) {
       const t = c[lang];
-      const title = guideTerms(t.title);
-      const keywords = guideTerms(t.keywords.join(' '));
-      const body = guideTerms(t.body);
+      if (!t) continue;
+      const title = this.termsOf(t.title);
+      const keywords = this.termsOf(t.keywords.join(' '));
+      const body = this.termsOf(t.body);
       // People and asking words score from the keywords only, which use them as people ask ("se me ha perdido mi
       // hijo" is the lost child card): "mi madre sangra mucho" landed on childbirth, whose text says "madre" again
       // and again, and on the after-birth card, whose title names "la madre".
@@ -162,7 +166,7 @@ export class GuideIndex {
   }
 
   match(text: string, limit = 4): GuideMatch[] {
-    const q = [...new Set(guideTerms(text))];
+    const q = [...new Set(this.termsOf(text))];
     if (!q.length) return [];
     const topic = q.filter((t) => !NOT_TOPIC.has(t));
     const weight = topic.map((t) => this.bm25.idf(t));
@@ -237,6 +241,47 @@ export function sourceCards(index: GuideIndex, question: string, max = 2): Guide
     .filter((m) => m.coverage >= 0.2)
     .slice(0, max)
     .map((m) => m.card);
+}
+
+/**
+ * Whether the model may answer from `card` in `lang`: not from a vital one it would have to translate too (small models
+ * already garbled those in the card's own language). With no model ready the English card shows as it is (vital-terms.ts).
+ */
+export const mayBeSource = (card: GuideCard, lang: GuideLang) => !card.vital || !!card[lang];
+
+/**
+ * The same for someone asking in one of the other languages: that language's cards, then the English ones. Words in
+ * another language find nothing in the English cards, so those are searched with the model's English keywords when it
+ * gave some (`queryEn`), each language's best first; a card found in English still shows in theirs if it has it.
+ */
+export function extraSourceCards(index: (lang: GuideLang) => GuideIndex, lang: GuideLang, question: string, query?: string, queryEn?: string, max = 2): GuideCard[] {
+  let own = sourceCards(index(lang), question, max);
+  if (!own.length && query) own = sourceCards(index(lang), query, max);
+  const inEnglish = queryEn ?? (own.length ? '' : question);
+  const english = sourceCards(index('en'), inEnglish, max).filter((c) => mayBeSource(c, lang));
+  const both = Array.from({ length: max }, (_, i) => [own[i], english[i]]).flat();
+  return [...new Set(both.filter((c) => !!c))].slice(0, max);
+}
+
+/** Passages of the guide given to the model: two from each of two cards, or four from one. */
+const GUIDE_PASSAGES = 4;
+
+/**
+ * The passages of `cards` to give the model for a question in another language, the first card's leading. Each card is
+ * ranked in the language it is in (`sourceKey` is the card's id); one that shares no word with the question
+ * (an English card without `queryEn`) gives its first passages.
+ */
+export function extraPassages(cards: GuideCard[], lang: GuideLang, question: string, queryEn: string | undefined, size: number, overlap: number): Scored<Chunk>[] {
+  return cards.flatMap((card, hitRank) => {
+    const text = cardText(card, lang);
+    const shown = cardLang(card, lang);
+    const chunks = chunkText(text.body, size, overlap).map((t, index): Chunk => ({ sourceKey: card.id, title: text.title, text: t, index, hitRank }));
+    const max = Math.floor(GUIDE_PASSAGES / cards.length);
+    const ranked = isExtra(shown) ? rankChunks(question, chunks, max, (t) => extraTerms(t, shown)) : rankChunks(queryEn ?? question, chunks, max);
+    const list = ranked.length ? ranked : chunks.slice(0, max).map((item, i) => ({ item, score: 1 / (i + 1) }));
+    // Scores of different languages don't compare: each card's best is 1, the second card's a bit less.
+    return list.map(({ item, score }) => ({ item, score: (score / list[0].score) * 0.9 ** hitRank }));
+  });
 }
 
 const PROVENANCE: Record<Lang, Record<Exclude<GuideKind, 'own'>, string>> = {

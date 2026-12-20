@@ -22,20 +22,22 @@ import { aboutHereQuestion, mapCardSpeech, mapCardText, placeChips, previousOf, 
 import { intentFromModel, MAP_ROUTER_RULES, MAP_TOOL_NAME, MAP_TOOL_RULE, mapToolSpec, parseMapIntent, parseMapToolArgs, type MapModelArgs } from './map-intent-core';
 import { hasLibrary, retrieve } from './rag';
 import {
+  answerLanguage,
   buildRouterPrompt,
   buildToolResult,
-  detectLanguage,
   estimateTokens,
   guardNotFound,
   guessIntent,
+  isEnglishQuery,
   isHealthQuestion,
-  languageEvidence,
   parseToolArgs,
   SEARCH_TOOL_NAME,
   NO_LIBRARY_ANSWER,
   NO_MODEL_ANSWER,
   noHealthAnswer,
   NOT_FOUND_ANSWER,
+  latinLength,
+  promptLang,
   ragMessageFrame,
   ROUTER_INSTRUCTIONS,
   searchToolSpec,
@@ -44,7 +46,6 @@ import {
   tokensToChars,
   trimHistory,
   type AnswerLang,
-  type Lang,
   type Turn,
 } from './rag-core';
 
@@ -233,20 +234,19 @@ export function newChat() {
 const MAX_ANSWER_TOKENS = 768;
 const SYSTEM_ANSWER_TOKENS = 600;
 const UI_THROTTLE_MS = 60;
-// What declaring search_library costs in the prompt: the JSON schema (with query_en for Spanish)
+// What declaring search_library costs in the prompt: the JSON schema (with query_en unless in English)
 // plus the template's own tool instructions (~250 tokens in Qwen's).
 const TOOL_PROMPT_TOKENS = 420;
 // What declaring search_map adds: its schema and the system prompt's line about it.
 const MAP_TOOL_TOKENS = 280;
 
-/** Language of the message; short ones ("ok", "gracias") follow the conversation. */
-function languageFor(question: string, history: Turn[]): Lang {
-  const ui = (i18n.language === 'es' ? 'es' : 'en') as Lang;
+/** Language to answer the message in. */
+function languageFor(question: string, history: Turn[]): AnswerLang {
   const earlier = history
     .filter((t) => t.role === 'user')
     .map((t) => t.content)
     .join(' ');
-  return detectLanguage(question, earlier ? detectLanguage(earlier, ui) : ui);
+  return answerLanguage(question, i18n.language as AnswerLang, earlier);
 }
 
 function patchStreaming(patch: Partial<Streaming>) {
@@ -329,9 +329,10 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   const streaming: Streaming = { sessionId, messageId: uid(), text: '', phase: 'loading', loadProgress: 0, sources: [] };
   useChat.setState({ streaming });
 
-  const lang = languageFor(text, history);
+  const answerLang = languageFor(text, history);
+  // The prompts, the map and the model-less fallback speak Spanish or English.
+  const lang = promptLang(answerLang);
   const appLang = i18n.language as GuideLang;
-  const answerLang: AnswerLang = appLang === 'zh' ? 'zh' : lang;
   const health = isHealthQuestion(text);
   let answerText = '';
   let sources: MessageSource[] = [];
@@ -454,7 +455,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
             query = d.query.trim() || undefined;
             // Apple's router often writes English keywords for a Spanish question (21 of 47): useless for the
             // Spanish archives, just right for the English guides.
-            if (query && lang === 'es' && languageEvidence(query) === 'en') queryEn = query;
+            if (query && isEnglishQuery(query, answerLang)) queryEn = query;
           } catch (e) {
             console.warn('[assistant] router failed, searching', e);
             mode = 'search';
@@ -465,7 +466,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
 
       // Token budget: system + history + sources + answer must fit the window.
       const answerTokens = engine.kind === 'system' ? SYSTEM_ANSWER_TOKENS : MAX_ANSWER_TOKENS;
-      let sys = systemPrompt(lang, mode === 'tools' ? 'tools' : mode === 'search' ? 'sources' : 'chat', { health, library, noHealth: !HEALTH_FEATURES });
+      let sys = systemPrompt(answerLang, mode === 'tools' ? 'tools' : mode === 'search' ? 'sources' : 'chat', { health, library, noHealth: !HEALTH_FEATURES });
       const offerMap = mode === 'tools' && canMap;
       if (offerMap) sys = `${sys}\n${MAP_TOOL_RULE[lang]}`;
       const toolTokens = mode === 'tools' ? TOOL_PROMPT_TOKENS + (offerMap ? MAP_TOOL_TOKENS : 0) : 0;
@@ -475,7 +476,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
       const historyBudget = tokensToChars(Math.max(0, Math.floor(free * 0.25)));
       const turns = trimHistory(history, historyBudget);
       // Sources get what's left: none when a very long question fills the window.
-      const contextBudget = Math.max(0, tokensToChars(free) - turns.reduce((s, t) => s + t.content.length + 16, 0));
+      const contextBudget = Math.max(0, tokensToChars(free) - turns.reduce((s, t) => s + latinLength(t.content) + 16, 0));
       const keep = (r: { sources: { n: number; itemId: string; path: string; title: string; page?: number }[] }) => {
         sources = r.sources.map(({ n, itemId, path, title, page }) => (page ? { n, itemId, path, title, page } : { n, itemId, path, title }));
         searched = true;
@@ -485,7 +486,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
       let userTurn = text;
       if (mode === 'search') {
         patchStreaming({ phase: 'searching' });
-        const r = await retrieve(text, lang, contextBudget, { history, query, queryEn });
+        const r = await retrieve(text, answerLang, contextBudget, { history, query, queryEn });
         keep(r);
         if (cancelled()) return;
         // Nothing in the library: say so, never an answer from the model's memory (NOT_FOUND_ANSWER).
@@ -496,13 +497,13 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
         }
         userTurn = r.noLibrary ? text : r.userMessage;
         // Without sources the citation rules would only confuse the model.
-        if (!sources.length) sys = systemPrompt(lang, 'chat', { health, library, noHealth: !HEALTH_FEATURES });
+        if (!sources.length) sys = systemPrompt(answerLang, 'chat', { health, library, noHealth: !HEALTH_FEATURES });
       }
       if (cancelled()) return;
 
       const searchLibrary = async (q?: string, en?: string): Promise<string | { final: string }> => {
         patchStreaming({ phase: 'searching', text: '' });
-        const r = await retrieve(text, lang, contextBudget, { history, query: q || undefined, queryEn: en });
+        const r = await retrieve(text, answerLang, contextBudget, { history, query: q || undefined, queryEn: en });
         keep(r);
         patchStreaming({ phase: 'generating' });
         if (!r.sources.length && !r.overflow) return { final: NOT_FOUND_ANSWER[answerLang] };
@@ -512,7 +513,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
       if (mode === 'tools') {
         tools.push({
           name: SEARCH_TOOL_NAME,
-          spec: searchToolSpec(lang),
+          spec: searchToolSpec(answerLang),
           run: async (args) => {
             const { query: q, queryEn: en } = parseToolArgs(args);
             return searchLibrary(q, en);

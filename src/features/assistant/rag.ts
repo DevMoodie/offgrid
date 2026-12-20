@@ -8,12 +8,14 @@
 // pack the best within the model's context budget → numbered sources, cited as [n]. The emergency guide's
 // cards on the question (short official texts, src/features/guide) are ranked on their own and go first.
 import { getItem, listItems } from '@/features/content/items';
-import { guideCards, guideIndex } from '@/features/guide/guide';
-import { GUIDE_SOURCE, sourceCards } from '@/features/guide/guide-core';
+import { getGuideCard, guideCards, guideIndex } from '@/features/guide/guide';
+import { cardText, extraPassages, extraSourceCards, GUIDE_SOURCE, mayBeSource, sourceCards } from '@/features/guide/guide-core';
 import { searchDocuments, type DocHit } from '@/features/library/documents';
 import { getArticleHtml, getArticleText, search, type ZimSearchHit } from '@/features/library/zim';
 import { PLAN_SOURCE, planPassages } from '@/features/prepare/passages';
 import { usePrepare } from '@/features/prepare/store';
+import i18n from '@/i18n';
+import { HEALTH_FEATURES } from '@/lib/health';
 
 import {
   archiveLanguage,
@@ -23,10 +25,12 @@ import {
   mergeRanked,
   normalize,
   planRetrieval,
+  promptLang,
   readableDocTitle,
   packContext,
   rankChunks,
   relevantChunks,
+  type AnswerLang,
   type Chunk,
   type Lang,
   type PackedSource,
@@ -35,6 +39,7 @@ import {
   type SourceRef,
   type Turn,
 } from './rag-core';
+import { suggestedCard } from './suggestions';
 
 export type RetrievalResult = {
   /** No ZIM archives installed at all. */
@@ -117,7 +122,7 @@ export type RetrieveOptions = {
   history?: Turn[];
   /** Search keywords chosen by the model (tool call / router); replaces the question's. */
   query?: string;
-  /** English keywords for a Spanish question (the tool's `query_en`): searched in the English archives. */
+  /** English keywords for a question in another language (the tool's `query_en`): a Spanish one's search the English archives, the rest the guide's English cards. */
   queryEn?: string;
   itemIds?: string[];
 };
@@ -209,7 +214,21 @@ function guideRanked(plan: RetrievalPlan, lang: Lang): Gathered {
   return { ranked: chunks.length ? rankChunks(plan.rankText, chunks, 4) : [], refs };
 }
 
-export async function retrieve(question: string, lang: Lang, budgetChars: number, opts: RetrieveOptions = {}): Promise<RetrievalResult> {
+/** The same for the app's other languages: their cards, then the English ones (guide-core.ts `extraSourceCards`). */
+function extraGuideRanked(question: string, lang: AnswerLang, query?: string, queryEn?: string): Gathered {
+  const suggested = getGuideCard(suggestedCard(question, (key) => i18n.t(`assistant:suggestions.${key}`)) ?? '');
+  // Android's health gate (isHealthQuestion) reads Spanish and English only. Until it reads these languages, a typed
+  // question there gets no card: one about burns finds the extreme heat card, and the model would go on from there.
+  const found = suggested && mayBeSource(suggested, lang) ? [suggested] : HEALTH_FEATURES ? extraSourceCards(guideIndex, lang, question, query, queryEn) : [];
+  const keyed = (id: string) => keyOf(GUIDE_SOURCE, id);
+  return {
+    refs: new Map(found.map((card) => [keyed(card.id), { itemId: GUIDE_SOURCE, path: card.id, title: cardText(card, lang).title }])),
+    ranked: extraPassages(found, lang, question, queryEn, CHUNK_SIZE, CHUNK_OVERLAP).map(({ item, score }) => ({ item: { ...item, sourceKey: keyed(item.sourceKey) }, score })),
+  };
+}
+
+export async function retrieve(question: string, answerLang: AnswerLang, budgetChars: number, opts: RetrieveOptions = {}): Promise<RetrievalResult> {
+  const lang = promptLang(answerLang);
   const itemIds = opts.itemIds ?? libraryItemIds();
   const plan = planPassages(usePrepare.getState(), lang);
   // No archives: the guide and the family plan are still searched.
@@ -220,9 +239,11 @@ export async function retrieve(question: string, lang: Lang, budgetChars: number
   // question, "meeting point" for a Spanish one) finds nothing in that library: planRetrieval
   // keeps the question's own words whenever the query isn't positively in its language.
   const own = planRetrieval(question, history, lang, opts.query);
-  const guide = guideRanked(own, lang);
+  const guide = answerLang === lang ? guideRanked(own, lang) : extraGuideRanked(question, answerLang, opts.query?.trim(), opts.queryEn?.trim());
   // With an English query for a Spanish question, English archives are searched and ranked with it
   // instead of Spanish words they never contain; the rest take the question's words, as before.
+  // Not for the other languages yet: with Android's health gate as it is (extraGuideRanked), the model would get
+  // medical articles for a question it must not answer.
   const queryEn = lang === 'es' ? opts.queryEn?.trim() : undefined;
   const english = queryEn ? itemIds.filter((id) => archiveLanguage(getItem(id)?.language) === 'en') : [];
   const rest = english.length ? itemIds.filter((id) => !english.includes(id)) : itemIds;
