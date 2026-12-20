@@ -49,6 +49,7 @@ import { useItems } from '@/features/content/items';
 import { groupDownloads } from '@/features/downloads/groups';
 import { useActiveDownloads } from '@/features/downloads/manager';
 import { ContinueCarousel } from '@/features/home/ContinueCarousel';
+import { completeHref } from '@/features/home/complete-core';
 import { useReadiness, type ReadinessKey } from '@/features/home/readiness';
 import { callPhones } from '@/features/maps/call';
 import { usePreparingCountries } from '@/features/maps/countries';
@@ -183,7 +184,7 @@ export default function HomeScreen() {
 
   // Same total as Settings: the map search index counts too.
   const used = all.reduce((sum, i) => sum + i.sizeBytes, 0) + searchIndexBytes();
-  const missing = items.filter((i) => !i.done && i.progress === null);
+  const complete = completeHref(items, online);
   const mapItem = items.find((i) => i.key === 'map');
   const callLabel =
     emergency.for === 'ambulance' ? t('crisis.callLabelAmbulance') : emergency.for === 'police' ? t('crisis.callLabelPolice') : t('crisis.callLabel');
@@ -296,8 +297,8 @@ export default function HomeScreen() {
                 {t('ready.label')}
               </Text>
             </Row>
-            {missing.length && online ? (
-              <Button title={t('ready.complete')} size="sm" onPress={() => router.push('/onboarding')} />
+            {complete ? (
+              <Button testID="home-complete" title={t('ready.complete')} size="sm" onPress={() => router.push(complete)} />
             ) : (
               <Text variant="caption" color="textSecondary" numberOfLines={2}>
                 {done === items.length ? t('ready.allDone') : online ? t('ready.hintOnline') : t('ready.hintOffline')}

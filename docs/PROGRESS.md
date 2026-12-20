@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Setup counts only the steps it shows; "Complete" leads to what is missing
+
+- With official alerts already on, a second run of the wizard went from step 3 to 5 of 5. The step isn't counted now
+  (4 steps). With everything already downloaded, the last step no longer talks about completing the downloads.
+- Home's "Complete" always opened the wizard, also with only the family plan and the emergency bag missing, which the
+  wizard can't fill in. `features/home/complete-core.ts` (tested) sends each case to its own screen.
+
+
 ### 2026-12-20 — Android's health gate in the app's other ten languages
 
 - `isHealthQuestion` read Spanish and English only, so on Android a health question in the other ten reached the model. It now reads

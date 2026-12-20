@@ -115,8 +115,10 @@ export default function OnboardingScreen() {
   const { t } = useTranslation('home');
   const { t: tc } = useTranslation();
   const { t: ta } = useTranslation('alerts');
-  const alertsOn = useAlertsState((a) => a.enabled);
   const [enablingAlerts, setEnablingAlerts] = useState(false);
+  // A second run with alerts already on doesn't ask about them, and doesn't count that step either. Decided on opening:
+  // turning them on here must not renumber the last step.
+  const [steps] = useState(() => (useAlertsState.getState().enabled ? [0, 1, 2, 4] : [0, 1, 2, 3, 4]));
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const s = useSettings();
@@ -275,7 +277,7 @@ export default function OnboardingScreen() {
   };
 
   // Official alerts get their own question after the kit (a card on the last step went unseen below the fold).
-  const afterKit = () => setStep(alertsOn ? 4 : 3);
+  const afterKit = () => setStep(steps.includes(3) ? 3 : 4);
   const answerAlerts = async (on: boolean) => {
     if (!on) {
       declineAlerts();
@@ -307,6 +309,8 @@ export default function OnboardingScreen() {
     (on.guides && kit.guides.length > 0) ||
     (on.wikipedia && !!kit.wiki) ||
     (on.assistant && !kit.modelInstalled && !kit.modelDownloading);
+  // Nothing left to download, so the last step doesn't send anyone back for downloads.
+  const complete = kit.countryInstalled && !kit.guides.length && !kit.guidesDownloading && !!kit.installedWiki && kit.modelInstalled;
   const installedBadge = { label: tc('status.installed'), tone: 'success' } as const;
   const downloadingBadge = { label: tc('status.running'), tone: 'accent' } as const;
   const preparingBadge = { label: tc('status.processing'), tone: 'accent' } as const;
@@ -325,10 +329,10 @@ export default function OnboardingScreen() {
       <Row style={styles.header}>
         <View style={{ flex: 1, gap: space.sm }}>
           <Text variant="overline" color="textSecondary">
-            {t('onboarding.stepOf', { n: step + 1, total: 5 })}
+            {t('onboarding.stepOf', { n: steps.indexOf(step) + 1, total: steps.length })}
           </Text>
           <Row gap={4}>
-            {[0, 1, 2, 3, 4].map((i) => (
+            {steps.map((i) => (
               <View key={i} style={[styles.seg, { backgroundColor: i <= step ? colors.accent : colors.surfacePressed }]} />
             ))}
           </Row>
@@ -609,7 +613,7 @@ export default function OnboardingScreen() {
             </View>
             <Text variant="title1">{started ? t('onboarding.readyTitle') : t('onboarding.readyTitleEmpty')}</Text>
             <Text variant="body" color="textSecondary">
-              {started ? t('onboarding.readyBodyDownloads') : t('onboarding.readyBodyEmpty')}
+              {started ? t('onboarding.readyBodyDownloads') : complete ? t('ready.allDone') : t('onboarding.readyBodyEmpty')}
             </Text>
             <Card style={{ gap: space.md }} onPress={() => finish('/prepare/plan')} testID="onboarding-plan">
               <Row gap={space.md}>
