@@ -602,7 +602,7 @@ request failed on 2026-12-20 and the next one worked); test-push without the sec
 `com.deenod.offgrid` registered with Push and Time Sensitive Notifications. The APNs key is an existing
 team-wide one (sandbox + production) shared with another app: revoking it stops Offgrid's iOS pushes too.
 Still to do: a real push on a phone (no registrations yet; NWS and MeteoAlarm are only read once someone there
-registers) and, optionally, deploys from GitHub (`GCP_WIF_PROVIDER` and `GCP_DEPLOY_SA` unset, so `alerts-health.yml` is off).
+registers) and, optionally, deploys from GitHub (`GCP_WIF_PROVIDER` and `GCP_DEPLOY_SA` unset). `alerts-health.yml` is on since 20 December.
 `BUNDLE_ID` (the APNs topic) is `com.deenod.offgrid`, the app id the owner chose (the Firebase Android app too); `fcm-env.mjs` reads the console's
 `google-services.json` as is.
 
