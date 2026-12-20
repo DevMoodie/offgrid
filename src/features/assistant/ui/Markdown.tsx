@@ -18,7 +18,7 @@ type Props = {
 
 const mono = monoFamily;
 
-function InlineNodes({ nodes, onCite, citable }: { nodes: Inline[]; onCite?: (n: number) => void; citable?: Set<number> }): ReactNode {
+export function InlineNodes({ nodes, onCite, citable }: { nodes: Inline[]; onCite?: (n: number) => void; citable?: Set<number> }): ReactNode {
   const { colors } = useTheme();
   return nodes.map((n, i) => {
     switch (n.type) {

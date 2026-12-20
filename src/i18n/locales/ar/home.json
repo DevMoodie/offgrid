@@ -75,7 +75,10 @@
     "callLabel": "الاتصال بخدمات الطوارئ",
     "callLabelAmbulance": "طلب الإسعاف",
     "callLabelPolice": "الاتصال بالشرطة",
-    "callPill": "اتصال"
+    "callPill": "اتصال",
+    "number": "رقم الطوارئ",
+    "fromPhone": "اتصل من هاتف.",
+    "fromPhonePosition": "اتصل من هاتف واقرأ موقعك:"
   },
   "downloadsHint": "اترك الهاتف على Wi‑Fi وموصولًا بالشاحن. يمكنك مواصلة استخدام التطبيق.",
   "ready": {

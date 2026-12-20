@@ -77,8 +77,8 @@ export function noteHere(lat: number, lon: number) {
  * country (onboarding), else of the device's region. 112 when none is known: GSM phones treat it as
  * an emergency call everywhere.
  */
-export function emergencyNumber(): EmergencyNumber {
-  const ids = [useHereCountry.getState().id, useSettings.getState().country, getLocales()[0]?.regionCode?.toLowerCase()];
+export function emergencyNumber(here = useHereCountry.getState().id, home = useSettings.getState().country): EmergencyNumber {
+  const ids = [here, home, getLocales()[0]?.regionCode?.toLowerCase()];
   for (const id of ids) {
     const e = id ? NUMBERS[id] : undefined;
     if (id && e) return { number: e.n, for: e.for ?? 'all', country: id };
@@ -92,11 +92,14 @@ export function numberFor(countryId: string): EmergencyNumber | null {
   return e ? { number: e.n, for: e.for ?? 'all', country: countryId } : null;
 }
 
-/** emergencyNumber(), re-rendering when the position's country or the person's country changes. */
+/**
+ * emergencyNumber(), re-rendering when the position's country or the person's country changes. Both are passed in: the
+ * React Compiler keeps the result of a call without arguments for good, and Home went on showing the old number.
+ */
 export function useEmergencyNumber(): EmergencyNumber {
-  useHereCountry((s) => s.id);
-  useSettings((s) => s.country);
-  return emergencyNumber();
+  const here = useHereCountry((s) => s.id);
+  const home = useSettings((s) => s.country);
+  return emergencyNumber(here, home);
 }
 
 const USER_AGENT = 'Offgrid/1.0 (+https://github.com/DevMoodie/offgrid)';

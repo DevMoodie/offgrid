@@ -89,7 +89,8 @@ src/
   i18n/                      index.ts (setup), resources.ts (namespaces), locales/{es,en}/*.json
   db/                        index.ts (db(), indexDb(), paths, the split migration), schema.ts (MIGRATIONS,
                              INDEX_MIGRATIONS), migrate-core.ts (pure file moves), kv.ts (key-value store)
-  lib/                       storage.ts (paths, free space), format.ts, pmtiles/ (pure TS)
+  lib/                       storage.ts (paths, free space), format.ts, pmtiles/ (pure TS), window.tsx + window-core.ts
+                             (side bar, columns and fold: docs/STYLE_GUIDE.md, "Wide screens")
   stores/settings.ts         persisted user preferences
   data/catalog.json          bundled content catalog
   features/
@@ -112,6 +113,8 @@ modules/
   nomad-llm/                 Apple Foundation Models bridge + on-device dictation check (iOS only)
   nomad-route/               Valhalla routing (valhalla-mobile: iOS xcframework · Android AAR)
   nomad-files/               streaming sha-256 and file copies for multi-GB downloads (Swift · Kotlin)
+  nomad-fold/                where a folding phone's fold crosses the window: UIKit's reserved regions (iOS 27.1+),
+                             Jetpack WindowManager (Android)
   nomad-location/            location + compass without Google Play services (Android only, Kotlin)
 plugins/                     config plugins (backup rules, no Firebase, no Install Referrer, store build)
 locales/                     InfoPlist strings (localised permission prompts), es + en

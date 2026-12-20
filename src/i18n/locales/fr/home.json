@@ -72,7 +72,10 @@
     "callLabel": "Appeler les secours",
     "callLabelAmbulance": "Appeler une ambulance",
     "callLabelPolice": "Appeler la police",
-    "callPill": "Appeler"
+    "callPill": "Appeler",
+    "number": "Numéro d’urgence",
+    "fromPhone": "Appelez depuis un téléphone.",
+    "fromPhonePosition": "Appelez depuis un téléphone et donnez votre position :"
   },
   "downloadsHint": "Laissez-le en Wi‑Fi et en charge. Vous pouvez continuer à utiliser l’app.",
   "ready": {

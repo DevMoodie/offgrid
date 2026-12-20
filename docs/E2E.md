@@ -596,13 +596,16 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `meeting-place`, `meeting-details`, `meeting-pin-<id>`, `meeting-save` | meeting point sheet |
   | `adults-plus`/`-minus`/`-value` (also `children-`, `pets-`), `kit-progress`, `kit-<item>`, `kit-<item>-details`, `kit-add` | kit screen |
   | `item-name`, `item-add-expiry`, `expiry-month`, `item-save` | kit item sheet |
-  | `house`, `map`, `books.vertical`, `text.bubble` | tabs (testIDs of the floating tab bar, both platforms); Courses is a collection of the Library (`subflows/open-courses.yaml`) |
+  | `house`, `map`, `books.vertical`, `text.bubble` | tabs (testIDs of the floating tab bar and of the side bar, both platforms; on the guide, outside the tabs, the side bar's are `rail-home`, `rail-maps`, `rail-library`, `rail-assistant`); Courses is a collection of the Library (`subflows/open-courses.yaml`) |
   | `onboarding-alerts-enable`, `onboarding-alerts-decline` | setup wizard's official alerts step (after the kit, before "Todo listo"; skipped when alerts are already on): "Activar avisos", "Ahora no". Every flow through the wizard answers it (`subflows/finish-onboarding.yaml` says "Ahora no") |
   | `home-alert`, `home-alerts-status`, `home-alerts-offer`, `home-alerts-offer-enable`, `home-alerts-offer-decline` | Home: an orange/red warning where the person is; the quiet line while alerts are on and nothing serious applies; the once-only offer (installs from before the feature) and its buttons |
   | `settings-alerts`, `alerts-settings-switch` | Settings: the Avisos oficiales row; the on/off switch in its screen |
   | `alerts-status`, `alerts-refresh`, `alerts-no-position`, `alerts-no-notifications`, `alert-row-<n>`, `alerts-list-offer` | `/alerts`: freshness line, "Comprobar ahora", the no-location and no-notifications cards, rows (0-based), the offer while off |
   | `alert-title`, `alert-official`, `alert-action-<map\|guide\|plan\|kit\|call\|web\|meteoalarm>` | `/alerts/[id]`: title, the official text, the action rows |
-  | `BackButton` | the native header's back button |
+  | `BackButton` | the native header's back button (and the guide's own beside the side bar) |
+  | `guide-step`, `guide-step-count`, `guide-step-back`, `guide-step-next`, `guide-whole` | a guide card one step at a time (a folding phone half open on a table) |
+  | `home-kit`, `home-position` | Home on a wide window: the kit's tile; on an iPad, its position under the emergency number |
+  | `guidance-emergency`, `source-close` | beside the map while navigating: emergencies nearby; beside the chat: closes the guide card |
 
 - A control inside another button is invisible to VoiceOver and to Maestro (iOS merges it
   into the outer button). Put it beside the button instead: `ListRow` has

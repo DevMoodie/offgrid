@@ -90,7 +90,7 @@ src/components/ui/  design system (Text, Screen, Button, Card, ListRow, …)
 src/theme/          tokens + useTheme()        src/i18n/  i18next, locales/<lang>/<ns>.json
 src/db/             SQLite files, schema/migrations, kv   src/lib/   storage paths, format, units, pmtiles/
 src/stores/         settings (persisted)       src/data/catalog.json  bundled content catalog
-modules/            nomad-zim, nomad-llm, nomad-route, nomad-files, nomad-location (Swift/Obj-C++/Kotlin Expo modules)
+modules/            nomad-zim, nomad-llm, nomad-route, nomad-files, nomad-location, nomad-fold (Swift/Obj-C++/Kotlin Expo modules)
 plugins/            config plugins (Android backup rules, no Firebase)   locales/  localised InfoPlist strings (es, en)
 scripts/            check-i18n, validate-catalog, licenses.mjs (+ licenses/), e2e*, maps/ (asset generators),
                     routing/ (pack builds), store-screenshots
@@ -117,7 +117,8 @@ docs/               the docs above + screenshots/ + store/
   rounded tiles, Space Grotesk + uppercase IBM Plex Mono labels; `docs/STYLE_GUIDE.md`). Don't add dark-mode branches.
   Tab roots draw their title with `<Screen title=…>` + `largeTitle()` and clear the status bar themselves (the
   tab screens start at the window top and end above the floating tab bar). Screens with their own `ScrollView`/`FlatList`
-  spread `layout.column` into the content style (720 pt centred column on iPad).
+  spread `layout.column` into the content style (720 pt centred column on iPad). Side bar, two columns and folding phones:
+  `useWindowLayout()` (`docs/STYLE_GUIDE.md`, "Wide screens"); branch on it, never on the device's name.
 - **i18n.** Every user-facing string goes through i18next, in **both** `es` and `en`
   (`src/i18n/locales/<lang>/<namespace>.json`; new namespaces must be registered in
   `src/i18n/resources.ts`). Catalog texts are `{ es, en }` objects read with `loc()`.

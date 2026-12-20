@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useStackOptions } from '@/components/navigation';
 
+// A link from another tab opens its page over this one (`withAnchor`), or the tab would have no way back to it.
+export const unstable_settings = { initialRouteName: 'index' };
+
 export default function Layout() {
   const { t } = useTranslation();
   const { t: ta } = useTranslation('assistant');

@@ -439,6 +439,24 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Side bar and two columns on iPad, Android tablets and folding phones
+
+- On a wide window the tab bar stands at the side, with Downloads and Settings at its foot, and the screens use two
+  columns (docs/STYLE_GUIDE.md, "Wide screens"). `lib/window-core.ts` (tested) decides by the window's size and the
+  fold, which the new module `nomad-fold` reads. Half open on a table: a guide card one step at a time, and a trip with
+  the map above and its directions below.
+- Seen running: iPad Pro 11" on its side and upright, turned in the middle of a trip; an Android tablet (1280 × 800 dp)
+  both ways; an Android foldable open, turned, half open and closed. **Not seen yet: iPhone Duo**, and the trip half
+  open on a table.
+- Bugs found on the way, on phones too:
+  - Home kept the old emergency number after a change of country until a restart: the React Compiler caches a call
+    without arguments for good. `emergencyNumber()` now gets the two countries it depends on.
+  - A link from another tab into a tab not opened yet (Home's "Emergency services nearby", its readiness rows, the
+    guide, the assistant's map answers, the search) left its page as the tab's only one, with no way back to the map
+    or the Library. They pass `withAnchor: true`, and every tab's stack has an `initialRouteName`.
+  - Android: the model button in the assistant's header had square corners. Home's drawn map stopped short of the
+    tile's right and bottom edges.
+
 ### 2026-12-20 — Alerts server: the rate limit can't be dodged
 
 - The limits per IP read `req.ip`, the first `X-Forwarded-For` address, which the caller writes: a new made-up address

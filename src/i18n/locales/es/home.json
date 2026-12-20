@@ -72,7 +72,10 @@
     "callLabel": "Llamar a emergencias",
     "callLabelAmbulance": "Llamar a una ambulancia",
     "callLabelPolice": "Llamar a la policía",
-    "callPill": "Llamar"
+    "callPill": "Llamar",
+    "number": "Número de emergencia",
+    "fromPhone": "Llama desde un teléfono.",
+    "fromPhonePosition": "Llama desde un teléfono y di tu posición:"
   },
   "downloadsHint": "Déjalo con Wi‑Fi y cargando. Puedes seguir usando la app.",
   "ready": {

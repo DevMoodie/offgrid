@@ -70,7 +70,10 @@
     "callLabel": "拨打紧急电话",
     "callLabelAmbulance": "呼叫救护车",
     "callLabelPolice": "报警",
-    "callPill": "拨打"
+    "callPill": "拨打",
+    "number": "紧急电话",
+    "fromPhone": "请用电话拨打。",
+    "fromPhonePosition": "请用电话拨打，并报出您的位置："
   },
   "downloadsHint": "请保持 Wi‑Fi 连接并充电。可以继续使用 App。",
   "ready": {

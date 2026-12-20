@@ -71,7 +71,10 @@
     "callLabel": "Acil servisleri ara",
     "callLabelAmbulance": "Ambulans çağır",
     "callLabelPolice": "Polisi ara",
-    "callPill": "Ara"
+    "callPill": "Ara",
+    "number": "Acil durum numarası",
+    "fromPhone": "Bir telefondan arayın.",
+    "fromPhonePosition": "Bir telefondan arayın ve konumunuzu okuyun:"
   },
   "downloadsHint": "Wi‑Fi bağlantısında ve şarjda bırakın. Uygulamayı kullanmaya devam edebilirsiniz.",
   "ready": {

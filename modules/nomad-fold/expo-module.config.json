@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["NomadFoldModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.nomadfold.NomadFoldModule"]
+  }
+}

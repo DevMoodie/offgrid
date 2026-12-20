@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { BookOpen, Copy, Flag, Library, MessageSquareText, RefreshCw } from 'lucide-react-native';
-import { memo, useMemo } from 'react';
+import { createContext, memo, use, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import Constants from 'expo-constants';
 import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -20,13 +20,17 @@ import { clipAnswer, REPORT_EMAIL, reportMailto } from '../report-core';
 import { MapAnswerCard } from './MapAnswerCard';
 import { Markdown } from './Markdown';
 
-export function openSource(s: MessageSource) {
+/** Set by the chat when it has a column for guide cards beside it: they open there instead of over the chat. */
+export const GuidePane = createContext<((id: string) => void) | null>(null);
+
+export function openSource(s: MessageSource, pane: ((id: string) => void) | null) {
   if (s.itemId === PLAN_SOURCE) {
     router.push('/prepare/plan');
     return;
   }
   if (s.itemId === GUIDE_SOURCE) {
-    router.push({ pathname: '/guide/[id]', params: { id: s.path } });
+    if (pane) pane(s.path);
+    else router.push({ pathname: '/guide/[id]', params: { id: s.path } });
     return;
   }
   // A PDF's own title is often a file name: the reader shows the document's name instead.
@@ -61,6 +65,7 @@ function Avatar() {
 export function SourceChips({ sources }: { sources: MessageSource[] }) {
   const { t } = useTranslation('assistant');
   const { colors } = useTheme();
+  const pane = use(GuidePane);
   if (!sources.length) return null;
   return (
     <View style={{ gap: space.sm }}>
@@ -76,7 +81,7 @@ export function SourceChips({ sources }: { sources: MessageSource[] }) {
               haptic="selection"
               accessibilityRole="link"
               accessibilityLabel={`${s.n}. ${label}`}
-              onPress={() => openSource(s)}
+              onPress={() => openSource(s, pane)}
               style={[styles.chip, { backgroundColor: colors.surface, borderColor: colors.outline }]}>
               <View style={[styles.chipNum, { backgroundColor: colors.accent }]}>
                 <Text variant="caption" color="onAccent" tabular style={{ fontFamily: monoFamily }}>
@@ -127,11 +132,12 @@ export const AssistantMessage = memo(function AssistantMessage({
 }: AssistantProps) {
   const { t } = useTranslation('assistant');
   const { colors } = useTheme();
+  const pane = use(GuidePane);
   const byN = useMemo(() => new Map(sources.map((s) => [s.n, s])), [sources]);
   const citable = useMemo(() => new Set(byN.keys()), [byN]);
   const onCite = (n: number) => {
     const s = byN.get(n);
-    if (s) openSource(s);
+    if (s) openSource(s, pane);
   };
 
   const copy = async () => {

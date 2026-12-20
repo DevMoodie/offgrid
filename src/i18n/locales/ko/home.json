@@ -70,7 +70,10 @@
     "callLabel": "긴급 서비스에 전화",
     "callLabelAmbulance": "구급차 부르기",
     "callLabelPolice": "경찰에 전화",
-    "callPill": "전화"
+    "callPill": "전화",
+    "number": "긴급 전화번호",
+    "fromPhone": "전화기로 거세요.",
+    "fromPhonePosition": "전화기로 걸어 현재 위치를 불러 주세요:"
   },
   "downloadsHint": "Wi‑Fi에 연결하고 충전 중인 상태로 두세요. 앱은 계속 사용할 수 있어요.",
   "ready": {

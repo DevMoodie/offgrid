@@ -70,7 +70,10 @@
     "callLabel": "緊急通報する",
     "callLabelAmbulance": "救急車を呼ぶ",
     "callLabelPolice": "警察を呼ぶ",
-    "callPill": "電話"
+    "callPill": "電話",
+    "number": "緊急通報番号",
+    "fromPhone": "電話からかけてください。",
+    "fromPhonePosition": "電話からかけて、現在地を読み上げてください："
   },
   "downloadsHint": "Wi‑Fiに接続して充電したままにしてください。アプリは使い続けられます。",
   "ready": {

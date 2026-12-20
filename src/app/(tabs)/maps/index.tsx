@@ -18,12 +18,13 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Linking, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Card, PressableScale, ProgressBar, Text } from '@/components/ui';
+import { Button, Card, PressableScale, ProgressBar, Row, Text } from '@/components/ui';
 import { recordGroup } from '@/features/downloads/groups';
 import { resumeDownloads, useDownloads } from '@/features/downloads/manager';
 import { ensureMapAssets, type MapAssets } from '@/features/maps/assets';
 import { emergencyPlacesIn, usePoiSync } from '@/features/maps/emergency';
 import { EMERGENCY_CATEGORIES } from '@/features/maps/emergency-core';
+import { EmergencyList } from '@/features/maps/EmergencyList';
 import { deviceCountry } from '@/features/maps/CountryList';
 import { useCountries } from '@/features/maps/countries';
 import { countryDownloadGroup } from '@/features/maps/country-maps';
@@ -46,6 +47,7 @@ import { showPlace, useMapUi } from '@/features/maps/store';
 import { buildMapStyle } from '@/features/maps/style';
 import { nearestStreet, tappedPlace, type TapFeature } from '@/features/maps/tap-core';
 import { mapFileVersion, useMapItems } from '@/features/maps/useMapSources';
+import { useWindowLayout } from '@/lib/window';
 import { useSettings } from '@/stores/settings';
 import { hues, radius, space, useTheme } from '@/theme';
 
@@ -102,6 +104,7 @@ export default function MapScreen() {
   const { t, i18n } = useTranslation('maps');
   const { scheme, colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const { rail, columns, pane, tableTop } = useWindowLayout();
   const { all, regions } = useMapItems();
   const chosen = useSettings((st) => st.country);
   const home = useMemo(() => {
@@ -370,12 +373,16 @@ export default function MapScreen() {
   // Every bottom card sits low, like the banner sits high (owner's call); the map's (i) credit button,
   // which it would cut in half, hides while one is up.
   const cardBottom = insets.bottom + space.sm;
-  const bottomCard = !!target || !!selected || !!preview || (!!style && !regions.length);
+  // Wide windows: what floats over the phone's map (search, emergencies, the trip) has its own column beside it, up to
+  // the fold of an open folding phone. Half open on a table, a trip takes the lower half and the map the upper one.
+  const beside = columns || (tableTop !== null && !!target);
+  const tripBeside = beside && !!target;
+  const bottomCard = (!!target && !beside) || !!selected || !!preview || (!!style && !regions.length);
   // Following: the user three quarters down the map between the search bar and the
   // panel, so most of the screen shows the road ahead. The camera's padding centres
   // the user there; the arrow is drawn at the same point.
-  const freeTop = navigating ? top + bannerHeight + space.md : top + 46 + space.md;
-  const freeBottom = cardBottom + panelHeight + space.md;
+  const freeTop = beside ? top : navigating ? top + bannerHeight + space.md : top + 46 + space.md;
+  const freeBottom = cardBottom + (tripBeside ? 0 : panelHeight) + space.md;
   const userY = freeTop + Math.max(0, size.height - freeTop - freeBottom) * 0.75;
   const shift = 2 * userY - size.height;
   // Framing the trip: the free map between the top bar / banner and the panel (and the
@@ -558,9 +565,20 @@ export default function MapScreen() {
   // the screen's following point, where they will be once it arrives).
   const arrived = useFollowCamera(cameraRef, following && tabFocused && size.height > 0, Math.max(0, shift), Math.max(0, -shift), northUp, setTravel);
 
-  return (
+  const guidance = target ? (
+    <GuidancePanel
+      beside={beside}
+      bottom={beside ? insets.bottom + space.lg : cardBottom}
+      top={columns ? top : beside ? space.md : top}
+      mapBearing={bearing}
+      onHeight={setPanelHeight}
+      onBannerHeight={setBannerHeight}
+    />
+  ) : null;
+
+  const map = (
     <View
-      style={[styles.root, { backgroundColor: colors.bg }]}
+      style={[!columns && tableTop !== null && beside ? { height: tableTop } : styles.root, styles.map]}
       onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
       {style ? (
         <Map
@@ -760,7 +778,7 @@ export default function MapScreen() {
 
       {style && credit ? <MapCredit top={freeTop} /> : null}
 
-      {style && !navigating ? (
+      {style && !navigating && !beside ? (
         <PressableScale
           testID="map-search"
           accessibilityRole="search"
@@ -779,16 +797,18 @@ export default function MapScreen() {
 
       {/* Navigating: under the maneuver banner, only what matters on the road. */}
       <View style={[styles.controls, { top: navigating ? freeTop : top }]} pointerEvents="box-none">
-        {/* "SOS" in red reads as the emergency button at a glance; a siren icon on the map's grey didn't. */}
-        <MapFab
-          testID="map-emergency"
-          accessibilityLabel={t('controls.emergency')}
-          onPress={() => router.push('/maps/emergency')}
-          style={{ backgroundColor: colors.danger, borderColor: colors.danger }}>
-          <Text variant="footnote" weight="800" color="onAccent" style={styles.sos}>
-            SOS
-          </Text>
-        </MapFab>
+        {columns ? null : (
+          /* "SOS" in red reads as the emergency button at a glance; a siren icon on the map's grey didn't. */
+          <MapFab
+            testID="map-emergency"
+            accessibilityLabel={t('controls.emergency')}
+            onPress={() => router.push('/maps/emergency')}
+            style={{ backgroundColor: colors.danger, borderColor: colors.danger }}>
+            <Text variant="footnote" weight="800" color="onAccent" style={styles.sos}>
+              SOS
+            </Text>
+          </MapFab>
+        )}
         {!navigating ? (
           <>
             <MapFab icon={Layers} accessibilityLabel={t('controls.regions')} onPress={() => router.push('/maps/regions')} />
@@ -860,7 +880,7 @@ export default function MapScreen() {
       ) : null}
 
       {target ? (
-        <GuidancePanel bottom={cardBottom} top={top} mapBearing={bearing} onHeight={setPanelHeight} onBannerHeight={setBannerHeight} />
+        beside ? null : guidance
       ) : selected ? (
         <PlaceCard key={`${selected.lat},${selected.lon}`} place={selected} bottom={cardBottom} />
       ) : preview ? (
@@ -872,6 +892,38 @@ export default function MapScreen() {
           <EmptyCard home={home} />
         </View>
       ) : null}
+    </View>
+  );
+
+  return (
+    // The column comes first and the map second in every layout: opening a Duo or turning an iPad must not remount the map.
+    <View style={[styles.root, { flexDirection: columns ? 'row' : 'column-reverse', backgroundColor: colors.bg }]}>
+      {beside ? (
+        <View style={columns ? { width: pane } : styles.root}>
+          {guidance ?? (
+            <>
+              <Row gap={space.sm} style={{ paddingTop: top, paddingStart: rail ? space.sm : space.lg, paddingEnd: space.lg, paddingBottom: space.md }}>
+                <PressableScale
+                  testID="map-search"
+                  accessibilityRole="search"
+                  accessibilityLabel={t('controls.search')}
+                  onPress={() => router.push('/maps/search')}
+                  haptic="selection"
+                  pressedScale={0.98}
+                  style={[styles.searchBeside, { backgroundColor: colors.surfaceAlt, borderColor: colors.outline }]}>
+                  <Search size={18} color={colors.accent} strokeWidth={2.2} />
+                  <Text variant="callout" numberOfLines={1} style={{ flex: 1 }}>
+                    {t('search.placeholder')}
+                  </Text>
+                </PressableScale>
+                <Button testID="map-emergency" title="SOS" accessibilityLabel={t('controls.emergency')} onPress={() => router.push('/maps/emergency')} />
+              </Row>
+              <EmergencyList beside located={showUser && tabFocused} />
+            </>
+          )}
+        </View>
+      ) : null}
+      {map}
     </View>
   );
 }
@@ -932,6 +984,17 @@ function EmptyCard({ home }: { home: Region | undefined }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  map: { overflow: 'hidden' },
+  searchBeside: {
+    flex: 1,
+    height: 46,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    paddingHorizontal: space.lg,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.sm },
   controls: { position: 'absolute', right: space.lg, gap: space.md, alignItems: 'center' },
   // Leaves room for the control column on the right (46 pt FABs).

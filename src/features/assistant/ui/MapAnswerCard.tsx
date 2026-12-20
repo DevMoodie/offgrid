@@ -512,7 +512,7 @@ export function MapAnswerCard({ card, messageId }: { card: MapCard; messageId?: 
                 title={t('map.tripDownload', { name: card.region.name })}
                 icon={Download}
                 variant="accent"
-                onPress={() => router.push({ pathname: '/maps/download', params: { regionId: card.region.id } })}
+                onPress={() => router.push({ pathname: '/maps/download', params: { regionId: card.region.id } }, { withAnchor: true })}
               />
             </View>
           ) : null}
@@ -619,7 +619,7 @@ export function MapAnswerCard({ card, messageId }: { card: MapCard; messageId?: 
         ) : card.reason === 'noMeeting' ? (
           <Button title={t('map.setMeeting')} icon={MapPin} variant="secondary" size="sm" onPress={() => router.push('/prepare/plan')} />
         ) : card.reason === 'noIndex' || card.reason === 'noPoints' ? (
-          <Button testID="map-answer-maps" title={t('map.openMaps')} icon={MapPin} variant="secondary" size="sm" onPress={() => router.navigate('/maps/regions')} />
+          <Button testID="map-answer-maps" title={t('map.openMaps')} icon={MapPin} variant="secondary" size="sm" onPress={() => router.navigate('/maps/regions', { withAnchor: true })} />
         ) : null;
       return (
         <View style={styles.card} testID="map-answer">

@@ -120,7 +120,7 @@ export default function GlobalSearchScreen() {
             subtitle={t('searchKiwixBody')}
             leading={<IconBadge icon={Compass} hue="ai" size={36} />}
             chevron
-            onPress={() => router.push({ pathname: '/library/explore', params: { q } })}
+            onPress={() => router.push({ pathname: '/library/explore', params: { q } }, { withAnchor: true })}
           />
         </ListGroup>
       ) : null}

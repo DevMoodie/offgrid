@@ -5,28 +5,19 @@
 // Two layouts, like Google Maps: the trip preview (the card, with "Iniciar"), and once
 // started the navigation view: the next maneuver in a banner at the top and what is
 // left in a slim bar at the bottom, so the map in between shows the road.
+// `beside` the map (a wide window, or a folding phone half open on a table) both are one column of its own, with the
+// directions between them, and the map keeps its whole half.
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import {
-  ArrowUp,
-  ArrowUpLeft,
-  ArrowUpRight,
   Bike,
   Car,
-  CornerDownLeft,
-  CornerDownRight,
-  CornerUpLeft,
-  CornerUpRight,
   Download,
-  Flag,
   Footprints,
   ListOrdered,
-  Merge,
   Navigation,
   Navigation2,
-  RotateCw,
-  Ship,
-  Undo2,
+  Siren,
   Volume2,
   VolumeX,
   X,
@@ -34,43 +25,31 @@ import {
 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Chip, IconButton, Row, Text } from '@/components/ui';
 import { useItems } from '@/features/content/items';
 import { formatDistance, formatDuration, useMeasurementSystem } from '@/lib/format';
 import { useSettings } from '@/stores/settings';
-import { space, useTheme } from '@/theme';
+import { radius, space, useTheme } from '@/theme';
 
 import { hasArrived } from './follow-core';
 import { bearingDegrees, compassSector, distanceMeters } from './geo';
 import { useGuidance } from './guidance';
+import { MANEUVER_ICONS } from './maneuver-icons';
 import { isPackInstalled, useRoutingCatalog } from './routing-packs';
-import { COSTINGS, maneuverIcon, packToFetch, remainingSeconds, STRAIGHT_LINE_SPEED, type Costing, type ManeuverIcon } from './routing-core';
+import { RouteSteps } from './RouteSteps';
+import { COSTINGS, maneuverIcon, packToFetch, remainingSeconds, STRAIGHT_LINE_SPEED, type Costing } from './routing-core';
 
 const COSTING_ICONS: Record<Costing, LucideIcon> = { auto: Car, pedestrian: Footprints, bicycle: Bike };
-
-export const MANEUVER_ICONS: Record<ManeuverIcon, LucideIcon> = {
-  start: Navigation,
-  arrive: Flag,
-  straight: ArrowUp,
-  slightRight: ArrowUpRight,
-  right: CornerUpRight,
-  sharpRight: CornerDownRight,
-  slightLeft: ArrowUpLeft,
-  left: CornerUpLeft,
-  sharpLeft: CornerDownLeft,
-  uturn: Undo2,
-  roundabout: RotateCw,
-  merge: Merge,
-  ferry: Ship,
-};
 
 function clock(secondsFromNow: number, lang: string): string {
   return new Date(Date.now() + secondsFromNow * 1000).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
 }
 
 type Props = {
+  /** In its own column beside (or under) the map instead of over it. */
+  beside?: boolean;
   /** Above the tab bar. */
   bottom: number;
   /** Navigation view: where the banner goes (under the status bar). */
@@ -82,7 +61,7 @@ type Props = {
   onBannerHeight?: (height: number) => void;
 };
 
-export function GuidancePanel({ bottom, top, mapBearing, onHeight, onBannerHeight }: Props) {
+export function GuidancePanel({ beside, bottom, top, mapBearing, onHeight, onBannerHeight }: Props) {
   const { t, i18n } = useTranslation('maps');
   const system = useMeasurementSystem();
   const { colors } = useTheme();
@@ -156,31 +135,37 @@ export function GuidancePanel({ bottom, top, mapBearing, onHeight, onBannerHeigh
     />
   );
 
+  // Beside the map the banner is the ink block, read from further away.
+  const ink = beside && navigating;
+  const fg = ink ? 'onInk' : undefined;
+  const arrowBox = ink ? { backgroundColor: colors.accent, borderRadius: radius.lg } : { backgroundColor: colors.accentSoft };
+  const arrowColor = ink ? colors.onAccent : colors.accent;
+
   // What to do now: arrived, the next maneuver, or the straight-line arrow.
   const now =
     distance === null ? (
-      <Text variant="callout" color="textSecondary">
+      <Text variant="callout" color={fg ?? 'textSecondary'}>
         {t('guidance.waiting')}
       </Text>
     ) : arrived ? (
       <View style={{ gap: 2 }}>
-        <Text variant="title2" color="success">
+        <Text variant="title2" color={fg ?? 'success'}>
           {t('guidance.arrived')}
         </Text>
-        <Text variant="footnote" color="textSecondary">
+        <Text variant="footnote" color={fg ?? 'textSecondary'}>
           {t('guidance.arrivedEnds')}
         </Text>
       </View>
     ) : following && next && NextIcon ? (
       <Row gap={space.lg}>
-        <View style={[styles.arrow, { backgroundColor: colors.accentSoft }]} accessibilityElementsHidden>
-          <NextIcon size={36} color={colors.accent} strokeWidth={2.2} />
+        <View style={[styles.arrow, arrowBox]} accessibilityElementsHidden>
+          <NextIcon size={36} color={arrowColor} strokeWidth={2.2} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="title1" tabular testID="guidance-next-distance">
+          <Text variant={ink ? 'display' : 'title1'} color={fg} tabular testID="guidance-next-distance">
             {formatDistance(progress.toNextM, undefined, system)}
           </Text>
-          <Text variant="callout" numberOfLines={2} testID="guidance-next">
+          <Text variant={ink ? 'title3' : 'callout'} color={fg} numberOfLines={ink ? 3 : 2} testID="guidance-next">
             {next.instruction}
           </Text>
         </View>
@@ -188,18 +173,18 @@ export function GuidancePanel({ bottom, top, mapBearing, onHeight, onBannerHeigh
     ) : (
       <Row gap={space.lg}>
         <View
-          style={[styles.arrow, { backgroundColor: colors.accentSoft }]}
+          style={[styles.arrow, arrowBox]}
           accessibilityLabel={t(`dir.${compassSector(bearing ?? 0)}`)}
           accessibilityRole="image">
           <View style={{ transform: [{ rotate: `${rotation}deg` }] }}>
-            <Navigation2 size={40} color={colors.accent} fill={colors.accent} strokeWidth={1.5} />
+            <Navigation2 size={40} color={arrowColor} fill={arrowColor} strokeWidth={1.5} />
           </View>
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="title1" tabular testID="guidance-distance">
+          <Text variant="title1" color={fg} tabular testID="guidance-distance">
             {formatDistance(distance, undefined, system)} {t(`dir.${compassSector(bearing ?? 0)}`)}
           </Text>
-          <Text variant="callout" color="textSecondary">
+          <Text variant="callout" color={fg ?? 'textSecondary'}>
             {routing === 'loading'
               ? t('route.computing')
               : t(`guidance.time.${routing === 'none' ? 'pedestrian' : costing}`, {
@@ -212,7 +197,7 @@ export function GuidancePanel({ bottom, top, mapBearing, onHeight, onBannerHeigh
 
   const note =
     !following && !arrived ? (
-      <Text variant="caption" color="textTertiary" testID="guidance-note" numberOfLines={navigating ? 2 : undefined}>
+      <Text variant="caption" color={fg ?? 'textTertiary'} testID="guidance-note" numberOfLines={navigating ? 2 : undefined}>
         {routing === 'error' ? `${t(`route.error.${routeError ?? 'other'}`)}\n` : ''}
         {routeDone ? `${t('route.lastStretch')}\n` : ''}
         {t('guidance.straightLine')}
@@ -223,49 +208,76 @@ export function GuidancePanel({ bottom, top, mapBearing, onHeight, onBannerHeigh
     ) : null;
 
   if (navigating) {
+    const banner = (
+      <Card background={ink ? colors.ink : undefined} style={{ gap: space.sm }} testID="guidance-banner">
+        {now}
+        {note}
+      </Card>
+    );
+    const remainingBar = (
+      <Card style={styles.bar} testID="guidance-panel">
+        {left !== null && progress ? (
+          <View style={{ flex: 1 }} testID="guidance-remaining">
+            <Text variant="title3" tabular color="success" numberOfLines={1}>
+              {formatDuration(left)}
+            </Text>
+            <Text variant="footnote" color="textSecondary" tabular numberOfLines={1}>
+              {t('route.left', { distance: formatDistance(progress.remainingM, undefined, system), eta: clock(left, i18n.language) })}
+            </Text>
+          </View>
+        ) : (
+          <Text variant="headline" numberOfLines={1} style={{ flex: 1 }}>
+            {target.name}
+          </Text>
+        )}
+        {following && !beside ? stepsButton : null}
+        {following ? (
+          <IconButton
+            testID="guidance-voice"
+            icon={voice ? Volume2 : VolumeX}
+            size={32}
+            accessibilityLabel={t(voice ? 'voice.mute' : 'voice.unmute')}
+            onPress={() => useSettings.getState().setNavVoice(!voice)}
+          />
+        ) : null}
+        {stopButton}
+      </Card>
+    );
+    if (beside) {
+      return (
+        <View style={[styles.column, { paddingTop: top, paddingBottom: bottom }]}>
+          {banner}
+          <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+            {following ? <RouteSteps ahead /> : null}
+          </ScrollView>
+          <Button
+            testID="guidance-emergency"
+            title={t('emergency.title')}
+            icon={Siren}
+            variant="danger"
+            onPress={() => router.push('/maps/emergency')}
+          />
+          {remainingBar}
+        </View>
+      );
+    }
     return (
       <>
         <View style={[styles.wrap, { top }]} pointerEvents="box-none" onLayout={(e) => onBannerHeight?.(e.nativeEvent.layout.height)}>
-          <Card style={{ gap: space.sm }} testID="guidance-banner">
-            {now}
-            {note}
-          </Card>
+          {banner}
         </View>
         <View style={[styles.wrap, { bottom }]} pointerEvents="box-none" onLayout={(e) => onHeight?.(e.nativeEvent.layout.height)}>
-          <Card style={styles.bar} testID="guidance-panel">
-            {left !== null && progress ? (
-              <View style={{ flex: 1 }} testID="guidance-remaining">
-                <Text variant="title3" tabular color="success" numberOfLines={1}>
-                  {formatDuration(left)}
-                </Text>
-                <Text variant="footnote" color="textSecondary" tabular numberOfLines={1}>
-                  {t('route.left', { distance: formatDistance(progress.remainingM, undefined, system), eta: clock(left, i18n.language) })}
-                </Text>
-              </View>
-            ) : (
-              <Text variant="headline" numberOfLines={1} style={{ flex: 1 }}>
-                {target.name}
-              </Text>
-            )}
-            {following ? stepsButton : null}
-            {following ? (
-              <IconButton
-                testID="guidance-voice"
-                icon={voice ? Volume2 : VolumeX}
-                size={32}
-                accessibilityLabel={t(voice ? 'voice.mute' : 'voice.unmute')}
-                onPress={() => useSettings.getState().setNavVoice(!voice)}
-              />
-            ) : null}
-            {stopButton}
-          </Card>
+          {remainingBar}
         </View>
       </>
     );
   }
 
   return (
-    <View style={[styles.wrap, { bottom }]} pointerEvents="box-none" onLayout={(e) => onHeight?.(e.nativeEvent.layout.height)}>
+    <View
+      style={beside ? [styles.column, { paddingTop: top, paddingBottom: bottom }] : [styles.wrap, { bottom }]}
+      pointerEvents="box-none"
+      onLayout={beside ? undefined : (e) => onHeight?.(e.nativeEvent.layout.height)}>
       <Card style={{ gap: space.md }} testID="guidance-panel">
         <Row gap={space.md}>
           <Text variant="headline" numberOfLines={1} style={{ flex: 1 }}>
@@ -314,16 +326,22 @@ export function GuidancePanel({ bottom, top, mapBearing, onHeight, onBannerHeigh
               style={{ flex: 1 }}
               onPress={() => useGuidance.getState().startNavigation()}
             />
-            {following ? stepsButton : null}
+            {following && !beside ? stepsButton : null}
           </Row>
         ) : null}
       </Card>
+      {beside && following ? (
+        <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+          <RouteSteps ahead />
+        </ScrollView>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: space.lg, right: space.lg },
+  column: { flex: 1, paddingStart: space.sm, paddingEnd: space.lg, gap: space.md },
   arrow: { width: 64, height: 64, alignItems: 'center', justifyContent: 'center' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md },
 });

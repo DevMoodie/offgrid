@@ -9,14 +9,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Card, IconBadge, IconButton, PressableScale, Row, Text } from '@/components/ui';
 import { dismissError, newChat, openSession, regenerateLast, retryLast, revealed, searchLibraryFor, sendMessage, stopAnswer, useChat, type ChatMessage, type Streaming } from '@/features/assistant/chats';
 import { isErrorKey } from '@/features/assistant/errors';
-import { AssistantMessage, UserMessage } from '@/features/assistant/ui/Message';
+import { AssistantMessage, GuidePane, UserMessage } from '@/features/assistant/ui/Message';
 import { ModelBanner } from '@/features/assistant/ui/ModelBanner';
 import { Suggestions } from '@/features/assistant/ui/Suggestions';
 import { Composer } from '@/features/assistant/ui/Composer';
+import { ConversationList } from '@/features/assistant/ui/ConversationList';
 import { useActiveModel } from '@/features/assistant/useActiveModel';
 import { useItems } from '@/features/content/items';
+import { GuideCardView } from '@/features/guide/ui/GuideCardView';
 import { HEALTH_FEATURES } from '@/lib/health';
-import { layout, space, useTheme } from '@/theme';
+import { useWindowLayout } from '@/lib/window';
+import { layout, radius, space, useTheme } from '@/theme';
 
 type Row_ = { key: string; message?: ChatMessage; streaming?: Streaming };
 
@@ -28,6 +31,12 @@ export default function AssistantScreen() {
   const model = useActiveModel();
   const libraryItems = useItems('zim');
   const { messages, streaming, error, reveal, useLibrary, setUseLibrary, activeSessionId } = useChat();
+
+  const { columns, roomy, pane } = useWindowLayout();
+  // The guide card opened from this conversation's sources, in its column beside the chat.
+  const [source, setSource] = useState<{ session: string | null; id: string } | null>(null);
+  const openGuide = useCallback((id: string) => setSource({ session: activeSessionId, id }), [activeSessionId]);
+  const sourceId = roomy && source?.session === activeSessionId ? source.id : null;
 
   const sessionStreaming = streaming?.sessionId === activeSessionId ? streaming : null;
   const rows = useMemo<Row_[]>(() => {
@@ -96,74 +105,95 @@ export default function AssistantScreen() {
   const noLibrary = useLibrary && libraryItems.length === 0;
 
   return (
-    <View ref={rootRef} onLayout={measureGap} style={[styles.root, { backgroundColor: colors.bg }]}>
+    <View style={[styles.root, { flexDirection: 'row', backgroundColor: colors.bg }]}>
       <Stack.Screen
         options={{
           headerTitle: () => <ModelPill name={model.name} />,
-          headerLeft: () => (
-            <IconButton icon={History} variant="plain" size={36} accessibilityLabel={t('history')} onPress={() => router.push('/assistant/conversations')} />
-          ),
+          // Beside the chat on a wide window.
+          headerLeft: columns
+            ? undefined
+            : () => <IconButton icon={History} variant="plain" size={36} accessibilityLabel={t('history')} onPress={() => router.push('/assistant/conversations')} />,
           // Hidden (not disabled) on a fresh chat: there is nothing to start, and iOS 26 animates the native glass bar
           // button on a press even when the view inside is disabled, so people thought it should do something. It must
           // be undefined, not a component rendering null, or iOS leaves an empty glass bubble in the bar.
           headerRight:
-            empty && !activeSessionId
+            columns || (empty && !activeSessionId)
               ? undefined
               : () => <IconButton icon={SquarePen} variant="plain" size={36} accessibilityLabel={t('newChat')} onPress={newChat} testID="assistant-new-chat" />,
         }}
       />
 
-      {empty ? (
-        <ScrollView contentContainerStyle={styles.emptyContent} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
-          <View style={styles.hero}>
-            <IconBadge icon={Cpu} hue="ai" size={48} />
-            <Text variant="title2" align="center">
-              {t('empty.title')}
+      {columns ? (
+        <View style={{ width: roomy ? 300 : pane }}>
+          <ConversationList />
+        </View>
+      ) : null}
+      <View key="chat" ref={rootRef} onLayout={measureGap} style={styles.root}>
+        {empty ? (
+          <ScrollView contentContainerStyle={styles.emptyContent} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
+            <View style={styles.hero}>
+              <IconBadge icon={Cpu} hue="ai" size={48} />
+              <Text variant="title2" align="center">
+                {t('empty.title')}
+              </Text>
+              <Text variant="callout" color="textSecondary" align="center" style={{ maxWidth: 320 }}>
+                {!model.ready ? t('empty.bodyNoModel') : useLibrary && !noLibrary ? t('empty.bodyLibrary') : t('empty.body')}
+              </Text>
+            </View>
+            {noLibrary ? <NoLibraryCard /> : null}
+            {/* Without a model only vital questions get an answer: the suggestions are those alone. */}
+            <Suggestions key={String(model.ready)} modelReady={model.ready} onPick={(q) => sendMessage(q)} />
+            <Text variant="caption" color="textTertiary" align="center" style={{ maxWidth: 320, alignSelf: 'center' }}>
+              {t(HEALTH_FEATURES ? 'empty.disclaimer' : 'empty.disclaimerNoHealth')}
             </Text>
-            <Text variant="callout" color="textSecondary" align="center" style={{ maxWidth: 320 }}>
-              {!model.ready ? t('empty.bodyNoModel') : useLibrary && !noLibrary ? t('empty.bodyLibrary') : t('empty.body')}
-            </Text>
-          </View>
-          {noLibrary ? <NoLibraryCard /> : null}
-          {/* Without a model only vital questions get an answer: the suggestions are those alone. */}
-          <Suggestions key={String(model.ready)} modelReady={model.ready} onPick={(q) => sendMessage(q)} />
-          <Text variant="caption" color="textTertiary" align="center" style={{ maxWidth: 320, alignSelf: 'center' }}>
-            {t(HEALTH_FEATURES ? 'empty.disclaimer' : 'empty.disclaimerNoHealth')}
-          </Text>
-        </ScrollView>
-      ) : (
-        <FlatList
-          ref={listRef}
-          inverted
-          onScrollToIndexFailed={() => {}}
-          data={rows}
-          keyExtractor={(r) => r.key}
-          renderItem={renderItem}
-          contentContainerStyle={styles.list}
-          keyboardDismissMode="interactive"
-          keyboardShouldPersistTaps="handled"
-          ListHeaderComponent={error ? <ErrorBanner code={error} /> : undefined}
-        />
-      )}
+          </ScrollView>
+        ) : (
+          <GuidePane value={roomy ? openGuide : null}>
+            <FlatList
+              ref={listRef}
+              inverted
+              onScrollToIndexFailed={() => {}}
+              data={rows}
+              keyExtractor={(r) => r.key}
+              renderItem={renderItem}
+              contentContainerStyle={styles.list}
+              keyboardDismissMode="interactive"
+              keyboardShouldPersistTaps="handled"
+              ListHeaderComponent={error ? <ErrorBanner code={error} /> : undefined}
+            />
+          </GuidePane>
+        )}
 
-      <Animated.View style={[styles.composer, bottomStyle]}>
-        {!model.ready ? <ModelBanner systemAvailable={model.systemAvailable} /> : null}
-        {streaming && !sessionStreaming ? <AnsweringElsewhere sessionId={streaming.sessionId} /> : null}
-        <Composer
-          busy={!!sessionStreaming}
-          blocked={!!streaming}
-          useLibrary={useLibrary}
-          onToggleLibrary={setUseLibrary}
-          onSend={(q, spoken) => sendMessage(q, { spoken })}
-          onStop={() => stopAnswer()}
-        />
-        {/* The empty chat shows it above; in a conversation it stays under the box, one line. */}
-        {!empty ? (
-          <Text variant="caption" color="textTertiary" align="center" numberOfLines={2}>
-            {t(HEALTH_FEATURES ? 'empty.disclaimer' : 'empty.disclaimerNoHealth')}
-          </Text>
-        ) : null}
-      </Animated.View>
+        <Animated.View style={[styles.composer, bottomStyle]}>
+          {!model.ready ? <ModelBanner systemAvailable={model.systemAvailable} /> : null}
+          {streaming && !sessionStreaming ? <AnsweringElsewhere sessionId={streaming.sessionId} /> : null}
+          <Composer
+            busy={!!sessionStreaming}
+            blocked={!!streaming}
+            useLibrary={useLibrary}
+            onToggleLibrary={setUseLibrary}
+            onSend={(q, spoken) => sendMessage(q, { spoken })}
+            onStop={() => stopAnswer()}
+          />
+          {/* The empty chat shows it above; in a conversation it stays under the box, one line. */}
+          {!empty ? (
+            <Text variant="caption" color="textTertiary" align="center" numberOfLines={2}>
+              {t(HEALTH_FEATURES ? 'empty.disclaimer' : 'empty.disclaimerNoHealth')}
+            </Text>
+          ) : null}
+        </Animated.View>
+      </View>
+      {sourceId ? (
+        <View style={[styles.source, { backgroundColor: colors.surfaceAlt, marginBottom: Math.max(insets.bottom, space.lg) }]}>
+          <Row style={{ justifyContent: 'space-between', paddingStart: space.gutter, paddingEnd: space.sm, paddingTop: space.sm }}>
+            <Text variant="overline" color="textSecondary">
+              {t('sources')}
+            </Text>
+            <IconButton testID="source-close" icon={X} variant="plain" accessibilityLabel={t('common:actions.close')} onPress={() => setSource(null)} />
+          </Row>
+          <GuideCardView id={sourceId} titled onOpen={openGuide} />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -256,11 +286,12 @@ function ErrorBanner({ code }: { code: string }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  source: { width: 370, marginTop: space.sm, marginEnd: space.lg, borderRadius: radius.xl, overflow: 'hidden' },
   list: { ...layout.column, paddingHorizontal: space.gutter, paddingVertical: space.lg, gap: space.xxl },
   emptyContent: { ...layout.column, flexGrow: 1, justifyContent: 'center', paddingHorizontal: space.gutter, paddingVertical: space.xl, gap: space.xl },
   hero: { alignItems: 'center', gap: space.md },
   composer: { ...layout.column, paddingHorizontal: space.md, paddingTop: space.sm },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 30, paddingHorizontal: space.md, maxWidth: 220 },
+  pill: { alignSelf: 'flex-start', borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', gap: 4, height: 30, paddingHorizontal: space.md, maxWidth: 220 },
   elsewhere: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.sm, paddingVertical: space.sm, paddingHorizontal: space.md },
   error: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md },
 });

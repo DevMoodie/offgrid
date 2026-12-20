@@ -43,7 +43,7 @@ export function ResourceRow({
       <PressableScale
         testID={`resource-${resource.id}`}
         pressedScale={0.99}
-        onPress={() => router.push({ pathname: '/library/resource/[id]', params: { id: resource.id } })}
+        onPress={() => router.push({ pathname: '/library/resource/[id]', params: { id: resource.id } }, { withAnchor: true })}
         onLongPress={onLongPress}
         style={styles.body}
         accessibilityRole="button">

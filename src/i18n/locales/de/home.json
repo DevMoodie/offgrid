@@ -71,7 +71,10 @@
     "callLabel": "Notruf anrufen",
     "callLabelAmbulance": "Rettungsdienst anrufen",
     "callLabelPolice": "Polizei anrufen",
-    "callPill": "Anrufen"
+    "callPill": "Anrufen",
+    "number": "Notrufnummer",
+    "fromPhone": "Von einem Telefon aus anrufen.",
+    "fromPhonePosition": "Von einem Telefon aus anrufen und Position durchgeben:"
   },
   "downloadsHint": "Lass es im WLAN und am Ladekabel. Du kannst die App weiter nutzen.",
   "ready": {

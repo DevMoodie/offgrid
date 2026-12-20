@@ -108,7 +108,8 @@ Space Grotesk 700, sentence case. Numbers that change use `fontVariant: ['tabula
   capitals (`textTertiary`, the active one in blaze); beside it a round ink button opens the assistant (blaze when
   active). The last trigger in the layout is the round one. Selection haptic; re-tapping the active tab pops its stack.
   It sits in the layout, not over the content, so screens end above it and get a bottom safe-area inset of 0 inside the
-  tabs. Hidden on Android while the keyboard is up. The buttons keep the native bar's SF Symbol names as testIDs for E2E.
+  tabs. On a wide window the same capsule and round button stand at the side (`RailFrame`, 104 pt, icons over labels),
+  with Downloads and Settings at its foot instead of in Home's header. Hidden on Android while the keyboard is up. The buttons keep the native bar's SF Symbol names as testIDs for E2E.
 - **App icon and splash**: an ink tent with a blaze door on a short ground line, on paper (`components/TentMark.tsx`
   draws the same shapes in the app, e.g. the welcome step). `scripts/brand/make-icons.py` (Pillow only) writes the
   iOS 26 Icon Composer layers (`assets/expo.icon/Assets/{tent,door}.svg`; the paper fill is in `icon.json`),
@@ -192,7 +193,22 @@ in their feature (`features/catalog/DownloadButton`, `features/courses/CourseCar
   (glare) in favour of cream or off-white. There is no peer-reviewed evidence for sepia as such: the cream is a
   warm, not-white page, not a "sepia filter". The toolbar stays dark.
 - **Sheets** (`formSheet`) for pickers and confirmations instead of alerts.
-- **Wide screens (iPad):** content is a centred column of `layout.maxContentWidth` (720 pt).
+- **Wide screens.** `useWindowLayout()` (`lib/window.tsx`; the rules are in `window-core.ts`, tested) decides by the
+  window's size and a folding phone's fold, never by the device's name:
+
+  | Window | `rail` | `columns` | `split` | Example |
+  |---|---|---|---|---|
+  | ≥ 900 × 600 | yes | yes | yes | iPad and tablet on their side, iPhone Duo open |
+  | ≥ 600 × 600 with a fold from top to bottom | | yes | yes | Galaxy Z Fold open |
+  | ≥ 740 × 600 | | | yes | iPad upright, Galaxy Z Fold turned |
+  | the rest, also a phone on its side | | | | one column |
+
+  `columns`: Home's tiles beside its readiness, the nearby list beside the map, the guide's list beside the card,
+  conversations beside the chat (and, from 1100 pt, a guide source beside it). On a folding phone the first column ends
+  at the fold: nothing lies across it. `split`: only the guide's list beside the card, and Home in wider rows.
+  `tableTop`: half open on a table with the fold across; a guide card shows one step at a time (`GuideSteps`, large type
+  above, buttons below) and a trip puts the map above and its directions below.
+- **Other screens on a wide window:** content is a centred column of `layout.maxContentWidth` (720 pt).
   `Screen` does it; screens with their own `ScrollView`/`FlatList` spread `layout.column`
   into the content container style. Full-bleed content (map, reader) stays full width.
 

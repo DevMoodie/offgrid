@@ -14,6 +14,7 @@ import { ToastHost } from '@/components/Toast';
 import { EmptyState } from '@/components/ui';
 import { bootstrap } from '@/features/bootstrap';
 import { reloadWhenIdle } from '@/i18n/reload';
+import { FoldProbe } from '@/lib/window';
 import { useSettings } from '@/stores/settings';
 import { displayFamily, useTheme } from '@/theme';
 
@@ -120,6 +121,7 @@ function App() {
           <Stack.Screen name="alerts/[id]" options={{ title: '' }} />
         </Stack>
         {covered ? <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} /> : null}
+        <FoldProbe />
         <ToastHost />
         <StatusBar style="dark" />
       </ThemeProvider>
