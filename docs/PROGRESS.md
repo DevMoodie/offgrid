@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Assistant: the guide's English card where a language has none
+
+With no model ready, "wie geht wiederbelebung" got an English "I need a model". Now the 13 suggested emergencies, strokes,
+heart attacks, and CPR and choking for babies are answered in all nine languages: the language's own card if there is one, else
+the English one under a line saying so (`englishVitalCard`, `guide/vital-terms.ts`). Any other question gets the "needs a model"
+reply in the app's language. With a model ready nothing changes: it answers in the person's language. The patterns are ours;
+no native speaker has checked them. Seen on the simulator in German and Arabic.
+
 ### 2026-12-20 — Map search: "strasse" finds "straße", and an address with its town
 
 - Found testing Germany from our own packages (3-part map and routing pack: joined files match the published sha-256,
@@ -462,8 +470,7 @@ chat field and source chips. The UK's 999 (heat stroke in ar, hi, ur) becomes th
 a note. A card answer typed with no model installed was hidden between the model banner and the keyboard, in every
 language: the keyboard now closes first.
 
-**Pending:** Russian and Turkish screens and Android not looked at. In a language without the card (CPR in German), the
-assistant with no model replies in English that it needs one, though the guide has the card in English.
+**Pending:** Russian and Turkish screens and Android not looked at.
 
 ### 2026-12-19 — Assistant: vital cards in the app's other languages
 

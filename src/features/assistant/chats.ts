@@ -6,8 +6,8 @@ import { persist } from 'zustand/middleware';
 import { db, parseJson } from '@/db';
 import i18n from '@/i18n';
 import { guideCards, guideIndex } from '@/features/guide/guide';
-import { GUIDE_SOURCE, cardAnswer, cardText, vitalCard, type GuideLang } from '@/features/guide/guide-core';
-import { extraVitalCard } from '@/features/guide/vital-terms';
+import { GUIDE_SOURCE, cardAnswer, cardText, vitalCard, type GuideCard, type GuideLang } from '@/features/guide/guide-core';
+import { englishVitalCard, extraVitalCard } from '@/features/guide/vital-terms';
 import { emergencyNumber } from '@/features/maps/emergency';
 import { hasSearchIndex } from '@/features/maps/places';
 import { speak } from '@/features/maps/voice';
@@ -385,21 +385,21 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   // `searched` stays false for it, so "Search my library" is offered under it (and then skips it).
   const appLang = i18n.language as GuideLang;
   const extra = canCard && !forceSearch ? extraVitalCard(guideCards(), text, appLang) : null;
-  const vital = extra ?? (canCard && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null);
-  if (vital) {
+  let vital = extra ?? (canCard && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null);
+  const showCard = async (card: GuideCard, cardIn: GuideLang, intro = '') => {
     // The card is found at once, but a whole page appearing in an instant reads as a glitch: a short "searching
     // the guide" first, then the card, shown from its top (`reveal`).
     patchStreaming({ phase: 'searchingGuide' });
     await new Promise((resolve) => setTimeout(resolve, GUIDE_PAUSE_MS));
     if (!cancelled()) {
       const here = emergencyNumber();
-      const cardIn = extra ? appLang : lang;
-      answerText = cardAnswer(vital, cardIn, here.number, here.country);
-      sources = [{ n: 1, itemId: GUIDE_SOURCE, path: vital.id, title: cardText(vital, cardIn).title }];
-      searched = !extra;
+      answerText = intro + cardAnswer(card, cardIn, here.number, here.country);
+      sources = [{ n: 1, itemId: GUIDE_SOURCE, path: card.id, title: cardText(card, cardIn).title }];
+      searched = cardIn === lang;
       patchStreaming({ phase: 'generating', text: answerText, sources });
     }
-  }
+  };
+  if (vital) await showCard(vital, extra ? appLang : lang);
 
   try {
     // Stopped while the map was searched: nothing else runs.
@@ -552,9 +552,16 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   } catch (e) {
     // No model ready: vital questions were answered above from the guide; anything else gets a fixed answer
     // pointing at the model banner, not an error.
+    // In the app's other languages the guide may still have the card in English, which beats no answer.
     if (e instanceof EngineUnavailableError) {
-      answerText = NO_MODEL_ANSWER[lang];
-      patchStreaming({ phase: 'generating', text: answerText });
+      const english = englishVitalCard(guideCards(), text, appLang);
+      if (english) {
+        vital = english;
+        await showCard(english, 'en', `> ${i18n.t('guide:untranslated')}\n\n`);
+      } else {
+        answerText = appLang === 'es' || appLang === 'en' ? NO_MODEL_ANSWER[lang] : i18n.t('assistant:empty.bodyNoModel');
+        patchStreaming({ phase: 'generating', text: answerText });
+      }
     } else failed = errorFor(e);
   }
 

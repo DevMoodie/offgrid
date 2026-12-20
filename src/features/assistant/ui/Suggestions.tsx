@@ -12,7 +12,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { PressableScale, Text } from '@/components/ui';
 import { getGuideCard, guideCards } from '@/features/guide/guide';
 import type { GuideLang } from '@/features/guide/guide-core';
-import { extraVitalCard } from '@/features/guide/vital-terms';
+import { englishVitalCard, extraVitalCard } from '@/features/guide/vital-terms';
 import { emergencyNumber } from '@/features/maps/emergency';
 import { motion, radius, space, useTheme } from '@/theme';
 
@@ -34,8 +34,12 @@ export function Suggestions({ modelReady, onPick }: { modelReady: boolean; onPic
   // Shuffled once per mount: a new chat starts with other questions.
   const [pool] = useState(() => {
     const lang = i18n.language as GuideLang;
-    // With no model only a card can answer, and the guide's other languages have just some of them.
-    const answers = (id: string, key: string) => modelReady || lang === 'es' || lang === 'en' || extraVitalCard(guideCards(), t(`suggestions.${key}`), lang)?.id === id;
+    // With no model only a card can answer: in the guide's other languages, one a question there lands on, if need be in English.
+    const answers = (id: string, key: string) => {
+      if (modelReady || lang === 'es' || lang === 'en') return true;
+      const question = t(`suggestions.${key}`);
+      return (extraVitalCard(guideCards(), question, lang) ?? englishVitalCard(guideCards(), question, lang))?.id === id;
+    };
     return shuffled(availableSuggestions((id, key) => !!getGuideCard(id) && answers(id, key), modelReady, emergencyNumber().number)).map((s) => s.key);
   });
   const [rotation, setRotation] = useState(() => startRotation(pool, SLOTS));

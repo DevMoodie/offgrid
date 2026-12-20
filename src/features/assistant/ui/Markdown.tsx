@@ -61,6 +61,8 @@ function InlineNodes({ nodes, onCite, citable }: { nodes: Inline[]; onCite?: (n:
   });
 }
 
+const count = (text: string, re: RegExp) => text.match(re)?.length ?? 0;
+
 /** Renders model output with lightweight Markdown and tappable citations. */
 export const Markdown = memo(function Markdown({ text, onCite, citable, caret }: Props) {
   const { colors } = useTheme();
@@ -68,8 +70,9 @@ export const Markdown = memo(function Markdown({ text, onCite, citable, caret }:
   const caretNode = caret ? <Text tint={colors.accent}> ▍</Text> : null;
 
   return (
-    // The text's own direction, not the app's: an English card in the Arabic app reads left to right.
-    <View style={[styles.root, { direction: /[\u0600-\u06ff]/.test(text) ? 'rtl' : 'ltr' }]}>
+    // The text's own direction, not the app's: an English card in the Arabic app reads left to right, though it
+    // opens with a line in Arabic (a quote, which keeps its own direction).
+    <View style={[styles.root, { direction: count(text, /[\u0600-\u06ff]/g) > count(text, /[a-z]/gi) ? 'rtl' : 'ltr' }]}>
       {blocks.map((b, i) => {
         const last = i === blocks.length - 1;
         const tail = last ? caretNode : null;
@@ -90,7 +93,7 @@ export const Markdown = memo(function Markdown({ text, onCite, citable, caret }:
             );
           case 'quote':
             return (
-              <View key={i} style={[styles.quote, { borderColor: colors.border }]}>
+              <View key={i} style={[styles.quote, { borderColor: colors.border, direction: /[\u0600-\u06ff]/.test(JSON.stringify(b.children)) ? 'rtl' : 'ltr' }]}>
                 <Text color="textSecondary">
                   <InlineNodes nodes={b.children} onCite={onCite} citable={citable} />
                   {tail}

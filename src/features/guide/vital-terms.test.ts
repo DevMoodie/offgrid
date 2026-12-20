@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import { SUGGESTIONS } from '../assistant/suggestions.ts';
 import { cardAnswer, type GuideCard, type GuideExtraLang } from './guide-core.ts';
-import { extraVitalCard } from './vital-terms.ts';
+import { englishVitalCard, extraVitalCard } from './vital-terms.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const cards: GuideCard[] = read('../../data/guide.json').cards;
@@ -80,4 +80,72 @@ test('a question that only brushes a card goes to the model', () => {
     ['fr', 'Comment planter des tomates ?'],
   ];
   for (const [lang, q] of asks) assert.equal(find(lang, q), null, `${lang}: ${q}`);
+});
+
+const english = (lang: GuideExtraLang, q: string) => (extraVitalCard(cards, q, lang) ?? englishVitalCard(cards, q, lang))?.id ?? null;
+
+test('with no model, every suggested emergency gets its card, in English where the language has none', () => {
+  for (const lang of LANGS) {
+    const texts = read(`../../i18n/locales/${lang}/assistant.json`).suggestions;
+    for (const s of SUGGESTIONS) {
+      if (s.key === 'call112') continue;
+      assert.equal(english(lang, texts[s.key]), s.vital ? s.card : null, `${lang} ${s.key}: ${texts[s.key]}`);
+    }
+  }
+});
+
+test('the English card, asked other ways', () => {
+  const asks: [GuideExtraLang, string, string | null][] = [
+    ['de', 'wie geht wiederbelebung', 'cpr-adult'],
+    ['de', 'Mein Vater atmet nicht, 112 ist schon gerufen', 'cpr-adult'],
+    ['fr', 'il ne respire plus', 'cpr-adult'],
+    ['ru', 'Он не дышит!', 'cpr-adult'],
+    ['tr', 'babam nefes almıyor', 'cpr-adult'],
+    ['ar', 'أبي لا يتنفس', 'cpr-adult'],
+    ['hi', 'पापा सांस नहीं ले रहे', 'cpr-adult'],
+    ['ur', 'ابو سانس نہیں لے رہے', 'cpr-adult'],
+    ['de', 'Das Baby atmet nicht', 'cpr-child'],
+    ['fr', 'mon bébé ne respire plus', 'cpr-child'],
+    ['ru', 'ребёнок не дышит', 'cpr-child'],
+    ['tr', 'bebeğim nefes almıyor', 'cpr-child'],
+    ['ar', 'طفلي لا يتنفس', 'cpr-child'],
+    ['hi', 'बच्चा सांस नहीं ले रहा', 'cpr-child'],
+    ['ur', 'بچہ سانس نہیں لے رہا', 'cpr-child'],
+    ['ja', '赤ちゃんが息をしていません', 'cpr-child'],
+    ['ko', '아기가 숨을 안 쉬어요', 'cpr-child'],
+    ['fr', 'mon bébé s’étouffe', 'choking-infant'],
+    ['de', 'Meine Frau hat einen Schlaganfall', 'stroke'],
+    ['tr', 'SICAK ÇARPMASI', 'heat-stroke'],
+    ['ru', 'у мужа инфаркт', 'heart-attack'],
+    // Another matter, or no emergency at all.
+    ['de', 'Meine Nase blutet stark', null],
+    ['de', 'Er hat Putzmittel verschluckt', null],
+    ['de', 'Wie ersticke ich ein Lagerfeuer?', null],
+    ['de', 'Wie funktioniert ein Verbrennungsmotor?', null],
+    ['de', 'Es brennt beim Wasserlassen', null],
+    ['fr', 'brûlures d’estomac', null],
+    ['fr', 'mélanger eau de Javel et vinaigre', null],
+    ['fr', 'enceinte et je saigne beaucoup', null],
+    ['ko', '화상 회의는 어떻게 하나요?', null],
+    ['ko', '냄비를 불에 올려요', null],
+    ['ru', 'загорелась лампочка масла', null],
+    ['ru', 'химический ожог глаза', null],
+    ['tr', 'yanık kokusu geliyor', null],
+    ['tr', 'Depreme nasıl hazırlanırım?', null],
+    ['de', 'Chlorreiniger mit Essigwasser mischen', null],
+    ['fr', 'recette à la poêle sans feu', null],
+    ['tr', 'evet yanıyor ışık', null],
+    ['hi', 'पेट में गैस की बू', null],
+    ['ar', 'يدي احترقت', 'burns'],
+    ['ja', '鼻血が止まらない', null],
+    ['de', 'Wie pflanze ich Tomaten?', null],
+  ];
+  for (const [lang, q, id] of asks) assert.equal(english(lang, q), id, `${lang}: ${q}`);
+});
+
+test('no own card is ever passed over for the English one', () => {
+  for (const lang of LANGS) {
+    const texts = read(`../../i18n/locales/${lang}/assistant.json`).suggestions;
+    for (const s of SUGGESTIONS) assert.ok(!englishVitalCard(cards, texts[s.key], lang)?.[lang], `${lang} ${s.key}`);
+  }
 });

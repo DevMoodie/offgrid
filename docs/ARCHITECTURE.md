@@ -1483,6 +1483,8 @@ started on the phone shows in the car and the other way round.
   languages the assistant answers with a vital card only when the question names its emergency (`vital-terms.ts`, strict
   patterns per language: no symptoms alone, no preparing, no baby or child for the adult CPR card); there's no search
   index for them, so the model gets no card as a source. Such an answer keeps "Search my library" under it.
+  When no model is ready and the language lacks the card, the English one answers (`englishVitalCard`), under the
+  guide's "these are in English" line.
 - **Search** (`guide-core.ts`, pure): BM25 per language over title ×3, keywords ×2, text; a match also
   reports `coverage` (share of the question's terms in title + keywords) and `reach` (share anywhere in the
   card, people words such as "mi padre" left out). Those people and asking words score only from the keywords, which
