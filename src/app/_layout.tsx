@@ -4,9 +4,9 @@ import { DefaultTheme, router, Stack, ThemeProvider, useNavigationContainerRef, 
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { AlertTriangle } from 'lucide-react-native';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { setNavigatorReadyCheck, whenNavigatorReady } from '@/components/navigation';
@@ -51,14 +51,26 @@ function App() {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const navigation = useNavigationContainerRef();
+  // First run: setup opens under a plain cover, so Home never shows before it. The splash screen alone doesn't do it:
+  // it isn't back when a language picked in setup reloads the app (i18n/index.ts).
+  const [covered, setCovered] = useState(() => !useSettings.getState().onboarded);
 
   useEffect(() => {
     setNavigatorReadyCheck(() => navigation.isReady());
     bootstrap().finally(() => {
-      SplashScreen.hideAsync();
-      // Settings are already hydrated: the store reads them synchronously (lib/kv.ts). A push
-      // before the root navigator is ready is dropped: whenNavigatorReady waits for it.
-      if (!useSettings.getState().onboarded) whenNavigatorReady(() => router.push('/onboarding'));
+      // Settings are already hydrated: the store reads them synchronously (lib/kv.ts).
+      if (useSettings.getState().onboarded) {
+        SplashScreen.hideAsync();
+        return;
+      }
+      // A push before the root navigator is ready is dropped: whenNavigatorReady waits for it.
+      whenNavigatorReady(() => {
+        router.push({ pathname: '/onboarding', params: { firstRun: '1' } });
+        setTimeout(() => {
+          setCovered(false);
+          SplashScreen.hideAsync();
+        }, 150);
+      });
     });
   }, [navigation]);
 
@@ -91,7 +103,15 @@ function App() {
             options={{ title: t('updates:title'), presentation: 'formSheet', sheetAllowedDetents: [0.6, 1], sheetGrabberVisible: true }}
           />
           <Stack.Screen name="settings" options={{ headerShown: false, presentation: 'modal' }} />
-          <Stack.Screen name="onboarding" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
+          {/* On the first run a plain screen: a modal slides away and back up when a language reloads the app. */}
+          <Stack.Screen
+            name="onboarding"
+            options={({ route }) => ({
+              headerShown: false,
+              gestureEnabled: false,
+              ...((route.params as { firstRun?: string } | undefined)?.firstRun ? { animation: 'none' } : { presentation: 'fullScreenModal' }),
+            })}
+          />
           <Stack.Screen name="reader/[itemId]" options={{ title: '' }} />
           <Stack.Screen name="search" options={{ title: t('reader:globalSearch') }} />
           <Stack.Screen name="guide/index" options={{ title: t('guide:title') }} />
@@ -99,6 +119,7 @@ function App() {
           <Stack.Screen name="alerts/index" options={{ title: t('alerts:title') }} />
           <Stack.Screen name="alerts/[id]" options={{ title: '' }} />
         </Stack>
+        {covered ? <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} /> : null}
         <ToastHost />
         <StatusBar style="dark" />
       </ThemeProvider>

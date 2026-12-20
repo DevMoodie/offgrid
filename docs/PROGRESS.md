@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Setup stays put when a language reloads the app
+
+Picking a language in another script during setup flashed white, showed Home and slid setup back up. On the first run
+setup is now a plain screen that opens under a cover in the app's paper colour (`app/_layout.tsx`), and `app.json`'s
+`backgroundColor` (expo-system-ui) colours the restart itself, so it needs a new native build. Seen on an iPhone 17
+simulator, English to Arabic and back, through to Home and a relaunch. Not tried on Android. Seen on the way, not
+fixed: "Continue without downloading" is cut off on its button in English.
+
 ### 2026-12-20 — Assistant: the guide's English card where a language has none
 
 With no model ready, "wie geht wiederbelebung" got an English "I need a model". Now every vital card is answered in all nine
