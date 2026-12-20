@@ -5,11 +5,11 @@
 import i18n from '@/i18n';
 import { formatDistance } from '@/lib/format';
 
-import { textFor, type Alert, type AlertText, type LatLon, type SourceId } from './alerts-core';
+import { lang2, textFor, type Alert, type AlertText, type LatLon, type SourceId } from './alerts-core';
 import * as core from './present-core';
 
-export type Lang = 'es' | 'en';
-export const appLang = (): Lang => (i18n.language === 'es' ? 'es' : 'en');
+/** The app's language, two letters: official texts are shown in it when the source publishes it, else in English. */
+export const appLang = (): string => lang2(i18n.language);
 
 /** Route param of an alert: unique across sources. */
 export const alertKey = (a: Pick<Alert, 'source' | 'id'>) => `${a.source}:${a.id}`;

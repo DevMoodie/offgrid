@@ -1,5 +1,5 @@
 // One poll (every minute, docs/ALERTS_PLAN.md phase 2): the registrations refreshed (only the rows changed since the
-// last poll), each source fetched (conditionally; NWS only while a US phone is registered, each MeteoAlarm country
+// last poll), each source fetched (conditionally; NWS and ECCC only while a US or Canadian phone is registered, each MeteoAlarm country
 // only while a phone there is, every few minutes), and when any of them really changed, every registration is
 // matched against the current alerts and pushed what is new for it. The last answer of each source lives in
 // Firestore so a cold instance starts from it; a warm one keeps it in memory.

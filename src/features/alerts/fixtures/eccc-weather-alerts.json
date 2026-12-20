@@ -1,0 +1,520 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "1837575941573417483202612190507_fea1-875",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -55,
+       48.54999924
+      ],
+      [
+       -54.20000076,
+       48.90000153
+      ],
+      [
+       -54.15000153,
+       49.20000076
+      ],
+      [
+       -54.64908925,
+       49.24991122
+      ],
+      [
+       -54.65000153,
+       49.25
+      ],
+      [
+       -55.09999847,
+       48.90000153
+      ],
+      [
+       -55.37171897,
+       48.68684484
+      ],
+      [
+       -55.37378311,
+       48.685215
+      ],
+      [
+       -55,
+       48.54999924
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "WSW",
+    "alert_type": "warning",
+    "alert_name_en": "winter storm warning",
+    "alert_name_fr": "avertissement de tempête hivernale",
+    "alert_short_name_en": "Winter storm",
+    "alert_short_name_fr": "Tempête hivernale",
+    "publication_datetime": "2026-12-20T03:47:38.385Z",
+    "expiration_datetime": "2026-12-20T19:47:38.385Z",
+    "validity_datetime": "2026-12-21T00:00:00.000Z",
+    "event_end_datetime": "2026-12-22T09:00:00.000Z",
+    "alert_text_en": "Snow at times heavy, blowing snow, and very strong winds are expected.\n\nLocations: central and northeastern Newfoundland, including the Connaigre Peninsula.\n\nTotal snowfall: 40 to 60 cm, with possibly higher amounts locally.\n\nMaximum wind gusts: \nSunday night: northeasterly 80 to 110 km/h \nMonday: northerly to northwesterly 100 to 130 km/h.\n\nTime span: Sunday night into Monday night.\n\nSimilar storms in the past have caused:\n- school closures and cancellations of community activities\n- adverse driving conditions, and possible road closures\n- disruptions to public services\n- utility outages\n- delays or cancellations of ferry services\n\nRemarks: Forecast guidance indicates a strong weather system will bring heavy snowfall and very strong winds to the island. Most of central and northeastern Newfoundland will receive just snow, but for areas east of Grand Falls-Windsor the snow may mix with or change to rain briefly on Monday before transitioning back to snow. \n\nThere is still some uncertainty regarding the exact track and strength of the system, which will in turn affect where the heaviest snow falls and the amounts.\n\nGiven this storm is similar looking to the system that came through on December 11th and 12th, prepare for potential utility outages by charging devices and having flashlights on hand.\n\nRoads and walkways will likely be very difficult to navigate. Visibility will likely be suddenly reduced to near-zero at times.\n\nAvoid non-essential travel and outdoor activities.\n\nWinter Storm Warnings are issued when hazardous winter weather conditions are expected.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "On prévoit de la neige parfois forte, de la poudrerie et des vents très forts.\n\nRégions : le centre et le nord-est de Terre-Neuve, y compris la péninsule de Connaigre.\n\nAccumulation totale de neige : de 40 à 60 cm, mais possiblement davantage par endroits.\n\nRafales maximales :\nDimanche soir et nuit de dimanche à lundi : du nord-est de 80 à 110 km/h\nLundi : de nord à nord-ouest de 100 à 130 km/h.\n\nPériode : de dimanche soir jusque dans la nuit de lundi à mardi.\n\nPar le passé, des tempêtes similaires ont causé :\n- des fermetures d'écoles et l'annulation d'activités communautaires\n- de mauvaises conditions routières et possiblement des fermetures de routes\n- des perturbations dans les services publics\n- des pannes d'électricité;\n- des retards dans les services de traversier ou leur annulation.\n\nRemarques : selon les modèles de prévisions, un fort système météorologique occasionnera de la neige forte et des vents très forts sur l'île. La majeure partie du centre et du nord-est de Terre-Neuve recevra seulement de la neige, mais dans les régions situées à l'est de Grand Falls-Windsor, la neige pourrait se mêler de pluie ou se changer en pluie brièvement lundi avant de se changer de nouveau en neige.\n\nIl y a encore un peu d'incertitude quant à la trajectoire et à l'intensité exactes du système, ce qui aura une incidence sur les endroits où tombera la neige la plus forte et sur les accumulations.\n\nComme cette tempête ressemble à celle qui a traversé la région les 11 et 12 décembre, préparez-vous à d'éventuelles pannes d'électricité en chargeant vos appareils et en gardant des lampes de poche à portée de main.\n\nLa circulation sur les routes et les trottoirs sera probablement très difficile. La visibilité sera probablement subitement réduite à presque nulle par moments.\n\nÉvitez les déplacements non essentiels et les activités en plein air.\n\nUn avertissement de tempête hivernale est émis lorsque des conditions météorologiques hivernales dangereuses sont attendues.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": "orange",
+    "risk_colour_fr": "orange",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "High",
+    "impact_fr": "élevé",
+    "feature_name_en": "Gander and vicinity",
+    "feature_name_fr": "Gander et les environs",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-875"
+   }
+  },
+  {
+   "id": "1837575941573417483202612190507_fea1-870",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -55.37378311,
+       48.685215
+      ],
+      [
+       -55.37171897,
+       48.68684484
+      ],
+      [
+       -55.09999847,
+       48.90000153
+      ],
+      [
+       -55.36361287,
+       49.05066792
+      ],
+      [
+       -55.37327778,
+       49.05607568
+      ],
+      [
+       -55.38065017,
+       49.06037174
+      ],
+      [
+       -55.382252,
+       49.06128837
+      ],
+      [
+       -55.38225207,
+       49.06128841
+      ],
+      [
+       -55.45000076,
+       49.09999847
+      ],
+      [
+       -55.98660278,
+       49.12190247
+      ],
+      [
+       -56.16284561,
+       48.97065735
+      ],
+      [
+       -55.37378311,
+       48.685215
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "WSW",
+    "alert_type": "warning",
+    "alert_name_en": "winter storm warning",
+    "alert_name_fr": "avertissement de tempête hivernale",
+    "alert_short_name_en": "Winter storm",
+    "alert_short_name_fr": "Tempête hivernale",
+    "publication_datetime": "2026-12-20T03:47:38.385Z",
+    "expiration_datetime": "2026-12-20T19:47:38.385Z",
+    "validity_datetime": "2026-12-21T00:00:00.000Z",
+    "event_end_datetime": "2026-12-22T09:00:00.000Z",
+    "alert_text_en": "Snow at times heavy, blowing snow, and very strong winds are expected.\n\nLocations: central and northeastern Newfoundland, including the Connaigre Peninsula.\n\nTotal snowfall: 40 to 60 cm, with possibly higher amounts locally.\n\nMaximum wind gusts: \nSunday night: northeasterly 80 to 110 km/h \nMonday: northerly to northwesterly 100 to 130 km/h.\n\nTime span: Sunday night into Monday night.\n\nSimilar storms in the past have caused:\n- school closures and cancellations of community activities\n- adverse driving conditions, and possible road closures\n- disruptions to public services\n- utility outages\n- delays or cancellations of ferry services\n\nRemarks: Forecast guidance indicates a strong weather system will bring heavy snowfall and very strong winds to the island. Most of central and northeastern Newfoundland will receive just snow, but for areas east of Grand Falls-Windsor the snow may mix with or change to rain briefly on Monday before transitioning back to snow. \n\nThere is still some uncertainty regarding the exact track and strength of the system, which will in turn affect where the heaviest snow falls and the amounts.\n\nGiven this storm is similar looking to the system that came through on December 11th and 12th, prepare for potential utility outages by charging devices and having flashlights on hand.\n\nRoads and walkways will likely be very difficult to navigate. Visibility will likely be suddenly reduced to near-zero at times.\n\nAvoid non-essential travel and outdoor activities.\n\nWinter Storm Warnings are issued when hazardous winter weather conditions are expected.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "On prévoit de la neige parfois forte, de la poudrerie et des vents très forts.\n\nRégions : le centre et le nord-est de Terre-Neuve, y compris la péninsule de Connaigre.\n\nAccumulation totale de neige : de 40 à 60 cm, mais possiblement davantage par endroits.\n\nRafales maximales :\nDimanche soir et nuit de dimanche à lundi : du nord-est de 80 à 110 km/h\nLundi : de nord à nord-ouest de 100 à 130 km/h.\n\nPériode : de dimanche soir jusque dans la nuit de lundi à mardi.\n\nPar le passé, des tempêtes similaires ont causé :\n- des fermetures d'écoles et l'annulation d'activités communautaires\n- de mauvaises conditions routières et possiblement des fermetures de routes\n- des perturbations dans les services publics\n- des pannes d'électricité;\n- des retards dans les services de traversier ou leur annulation.\n\nRemarques : selon les modèles de prévisions, un fort système météorologique occasionnera de la neige forte et des vents très forts sur l'île. La majeure partie du centre et du nord-est de Terre-Neuve recevra seulement de la neige, mais dans les régions situées à l'est de Grand Falls-Windsor, la neige pourrait se mêler de pluie ou se changer en pluie brièvement lundi avant de se changer de nouveau en neige.\n\nIl y a encore un peu d'incertitude quant à la trajectoire et à l'intensité exactes du système, ce qui aura une incidence sur les endroits où tombera la neige la plus forte et sur les accumulations.\n\nComme cette tempête ressemble à celle qui a traversé la région les 11 et 12 décembre, préparez-vous à d'éventuelles pannes d'électricité en chargeant vos appareils et en gardant des lampes de poche à portée de main.\n\nLa circulation sur les routes et les trottoirs sera probablement très difficile. La visibilité sera probablement subitement réduite à presque nulle par moments.\n\nÉvitez les déplacements non essentiels et les activités en plein air.\n\nUn avertissement de tempête hivernale est émis lorsque des conditions météorologiques hivernales dangereuses sont attendues.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": "orange",
+    "risk_colour_fr": "orange",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "High",
+    "impact_fr": "élevé",
+    "feature_name_en": "Grand Falls-Windsor and vicinity",
+    "feature_name_fr": "Grand Falls-Windsor et les environs",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-870"
+   }
+  },
+  {
+   "id": "1937491831573417483202612190507_fea1-858",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -54,
+       47.91999817
+      ],
+      [
+       -54.06973082,
+       47.83358468
+      ],
+      [
+       -54.07925811,
+       47.82608314
+      ],
+      [
+       -54.40956222,
+       47.39761184
+      ],
+      [
+       -54.39790919,
+       47.35897722
+      ],
+      [
+       -54.07118515,
+       47.28064672
+      ],
+      [
+       -54.25414185,
+       46.94913974
+      ],
+      [
+       -54.25520482,
+       46.8038334
+      ],
+      [
+       -54.14870153,
+       46.76322892
+      ],
+      [
+       -54.05580641,
+       46.74579782
+      ],
+      [
+       -53.76221029,
+       46.9199839
+      ],
+      [
+       -53.69437327,
+       47.06676438
+      ],
+      [
+       -53.62552184,
+       47.09095542
+      ],
+      [
+       -53.58011349,
+       47.19702101
+      ],
+      [
+       -53.58,
+       47.20504689
+      ],
+      [
+       -53.58,
+       47.39195617
+      ],
+      [
+       -53.79999924,
+       47.45999909
+      ],
+      [
+       -54,
+       47.91999817
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "WDW",
+    "alert_type": "warning",
+    "alert_name_en": "wind warning",
+    "alert_name_fr": "avertissement de vent",
+    "alert_short_name_en": "Wind",
+    "alert_short_name_fr": "Vent",
+    "publication_datetime": "2026-12-20T03:44:34.322Z",
+    "expiration_datetime": "2026-12-20T19:44:34.322Z",
+    "validity_datetime": "2026-12-21T00:00:00.000Z",
+    "event_end_datetime": "2026-12-22T06:00:00.000Z",
+    "alert_text_en": "Strong winds are expected over some areas.\n\nLocations: the Avalon Peninsula.\n\nMaximum wind gusts:\n\nSunday night: easterly to northeasterly 80 to 100 km/h.\nMonday afternoon and evening: westerly 100 to 120 km/h, with potentially higher gusts over the southern Avalon.\n\nTime span: Sunday night until Monday night.\n\nRemarks: Winds are expected to increase from the east to northeast Sunday evening as an intense low pressure system approaches Newfoundland. Winds will diminish Monday as the low crosses the Avalon Peninsula, but then further intensify from the west behind the system Monday afternoon and evening.\n\nSecure loose objects. Be prepared to adapt your driving for changing conditions.\n\nWind warnings are issued when there is a significant risk of damaging winds.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "On prévoit des vents forts dans certaines régions.\n\nRégion :  la péninsule d'Avalon.\n\nRafales maximales :\n\nDimanche soir et nuit de dimanche à lundi : d'est à nord-est de 80 à 100 km/h.\nLundi après-midi et lundi soir : d'ouest de 100 à 120 km/h, avec des rafales potentiellement plus fortes sur le sud de la péninsule d'Avalon.\n\nPériode : de dimanche soir jusque dans la nuit de lundi à mardi.\n\nRemarques : les vents devraient s'intensifier d'est à nord-est dimanche soir à mesure qu'une intense dépression approchera de Terre-Neuve. Les vents diminueront d'intensité lundi tandis que la dépression traversera la péninsule d'Avalon, mais s'intensifieront davantage depuis l'ouest derrière le système lundi après-midi et lundi soir.\n\nAttachez les objets non fixés. Soyez prêts à adapter votre conduite aux conditions changeantes.\n\nUn avertissement de vent est émis lorsqu'il y a un risque important que des vents destructeurs soufflent.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": "yellow",
+    "risk_colour_fr": "jaune",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "Moderate",
+    "impact_fr": "modéré",
+    "feature_name_en": "Avalon Peninsula Southwest",
+    "feature_name_fr": "péninsule d'Avalon Sud-Ouest",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-858"
+   }
+  },
+  {
+   "id": "1648475962144153538202612190519_fea1-2034",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -110.98867798,
+       51.27013016
+      ],
+      [
+       -110.42365265,
+       51.27037048
+      ],
+      [
+       -110.42392731,
+       51.53240585
+      ],
+      [
+       -110.98901367,
+       51.53242493
+      ],
+      [
+       -110.98867894,
+       51.2708857
+      ],
+      [
+       -110.98867798,
+       51.27013016
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "WSV",
+    "alert_type": "watch",
+    "alert_name_en": "winter storm watch",
+    "alert_name_fr": "veille de tempête hivernale",
+    "alert_short_name_en": "Winter storm",
+    "alert_short_name_fr": "Tempête hivernale",
+    "publication_datetime": "2026-12-19T21:23:17.123Z",
+    "expiration_datetime": "2026-12-20T13:23:17.123Z",
+    "validity_datetime": "2026-12-21T03:00:00.000Z",
+    "event_end_datetime": "2026-12-22T12:00:00.000Z",
+    "alert_text_en": "Hazardous winter conditions are possible due to:\n- Snow\n- Blowing snow\n\nA significant winter storm is expected to bring heavy snow, strong winds and blowing snow to southeastern Alberta beginning Sunday evening.\n\nSnow will begin Sunday evening and continue throughout Monday before tapering off Monday night. Total snowfall accumulations of 15 to 25 cm are expected by Tuesday morning.\n\nAdditionally, strong easterly winds gusting up to 70 km/h on Monday will combine with falling snow, resulting in widespread blowing snow and significantly reduced visibility.\n\nConditions will begin to improve Monday night into Tuesday morning as winds gradually ease, and snow begins to taper off.\n\nRoads and walkways may be difficult to navigate. Visibility may be suddenly reduced to near-zero at times. Some travel delays are possible.\n\nConsider rescheduling travel and outdoor activities.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to ABstorm@ec.gc.ca, call 1-800-239-0484 or post reports on social media using #ABStorm.",
+    "alert_text_fr": "Des conditions hivernales dangereuses sont possibles en raison de :\n- Neige\n- Poudrerie\n\nUne importante tempête hivernale devrait occasionner de la neige forte, des vents forts et de la poudrerie sur le sud-est de l'Alberta à compter de dimanche soir.\n\nLa neige commencera à tomber dimanche soir et persistera toute la journée lundi avant de cesser graduellement lundi soir ou dans la nuit de lundi à mardi. On prévoit une accumulation totale de neige de 15 à 25 cm d'ici mardi matin.\n\nDe plus, l'effet conjoint des vents forts d'est soufflant en rafales jusqu'à 70 km/h lundi et de la neige qui tombe occasionnera de la poudrerie généralisée et une visibilité considérablement réduite.\n\nLes conditions commenceront à s'améliorer lundi soir, dans la nuit de lundi à mardi et mardi matin à mesure que les vents faibliront graduellement et que la neige commencera à faiblir peu à peu.\n\nLa circulation sur les routes et les trottoirs pourrait être difficile. La visibilité pourrait être subitement réduite à presque nulle par moments. Des retards dans les déplacements sont possibles.\n\nSongez à reporter les déplacements et les activités en plein air.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoAB@ec.gc.ca, appelez au 1-800-239-0484 ou publiez un message sur les réseaux sociaux en utilisant #ABMeteo.",
+    "risk_colour_en": "yellow",
+    "risk_colour_fr": "jaune",
+    "confidence_en": "High",
+    "confidence_fr": "élevée",
+    "impact_en": "Moderate",
+    "impact_fr": "modéré",
+    "feature_name_en": "S.A. 3 near Oyen and Cereal",
+    "feature_name_fr": "zone spéciale 3 près d'Oyen et Cereal",
+    "province": "AB",
+    "status_en": "issued",
+    "status_fr": "émise",
+    "feature_id": "fea1-2034"
+   }
+  },
+  {
+   "id": "54529313658029641202612190519_fea1-1968",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -114.13947296,
+       50.57207871
+      ],
+      [
+       -114.13947296,
+       50.5718321
+      ],
+      [
+       -114.13947296,
+       50.5644192
+      ],
+      [
+       -114.13947296,
+       50.56441879
+      ],
+      [
+       -113.74299622,
+       50.56439972
+      ],
+      [
+       -113.74301959,
+       50.5703271
+      ],
+      [
+       -113.74302673,
+       50.57213974
+      ],
+      [
+       -113.74346161,
+       50.68880844
+      ],
+      [
+       -113.74484498,
+       50.68880957
+      ],
+      [
+       -113.80026293,
+       50.68883906
+      ],
+      [
+       -113.95513153,
+       50.68875885
+      ],
+      [
+       -114.13945007,
+       50.68900299
+      ],
+      [
+       -114.13947296,
+       50.57207871
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "SPS",
+    "alert_type": "statement",
+    "alert_name_en": "special weather statement",
+    "alert_name_fr": "bulletin météorologique spécial",
+    "alert_short_name_en": "Special weather",
+    "alert_short_name_fr": "Météorologique spécial",
+    "publication_datetime": "2026-12-19T21:26:01.185Z",
+    "expiration_datetime": "2026-12-20T13:26:01.185Z",
+    "validity_datetime": "2026-12-21T00:00:00.000Z",
+    "event_end_datetime": "2026-12-22T12:00:00.000Z",
+    "alert_text_en": "Significant snow is expected early next week.\n\nSnow will begin Sunday evening and continue throughout Monday before tapering off Monday night. By Tuesday morning, total snowfall accumulations of 15 to 25 cm are expected with locally higher amounts of up to 40 cm possible near the Alberta foothills.\n\nAdditionally, gusty winds on Monday may cause localized blowing snow at times.\n\nTravel will likely be difficult as highways, roads, walkways, and parking lots may become difficult to navigate due to accumulating and drifting snow.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to ABstorm@ec.gc.ca, call 1-800-239-0484 or post reports on social media using #ABStorm.",
+    "alert_text_fr": "On prévoit d'importantes chutes de neige au début de la semaine prochaine.\n\nLa neige commencera à tomber dimanche soir et persistera toute la journée lundi avant de cesser graduellement lundi soir ou dans la nuit de lundi à mardi. D'ici mardi matin, on prévoit une accumulation totale de 15 à 25 cm de neige et une accumulation plus importante pouvant atteindre jusqu'à 40 cm est possible par endroits près des contreforts de l'Alberta.\n\nDe plus, des vents soufflant en rafales lundi pourraient occasionner de la poudrerie par endroits et par moments.\n\nLes déplacements seront probablement difficiles puisqu'il pourrait devenir difficile de circuler sur les autoroutes, les routes, les trottoirs et les stationnements en raison de l'accumulation de neige et de la poudrerie basse.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoAB@ec.gc.ca, appelez au 1-800-239-0484 ou publiez un message sur les réseaux sociaux en utilisant #ABMeteo.",
+    "risk_colour_en": null,
+    "risk_colour_fr": null,
+    "confidence_en": null,
+    "confidence_fr": null,
+    "impact_en": null,
+    "impact_fr": null,
+    "feature_name_en": "Foothills Co. near High River and Aldersyde",
+    "feature_name_fr": "cté de Foothills près de High River et d'Aldersyde",
+    "province": "AB",
+    "status_en": "issued",
+    "status_fr": "émis",
+    "feature_id": "fea1-1968"
+   }
+  },
+  {
+   "id": "194514045174703811202612180512_fea1-3522",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -52.69396296,
+       47.80650197
+      ],
+      [
+       -52.80815088,
+       47.88144105
+      ],
+      [
+       -53.06686953,
+       47.6435518
+      ],
+      [
+       -53.26931173,
+       47.42157848
+      ],
+      [
+       -53.11874822,
+       47.32641417
+      ],
+      [
+       -52.79561653,
+       47.57709112
+      ],
+      [
+       -52.79147304,
+       47.80835943
+      ],
+      [
+       -52.69396296,
+       47.80650197
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "alert_code": "CFS",
+    "alert_type": "statement",
+    "alert_name_en": "coastal flooding statement",
+    "alert_name_fr": "bulletin de submersion côtière",
+    "alert_short_name_en": "Coastal flooding",
+    "alert_short_name_fr": "Submersion côtière",
+    "publication_datetime": "2026-12-20T03:59:34.691Z",
+    "expiration_datetime": "2026-12-20T19:59:34.691Z",
+    "validity_datetime": "2026-12-22T05:00:00.000Z",
+    "event_end_datetime": "2026-12-22T13:00:00.000Z",
+    "alert_text_en": "This statement is in effect for parts of the coast due to the following hazard(s): \n- High storm surge\n- Very large waves\n- Higher than normal water levels\n\nLocations: From Pistolet Bay eastward around the coast to Point May.\n\nTime span: overnight Monday night until Tuesday morning. Most significant effects near high tide.\n\nMaximum wave heights: 6 to 10 metres, breaking upon approach to shore.\n\nHigh tide: 5:00 A.M. to 9:00 A.M. Tuesday.\n\nRemarks: Storm surge combined with wave action near high tide may raise water levels above the highest astronomical tide.\n\nA combination of surge and wave action could cause minor flooding and damage along parts of the coast. Areas at highest risk are those exposed to the northeast along the northeast and east coasts, and areas exposed to the west and southwest along the south coast.\n\nTake precautions to secure vulnerable property, marine assets, and coastal infrastructure in exposed locations.\n\nPlease continue to monitor alerts and forecasts issued by Environment Canada. To report severe weather, send an email to NLstorm@ec.gc.ca or post reports on social media using #NLwx.",
+    "alert_text_fr": "Ce bulletin est en vigueur pour certaines parties de la côte en raison des dangers suivants :\n- Onde de tempête elevée\n- Vagues très grandes\n- Niveaux d'eau plus élevés que la normale\n\nRégions : de la baie des Pistolets vers l'est tout au long de la côte jusqu'à Point May.\n\nPériode: au cours de la nuit de lundi à mardi et jusqu'à mardi matin. Conditions les plus intenses vers la marée haute.\n\nHauteur maximale des vagues : de 6 à 10 mètres, déferlant à l'approche de la côte.\n\nMarée haute : de 5h à 9h mardi.\n\nRemarques : ensemble, l'onde de tempête et les vagues vers la marée haute pourraient faire monter le niveau des eaux au-dessus de la marée astronomique la plus haute.\n\nL'effet conjoint de l'onde de tempête et des vagues pourrait causer des inondations mineures et des dommages le long de certaines parties de la côte. Les régions les plus à risque sont celles exposées au nord-est le long des côtes nord-est et est, et les régions exposées à l'ouest et au sud-ouest le long de la côte sud.\n\nPrenez des précautions pour protéger les biens vulnérables, les biens maritimes et les infrastructures côtières dans les zones vulnérables.\n\nVeuillez continuer à surveiller les alertes et les prévisions émises par Environnement Canada. Pour signaler du temps violent, envoyez un courriel à meteoNL@ec.gc.ca ou publiez un message sur les réseaux sociaux en utilisant #NLMeteo.",
+    "risk_colour_en": null,
+    "risk_colour_fr": null,
+    "confidence_en": null,
+    "confidence_fr": null,
+    "impact_en": null,
+    "impact_fr": null,
+    "feature_name_en": "Southern and Eastern Shorelines of Conception Bay incl. Bell Island",
+    "feature_name_fr": "rives sud et est de la baie de la Conception incl. l'île Bell",
+    "province": "NL",
+    "status_en": "continued",
+    "status_fr": "maintenu",
+    "feature_id": "fea1-3522"
+   }
+  }
+ ],
+ "numberMatched": 440,
+ "numberReturned": 440,
+ "links": [
+  {
+   "type": "application/geo+json",
+   "rel": "self",
+   "title": "This document as GeoJSON",
+   "href": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=1000"
+  },
+  {
+   "rel": "alternate",
+   "type": "application/ld+json",
+   "title": "This document as RDF (JSON-LD)",
+   "href": "https://api.weather.gc.ca/collections/weather-alerts/items?f=jsonld&limit=1000"
+  },
+  {
+   "type": "text/html",
+   "rel": "alternate",
+   "title": "This document as HTML",
+   "href": "https://api.weather.gc.ca/collections/weather-alerts/items?f=html&limit=1000"
+  },
+  {
+   "type": "application/json",
+   "title": "Weather Alerts",
+   "rel": "collection",
+   "href": "https://api.weather.gc.ca/collections/weather-alerts"
+  }
+ ],
+ "timeStamp": "2026-12-20T06:26:00.838550Z"
+}

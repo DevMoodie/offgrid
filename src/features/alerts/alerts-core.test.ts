@@ -283,9 +283,10 @@ test('timeSensitive: red and tsunamis', () => {
   assert.ok(!timeSensitive(alert()));
 });
 
-test('sourcesFor: AEMET in Spain, NWS in the US, GDACS elsewhere; quakes everywhere', () => {
+test('sourcesFor: AEMET in Spain, NWS in the US, ECCC in Canada, GDACS elsewhere; quakes everywhere', () => {
   assert.deepEqual(sourcesFor('es'), ['aemet', 'usgs', 'emsc']);
   assert.deepEqual(sourcesFor('us'), ['nws', 'usgs', 'emsc']);
+  assert.deepEqual(sourcesFor('ca'), ['eccc', 'usgs', 'emsc']);
   assert.deepEqual(sourcesFor('fr'), ['gdacs', 'usgs', 'emsc']);
   assert.deepEqual(sourcesFor(null), ['gdacs', 'usgs', 'emsc']);
 });

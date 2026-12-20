@@ -4,8 +4,8 @@
 // E2E builds point every source at a local stand-in (EXPO_PUBLIC_ALERTS_URL, scripts/e2e-alerts-feed.py).
 import Constants from 'expo-constants';
 
-import { snap, type LatLon } from './alerts-core';
-import { alertsOfAemetBundle, parseAemetRss, parseEmsc, parseGdacs, parseNws, parseUsgs } from './feeds-core';
+import { cellOf, PUSH_CELL, snap, type LatLon } from './alerts-core';
+import { alertsOfAemetBundle, parseAemetRss, parseEccc, parseEmsc, parseGdacs, parseNws, parseUsgs } from './feeds-core';
 import type { SourceCache } from './state';
 import { xmlFilesOfTarGz } from './tar-core';
 
@@ -14,13 +14,14 @@ const LOCAL = process.env.EXPO_PUBLIC_ALERTS_URL?.replace(/\/$/, '');
 export const URLS = {
   aemet: LOCAL ? `${LOCAL}/aemet/rss.xml` : 'https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAE_RSS.xml',
   nws: LOCAL ? `${LOCAL}/nws/alerts/active` : 'https://api.weather.gov/alerts/active',
+  eccc: LOCAL ? `${LOCAL}/eccc/items` : 'https://api.weather.gc.ca/collections/weather-alerts/items',
   usgs: LOCAL ? `${LOCAL}/usgs/4.5_day.geojson` : 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson',
   emsc: LOCAL ? `${LOCAL}/emsc/query` : 'https://www.seismicportal.eu/fdsnws/event/1/query',
   gdacs: LOCAL ? `${LOCAL}/gdacs/rss_24h.xml` : 'https://www.gdacs.org/xml/rss_24h.xml',
 };
 
 const TIMEOUT_MS = 20_000;
-/** NWS gets the position snapped to this grid (~5 km): the only time a position, approximate, leaves the phone. */
+/** NWS gets the position snapped to this grid (~5 km), ECCC the push server's ~10 km cell: no exact position leaves the phone. */
 export const NWS_GRID = 0.05;
 
 const userAgent = () => `Offgrid/${Constants.expoConfig?.version ?? '0'} (github.com/DevMoodie/offgrid)`;
@@ -73,6 +74,15 @@ async function nws(prev: SourceCache | undefined, now: number, pos: LatLon | nul
   return { fetchedAt: now, alerts: parseNws(await res.json()), point };
 }
 
+/** ECCC answers for a box: the cell the push server gets, so it learns no more than that. `covers` then uses the position. */
+async function eccc(_prev: SourceCache | undefined, now: number, pos: LatLon | null): Promise<SourceCache> {
+  if (!pos) return { fetchedAt: now, alerts: [] };
+  const { lat, lon } = cellOf(pos);
+  const box = [lon, lat, lon + PUSH_CELL, lat + PUSH_CELL].map((v) => v.toFixed(1)).join(',');
+  const res = await get(`${URLS.eccc}?f=json&limit=500&bbox=${box}`);
+  return { fetchedAt: now, alerts: parseEccc(await res.json()) };
+}
+
 async function usgs(prev: SourceCache | undefined, now: number): Promise<SourceCache> {
   const res = await get(URLS.usgs, since(prev));
   if (res.status === 304 && prev) return unchanged(prev, now);
@@ -93,7 +103,7 @@ async function gdacs(prev: SourceCache | undefined, now: number): Promise<Source
   return { fetchedAt: now, alerts: parseGdacs(await res.text()), lastModified: res.headers.get('Last-Modified') ?? undefined };
 }
 
-export type FetchedSource = 'aemet' | 'nws' | 'usgs' | 'emsc' | 'gdacs';
+export type FetchedSource = 'aemet' | 'nws' | 'eccc' | 'usgs' | 'emsc' | 'gdacs';
 type Fetcher = (prev: SourceCache | undefined, now: number, pos: LatLon | null) => Promise<SourceCache>;
 
-export const FETCHERS: Record<FetchedSource, Fetcher> = { aemet, nws, usgs, emsc, gdacs };
+export const FETCHERS: Record<FetchedSource, Fetcher> = { aemet, nws, eccc, usgs, emsc, gdacs };

@@ -2,8 +2,8 @@
 // requests where the source honours them, AEMET's bundle only when the RSS points at a new one. Each fetcher gets the
 // previous state and returns the new one, or `null` when nothing changed.
 //
-// State keys: 'aemet', 'usgs', 'emsc', 'gdacs' (always polled), 'nws' (the whole US, while a US phone is registered)
-// and 'meteoalarm-<country>' (one feed per country, while a phone there is registered; at most every few minutes:
+// State keys: 'aemet', 'usgs', 'emsc', 'gdacs' (always polled), 'nws' and 'eccc' (the whole US and Canada, while a phone
+// there is registered) and 'meteoalarm-<country>' (one feed per country, while a phone there is registered; at most every few minutes:
 // the feeds answer neither If-Modified-Since nor ETag, and MeteoAlarm's terms ask for under 5 min of delay on average).
 import { createHash } from 'node:crypto';
 
@@ -12,6 +12,7 @@ import {
   alertsOfAemetBundle,
   parseAemetRss,
   parseCap,
+  parseEccc,
   parseEmsc,
   parseGdacs,
   parseMeteoalarmAtom,
@@ -25,6 +26,7 @@ import { METEOALARM_FEEDS } from './match.ts';
 export type SourceState = {
   fetchedAt: number;
   alerts: Alert[];
+  /** The source's Last-Modified (ECCC, which sends none: a hash of its list of alerts). */
   lastModified?: string;
   bundleUrl?: string;
   /** Hash of what matters in `alerts` (ids, levels, ends): a refetch with the same hash changed nothing. */
@@ -40,6 +42,7 @@ const URLS = {
   emsc: 'https://www.seismicportal.eu/fdsnws/event/1/query',
   gdacs: 'https://www.gdacs.org/xml/rss_24h.xml',
   nws: 'https://api.weather.gov/alerts/active?status=actual',
+  eccc: 'https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=10000',
   meteoalarm: 'https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-',
 };
 
@@ -106,6 +109,18 @@ async function nws(_prev: SourceState | undefined, now: number): Promise<SourceS
   return state(now, parseNws(await res.json()));
 }
 
+/**
+ * Every active Canadian alert, one per region (4 MB), matched by its drawn area. ECCC honours no conditional request, so
+ * first its list alone (3 KB: ids, when published, status); the areas and texts only when that changed.
+ */
+async function eccc(prev: SourceState | undefined, now: number): Promise<SourceState | null> {
+  const list = (await (await get(`${URLS.eccc}&skipGeometry=true&properties=publication_datetime,status_en`)).json()) as { features?: unknown[] };
+  if (!Array.isArray(list.features)) throw new Error('ECCC list without features');
+  const lastModified = createHash('sha256').update(JSON.stringify(list.features)).digest('base64url');
+  if (prev && !prev.error && prev.lastModified === lastModified) return null;
+  return state(now, parseEccc(await (await get(URLS.eccc)).json()), { lastModified });
+}
+
 function meteoalarm(country: string): Fetcher {
   return async (_prev, now) => {
     const res = await get(URLS.meteoalarm + METEOALARM_FEEDS[country]);
@@ -121,13 +136,14 @@ export function fetcherOf(key: string): Fetcher | undefined {
     const country = key.slice('meteoalarm-'.length);
     return METEOALARM_FEEDS[country] ? meteoalarm(country) : undefined;
   }
-  return ({ aemet, usgs, emsc, gdacs, nws } as Record<string, Fetcher>)[key];
+  return ({ aemet, usgs, emsc, gdacs, nws, eccc } as Record<string, Fetcher>)[key];
 }
 
 /** The state keys a registration in `country` needs. */
 export function keysFor(country: string | null): string[] {
   const keys: string[] = [...ALWAYS];
   if (country === 'us') keys.push('nws');
+  if (country === 'ca') keys.push('eccc');
   if (country && METEOALARM_FEEDS[country]) keys.push(`meteoalarm-${country}`);
   return keys;
 }

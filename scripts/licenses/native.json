@@ -840,6 +840,15 @@
       "text": null
     },
     {
+      "id": "eccc",
+      "name": "Environment and Climate Change Canada",
+      "license": "ECCC Data Servers End-use Licence 2.1.1",
+      "copyright": ["Data Source: Environment and Climate Change Canada"],
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "note": "Official alerts for Canada (api.weather.gc.ca), in English and French as published, when Official alerts are on.",
+      "text": null
+    },
+    {
       "id": "usgs",
       "name": "USGS Earthquake Hazards Program",
       "license": "Public domain",

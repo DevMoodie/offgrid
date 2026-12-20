@@ -1,6 +1,7 @@
 // Each official feed → the normalised Alert (alerts-core). Formats as measured on 2026-11-04 (fixtures/ and
 // docs/ALERTS_PLAN.md, "Sources"): AEMET's RSS (its first item is the .tar.gz of every CAP in force) and CAP
-// files, MeteoAlarm's Atom + CAP, NWS's GeoJSON (`/alerts/active?point=`), USGS's and EMSC's GeoJSON, GDACS's RSS.
+// files, MeteoAlarm's Atom + CAP, NWS's GeoJSON (`/alerts/active?point=`), ECCC's GeoJSON
+// (2026-12-20), USGS's and EMSC's GeoJSON, GDACS's RSS.
 // Parsers never throw on a malformed item: they skip it, so one bad entry can't hide the rest.
 // Pure (no app imports) so node --test can load it.
 
@@ -194,17 +195,21 @@ const num = (v: unknown): number | undefined => (typeof v === 'number' && Number
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const obj = (v: unknown): Json => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Json) : {});
 
-/** GeoJSON Polygon / MultiPolygon → flat [lon, lat…] rings (outer rings only; NWS draws no holes). */
-function ringsOfGeometry(g: unknown): number[][] {
+/** GeoJSON Polygon / MultiPolygon → flat [lon, lat…] rings (outer rings only; NWS and ECCC draw no holes). */
+function ringsOfGeometry(g: unknown, round = (v: number) => v): number[][] {
   const geom = obj(g);
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? arr(geom.coordinates) : [];
   const out: number[][] = [];
   for (const p of polys) {
     const outer = arr(arr(p)[0]);
-    const ring = outer.flatMap((pt) => {
+    const ring: number[] = [];
+    for (const pt of outer) {
       const [lon, lat] = arr(pt);
-      return typeof lon === 'number' && typeof lat === 'number' ? [lon, lat] : [];
-    });
+      if (typeof lon !== 'number' || typeof lat !== 'number') continue;
+      const [x, y] = [round(lon), round(lat)];
+      // Rounding leaves runs of the same point.
+      if (x !== ring.at(-2) || y !== ring.at(-1)) ring.push(x, y);
+    }
     if (ring.length >= 8) out.push(ring);
   }
   return out;
@@ -258,6 +263,54 @@ export function parseNws(json: unknown): Alert[] {
       ...(ugc.length ? { codes: ugc } : {}),
       ...(zones.length ? { zones } : {}),
       // No `url`: `@id` is the API's JSON, not a page for people.
+    });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Environment and Climate Change Canada (api.weather.gc.ca, collection weather-alerts)
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * One feature per alert and forecast region, with the region drawn and the text in English and French. The licence
+ * wants alerts reproduced with no change to their content or intent, so the names stay ECCC's (only capitalised) and
+ * an alert without a risk colour is marked `unrated`: it ranks as orange if it is a warning, else as yellow. The id
+ * ("<alert number>_<region>") stays the same while ECCC republishes the alert.
+ */
+export function parseEccc(json: unknown): Alert[] {
+  const out: Alert[] = [];
+  for (const f of arr(obj(json).features)) {
+    const p = obj(obj(f).properties);
+    const id = str(obj(f).id);
+    const event = str(p.alert_name_en);
+    // ~100 m: full precision is 3 times heavier (the server keeps the whole country in one 1 MB document).
+    const rings = ringsOfGeometry(obj(f).geometry, (v) => Math.round(v * 1000) / 1000);
+    if (!id || !event || !rings.length) continue;
+    const colour = str(p.risk_colour_en).trim().toLowerCase();
+    const rated = colour === 'red' || colour === 'orange' || colour === 'yellow' ? colour : null;
+    const status = str(p.status_en);
+    const hazard = hazardOfEvent(event);
+    const textIn = (name: unknown, body: unknown): AlertText => ({ event: capital(str(name)), headline: '', description: str(body), instruction: '' });
+    out.push({
+      id,
+      source: 'eccc',
+      kind: hazard === 'tsunami' ? 'tsunami' : 'weather',
+      hazard,
+      level: rated ?? (str(p.alert_type) === 'warning' ? 'orange' : 'yellow'),
+      ...(rated ? {} : { unrated: true }),
+      msgType: /^(ended|cancel)/i.test(status) ? 'cancel' : status === 'issued' ? 'alert' : 'update',
+      references: [],
+      topic: `eccc:${id.split('_')[0]}`,
+      sent: parseTime(str(p.publication_datetime)),
+      onset: parseTime(str(p.validity_datetime)),
+      // When the event ends; `expiration_datetime` is only when this bulletin does (ECCC republishes before it).
+      expires: parseTime(str(p.event_end_datetime)) ?? parseTime(str(p.expiration_datetime)),
+      area: str(p.feature_name_en),
+      texts: { en: textIn(event, p.alert_text_en), ...(str(p.alert_name_fr) ? { fr: textIn(p.alert_name_fr, p.alert_text_fr) } : {}) },
+      original: 'en',
+      polygons: rings,
     });
   }
   return out;

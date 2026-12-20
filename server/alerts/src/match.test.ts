@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { alertsOfAemetBundle, parseMeteoalarmAtom, parseNws, parseUsgs, xmlFilesOfTarGz, type Alert } from './core.ts';
+import { alertsOfAemetBundle, parseEccc, parseMeteoalarmAtom, parseNws, parseUsgs, xmlFilesOfTarGz, type Alert } from './core.ts';
 import { coversCell, matching, plan, pushedSources, snapCell, type Registration } from './match.ts';
 
 const fixture = (name: string) => readFileSync(new URL(`../../../src/features/alerts/fixtures/${name}`, import.meta.url));
@@ -44,10 +44,24 @@ test('cells snap to their south-west corner', () => {
 test('which sources the server pushes: national source and quakes; MeteoAlarm instead of GDACS in its countries', () => {
   assert.deepEqual(pushedSources('es'), ['aemet', 'usgs', 'emsc']);
   assert.deepEqual(pushedSources('us'), ['nws', 'usgs', 'emsc']);
+  assert.deepEqual(pushedSources('ca'), ['eccc', 'usgs', 'emsc']);
   assert.deepEqual(pushedSources('fr'), ['meteoalarm', 'usgs', 'emsc']);
   assert.deepEqual(pushedSources('no'), ['meteoalarm', 'usgs', 'emsc'], 'Norway draws its areas');
   assert.deepEqual(pushedSources('gb'), ['gdacs', 'usgs', 'emsc'], 'nothing from the UK on MeteoAlarm');
   assert.deepEqual(pushedSources('jp'), ['gdacs', 'usgs', 'emsc']);
+});
+
+test('an orange Canadian warning reaches a cell inside it once, in French, though it is published per region', () => {
+  const ca = parseEccc(JSON.parse(fixture('eccc-weather-alerts.json').toString()));
+  const a = ca[0];
+  const now = a.sent! + 60_000;
+  const r = reg({ cell: snapCell(inside(a)), country: 'ca', lang: 'fr', timeZone: 'America/St_Johns' });
+  const everywhere = ca.map((x) => ({ ...x, polygons: a.polygons }));
+  const first = plan(everywhere, r, now);
+  assert.equal(first.pushes.length, 1, 'two regions of one alert ring once; yellow and uncoloured ones do not');
+  assert.match(first.pushes[0].title, /^Orange · Avertissement/);
+  assert.equal(plan(everywhere, { ...r, notified: first.notified }, now + 60_000).pushes.length, 0);
+  assert.equal(plan(ca, reg({ cell: { lat: 43.6, lon: -79.4 }, country: 'ca' }), now).pushes.length, 0, 'not in Toronto');
 });
 
 test('an orange AEMET warning reaches a cell inside it once, in Spanish, then not again', () => {

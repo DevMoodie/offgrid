@@ -19,6 +19,7 @@ import {
   windowLabel,
 } from '@/features/alerts/present';
 import { getGuideCard } from '@/features/guide/guide';
+import { cardText, type GuideLang } from '@/features/guide/guide-core';
 import { callPhones } from '@/features/maps/call';
 import { useEmergencyNumber } from '@/features/maps/emergency';
 import { useMapUi } from '@/features/maps/store';
@@ -125,7 +126,7 @@ export default function AlertScreen() {
       key: 'guide',
       icon: BookOpen,
       hue: 'survival',
-      title: t('detail.guide', { title: guide[lang].title }),
+      title: t('detail.guide', { title: cardText(guide, lang as GuideLang).title }),
       onPress: () => router.push({ pathname: '/guide/[id]', params: { id: guide.id } }),
     });
   }
@@ -145,7 +146,7 @@ export default function AlertScreen() {
       <Row gap={space.md} align="flex-start" style={{ marginTop: space.sm }}>
         <AlertMark alert={alert} size={48} />
         <View style={{ flex: 1, gap: space.xs }}>
-          <LevelChip level={alert.level} />
+          {alert.unrated ? null : <LevelChip level={alert.level} />}
           <Text variant="title2" testID="alert-title">
             {alertTitle(alert)}
           </Text>

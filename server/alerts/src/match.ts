@@ -52,7 +52,7 @@ export type Registration = {
 };
 
 /** Sources the server watches. */
-export const SERVER_SOURCES: SourceId[] = ['aemet', 'nws', 'usgs', 'emsc', 'gdacs', 'meteoalarm'];
+export const SERVER_SOURCES: SourceId[] = ['aemet', 'nws', 'eccc', 'usgs', 'emsc', 'gdacs', 'meteoalarm'];
 
 /**
  * MeteoAlarm countries the server reads (ISO alpha-2 → the feed's name). Every entry of these feeds names an EMMA_ID

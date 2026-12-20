@@ -44,6 +44,13 @@ test('weather title and window in the person’s time zone', () => {
   assert.equal(formatWhen(words('UTC'), a.expires!, now), 'hoy 23:30');
 });
 
+test('ECCC: its own name for the alert, with the colour only when ECCC gave one', () => {
+  const text = (event: string) => ({ event, headline: '', description: '', instruction: '' });
+  const a = { ...base, source: 'eccc', hazard: 'snow', original: 'en', texts: { en: text('Winter storm watch') } } as Alert;
+  assert.equal(alertTitle(words(), a), 'Naranja · Winter storm watch');
+  assert.equal(alertTitle(words(), { ...a, level: 'yellow', unrated: true, texts: { en: text('Special weather statement') } }), 'Special weather statement');
+});
+
 test('quake title, distance and age', () => {
   const now = Date.UTC(2026, 10, 12, 12, 0);
   const q = { ...base, kind: 'quake', hazard: 'quake', mag: 5.24, point: { lat: 37.0, lon: -3.0 }, area: 'Granada', sent: now - 12 * 60_000 } as Alert;

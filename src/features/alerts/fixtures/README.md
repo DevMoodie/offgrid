@@ -13,6 +13,7 @@ change): the tests assert things that were true in these files.
 | `meteoalarm-cap-spain.xml` | MeteoAlarm, the CAP linked from the first entry above | No polygon; EMMA_ID geocode |
 | `nws-active-point.json` | NWS, `api.weather.gov/alerts/active?point=30.38,-93.14` | One Flood Warning (Louisiana) |
 | `nws-active-us.json` | NWS, `api.weather.gov/alerts/active?status=actual` (the whole US, 2026-11-12 ~17:30 CET) | **Trimmed**: 4 of 413 alerts (3 named only by zones, 1 drawn); for the push server's zone matching |
+| `eccc-weather-alerts.json` | ECCC, `api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=1000` (all Canada, 2026-12-20 ~06:26 UTC) | **Trimmed**: 6 of 440 features (two regions of one orange warning, a yellow warning, a watch, two statements without a colour) |
 | `meteoalarm-atom-germany.xml` | MeteoAlarm, `…/meteoalarm-legacy-atom-germany` (2026-11-12 ~17:30 CET) | **Trimmed**: feed head + 24 of 837 entries: two warnings over 16 and 6 areas, two over one |
 | `usgs-4.5_day.geojson` | USGS, `summary/4.5_day.geojson` | |
 | `emsc-query.json` | EMSC, `/fdsnws/event/1/query?format=json&minmag=4.5&start=<24 h ago>&limit=50` | 4 events |
@@ -20,4 +21,4 @@ change): the tests assert things that were true in these files.
 | `gdacs-rss-24h.xml` | GDACS, `gdacs.org/xml/rss_24h.xml` | **Trimmed**: channel head + the first 6 of 114 items |
 
 Attribution: © AEMET (Agencia Estatal de Meteorología); MeteoAlarm / EUMETNET members (CC BY 4.0); NOAA/NWS and
-USGS (US public domain); EMSC-CSEM; GDACS (European Commission JRC / UN OCHA).
+USGS (US public domain); Data Source: Environment and Climate Change Canada; EMSC-CSEM; GDACS (European Commission JRC / UN OCHA).

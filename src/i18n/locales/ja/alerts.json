@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environment and Climate Change Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -68,7 +69,7 @@
     "badge": "新機能",
     "title": "現在地の公式アラート",
     "body": "国の気象機関がお住まいの地域にオレンジまたは赤の警報を出したときや、近くで強い地震があったときにお知らせします。通信できるうちに備えられます。",
-    "privacy": "位置情報はスマートフォンの中にとどまります。すぐにお知らせするため、当社のサーバーが受け取るのは現在地を含む約10 km四方の区画だけです。米国では、約5 kmに丸めた地域がNWSに送られます。",
+    "privacy": "位置情報はスマートフォンの中にとどまります。すぐにお知らせするため、当社のサーバーが受け取るのは現在地を含む約10 km四方の区画だけです。米国では、約5 kmに丸めた地域がNWSに送られます。カナダでは、この10 km四方の区画がECCCに送られます。",
     "enable": "アラートをオンにする",
     "notNow": "後で",
     "enabled": "公式アラートはオンです",
@@ -98,7 +99,7 @@
     "offline": "オフライン：最後に保存したデータを表示しています。",
     "off": "公式アラートはオフです",
     "offBody": "オンにすると、お住まいの地域の気象警報と地震を確認できます。",
-    "credits": "データ：© AEMET · EUMETNET – MeteoAlarm と各国の気象機関（CC BY 4.0） · NOAA/NWS · USGS · EMSC-CSEM · GDACS（EC JRC、UN OCHA）。"
+    "credits": "データ：© AEMET · EUMETNET – MeteoAlarm と各国の気象機関（CC BY 4.0） · NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS（EC JRC、UN OCHA）。"
   },
   "detail": {
     "official": "発表文",
@@ -130,7 +131,7 @@
     "on": "オン",
     "off": "オフ",
     "enabled": "公式アラートを受け取る",
-    "enabledBody": "AEMET（スペイン）、MeteoAlarm（ヨーロッパ35か国）、NWS（米国）、GDACS（その他の地域）の気象警報と、USGS・EMSCの地震情報。",
+    "enabledBody": "AEMET（スペイン）、MeteoAlarm（ヨーロッパ35か国）、NWS（米国）、ECCC（カナダ）、GDACS（その他の地域）の気象警報と、USGS・EMSCの地震情報。",
     "level": "通知するレベル",
     "levelBody": "黄色の警報は常にリストに表示されます。",
     "quakes": "近くの地震",
@@ -138,7 +139,7 @@
     "position": "使用する位置情報",
     "positionNone": "まだありません",
     "positionAt": "おおよその位置（約100 m） · {{ago}}",
-    "positionBody": "スマートフォン内にのみ保存され、アプリを開いたときに更新されます。すぐにお知らせするため、Offgridのアラートサーバーが受け取るのは現在地を含む約10 km四方の区画だけです。米国では、その地点の警報を問い合わせるため、約5 kmに丸めてNWSにも送信されます。",
+    "positionBody": "スマートフォン内にのみ保存され、アプリを開いたときに更新されます。すぐにお知らせするため、Offgridのアラートサーバーが受け取るのは現在地を含む約10 km四方の区画だけです。米国では、その地点の警報を問い合わせるため、約5 kmに丸めてNWSにも送信されます。カナダでは、警報を問い合わせるため、この10 km四方の区画がEnvironment and Climate Change Canada（ECCC）にも送信されます。",
     "sources": "確認する情報源",
     "backgroundBody": "確認のタイミングはシステムが決めます。特にiPhoneやアプリを完全に終了した場合は、数時間あくことがあります。アプリを開くと必ず確認します。",
     "runs": "最近の確認",

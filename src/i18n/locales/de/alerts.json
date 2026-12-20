@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environment and Climate Change Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -72,7 +73,7 @@
     "badge": "Neu",
     "title": "Amtliche Warnungen für deinen Standort",
     "body": "Wir sagen dir Bescheid, wenn ein nationaler Wetterdienst für deine Gegend eine orange oder rote Warnung herausgibt oder es in der Nähe ein starkes Erdbeben gibt, damit du dich vorbereiten kannst, solange du noch eine Verbindung hast.",
-    "privacy": "Deine Position bleibt auf deinem Telefon. Damit wir dich sofort warnen können, erhält unser Server nur das etwa 10 km große Rasterfeld, in dem du dich befindest; in den USA erhält der NWS deine Gegend auf etwa 5 km gerundet.",
+    "privacy": "Deine Position bleibt auf deinem Telefon. Damit wir dich sofort warnen können, erhält unser Server nur das etwa 10 km große Rasterfeld, in dem du dich befindest; in den USA erhält der NWS deine Gegend auf etwa 5 km gerundet; in Kanada erhält ECCC dieses 10-km-Rasterfeld.",
     "enable": "Einschalten",
     "notNow": "Nicht jetzt",
     "enabled": "Amtliche Warnungen sind an",
@@ -104,7 +105,7 @@
     "offline": "Offline: Es werden die zuletzt gespeicherten Daten angezeigt.",
     "off": "Amtliche Warnungen sind aus",
     "offBody": "Schalte sie ein, um Unwetterwarnungen und Erdbeben für deine Gegend zu sehen.",
-    "credits": "Daten: © AEMET · EUMETNET – MeteoAlarm und seine nationalen Dienste (CC BY 4.0) · NOAA/NWS · USGS · EMSC-CSEM · GDACS (EC JRC, UN OCHA)."
+    "credits": "Daten: © AEMET · EUMETNET – MeteoAlarm und seine nationalen Dienste (CC BY 4.0) · NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS (EC JRC, UN OCHA)."
   },
   "detail": {
     "official": "Amtlicher Text",
@@ -136,7 +137,7 @@
     "on": "An",
     "off": "Aus",
     "enabled": "Amtliche Warnungen erhalten",
-    "enabledBody": "Unwetterwarnungen von AEMET (Spanien), MeteoAlarm (35 europäische Länder), NWS (USA) oder GDACS (übrige Welt) und Erdbeben von USGS und EMSC.",
+    "enabledBody": "Unwetterwarnungen von AEMET (Spanien), MeteoAlarm (35 europäische Länder), NWS (USA), ECCC (Kanada) oder GDACS (übrige Welt) und Erdbeben von USGS und EMSC.",
     "level": "Mitteilung ab",
     "levelBody": "Gelbe Warnungen erscheinen immer in der Liste.",
     "quakes": "Erdbeben in der Nähe",
@@ -144,7 +145,7 @@
     "position": "Verwendeter Standort",
     "positionNone": "Noch keiner",
     "positionAt": "Ungefähr (etwa 100 m) · {{ago}}",
-    "positionBody": "Wird nur auf deinem Telefon gespeichert und beim Öffnen der App aktualisiert. Damit du sofort gewarnt wirst, erhält der Warnserver von Offgrid nur das etwa 10 km große Rasterfeld, in dem du bist. In den USA wird er außerdem, auf etwa 5 km gerundet, an den NWS gesendet, um die Warnungen für diesen Punkt abzufragen.",
+    "positionBody": "Wird nur auf deinem Telefon gespeichert und beim Öffnen der App aktualisiert. Damit du sofort gewarnt wirst, erhält der Warnserver von Offgrid nur das etwa 10 km große Rasterfeld, in dem du bist. In den USA wird er außerdem, auf etwa 5 km gerundet, an den NWS gesendet, um die Warnungen für diesen Punkt abzufragen. In Kanada wird dieses 10-km-Rasterfeld auch an Environment and Climate Change Canada (ECCC) gesendet, um dessen Warnungen abzufragen.",
     "sources": "Geprüfte Quellen",
     "backgroundBody": "Das System entscheidet, wann geprüft wird: Zwischen zwei Prüfungen können Stunden vergehen, besonders auf dem iPhone oder wenn du die App ganz schließt. Beim Öffnen der App wird immer geprüft.",
     "runs": "Letzte Prüfungen",

@@ -84,10 +84,13 @@ export function LevelChip({ level }: { level: Level }) {
 export function AlertMark({ alert, size = 40 }: { alert: Alert; size?: number }) {
   const { colors } = useTheme();
   const Icon = HAZARD_ICONS[alert.hazard];
+  const color = alert.unrated ? colors.textSecondary : levelColor(alert.level, colors);
   return (
-    <View style={[styles.mark, { width: size, height: size, backgroundColor: levelSoft(alert.level, colors) }]}>
-      <View style={[styles.markBar, { backgroundColor: levelColor(alert.level, colors) }]} />
-      <Icon size={size * 0.5} color={levelColor(alert.level, colors)} strokeWidth={2} />
+    <View
+      style={[styles.mark, { width: size, height: size, backgroundColor: alert.unrated ? colors.surfaceAlt : levelSoft(alert.level, colors) }]}
+    >
+      <View style={[styles.markBar, { backgroundColor: color }]} />
+      <Icon size={size * 0.5} color={color} strokeWidth={2} />
     </View>
   );
 }
@@ -101,7 +104,7 @@ export function AlertRow({ alert, pos, testID }: { alert: Alert; pos: LatLon | n
       title={alertTitle(alert)}
       titleLines={2}
       subtitle={alertLine(alert, pos)}
-      accessibilityHint={t(`levelChip.${alert.level}`)}
+      accessibilityHint={alert.unrated ? undefined : t(`levelChip.${alert.level}`)}
       chevron
       onPress={() => router.push({ pathname: '/alerts/[id]', params: { id: alertKey(alert) } })}
     />
@@ -258,7 +261,7 @@ export function AlertsHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
     <Card
       onPress={open}
       testID="home-alert"
-      style={[{ borderColor: levelColor(top.level, colors) }, style]}
+      style={[{ borderColor: top.unrated ? colors.textSecondary : levelColor(top.level, colors) }, style]}
       accessibilityLabel={[
         alertTitle(top),
         alertLine(top, pos),

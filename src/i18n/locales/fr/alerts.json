@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environnement et Changement climatique Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -76,7 +77,7 @@
     "badge": "Nouveau",
     "title": "Alertes officielles là où vous êtes",
     "body": "Nous vous prévenons quand un service météorologique national émet une vigilance orange ou rouge pour votre zone, ou en cas de fort séisme à proximité, pour que vous puissiez vous préparer tant que vous avez encore une connexion.",
-    "privacy": "Votre position reste sur votre téléphone. Pour vous alerter immédiatement, notre serveur reçoit seulement le carré d’environ 10 km dans lequel vous vous trouvez ; aux États-Unis, le NWS reçoit votre zone arrondie à environ 5 km.",
+    "privacy": "Votre position reste sur votre téléphone. Pour vous alerter immédiatement, notre serveur reçoit seulement le carré d’environ 10 km dans lequel vous vous trouvez ; aux États-Unis, le NWS reçoit votre zone arrondie à environ 5 km ; au Canada, ECCC reçoit ce carré de 10 km.",
     "enable": "Activer les alertes",
     "notNow": "Plus tard",
     "enabled": "Les alertes officielles sont activées",
@@ -110,7 +111,7 @@
     "offline": "Hors ligne : affichage des dernières données enregistrées.",
     "off": "Les alertes officielles sont désactivées",
     "offBody": "Activez-les pour voir les vigilances météo et les séismes de votre zone.",
-    "credits": "Données : © AEMET · EUMETNET – MeteoAlarm et ses services nationaux (CC BY 4.0) · NOAA/NWS · USGS · EMSC-CSEM · GDACS (JRC de la Commission européenne, OCHA de l’ONU)."
+    "credits": "Données : © AEMET · EUMETNET – MeteoAlarm et ses services nationaux (CC BY 4.0) · NOAA/NWS · Environnement et Changement climatique Canada · USGS · EMSC-CSEM · GDACS (JRC de la Commission européenne, OCHA de l’ONU)."
   },
   "detail": {
     "official": "Texte officiel",
@@ -142,7 +143,7 @@
     "on": "Activées",
     "off": "Désactivées",
     "enabled": "Recevoir les alertes officielles",
-    "enabledBody": "Vigilances météo de l’AEMET (Espagne), de MeteoAlarm (35 pays européens), du NWS (États-Unis) ou du GDACS (ailleurs) et séismes de l’USGS et de l’EMSC.",
+    "enabledBody": "Vigilances météo de l’AEMET (Espagne), de MeteoAlarm (35 pays européens), du NWS (États-Unis), d’ECCC (Canada) ou du GDACS (ailleurs) et séismes de l’USGS et de l’EMSC.",
     "level": "Notifier à partir de",
     "levelBody": "Les vigilances jaunes s’affichent toujours dans la liste.",
     "quakes": "Séismes à proximité",
@@ -150,7 +151,7 @@
     "position": "Position utilisée",
     "positionNone": "Aucune pour l’instant",
     "positionAt": "Approximative (environ 100 m) · {{ago}}",
-    "positionBody": "Conservée uniquement sur votre téléphone et mise à jour à l’ouverture de l’app. Pour vous alerter immédiatement, le serveur d’alertes d’Offgrid reçoit seulement le carré d’environ 10 km dans lequel vous vous trouvez. Aux États-Unis, elle est aussi envoyée au NWS, arrondie à environ 5 km, pour demander les alertes de ce point.",
+    "positionBody": "Conservée uniquement sur votre téléphone et mise à jour à l’ouverture de l’app. Pour vous alerter immédiatement, le serveur d’alertes d’Offgrid reçoit seulement le carré d’environ 10 km dans lequel vous vous trouvez. Aux États-Unis, elle est aussi envoyée au NWS, arrondie à environ 5 km, pour demander les alertes de ce point. Au Canada, ce carré de 10 km est aussi envoyé à Environnement et Changement climatique Canada (ECCC), pour demander ses alertes.",
     "sources": "Sources vérifiées",
     "backgroundBody": "C’est le système qui décide quand vérifier : plusieurs heures peuvent s’écouler entre deux vérifications, surtout sur iPhone ou si vous fermez complètement l’app. Ouvrir l’app lance toujours une vérification.",
     "runs": "Dernières vérifications",

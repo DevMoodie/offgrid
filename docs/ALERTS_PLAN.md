@@ -60,6 +60,7 @@ each one into two or three concrete actions inside the app.**
 | **AEMET** (Spain) | Weather warnings (rain, wind, storms, snow, heat/cold, coastal, dust, fog…), per zone, up to D+2/D+3 | Public RSS, **no API key**: `https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAE_RSS.xml` (Península, Baleares, Ceuta, Melilla; 24 KB, 43 items) and Canarias `…/CAP_AFAC65_RSS.xml` (9 KB); also per comunidad `CAP_AFAC{61–79}`, province `CAP_AFAP{code}`, zone `CAP_AFAZ{code}`. Headers: `Last-Modified`, `Cache-Control: max-age=60`. **The first item is a `.tar.gz` with all active CAP files** (`…/avisos/cap/Z_CAP_C_LEMM_<stamp>_AFAE.tar.gz`: 115 KB, 219 files, 3.5 MB unpacked); its URL changes with each new state. Each CAP 1.2 file: two `<info>` blocks (`<language>es-ES` / `en-GB`), `severity`, `onset`/`expires`, `headline`, `description`, `instruction`, parameter `AEMET-Meteoalerta nivel` (amarillo/naranja/rojo), `<area>` with a **`<polygon>`** and geocode `AEMET-Meteoalerta zona` (e.g. `610403`). Issue windows 07:30–09:00, 10:30–11:30 (D+1, D+2), 17:00–19:00, 23:50 (D+3), plus any time the forecast changes. Zone shapes: "Delimitación de las zonas" zip on the help page | `© AEMET` or "Información elaborada por la Agencia Estatal de Meteorología"; commercial and non-commercial reuse allowed; **must not "desnaturalizar el sentido"**; show the update date; never imply AEMET takes part in or endorses the reuse (`aemet.es/es/nota_legal`) |
 | **MeteoAlarm** (EUMETNET, ~38 European countries) | Weather warnings | One Atom feed per country: `https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-{country}` (Spain 195 KB, 125 entries; Germany ~275 KB), `Cache-Control: max-age=0, must-revalidate`, WebSub. Each `<entry>` = one area × one warning: `cap:event`, `cap:severity`, `cap:urgency`, `cap:onset`, `cap:expires`, `cap:areaDesc`, `cap:geocode` **EMMA_ID** (`ES084`, `DE329`), `cap:message_type`, `cap:identifier`, link to the full CAP (`…/api/v1/warnings/feeds-{country}/<uuid>`, ~3 KB, national language + `en-GB`, `parameter awareness_level` "2; yellow" / 3 orange / 4 red). **No polygons.** Geometries: the Metadata API (`https://api.meteoalarm.org/metadata/v1`, OpenAPI at `/metadata/v1/docs/openapi.yaml`) has `/geocodes` → each geocode's GeoJSON `feature_url`, but **needs a token** (Bearer; "Request API Access" on api.meteoalarm.org) | Feed `<rights>`: "terms equivalent to CC BY 4.0, **with additional requirements for redistributing outlined in our Terms and Conditions**". **Read 2026-11-12** (the page is a JS app; its text is at `cms-visualization.meteoalarm.org/api/v1/content-pages/terms-and-conditions`), below |
 | **NWS** (USA) | All US alerts, tsunami warnings for US coasts included | `https://api.weather.gov/alerts/active?point=lat,lon` (6 KB for one alert); the whole country is ~2 MB. Each alert has `geocode.UGC` (zones `TXZ211`, counties `TXC453`) and `geocode.SAME` (county FIPS); **only 37 of 506 active alerts had a geometry**, so matching on the device needs `?point=`. Requires a `User-Agent` naming the app; at most every 30 s | US public domain |
+| **ECCC** (Canada; read and measured 2026-12-20) | Warnings, watches, advisories and statements, one GeoJSON feature per alert and forecast region, with the region drawn (one ring, no holes) and the full text in English and French | `https://api.weather.gc.ca/collections/weather-alerts/items?f=json` (MSC GeoMet, OGC API – Features). `bbox=w,s,e,n` answers one area (~3.5 KB gzipped with alerts, 348 B without); the whole country was 440 features, 4.3 MB (933 KB gzipped); `skipGeometry=true&properties=publication_datetime,status_en` is a 3 KB list of what is in force. **No ETag, Last-Modified or Cache-Control**. `risk_colour_en` yellow/orange (red expected, not seen), null on statements; `validity_datetime` = start, `event_end_datetime` = end of the event, `expiration_datetime` = end of the bulletin; `status_en` seen: issued, continued (how an ended alert shows isn't documented: we treat "ended"/"cancel…" as a cancel, and one that leaves the list is gone anyway). The feature id starts with the alert's number, the same for all its regions, and looks stable while the alert is republished (inferred from the stamps in it). Update frequency: not documented | [Data Servers End-use Licence 2.1.1](https://eccc-msc.github.io/open-data/en/licence/): free, commercial use included; name the source ("Data Source: Environment and Climate Change Canada") and link the licence where possible; **alerts must be reproduced with no alteration of their content or intent**; no endorsement, no logos. [Usage policy](https://eccc-msc.github.io/open-data/en/usage-policy/): tell them from 86,400 requests a day, a meaningful User-Agent, no `no-cache` headers |
 | **USGS** (world) | Earthquakes | `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson` (3 KB), every minute; `mag`, `time`, `place`, `alert` (PAGER), `tsunami`, `sig`. `tsunami: 1` only means a large event in an oceanic region, **not** that a tsunami exists | US public domain |
 | **EMSC** (Euro-Mediterranean + world) | Earthquakes, often faster than USGS around Europe (carries IGN's) | `https://www.seismicportal.eu/fdsnws/event/1/query?format=json&minmag=4.5&start=<ISO>&limit=50` (2 KB): `mag`, `lat`, `lon`, `time`, `flynn_region`, `lastupdate`, `unid`. Solutions are preliminary and get revised. A WebSocket exists (`ws://www.seismicportal.eu/standing_order/websocket`): phase 2 only | Free; cite EMSC |
 | **GDACS** (UN + EU JRC) | Disasters with humanitarian impact worldwide (EQ, TC, FL, VO, WF, DR), Green/Orange/Red | `https://www.gdacs.org/xml/rss_24h.xml` (350 KB, 114 items) and per-type feeds (`rss_tc_7d.xml`, `rss_fl_7d.xml`…), every 6 min; `gdacs:alertlevel`, `gdacs:eventtype`, `gdacs:country`/`iso3` | Cite GDACS. Orange/Red only, countries without a national source |
@@ -98,7 +99,7 @@ Out, on purpose:
    Turning it on asks for notification permission, then for location "while using" if the app doesn't have it.
    Nothing is fetched while it is off.
 2. **Which sources apply**: by the country of the person's position (`country-at-core`), else `settings.country`:
-   Spain → AEMET; USA → NWS; other MeteoAlarm countries → MeteoAlarm (once its terms and geometries are sorted;
+   Spain → AEMET; USA → NWS; Canada → ECCC; other MeteoAlarm countries → MeteoAlarm (once its terms and geometries are sorted;
    until then, GDACS); everywhere else → GDACS. Earthquakes (USGS + EMSC) everywhere.
 3. **What notifies (defaults, tunable in Settings):**
    - Weather: **orange and red** covering the position; yellow only in the list. Notify when a warning is new or
@@ -129,7 +130,7 @@ Out, on purpose:
    de Protección Civil en el móvil (ES-Alert) y llama al 112." (and the English equivalent, with the local number;
    reworded 2026-11-05: "son los que valen" read as if the app's own warnings were worthless).
 8. **Offline**: the last list stays visible with "actualizado hace X"; warnings past `expires` disappear.
-9. **Credits**: AEMET, MeteoAlarm/EUMETNET (CC BY 4.0), USGS, EMSC, NOAA/NWS, GDACS (`features/credits`).
+9. **Credits**: AEMET, MeteoAlarm/EUMETNET (CC BY 4.0), USGS, EMSC, NOAA/NWS, ECCC, GDACS (`features/credits`).
 
 ## Phase 1 — no server of our own
 
@@ -470,6 +471,23 @@ Not chosen:
 5. Verify: pushes on the owner's iPhone over a few days (`/v1/test-push`, then real warnings), the monitor firing when
    the cron is stopped, a disabled phone getting nothing.
 
+### Canada: ECCC (2026-12-20)
+
+- **Split like the NWS**: the phone asks for its own area and the server reads the whole country while a Canadian phone
+  is registered. The phone's `bbox` is the 0.1° push cell (`cellOf`), so ECCC learns no more than our server does; the
+  position then decides on the phone (`covers`, by the drawn region). The server matches by the cell's points.
+- **Server cost**: ECCC honours no conditional request, so each minute it reads the 3 KB list and downloads the areas and
+  texts only when that list changed (its hash is kept as `lastModified`). Coordinates are rounded to 0.001° (~100 m):
+  the stored state is 262 KB gzipped for 440 regions, against Firestore's 1 MiB per document (880 KB unrounded).
+- **Level** = ECCC's own colour. Without one (statements, some advisories) the alert is `unrated`: it ranks as yellow (as
+  orange if ECCC calls it a warning) for the order and the threshold, and the app shows no colour for it.
+- **Words**: the title is ECCC's name for the alert ("Orange · Winter storm warning"), never our "{{level}} warning",
+  which would turn a watch into a warning. French phones get ECCC's French text, and the server's pushes are now
+  written in French too. Region names (`area`) are the English ones.
+- **One ring per alert**: all its regions share a topic (`eccc:<alert number>`).
+- Limit: the phone only knows the alerts of its own cell, as with the NWS, so the assistant's "alerts on my route" can't
+  see those further along the way in Canada and the US.
+
 ## Sources read (2026-11-04)
 
 - AEMET: https://www.aemet.es/es/rss_info/avisos/esp, https://www.aemet.es/es/eltiempo/prediccion/avisos/ayuda, the national and
@@ -479,6 +497,8 @@ Not chosen:
 - MeteoAlarm: https://feeds.meteoalarm.org (feed list, CC BY 4.0), the Spain/Germany feeds and a CAP file, https://api.meteoalarm.org,
   https://api.meteoalarm.org/metadata/v1/docs/openapi.yaml (`/geocodes`, Bearer token)
 - NWS: https://www.weather.gov/documentation/services-web-api, https://www.weather.gov/documentation/services-web-alerts, `/alerts/active`
+- ECCC (2026-12-20): https://eccc-msc.github.io/open-data/en/msc-data/alerts/readme_alerts-geomet/, …/readme_alerts/, https://eccc-msc.github.io/open-data/en/licence/,
+  https://eccc-msc.github.io/open-data/en/usage-policy/, https://api.weather.gc.ca/collections/weather-alerts (and `/queryables`)
 - USGS: https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php
 - EMSC: https://www.seismicportal.eu/webservices.html, https://www.seismicportal.eu/fdsn-wsevent.html, `/fdsnws/event/1/openapi.json`
 - NOAA tsunami: https://www.tsunami.gov/events/xml/PHEBAtom.xml (and PAAQ)

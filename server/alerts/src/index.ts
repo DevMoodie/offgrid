@@ -1,6 +1,6 @@
 // Offgrid official alerts server (docs/ALERTS_PLAN.md, phase 2), on Cloud Functions for Firebase:
-// - `poll` every minute: AEMET, USGS, EMSC and GDACS fetched conditionally, NWS while a US phone is registered and
-//   each MeteoAlarm country while a phone there is; when one really changes, every registered phone is matched against
+// - `poll` every minute: AEMET, USGS, EMSC and GDACS fetched conditionally, NWS and ECCC while a US or Canadian phone is
+//   registered and each MeteoAlarm country while a phone there is; when one really changes, every registered phone is matched against
 //   the current alerts (the app's own cores; zones by zones.ts) and pushed what is new for it, over APNs or FCM.
 // - `api`: registration, the MeteoAlarm list for a phone, health and the owner's test push (api.ts).
 import { initializeApp } from 'firebase-admin/app';

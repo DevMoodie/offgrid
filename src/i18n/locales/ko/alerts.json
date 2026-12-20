@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environment and Climate Change Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -68,7 +69,7 @@
     "badge": "신규",
     "title": "현재 위치의 공식 경보",
     "body": "국가 기상청이 사용자 지역에 주황색 또는 적색 경보를 발령하거나 근처에서 강한 지진이 발생하면 알려드려요. 아직 연결되어 있을 때 대비할 수 있어요.",
-    "privacy": "위치는 휴대폰에만 저장돼요. 바로 알려드리기 위해 서버는 사용자가 있는 약 10km 크기의 격자 칸만 받아요. 미국에서는 NWS가 약 5km 단위로 반올림한 지역을 받아요.",
+    "privacy": "위치는 휴대폰에만 저장돼요. 바로 알려드리기 위해 서버는 사용자가 있는 약 10km 크기의 격자 칸만 받아요. 미국에서는 NWS가 약 5km 단위로 반올림한 지역을 받아요. 캐나다에서는 ECCC가 이 10km 격자 칸을 받아요.",
     "enable": "경보 켜기",
     "notNow": "나중에",
     "enabled": "공식 경보가 켜졌어요",
@@ -98,7 +99,7 @@
     "offline": "오프라인: 마지막으로 저장된 데이터를 보여드려요.",
     "off": "공식 경보가 꺼져 있어요",
     "offBody": "켜면 내 지역의 기상 경보와 지진 정보를 볼 수 있어요.",
-    "credits": "데이터: © AEMET · EUMETNET – MeteoAlarm 및 각국 기상청(CC BY 4.0) · NOAA/NWS · USGS · EMSC-CSEM · GDACS(EC JRC, UN OCHA)."
+    "credits": "데이터: © AEMET · EUMETNET – MeteoAlarm 및 각국 기상청(CC BY 4.0) · NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS(EC JRC, UN OCHA)."
   },
   "detail": {
     "official": "공식 원문",
@@ -130,7 +131,7 @@
     "on": "켬",
     "off": "끔",
     "enabled": "공식 경보 받기",
-    "enabledBody": "AEMET(스페인), MeteoAlarm(유럽 35개국), NWS(미국) 또는 GDACS(기타 지역)의 기상 경보와 USGS·EMSC의 지진 정보.",
+    "enabledBody": "AEMET(스페인), MeteoAlarm(유럽 35개국), NWS(미국), ECCC(캐나다) 또는 GDACS(기타 지역)의 기상 경보와 USGS·EMSC의 지진 정보.",
     "level": "알림 기준",
     "levelBody": "황색 경보는 항상 목록에 표시돼요.",
     "quakes": "근처 지진",
@@ -138,7 +139,7 @@
     "position": "사용 중인 위치",
     "positionNone": "아직 없음",
     "positionAt": "대략적 위치(약 100m) · {{ago}}",
-    "positionBody": "휴대폰에만 저장되며 앱을 열 때 업데이트돼요. 바로 알려드리기 위해 Offgrid 경보 서버는 사용자가 있는 약 10km 크기의 격자 칸만 받아요. 미국에서는 해당 지점의 경보를 요청하기 위해 약 5km 단위로 반올림한 위치가 NWS에도 전송돼요.",
+    "positionBody": "휴대폰에만 저장되며 앱을 열 때 업데이트돼요. 바로 알려드리기 위해 Offgrid 경보 서버는 사용자가 있는 약 10km 크기의 격자 칸만 받아요. 미국에서는 해당 지점의 경보를 요청하기 위해 약 5km 단위로 반올림한 위치가 NWS에도 전송돼요. 캐나다에서는 경보를 요청하기 위해 이 10km 격자 칸이 Environment and Climate Change Canada(ECCC)에도 전송돼요.",
     "sources": "확인하는 출처",
     "backgroundBody": "확인 시점은 시스템이 정해요. 특히 iPhone이거나 앱을 완전히 종료한 경우 몇 시간 동안 확인하지 않을 수 있어요. 앱을 열면 항상 확인해요.",
     "runs": "최근 확인",

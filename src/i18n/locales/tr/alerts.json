@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environment and Climate Change Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -72,7 +73,7 @@
     "badge": "Yeni",
     "title": "Bulunduğunuz yer için resmi uyarılar",
     "body": "Ulusal meteoroloji servisi bölgeniz için turuncu veya kırmızı uyarı yayımladığında ya da yakınlarda güçlü bir deprem olduğunda size haber veririz; böylece bağlantınız varken hazırlanabilirsiniz.",
-    "privacy": "Konumunuz telefonunuzda kalır. Sizi hemen uyarabilmek için sunucumuz yalnızca bulunduğunuz yaklaşık 10 km'lik ızgara karesini alır; ABD'de NWS, bölgenizi yaklaşık 5 km'ye yuvarlanmış olarak alır.",
+    "privacy": "Konumunuz telefonunuzda kalır. Sizi hemen uyarabilmek için sunucumuz yalnızca bulunduğunuz yaklaşık 10 km'lik ızgara karesini alır; ABD'de NWS, bölgenizi yaklaşık 5 km'ye yuvarlanmış olarak alır; Kanada'da ECCC bu 10 km'lik kareyi alır.",
     "enable": "Uyarıları aç",
     "notNow": "Şimdi değil",
     "enabled": "Resmi uyarılar açık",
@@ -104,7 +105,7 @@
     "offline": "Çevrimdışı: son kaydedilen veriler gösteriliyor.",
     "off": "Resmi uyarılar kapalı",
     "offBody": "Bölgenizdeki hava durumu uyarılarını ve depremleri görmek için açın.",
-    "credits": "Veriler: © AEMET · EUMETNET – MeteoAlarm ve ulusal servisleri (CC BY 4.0) · NOAA/NWS · USGS · EMSC-CSEM · GDACS (EC JRC, UN OCHA)."
+    "credits": "Veriler: © AEMET · EUMETNET – MeteoAlarm ve ulusal servisleri (CC BY 4.0) · NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS (EC JRC, UN OCHA)."
   },
   "detail": {
     "official": "Resmi metin",
@@ -136,7 +137,7 @@
     "on": "Açık",
     "off": "Kapalı",
     "enabled": "Resmi uyarıları al",
-    "enabledBody": "AEMET (İspanya), MeteoAlarm (35 Avrupa ülkesi), NWS (ABD) veya GDACS (diğer yerler) kaynaklı hava durumu uyarıları ile USGS ve EMSC kaynaklı depremler.",
+    "enabledBody": "AEMET (İspanya), MeteoAlarm (35 Avrupa ülkesi), NWS (ABD), ECCC (Kanada) veya GDACS (diğer yerler) kaynaklı hava durumu uyarıları ile USGS ve EMSC kaynaklı depremler.",
     "level": "Bildirim düzeyi",
     "levelBody": "Sarı uyarılar her zaman listede görünür.",
     "quakes": "Yakındaki depremler",
@@ -144,7 +145,7 @@
     "position": "Kullanılan konum",
     "positionNone": "Henüz yok",
     "positionAt": "Yaklaşık (yaklaşık 100 m) · {{ago}}",
-    "positionBody": "Yalnızca telefonunuzda saklanır ve uygulamayı açtığınızda güncellenir. Sizi hemen uyarabilmek için Offgrid'in uyarı sunucusu yalnızca bulunduğunuz yaklaşık 10 km'lik ızgara karesini alır. ABD'de, o noktanın uyarılarını sorgulamak için yaklaşık 5 km'ye yuvarlanarak NWS'ye de gönderilir.",
+    "positionBody": "Yalnızca telefonunuzda saklanır ve uygulamayı açtığınızda güncellenir. Sizi hemen uyarabilmek için Offgrid'in uyarı sunucusu yalnızca bulunduğunuz yaklaşık 10 km'lik ızgara karesini alır. ABD'de, o noktanın uyarılarını sorgulamak için yaklaşık 5 km'ye yuvarlanarak NWS'ye de gönderilir. Kanada'da bu 10 km'lik kare, uyarılarını sorgulamak için Environment and Climate Change Canada'ya (ECCC) da gönderilir.",
     "sources": "Kontrol edilen kaynaklar",
     "backgroundBody": "Ne zaman kontrol edileceğine sistem karar verir: kontroller arasında saatler geçebilir, özellikle iPhone'da veya uygulamayı tamamen kapatırsanız. Uygulamayı açtığınızda her zaman kontrol edilir.",
     "runs": "Son kontroller",

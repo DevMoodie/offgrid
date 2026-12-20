@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environment and Climate Change Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -76,7 +77,7 @@
     "badge": "Nuevo",
     "title": "Avisos oficiales donde estés",
     "body": "Te avisamos cuando AEMET u otro servicio oficial publique un aviso naranja o rojo para tu zona, o haya un terremoto fuerte cerca, para que te prepares mientras aún tienes conexión.",
-    "privacy": "Tu posición se queda en el móvil. Para avisarte al momento, a nuestro servidor solo le llega la cuadrícula de unos 10 km en la que estás; en EE. UU., el NWS recibe tu zona redondeada a unos 5 km.",
+    "privacy": "Tu posición se queda en el móvil. Para avisarte al momento, a nuestro servidor solo le llega la cuadrícula de unos 10 km en la que estás; en EE. UU., el NWS recibe tu zona redondeada a unos 5 km; en Canadá, ECCC recibe esa cuadrícula de 10 km.",
     "enable": "Activar avisos",
     "notNow": "Ahora no",
     "enabled": "Avisos oficiales activados",
@@ -110,7 +111,7 @@
     "offline": "Sin conexión: se muestran los últimos datos guardados.",
     "off": "Los avisos oficiales están desactivados",
     "offBody": "Actívalos para ver los avisos meteorológicos y terremotos de tu zona.",
-    "credits": "Datos: © AEMET · EUMETNET – MeteoAlarm y sus servicios nacionales (CC BY 4.0) · NOAA/NWS · USGS · EMSC-CSEM · GDACS (CE JRC, ONU OCHA)."
+    "credits": "Datos: © AEMET · EUMETNET – MeteoAlarm y sus servicios nacionales (CC BY 4.0) · NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS (CE JRC, ONU OCHA)."
   },
   "detail": {
     "official": "Texto oficial",
@@ -142,7 +143,7 @@
     "on": "Activados",
     "off": "Desactivados",
     "enabled": "Recibir avisos oficiales",
-    "enabledBody": "Avisos meteorológicos de AEMET (España), MeteoAlarm (35 países europeos), NWS (EE. UU.) o GDACS (resto del mundo) y terremotos de USGS y EMSC.",
+    "enabledBody": "Avisos meteorológicos de AEMET (España), MeteoAlarm (35 países europeos), NWS (EE. UU.), ECCC (Canadá) o GDACS (resto del mundo) y terremotos de USGS y EMSC.",
     "level": "Notificar desde",
     "levelBody": "Los avisos amarillos siempre aparecen en la lista.",
     "quakes": "Terremotos cercanos",
@@ -150,7 +151,7 @@
     "position": "Ubicación usada",
     "positionNone": "Ninguna todavía",
     "positionAt": "Aproximada (unos 100 m) · {{ago}}",
-    "positionBody": "Se guarda solo en el móvil y se actualiza cuando abres la app. Para avisarte al momento, al servidor de avisos de Offgrid solo le llega la cuadrícula de unos 10 km en la que estás. En EE. UU. también se envía al NWS, redondeada a unos 5 km, para pedir los avisos de ese punto.",
+    "positionBody": "Se guarda solo en el móvil y se actualiza cuando abres la app. Para avisarte al momento, al servidor de avisos de Offgrid solo le llega la cuadrícula de unos 10 km en la que estás. En EE. UU. también se envía al NWS, redondeada a unos 5 km, para pedir los avisos de ese punto. En Canadá, esa cuadrícula de 10 km también se envía a Environment and Climate Change Canada (ECCC) para pedir sus avisos.",
     "sources": "Fuentes consultadas",
     "backgroundBody": "El sistema decide cuándo comprobar: pueden pasar horas entre comprobaciones, sobre todo en iPhone o si cierras la app del todo. Abrir la app comprueba siempre.",
     "runs": "Comprobaciones recientes",

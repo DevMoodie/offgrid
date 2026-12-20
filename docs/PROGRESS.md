@@ -439,6 +439,18 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Official alerts for Canada: Environment and Climate Change Canada
+
+Phones in Canada got only GDACS's disasters; now they get ECCC's warnings, watches and statements, in the app and from
+the push server, in English or French as published (`docs/ALERTS_PLAN.md`, "Canada: ECCC": the feed, licence, choices
+and limits). The phone asks ECCC for its ~10 km square; alerts without an ECCC colour are listed without one. Along
+the way: a French phone's pushes are written in French, and the detail says so when a service doesn't publish in the
+app's language (it only did for Spanish and English). Checked: unit tests on a real sample (phone and server), and the
+server's fetch against the live feed (440 regions, 262 KB stored, 3 KB when nothing changed). **Not seen in the app or
+on a phone, and not deployed.** Before the app build that has it goes out, `site/privacy.html` (es + en) must say that
+in Canada ECCC gets that square (it still says the position leaves the phone in two cases and that only the NWS gets
+one); the store listing can name ECCC too.
+
 ### 2026-12-20 — Setup stays put when a language reloads the app
 
 Picking a language in another script during setup flashed white, showed Home and slid setup back up. On the first run
@@ -623,8 +635,8 @@ hour before the server exists. Checked: `npm run check` (13 tests), and the func
 request failed on 2026-12-20 and the next one worked); test-push without the secret gives 401. App ID
 `com.deenod.offgrid` registered with Push and Time Sensitive Notifications. The APNs key is an existing
 team-wide one (sandbox + production) shared with another app: revoking it stops Offgrid's iOS pushes too.
-Still to do: a real push on a phone (no registrations yet; NWS and MeteoAlarm are only read once someone there
-registers) and, optionally, deploys from GitHub (`GCP_WIF_PROVIDER` and `GCP_DEPLOY_SA` unset). `alerts-health.yml` is on since 20 December.
+**iPhone push confirmed end to end** on 2026-12-20: the owner's iPhone registered and the `/v1/test-push` notification
+arrived on it. Still to do: the same on Android (FCM, untested) and, optionally, deploys from GitHub (`GCP_WIF_PROVIDER` and `GCP_DEPLOY_SA` unset). `alerts-health.yml` is on since 20 December.
 `BUNDLE_ID` (the APNs topic) is `com.deenod.offgrid`, the app id the owner chose (the Firebase Android app too); `fcm-env.mjs` reads the console's
 `google-services.json` as is.
 

@@ -35,11 +35,13 @@ export function formatMag(w: Words, mag: number | undefined): string {
 
 /**
  * "Aviso naranja · Lluvias", "Terremoto M 5,2". NWS's events are already named for people ("Flood Warning"): their
- * own name is kept.
+ * own name is kept. So is ECCC's, which says itself whether it is a warning, a watch or a statement ("Orange · Winter
+ * storm warning"), without a colour when ECCC gave none.
  */
 export function alertTitle(w: Words, a: Alert): string {
   const { t } = w;
   if (a.kind === 'quake') return t('alerts:quakeTitle', { mag: formatMag(w, a.mag) });
+  if (a.source === 'eccc') return [a.unrated ? '' : t(`alerts:levelChip.${a.level}`), textFor(a, w.lang).event].filter(Boolean).join(' · ');
   const level = t(`alerts:levelName.${a.level}`);
   const what = a.source === 'nws' || a.hazard === 'other' ? textFor(a, w.lang).event || t('alerts:hazard.other') : t(`alerts:hazard.${a.hazard}`);
   return t('alerts:warningTitle', { level, what });

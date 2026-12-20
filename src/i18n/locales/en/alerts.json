@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "Environment and Climate Change Canada",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -72,7 +73,7 @@
     "badge": "New",
     "title": "Official alerts where you are",
     "body": "We let you know when a national weather service issues an orange or red warning for your area, or there is a strong earthquake nearby, so you can prepare while you still have a connection.",
-    "privacy": "Your position stays on your phone. To alert you at once, our server only gets the grid square of about 10 km you're in; in the US, the NWS gets your area rounded to about 5 km.",
+    "privacy": "Your position stays on your phone. To alert you at once, our server only gets the grid square of about 10 km you're in; in the US, the NWS gets your area rounded to about 5 km; in Canada, ECCC gets that 10 km square.",
     "enable": "Turn on alerts",
     "notNow": "Not now",
     "enabled": "Official alerts are on",
@@ -104,7 +105,7 @@
     "offline": "Offline: showing the last saved data.",
     "off": "Official alerts are off",
     "offBody": "Turn them on to see the weather warnings and earthquakes for your area.",
-    "credits": "Data: © AEMET · EUMETNET – MeteoAlarm and its national services (CC BY 4.0) · NOAA/NWS · USGS · EMSC-CSEM · GDACS (EC JRC, UN OCHA)."
+    "credits": "Data: © AEMET · EUMETNET – MeteoAlarm and its national services (CC BY 4.0) · NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS (EC JRC, UN OCHA)."
   },
   "detail": {
     "official": "Official text",
@@ -136,7 +137,7 @@
     "on": "On",
     "off": "Off",
     "enabled": "Get official alerts",
-    "enabledBody": "Weather warnings from AEMET (Spain), MeteoAlarm (35 European countries), NWS (USA) or GDACS (elsewhere) and earthquakes from USGS and EMSC.",
+    "enabledBody": "Weather warnings from AEMET (Spain), MeteoAlarm (35 European countries), NWS (USA), ECCC (Canada) or GDACS (elsewhere) and earthquakes from USGS and EMSC.",
     "level": "Notify from",
     "levelBody": "Yellow warnings always show in the list.",
     "quakes": "Nearby earthquakes",
@@ -144,7 +145,7 @@
     "position": "Location used",
     "positionNone": "None yet",
     "positionAt": "Approximate (about 100 m) · {{ago}}",
-    "positionBody": "Kept only on your phone and updated when you open the app. To alert you at once, Offgrid's alerts server only gets the grid square of about 10 km you are in. In the USA it is also sent to the NWS, rounded to about 5 km, to ask for that point's alerts.",
+    "positionBody": "Kept only on your phone and updated when you open the app. To alert you at once, Offgrid's alerts server only gets the grid square of about 10 km you are in. In the USA it is also sent to the NWS, rounded to about 5 km, to ask for that point's alerts. In Canada that 10 km square is also sent to Environment and Climate Change Canada (ECCC), to ask for its alerts.",
     "sources": "Sources checked",
     "backgroundBody": "The system decides when to check: hours can pass between checks, especially on iPhone or if you close the app completely. Opening the app always checks.",
     "runs": "Recent checks",

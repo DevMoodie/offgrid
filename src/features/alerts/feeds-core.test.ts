@@ -8,6 +8,7 @@ import {
   alertOfCap,
   alertsOfAemetBundle,
   parseAemetRss,
+  parseEccc,
   parseEmsc,
   parseGdacs,
   parseMeteoalarmAtom,
@@ -124,6 +125,43 @@ test('NWS: affected zones keep their type (forecast, county, fire), the UGC code
   );
   const point = parseNws(JSON.parse(fixture('nws-active-point.json').toString()));
   assert.deepEqual(point[0].zones, ['county/LAC019']);
+});
+
+test('ECCC: official names in both languages, its colours, statements without one, one topic per alert over its regions', () => {
+  const json = JSON.parse(fixture('eccc-weather-alerts.json').toString());
+  const ca = parseEccc(json);
+  assert.equal(ca.length, 6);
+  const [gander, falls, wind, watch, special, coastal] = ca;
+  assert.equal(gander.id, '1837575941573417483202612190507_fea1-875');
+  assert.deepEqual([gander.level, gander.unrated, gander.hazard, gander.msgType], ['orange', undefined, 'snow', 'update']);
+  assert.equal(gander.area, 'Gander and vicinity');
+  assert.equal(gander.texts.en.event, 'Winter storm warning');
+  assert.match(gander.texts.fr.event, /^Avertissement/);
+  assert.equal(gander.texts.en.description, json.features[0].properties.alert_text_en.trim(), 'the text unaltered');
+  assert.equal(gander.onset, Date.parse('2026-12-21T00:00:00Z'));
+  assert.equal(gander.expires, Date.parse('2026-12-22T09:00:00Z'), 'the event, not the bulletin, ends it');
+  assert.equal(falls.topic, gander.topic);
+  assert.notEqual(falls.id, gander.id);
+  assert.deepEqual([wind.level, wind.hazard], ['yellow', 'wind']);
+  assert.deepEqual([watch.level, watch.unrated, watch.msgType], ['yellow', undefined, 'alert']);
+  for (const a of [special, coastal]) assert.deepEqual([a.level, a.unrated], ['yellow', true]);
+
+  // Drawn: the region's own points are inside, Toronto isn't.
+  const ring = gander.polygons![0];
+  const mean = (from: number) => ring.filter((_, i) => i % 2 === from).reduce((s, v) => s + v, 0) / (ring.length / 2);
+  assert.ok(covers(gander, { pos: { lat: mean(1), lon: mean(0) }, country: 'ca' }));
+  assert.ok(!covers(gander, { pos: { lat: 43.65, lon: -79.38 }, country: 'ca' }));
+});
+
+test('ECCC: a warning without a colour still ranks as orange; ended is a cancel, extended is not', () => {
+  const json = JSON.parse(fixture('eccc-weather-alerts.json').toString());
+  const one = (over: object) => parseEccc({ features: [{ ...json.features[0], properties: { ...json.features[0].properties, ...over } }] })[0];
+  assert.deepEqual([one({ risk_colour_en: null }).level, one({ risk_colour_en: null }).unrated], ['orange', true]);
+  assert.equal(one({ risk_colour_en: 'Red' }).level, 'red');
+  assert.equal(one({ status_en: 'ended' }).msgType, 'cancel');
+  assert.equal(one({ status_en: 'extended' }).msgType, 'update');
+  assert.equal(one({ event_end_datetime: null }).expires, Date.parse('2026-12-20T19:47:38.385Z'));
+  assert.deepEqual(parseEccc({ code: 'error' }), []);
 });
 
 test('alertOfCap: the issuing service (senderName) is kept', () => {

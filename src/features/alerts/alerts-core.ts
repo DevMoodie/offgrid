@@ -4,7 +4,7 @@
 // → don't). Phase 2's server reuses this file, so it must stay free of app imports.
 // Pure (no app imports) so node --test can load it.
 
-export type SourceId = 'aemet' | 'meteoalarm' | 'nws' | 'usgs' | 'emsc' | 'gdacs';
+export type SourceId = 'aemet' | 'meteoalarm' | 'nws' | 'eccc' | 'usgs' | 'emsc' | 'gdacs';
 export type Level = 'yellow' | 'orange' | 'red';
 export type Kind = 'weather' | 'quake' | 'tsunami' | 'disaster';
 /** What the warning is about; picks the guide card and the icon. */
@@ -41,12 +41,14 @@ export type Alert = {
   kind: Kind;
   hazard: Hazard;
   level: Level;
+  /** The source gives its alerts a colour but not this one (ECCC statements): `level` only ranks it, never show it. */
+  unrated?: boolean;
   msgType: 'alert' | 'update' | 'cancel';
   /** Earlier ids this one updates or cancels; for a merged earthquake, the other source's id. */
   references: string[];
   /**
    * The same warning across re-issues even when a reference was missed: source + zone(s) + phenomenon (AEMET,
-   * MeteoAlarm) or the VTEC event (NWS). '' when the source has nothing stable.
+   * MeteoAlarm), the VTEC event (NWS) or the alert's number over its regions (ECCC). '' when the source has nothing stable.
    */
   topic: string;
   sent: number | null;
@@ -416,12 +418,12 @@ export const timeSensitive = (a: Alert): boolean => a.level === 'red' || a.kind 
 // Sources and languages
 
 /**
- * Sources for a country: Spain → AEMET (its bundle covers Canarias too), USA → NWS, elsewhere GDACS until
+ * Sources for a country: Spain → AEMET (its bundle covers Canarias too), USA → NWS, Canada → ECCC, elsewhere GDACS until
  * MeteoAlarm's terms and geometries are sorted (phase 1, task 9). Earthquakes everywhere.
  */
 export function sourcesFor(country: string | null): SourceId[] {
-  const weather: SourceId = country === 'es' ? 'aemet' : country === 'us' ? 'nws' : 'gdacs';
-  return [weather, 'usgs', 'emsc'];
+  const national: Record<string, SourceId> = { es: 'aemet', us: 'nws', ca: 'eccc' };
+  return [national[country ?? ''] ?? 'gdacs', 'usgs', 'emsc'];
 }
 
 /** "es-ES" → "es". */

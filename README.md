@@ -92,8 +92,8 @@ until the new one is ready.
   area, or there's a strong earthquake nearby, your phone lets you know, so you can get ready while
   there's still a connection. You choose from which level (yellow, orange or red) and whether you
   want earthquakes.
-- **Official sources**: AEMET in Spain, the National Weather Service in the US, MeteoAlarm in 35
-  European countries (naming the national weather service that issued each warning), GDACS's
+- **Official sources**: AEMET in Spain, the National Weather Service in the US, Environment and Climate
+  Change Canada in Canada, MeteoAlarm in 35 European countries (naming the national weather service that issued each warning), GDACS's
   orange and red disaster alerts in the rest of the world, and USGS and EMSC earthquakes everywhere
   (magnitude 4.5 or more within 100 km, or 6 or more within 500 km).
 - **As soon as they're published**: a small server of ours checks the sources every minute and
@@ -210,7 +210,8 @@ of the books you read can't reach the network.
 
 **With official alerts on** (opt-in), the phone downloads the warnings of AEMET, GDACS, USGS and
 EMSC, which get no location, and in the US asks the National Weather Service for its area's
-warnings with a position rounded to about 5 km. It also registers with our small alerts server
+warnings with a position rounded to about 5 km and in Canada asks Environment and Climate Change
+Canada for those of the ~10 km grid square you're in. It also registers with our small alerts server
 (`server/alerts`, our own Firebase project `offgrid-58547`, in europe-west1) so warnings arrive at once: the server keeps the push
 token, the ~10 km grid square you're in (never your position), your country, language, time zone
 and alert settings, and deletes them when you turn alerts off or after 90 days without a renewal.
@@ -238,7 +239,8 @@ with no signal. The first fix may take a little longer than with data.
 <summary><b>Does it warn me about storms or earthquakes?</b></summary>
 
 Yes, if you turn on official alerts. It shows the warnings published by AEMET (Spain), the US
-National Weather Service, MeteoAlarm (35 European countries) and GDACS elsewhere, plus USGS and
+National Weather Service, Environment and Climate Change Canada, MeteoAlarm (35 European countries)
+and GDACS elsewhere, plus USGS and
 EMSC earthquakes, and notifies you of the orange and red ones for your area as soon as they're
 published. Alerts need a connection to arrive. Offgrid doesn't issue alerts: in an
 emergency, follow your authorities' alerts on your phone and call the emergency number.
@@ -299,7 +301,7 @@ knowledge. The GPL covers the project's code; the data below keeps its own licen
 |---|---|---|
 | Maps, routes, emergency points, addresses | [OpenStreetMap](https://www.openstreetmap.org) contributors, via [Protomaps](https://protomaps.com) and [Geofabrik](https://www.geofabrik.de) | ODbL |
 | More pharmacies, hospitals and health centres | Official health registers of 27 countries: Spain's Ministry of Health and regions, France's FINESS, NHS England, Japan's MHLW and more ([list](docs/OFFICIAL_POINTS.md#covered)) | Each register's own: CC BY 4.0, Licence Ouverte 2.0, OGL, CC0, Spain's Law 37/2007 and others |
-| Weather warnings and disasters | [AEMET](https://www.aemet.es) (Spain), [NOAA / National Weather Service](https://www.weather.gov) (US), [EUMETNET – MeteoAlarm](https://meteoalarm.org) (Europe), [GDACS](https://www.gdacs.org) (European Commission JRC, UN OCHA) | © AEMET (reuse terms); public domain; CC BY 4.0 with MeteoAlarm's terms; CC BY 4.0 |
+| Weather warnings and disasters | [AEMET](https://www.aemet.es) (Spain), [NOAA / National Weather Service](https://www.weather.gov) (US), [Environment and Climate Change Canada](https://api.weather.gc.ca/collections/weather-alerts) (Canada), [EUMETNET – MeteoAlarm](https://meteoalarm.org) (Europe), [GDACS](https://www.gdacs.org) (European Commission JRC, UN OCHA) | © AEMET (reuse terms); public domain; [ECCC Data Servers End-use Licence](https://eccc-msc.github.io/open-data/en/licence/); CC BY 4.0 with MeteoAlarm's terms; CC BY 4.0 |
 | Earthquakes | [USGS](https://earthquake.usgs.gov), [EMSC-CSEM](https://www.emsc-csem.org) | Public domain; free use with credit |
 | Emergency guide | Official texts of US agencies (CDC, FEMA, NIH…) and Spanish public bodies (Protección Civil, Ministry of Health, INSST…), and our own wording | Public domain; Spain's Law 37/2007; GPL-3.0-or-later |
 | Emergency numbers | [Wikipedia's list](https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers), reviewed | CC BY-SA 4.0 |
@@ -387,7 +389,7 @@ Blázquez ([franlindebl](https://github.com/franlindebl)), which was inspired by
 [Project N.O.M.A.D.](https://github.com/Crosstalk-Solutions/project-nomad) by Crosstalk Solutions.
 Almost everything here started as their work; thank you. Made possible by Kiwix, Wikipedia,
 OpenStreetMap, Protomaps, MapLibre, Valhalla, llama.cpp, the official health registers of each
-country, and the alerts of AEMET, MeteoAlarm, the NWS, USGS, EMSC and GDACS. Offgrid is an
+country, and the alerts of AEMET, MeteoAlarm, the NWS, ECCC, USGS, EMSC and GDACS. Offgrid is an
 independent project: it is not affiliated with or endorsed by Nomad Pocket, Crosstalk Solutions,
 Project N.O.M.A.D. or any of these projects or bodies.
 
