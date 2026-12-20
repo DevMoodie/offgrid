@@ -22,7 +22,7 @@
 
   <section id="en" lang="en">
     <h1>Privacy policy</h1>
-    <p class="muted">Last updated: December 19, 2026</p>
+    <p class="muted">Last updated: December 20, 2026</p>
 
     <div class="card">
       <strong>In short:</strong> Offgrid does not sell or share any personal data, and collects none except the minimum the
@@ -77,8 +77,9 @@
       Spoken directions are read by a voice installed on the device, offline.</p>
     <p><strong>Official alerts</strong> (off unless you turn them on): the app keeps on the device the last position it got while you were
       using it, rounded to about 100 m, and checks on the phone itself which alerts cover it. For this it never asks for your location
-      “always” nor reads it in the background: it uses that last saved position. That position leaves the device in two cases: in the
-      United States, to ask for the alerts for your area, the app sends it rounded to about 5 km to the National Weather Service (NWS); and,
+      “always” nor reads it in the background: it uses that last saved position. That position leaves the device in three cases, never exact: in the
+      United States, to ask for the alerts for your area, the app sends it rounded to about 5 km to the National Weather Service (NWS); in
+      Canada, for the same reason, the app sends Environment and Climate Change Canada (ECCC) the grid square of about 10 km it falls in; and,
       for instant alerts, our server receives the grid square it falls in, never the position (next).</p>
     <p><strong>Instant alerts</strong> (only with official alerts on): so that a notification reaches you as soon as an alert is published,
       even if you don't open the app, the app registers with Offgrid's alerts server (once you have allowed notifications and the app
@@ -89,14 +90,14 @@
       dates it registered, was renewed and last changed. From the grid square it also works out
       and keeps the official warning zones that contain it: MeteoAlarm's regions in the 35 European countries it covers (in Spain, AEMET) and, in the United States, the NWS zones and counties,
       which it asks <code>api.weather.gov</code> for by sending only the square's corners. The server reads the official sources (AEMET,
-      MeteoAlarm, NWS, USGS, EMSC and GDACS) on its own, with none of your data; in MeteoAlarm's countries, the list of MeteoAlarm warnings
+      MeteoAlarm, NWS, ECCC, USGS, EMSC and GDACS) on its own, with none of your data; in MeteoAlarm's countries, the list of MeteoAlarm warnings
       for your square comes from this server. It keeps no name and no account; it holds your IP address only in memory, for an hour at most,
       to limit the number of requests, and never writes it down, apart from the technical logs Google keeps for a few days. It is deleted when you turn alerts off, when Apple or Google report that
       the app is no longer on the device, or after 90 days without the app renewing it. The server runs on Firebase (Google Cloud) in the
       European Union (Belgium) and is run by the controller named in this policy; the basis for processing this data is your consent when you
       turn alerts on, which you can withdraw by turning them off, or ask us to delete it by writing to the contact above. To deliver each
       notification, Apple (APNs) or Google (FCM) receive its text and your device's identifier, as with any push notification. The app keeps
-      checking AEMET, the NWS, GDACS and earthquakes by itself; if the server stops answering (about two hours), it goes back to notifying
+      checking AEMET, the NWS, ECCC, GDACS and earthquakes by itself; if the server stops answering (about two hours), it goes back to notifying
       those alerts itself. MeteoAlarm's only come through the server.</p>
 
     <h2>AI assistant</h2>
@@ -140,9 +141,10 @@
       <li><strong>Only if you turn on “Official alerts”</strong>: when the app opens and, when the system allows it, in the background (on
         Android roughly every half hour; on iPhone, when the system decides), the app downloads the alerts published by
         <a href="https://www.aemet.es">AEMET</a> (<code>www.aemet.es</code>, in Spain), the <a href="https://www.weather.gov">NWS</a>
-        (<code>api.weather.gov</code>, in the United States: it receives your position rounded to about 5 km), <a href="https://www.gdacs.org">GDACS</a>
+        (<code>api.weather.gov</code>, in the United States: it receives your position rounded to about 5 km),
+        <a href="https://weather.gc.ca">ECCC</a> (<code>api.weather.gc.ca</code>, in Canada: it receives the grid square of about 10 km you are in), <a href="https://www.gdacs.org">GDACS</a>
         (<code>www.gdacs.org</code>, in other countries) and, for earthquakes, <a href="https://earthquake.usgs.gov">USGS</a>
-        (<code>earthquake.usgs.gov</code>) and <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Except for the NWS,
+        (<code>earthquake.usgs.gov</code>) and <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Except for the NWS and ECCC,
         the request is the same for everyone and contains no location: which alerts affect you is worked out on the phone.</li>
       <li><strong>Only if you turn on “Official alerts”</strong>: Offgrid's alerts server (<code>europe-west1-offgrid-58547.cloudfunctions.net</code>,
         on Google's Firebase, in the European Union), with the data explained above; in Europe, the app also asks it for the MeteoAlarm warnings for your square. On Android, to get the notification identifier, the app asks
@@ -150,7 +152,7 @@
         includes no Google library.</li>
     </ul>
     <p>As with any internet connection, those servers receive your IP address and the request, and are governed by their own
-      privacy policies. Apart from what is described above (the approximate position the NWS receives and, on Android, the random installation
+      privacy policies. Apart from what is described above (the approximate position the NWS or ECCC receives and, on Android, the random installation
       identifier Firebase Installations needs to issue the notification identifier), the app sends them no identifiers or personal data about
       you. If “Wi‑Fi only” is on, content downloads wait for a
       Wi‑Fi network or for you to allow mobile data.</p>
@@ -185,7 +187,7 @@
 
   <section id="es" lang="es">
     <h1>Política de privacidad</h1>
-    <p class="muted">Última actualización: 19 de diciembre de 2026</p>
+    <p class="muted">Última actualización: 20 de diciembre de 2026</p>
 
     <div class="card">
       <strong>En resumen:</strong> Offgrid no vende ni comparte ningún dato personal, y no recoge ninguno salvo lo mínimo
@@ -242,8 +244,9 @@
       dispositivo, sin conexión.</p>
     <p><strong>Avisos oficiales</strong> (desactivados salvo que los actives): la app guarda en el dispositivo la última posición que obtuvo
       mientras la usabas, redondeada a unos 100 m, y comprueba en el propio teléfono qué avisos la cubren. Para esto no pide la ubicación
-      «siempre» ni la consulta en segundo plano: usa esa última posición guardada. Esa posición sale del dispositivo en dos casos: en Estados
-      Unidos, para pedir los avisos de tu zona, la app envía al Servicio Meteorológico Nacional (NWS) esa posición redondeada a unos 5 km; y,
+      «siempre» ni la consulta en segundo plano: usa esa última posición guardada. Esa posición sale del dispositivo en tres casos, nunca exacta: en Estados
+      Unidos, para pedir los avisos de tu zona, la app envía al Servicio Meteorológico Nacional (NWS) esa posición redondeada a unos 5 km; en
+      Canadá, por el mismo motivo, la app envía al Ministerio de Medio Ambiente y Cambio Climático (ECCC) la cuadrícula de unos 10 km en la que está; y,
       para los avisos al momento, nuestro servidor recibe la cuadrícula en la que está, nunca la posición (a continuación).</p>
     <p><strong>Avisos al momento</strong> (solo con los avisos oficiales activados): para que te llegue una notificación en cuanto se publica un
       aviso, aunque no abras la app, la app se registra en el servidor de avisos de Offgrid (cuando has permitido las notificaciones y
@@ -253,7 +256,7 @@
       preferencias (desde qué nivel avisar y si quieres terremotos), qué avisos ya te ha enviado, la plataforma (iPhone o Android) y las
       fechas en que se registró, se renovó y cambió por última vez. Con la cuadrícula calcula y guarda también
       las zonas de aviso oficiales que la contienen: las regiones de MeteoAlarm en los 35 países europeos que cubre (en España, AEMET) y, en Estados Unidos, las zonas y condados del NWS,
-      que pregunta a <code>api.weather.gov</code> enviando solo las esquinas de la cuadrícula. Las fuentes oficiales (AEMET, MeteoAlarm, NWS,
+      que pregunta a <code>api.weather.gov</code> enviando solo las esquinas de la cuadrícula. Las fuentes oficiales (AEMET, MeteoAlarm, NWS, ECCC,
       USGS, EMSC y GDACS) las lee el servidor por su cuenta, sin ningún dato tuyo; en los países de MeteoAlarm, la lista de avisos de
       MeteoAlarm de tu cuadrícula te la da este servidor. No guarda tu nombre ni ninguna cuenta; tu dirección IP solo la tiene en memoria,
       como mucho una hora, para limitar el número de peticiones, sin escribirla en ningún sitio, aparte de los registros técnicos que Google guarda unos días. Se borra al desactivar los avisos, cuando Apple o Google indican
@@ -261,7 +264,7 @@
       Unión Europea (Bélgica), y lo gestiona el responsable de esta política; la base para tratar estos datos es tu consentimiento al activar
       los avisos, y puedes retirarlo desactivándolos o pedir que lo borremos escribiendo al contacto de arriba. Para entregar cada notificación,
       Apple (APNs) o Google (FCM) reciben su texto y el identificador de tu dispositivo, como con cualquier notificación push. La app sigue
-      consultando por su cuenta AEMET, el NWS, GDACS y los terremotos; si el servidor deja de responder (unas dos horas), vuelve a avisarte
+      consultando por su cuenta AEMET, el NWS, ECCC, GDACS y los terremotos; si el servidor deja de responder (unas dos horas), vuelve a avisarte
       ella misma de esos avisos. Los de MeteoAlarm solo llegan a través del servidor.</p>
 
     <h2>Asistente de IA</h2>
@@ -306,9 +309,10 @@
       <li><strong>Solo si activas «Avisos oficiales»</strong>: al abrir la app y, cuando el sistema lo permite, en segundo plano (en Android
         más o menos cada media hora; en iPhone, cuando decide el sistema), la app descarga los avisos publicados por
         <a href="https://www.aemet.es">AEMET</a> (<code>www.aemet.es</code>, en España), el <a href="https://www.weather.gov">NWS</a>
-        (<code>api.weather.gov</code>, en Estados Unidos: recibe tu posición redondeada a unos 5 km), <a href="https://www.gdacs.org">GDACS</a>
+        (<code>api.weather.gov</code>, en Estados Unidos: recibe tu posición redondeada a unos 5 km),
+        <a href="https://weather.gc.ca">ECCC</a> (<code>api.weather.gc.ca</code>, en Canadá: recibe la cuadrícula de unos 10 km en la que estás), <a href="https://www.gdacs.org">GDACS</a>
         (<code>www.gdacs.org</code>, en el resto de países) y, para los terremotos, <a href="https://earthquake.usgs.gov">USGS</a>
-        (<code>earthquake.usgs.gov</code>) y <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Salvo al NWS,
+        (<code>earthquake.usgs.gov</code>) y <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Salvo al NWS y a ECCC,
         la petición es la misma para todo el mundo y no incluye tu ubicación: qué avisos te afectan se decide en el teléfono.</li>
       <li><strong>Solo si activas «Avisos oficiales»</strong>: el servidor de avisos de Offgrid (<code>europe-west1-offgrid-58547.cloudfunctions.net</code>,
         en Firebase de Google, en la Unión Europea), con los datos que se explican arriba; en Europa, la app también le pide los avisos de MeteoAlarm de tu cuadrícula. En Android, para obtener el identificador de
@@ -316,7 +320,7 @@
         (<code>firebaseinstallations.googleapis.com</code>); la app no incluye ninguna librería de Google.</li>
     </ul>
     <p>Como en cualquier conexión a internet, esos servidores reciben tu dirección IP y la petición, y se rigen por sus propias
-      políticas de privacidad. Salvo lo indicado arriba (la posición aproximada que recibe el NWS y, en Android, el identificador de instalación
+      políticas de privacidad. Salvo lo indicado arriba (la posición aproximada que reciben el NWS o ECCC y, en Android, el identificador de instalación
       aleatorio que Firebase Installations necesita para dar el identificador de notificaciones), la app no les envía ningún identificador tuyo
       ni datos personales. Si la opción «Solo con Wi‑Fi» está
       activada, las descargas de contenido esperan a una red Wi‑Fi o a que autorices los datos móviles.</p>
