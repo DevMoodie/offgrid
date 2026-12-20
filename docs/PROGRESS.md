@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Store pages in 12 languages; Android Auto waits
+
+- Store texts for ar, de, es, fr, hi, ja, ko, ru, tr, ur, zh in `docs/store/locales/` (`python3 scripts/store-locales.py`
+  checks the store limits). Not yet read by native speakers. In App Store Connect and Play for all 12.
+- `scripts/store-artwork.py --lang xx|all` draws the localized artwork from `docs/store/screenshots/<lang>/`.
+- The alerts-server sentence no longer says the grid square is all the server knows: of the position, it is.
+- Android Auto off in 1.0.0 (`app.json`), as `docs/ANDROID_AUTO_PLAN.md` says: it goes on once the app is live on Play.
+
 ### 2026-12-20 — Offgrid 1.0.0: first release prepared
 
 - Version 1.0.0, iOS build 1, Android versionCode 1. English is the fallback language of the system's own texts.

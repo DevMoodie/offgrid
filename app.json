@@ -253,7 +253,7 @@
       [
         "./plugins/with-android-auto",
         {
-          "enabled": true
+          "enabled": false
         }
       ],
       ["./plugins/with-alternate-icon", { "icon": "./assets/night.icon" }],

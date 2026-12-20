@@ -67,6 +67,8 @@ modules/*/android/build/
 
 # raw simulator captures (inputs of scripts/store-screenshots.py)
 docs/store/screenshots/
+# localized store images (python3 scripts/store-artwork.py --lang all): rebuilt from the captures, too big to keep
+docs/store/artwork/??/
 
 # E2E (scripts/e2e.sh): fixtures are re-downloadable content (scripts/e2e-setup.sh), artifacts are run output
 e2e/fixtures/*.zim

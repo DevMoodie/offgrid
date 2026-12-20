@@ -7,8 +7,12 @@
 Each set gets screenshots for iPhone (1206 x 2622) and iPad (2064 x 2752), search.png (3840 x 2560) and header.png
 (3840 x 1646). Reads the raw captures docs/store/screenshots/en/<iphone|ipad>/NN-name.png (gitignored). The icons come
 from scripts/brand/make-icons.py. Needs Google Chrome and Pillow.
-Usage: python3 scripts/store-artwork.py [word in the output's path ...]
+
+The other languages get set A, in docs/store/artwork/<lang>/ (gitignored: 14 images each), with the texts of
+docs/store/locales/<lang>.json and the captures of docs/store/screenshots/<lang>/.
+Usage: python3 scripts/store-artwork.py [--lang xx|all] [word in the output's path ...]
 """
+import json
 import subprocess
 import sys
 import tempfile
@@ -18,6 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/store/artwork'
+LOCALES = ROOT / 'docs/store/locales'
 SHOTS = ROOT / 'docs/store/screenshots/en'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 INK, PAPER, BLAZE = '#1D2B22', '#EEEFE8', '#C2410C'
@@ -33,6 +38,12 @@ SCREENS = [
     ('05-library', 'Wikipedia in your pocket', 'It still has Wikipedia'),
     ('06-plan', 'Your family knows what to do', 'And your family has a plan'),
 ]
+SEARCH, TAGLINE = 'Your kit for when the internet is gone', 'OFFLINE SURVIVAL KIT'
+LANG = 'en'  # language() changes it, with the texts above
+RTL = ('ar', 'ur')
+# The system's fonts for the scripts Space Grotesk and Plex Mono don't have; Turkish, German… are in both.
+FONTS = {'ar': 'Geeza Pro', 'ur': 'Noto Nastaliq Urdu', 'hi': 'Kohinoor Devanagari', 'ja': 'Hiragino Sans', 'ko': 'Apple SD Gothic Neo', 'zh': 'PingFang SC', 'ru': 'Helvetica Neue'}
+LINE = {'ar': 1.25, 'ur': 1.9, 'hi': 1.25, 'ja': 1.2, 'ko': 1.18, 'zh': 1.2}
 # CSS size; margin, headline size, where the headline and the screen start (A) or the screen ends (B), B's ground line and
 # tent width, the screen's corners at the top (A) and at the bottom (B, wide enough to hide iPadOS's resize handle).
 DEVICES = {
@@ -74,8 +85,9 @@ def topo(name, x, y, width, opacity=1):
     return f'<img src="{(OUT / "src" / f"topo-{name}.svg").as_uri()}" style="position:absolute;left:{x}px;top:{y}px;width:{width}px;opacity:{opacity}">'
 
 
-def headline(text, size, color, style=''):
-    return f'<h1 style="font-size:{size}px;color:{color};{style}">{text}</h1>'
+def headline(text, size, color, style='', fit=''):
+    """`fit`: "WxH", the box the text must stay in; it shrinks until it does (the script in render())."""
+    return f'<h1 dir="auto" data-fit="{fit}" style="font-size:{size}px;color:{color};{style}">{text}</h1>'
 
 
 def capture(device, name, width, style, radius):
@@ -94,10 +106,10 @@ def screenshot(design, device, i):
     w, h, m = d['w'], d['h'], d['margin']
     name, *heads = SCREENS[i]
     inner = w - 2 * m
-    credit = lambda color, where: f'<div class="credit" style="color:{color};{where}">{CREDIT}</div>' if name == '02-route' else ''
+    credit = lambda color, where: f'<div class="credit" dir="auto" style="color:{color};{where}">{CREDIT}</div>' if name == '02-route' else ''
     if design == 'a-paper':
         body = topo('paper', -i * w * 0.6 - 120, -60, w * 4.4)
-        body += headline(heads[0], d['head'], INK, f'position:absolute;left:{m}px;top:{d["top"]}px;width:{inner}px')
+        body += headline(heads[0], d['head'], INK, f'position:absolute;left:{m}px;top:{d["top"]}px;width:{inner}px', f'{inner}x{d["start"] - d["top"] - 18}')
         body += capture(device, name, inner, f'left:{m}px;top:{d["start"]}px;{SHADOW}', d['radius'])
         return PAPER, body + credit('#3F4D43', f'left:{m}px;top:28px')
     strip = w * len(SCREENS)
@@ -126,7 +138,7 @@ def search(design):
             topo('paper', -200, -240, 1920)
             + capture('iphone', '01-home', 310, f'left:-70px;top:140px;{SHADOW}', 34)
             + capture('iphone', '03-guide', 310, f'left:960px;top:90px;{SHADOW}', 34)
-            + f'<div style="{CENTER};gap:26px">{mark}{headline("Your kit for when<br>the internet is gone", 68, INK)}</div>'
+            + f'<div style="{CENTER};gap:26px">{mark}{headline(SEARCH, 68, INK, "width:677px", "677x200")}</div>'
         )
     moon = f'<circle cx="905" cy="180" r="44" fill="{PAPER}"/>'
     land = moon + ridges(1200, 800, 590, 210) + tent(600, 590, 190, PAPER, BLAZE)
@@ -138,7 +150,7 @@ def header(design):
     if design == 'a-paper':
         route = f'<path d="M-20 420C120 400 190 330 300 322S470 400 600 396 800 250 930 238 1100 160 1230 90" fill="none" stroke="{BLAZE}" stroke-width="7"/>'
         route += '<circle cx="930" cy="238" r="26" fill="#2563EB" fill-opacity=".22"/><circle cx="930" cy="238" r="12" fill="#2563EB" stroke="#fff" stroke-width="4"/>'
-        word = f'<div class="word">offgrid<span style="color:{BLAZE}">.</span></div><div class="sub">OFFLINE SURVIVAL KIT</div>'
+        word = f'<div class="word">offgrid<span style="color:{BLAZE}">.</span></div><div class="sub" dir="auto">{TAGLINE}</div>'
         return PAPER, topo('paper', -260, -420, 1920) + svg(1200, 515, route) + f'<div style="position:absolute;left:0;right:0;top:168px;text-align:center">{word}</div>'
     moon = f'<circle cx="836" cy="122" r="34" fill="{PAPER}"/>'
     return INK, topo('night', -300, -180, 1920, 0.55) + svg(1200, 515, moon + ridges(1200, 515, 372, 135) + tent(600, 372, 236, PAPER, BLAZE))
@@ -147,6 +159,20 @@ def header(design):
 def face(family, file, weight):
     return f'@font-face{{font-family:"{family}";font-weight:{weight};src:url("{(ROOT / "assets/fonts" / file).as_uri()}")}}'
 
+
+def css():
+    other = FONTS.get(LANG)
+    if not other:
+        return CSS
+    f = f'"{other}"'
+    return CSS + (
+        f'h1{{font-family:SG,{f};line-height:{LINE.get(LANG, 1.08)};letter-spacing:{"-.02em" if LANG == "ru" else "0"};word-break:{"auto-phrase" if LANG == "ja" else "keep-all" if LANG in ("ko", "zh") else "normal"}}}'
+        f'.credit{{font-family:SG,{f}}}.sub{{font-family:{f if LANG == "ru" else "PM," + f};letter-spacing:{".02em" if LANG == "ru" else ".04em" if LANG not in RTL + ("hi",) else "0"};font-size:{18 if LANG == "ru" else 24}px}}'
+    )
+
+
+# Breaks Chinese between words, then shrinks each text until it is inside its box.
+FIT = """<script>if(document.documentElement.lang==='zh')for(const e of document.querySelectorAll('h1'))e.innerHTML=[...new Intl.Segmenter('zh',{granularity:'word'}).segment(e.textContent)].map(x=>x.segment).join('<wbr>');document.fonts.ready.then(()=>{for(const e of document.querySelectorAll('h1[data-fit*="x"]')){const [w,h]=e.dataset.fit.split('x').map(Number);let s=parseFloat(e.style.fontSize);while(s>20&&(e.offsetHeight>h||e.scrollWidth>w+1))e.style.fontSize=--s+'px'}})</script>"""
 
 CSS = (
     face('SG', 'SpaceGrotesk-Bold.ttf', 700)
@@ -163,7 +189,7 @@ def render(file, bg, body, w, h, ratio, zoom=1.0):
     file.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / 'page.html'
-        page.write_text(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><div style="position:relative;overflow:hidden;width:{w}px;height:{h}px;background:{bg}"><div style="position:absolute;inset:0;zoom:{zoom}">{body}</div></div>')
+        page.write_text(f'<!doctype html><html lang="{LANG}"><meta charset="utf-8"><style>{css()}</style><div style="position:relative;overflow:hidden;width:{w}px;height:{h}px;background:{bg}"><div style="position:absolute;inset:0;zoom:{zoom}">{body}</div></div>{FIT}')
         raw = Path(tmp) / 'raw.png'
         subprocess.run(
             [CHROME, '--headless=new', f'--user-data-dir={tmp}/chrome', '--hide-scrollbars', '--allow-file-access-from-files', '--virtual-time-budget=6000',
@@ -176,12 +202,29 @@ def render(file, bg, body, w, h, ratio, zoom=1.0):
     print(file.relative_to(ROOT), *im.size)
 
 
-only = sys.argv[1:]
-for design in ('a-paper', 'b-night'):
-    jobs = [(f'{design}/search.png', lambda d=design: search(d), 1920, 1280, 2, 1.6), (f'{design}/header.png', lambda d=design: header(d), 1920, 823, 2, 1.6)]
+def language(lang):
+    global LANG, SHOTS, SCREENS, SEARCH, TAGLINE, CREDIT
+    t = json.loads((LOCALES / f'{lang}.json').read_text())
+    LANG, SHOTS = lang, ROOT / 'docs/store/screenshots' / lang
+    SCREENS = [(name, text, '') for (name, *_), text in zip(SCREENS, t['headlines'], strict=True)]
+    SEARCH, TAGLINE, CREDIT = t['searchHeadline'], t['tagline'], t['mapCredit']
+
+
+def draw(design, folder, only):
+    jobs = [(f'{folder}/search.png', lambda: search(design), 1920, 1280, 2, 1.6), (f'{folder}/header.png', lambda: header(design), 1920, 823, 2, 1.6)]
     for device, d in DEVICES.items():
         for i, (name, *_) in enumerate(SCREENS):
-            jobs.append((f'{design}/{device}/{name}.png', lambda a=design, b=device, c=i: screenshot(a, b, c), d['w'], d['h'], 2, 1))
+            jobs.append((f'{folder}/{device}/{name}.png', lambda b=device, c=i: screenshot(design, b, c), d['w'], d['h'], 2, 1))
     for path, make, w, h, ratio, zoom in jobs:
         if not only or any(word in path for word in only):
             render(OUT / path, *make(), w, h, ratio, zoom)
+
+
+args = sys.argv[1:]
+if args[:1] == ['--lang']:
+    for lang in sorted(f.stem for f in LOCALES.glob('*.json')) if args[1] == 'all' else [args[1]]:
+        language(lang)
+        draw('a-paper', lang, args[2:])
+else:
+    for design in ('a-paper', 'b-night'):
+        draw(design, design, args)
