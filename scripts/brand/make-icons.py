@@ -1,13 +1,18 @@
-"""Draws the Offgrid icon and splash: an ink-green tent with a blaze door on a short ground line, on paper (the same
-shapes as src/components/TentMark.tsx). Writes:
+"""Draws the Offgrid icons and splash: a tent with a door (the shapes of src/components/TentMark.tsx). Two icons,
+both in the iOS binary so the App Store can test one against the other (docs/store/artwork/README.md):
 
-  assets/expo.icon/Assets/{tent,door}.svg + icon.json   iOS 26 Icon Composer layers and fill
-  assets/images/icon.png                      1024 px, opaque (App Store, fallbacks)
-  assets/images/android-icon-{foreground,background,monochrome}.png   adaptive icon layers
+  paper   ink tent on a short ground line, on paper: the app's icon
+  night   paper tent under a moon, ridges behind, on ink: the alternate
+
+Writes:
+  assets/expo.icon, assets/night.icon         iOS 26 Icon Composer layers and fill (paper, night)
+  assets/images/icon.png                      paper, 1024 px, opaque (App Store, fallbacks)
+  docs/store/artwork/{a-paper,b-night}/icon-1024.png   both, for the stores
+  assets/images/android-icon-{foreground,background,monochrome}.png   paper, adaptive icon layers
   assets/images/notification-icon.png         96 px white silhouette, door cut out
-  assets/images/splash-icon.png               the tent on transparent (the splash is paper)
+  assets/images/splash-icon.png               the ink tent on transparent (the splash is paper)
 
-Colours: ink, paper and accent of src/theme/tokens.ts. Rerun after changing them or the tent. Needs Pillow only.
+Colours: ink, paper and accent of src/theme/tokens.ts. Rerun after changing them or the shapes. Needs Pillow only.
 Usage: python3 scripts/brand/make-icons.py
 """
 import json
@@ -16,68 +21,106 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 IMG = ROOT / 'assets/images'
-ICON = ROOT / 'assets/expo.icon'
-INK, PAPER, BLAZE = '#1D2B22', '#EEEFE8', '#C2410C'
+ART = ROOT / 'docs/store/artwork'
+INK, PAPER, BLAZE, RIDGE, NIGHT_GROUND = '#1D2B22', '#EEEFE8', '#C2410C', '#2E4236', '#14201A'
+CLEAR = (0, 0, 0, 0)
 
 # TentMark's shapes, in its 512 box.
 BODY = [(256, 112), (424, 318), (424, 362), (88, 362), (88, 318)]
 DOOR = [(256, 222), (344, 362), (168, 362)]
-GROUND = (160, 380, 352, 396)
-CENTER = (256, 254)
-# The tent spans this much of the 1024 icon's width.
-SCALE = 0.62 * 1024 / (424 - 88)
+GROUND = [(160, 380), (352, 380), (352, 396), (160, 396)]
 
 
-def to_icon(pts, box=1.0):
-    """512-box points to a 1024 canvas, centred; box < 1 shrinks the artwork (Android safe zone)."""
-    s = SCALE * box
-    return [(512 + (x - CENTER[0]) * s, 512 + (y - CENTER[1]) * s) for x, y in pts]
+def tent(pts, width, base):
+    """512-box points on the 1024 canvas: the tent `width` wide, centred, standing on `base`."""
+    s = width / (424 - 88)
+    return [(512 + (x - 256) * s, base + (y - 362) * s) for x, y in pts]
 
 
-def ground(box=1.0):
-    x0, y0, x1, y1 = GROUND
-    return to_icon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], box)
+def paper(width, base):
+    return [('ground', tent(GROUND, width, base), INK), ('tent', tent(BODY, width, base), INK), ('door', tent(DOOR, width, base), BLAZE)]
 
 
-def draw(size, bg, body, door, box=1.0, cut_door=False):
-    """Renders at 4x and downsamples. cut_door leaves the door transparent (silhouettes)."""
+# Layers back to front: (name, polygon or (cx, cy, r), colour).
+ICONS = {
+    'paper': (PAPER, paper(711, 738)),
+    'night': (
+        INK,
+        [
+            ('moon', (752, 262, 62), PAPER),
+            ('ridge', [(0, 1024), (0, 690), (150, 596), (300, 676), (512, 520), (742, 690), (880, 604), (1024, 696), (1024, 1024)], RIDGE),
+            ('ground', [(0, 846), (1024, 846), (1024, 1024), (0, 1024)], NIGHT_GROUND),
+            ('tent', tent(BODY, 622, 846), PAPER),
+            ('door', tent(DOOR, 622, 846), BLAZE),
+        ],
+    ),
+}
+MARK = paper(635, 716)  # splash and notification
+
+
+def draw(size, bg, layers, box=1.0, silhouette=False):
+    """Renders at 4x and downsamples. box scales the artwork around the middle (Android's safe zone); a silhouette is
+    white with the door cut out."""
     S = size * 4
-    k = S / 1024
-    sc = lambda pts: [(x * k, y * k) for x, y in pts]
     im = Image.new('RGBA', (S, S), bg)
     d = ImageDraw.Draw(im)
-    d.polygon(sc(to_icon(BODY, box)), fill=body)
-    d.polygon(sc(ground(box)), fill=body)
-    d.polygon(sc(to_icon(DOOR, box)), fill=(0, 0, 0, 0) if cut_door else door)
+    at = lambda x, y: ((512 + (x - 512) * box) * S / 1024, (512 + (y - 512) * box) * S / 1024)
+    for name, shape, color in layers:
+        fill = color if not silhouette else CLEAR if name == 'door' else 'white'
+        if isinstance(shape, tuple):
+            cx, cy, r = shape
+            d.ellipse([at(cx - r, cy - r), at(cx + r, cy + r)], fill=fill)
+        else:
+            d.polygon([at(x, y) for x, y in shape], fill=fill)
     return im.resize((size, size), Image.LANCZOS)
 
 
-# iOS / generic icon
-draw(1024, PAPER, INK, BLAZE).convert('RGB').save(IMG / 'icon.png')
+# iOS / generic icon, and both for the stores
+for name, folder in (('paper', 'a-paper'), ('night', 'b-night')):
+    (ART / folder).mkdir(parents=True, exist_ok=True)
+    draw(1024, *ICONS[name]).convert('RGB').save(ART / folder / 'icon-1024.png')
+draw(1024, *ICONS['paper']).convert('RGB').save(IMG / 'icon.png')
 # Android adaptive: solid paper background, artwork inside the 66% safe zone.
 Image.new('RGB', (512, 512), PAPER).save(IMG / 'android-icon-background.png')
-draw(512, (0, 0, 0, 0), INK, BLAZE, box=0.62).save(IMG / 'android-icon-foreground.png')
-draw(432, (0, 0, 0, 0), 'white', None, box=0.62, cut_door=True).save(IMG / 'android-icon-monochrome.png')
+draw(512, CLEAR, MARK, box=0.62).save(IMG / 'android-icon-foreground.png')
+draw(432, CLEAR, MARK, box=0.62, silhouette=True).save(IMG / 'android-icon-monochrome.png')
 # Splash on paper.
-draw(456, (0, 0, 0, 0), INK, BLAZE, box=0.9).save(IMG / 'splash-icon.png')
+draw(456, CLEAR, MARK, box=0.9).save(IMG / 'splash-icon.png')
 # Android status-bar notification icon: white silhouette, a little larger so it reads at 24 dp.
-draw(96, (0, 0, 0, 0), 'white', None, box=1.25, cut_door=True).save(IMG / 'notification-icon.png')
+draw(96, CLEAR, MARK, box=1.25, silhouette=True).save(IMG / 'notification-icon.png')
 
-# iOS 26 Icon Composer layers (assets/expo.icon).
-assets = ICON / 'Assets'
-for old in assets.glob('*.svg'):
-    old.unlink()
-path = lambda pts: 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + ' Z'
-svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>\n'
-(assets / 'tent.svg').write_text(svg(f'<path d="{path(to_icon(BODY))} {path(ground())}" fill="{INK}"/>'))
-(assets / 'door.svg').write_text(svg(f'<path d="{path(to_icon(DOOR))}" fill="{BLAZE}"/>'))
-icon = {
-    'fill': {'automatic-gradient': 'extended-srgb:0.93333,0.93725,0.90980,1.00000'},
-    'groups': [
-        {'layers': [{'image-name': 'door.svg', 'name': 'door'}], 'shadow': {'kind': 'neutral', 'opacity': 0.4}, 'translucency': {'enabled': True, 'value': 0.3}},
-        {'layers': [{'image-name': 'tent.svg', 'name': 'tent'}], 'shadow': {'kind': 'neutral', 'opacity': 0.3}},
-    ],
-    'supported-platforms': {'circles': ['watchOS'], 'squares': 'shared'},
-}
-(ICON / 'icon.json').write_text(json.dumps(icon, indent=2) + '\n')
+
+# iOS 26 Icon Composer. expo.icon is the app's icon; plugins/with-alternate-icon.js adds the other.
+def composer(folder, bg, layers):
+    assets = folder / 'Assets'
+    assets.mkdir(parents=True, exist_ok=True)
+    for old in assets.glob('*.svg'):
+        old.unlink()
+    for name, shape, color in layers:
+        if isinstance(shape, tuple):
+            body = f'<circle cx="{shape[0]}" cy="{shape[1]}" r="{shape[2]}" fill="{color}"/>'
+        else:
+            body = f'<path d="M{" L".join(f"{x:.1f} {y:.1f}" for x, y in shape)} Z" fill="{color}"/>'
+        (assets / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>\n')
+    names = [n for n, _, _ in layers]
+    layer = lambda name: {'image-name': f'{name}.svg', 'name': name}
+    front = [n for n in ('tent', 'ground') if n in names] if 'ridge' not in names else ['tent']
+    back = [n for n in reversed(names) if n not in front and n != 'door']
+    rgb = ','.join(f'{int(bg[i:i + 2], 16) / 255:.5f}' for i in (1, 3, 5))
+    groups = [  # front to back
+        {'layers': [layer('door')], 'shadow': {'kind': 'neutral', 'opacity': 0.4}, 'translucency': {'enabled': True, 'value': 0.3}},
+        {'layers': [layer(n) for n in front], 'shadow': {'kind': 'neutral', 'opacity': 0.3}},
+    ]
+    if back:
+        groups.append({'layers': [layer(n) for n in back]})
+    icon = {
+        'fill': {'automatic-gradient': f'extended-srgb:{rgb},1.00000'},
+        'groups': groups,
+        'supported-platforms': {'circles': ['watchOS'], 'squares': 'shared'},
+    }
+    (folder / 'icon.json').write_text(json.dumps(icon, indent=2) + '\n')
+
+
+composer(ROOT / 'assets/expo.icon', *ICONS['paper'])
+composer(ROOT / 'assets/night.icon', *ICONS['night'])
 print('ok')

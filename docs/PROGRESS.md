@@ -439,6 +439,15 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Store artwork A and B, and the iPad's Home upright
+
+- App Store images in two sets: A "Paper" for the launch, B "Night" to test against it. `scripts/store-artwork.py` makes
+  them from the app's own screens; sizes, the test plan and what each image says are in `docs/store/artwork/README.md`.
+  The Paper icon is the app's; the Night icon ships inside as an alternate, for the icon test.
+- Home's tiles on an upright iPad grew to the height of the window. They stop at 360 and 170 pt (more with larger text).
+  Seen on an iPad Pro 13" simulator; on its side nothing changes.
+- The earthquake card said "coveruntil". The other English cards have no words run together like that.
+
 ### 2026-12-20 — Nomad is Offgrid everywhere
 
 - The old name is gone from what people read ("Nomad note", "Written by Nomad Pocket…", "Translated by…" in the guide, in

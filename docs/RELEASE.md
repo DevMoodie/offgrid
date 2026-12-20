@@ -175,6 +175,9 @@ testing so far.
 
 ### Screenshots
 
+Offgrid's own App Store images (two sets, A and B, with their icons) are in `docs/store/artwork/`: see its README. The
+rest of this section describes Nomad Pocket's older pictures.
+
 Raw simulator captures go to `docs/store/screenshots/<lang>/<iphone|ipad>/NN-name.png`
 (gitignored). `python3 scripts/store-screenshots.py` adds the headline (captions in the
 script, es + en) and writes `docs/store/marketing/<lang>/<device>/` at App Store sizes:

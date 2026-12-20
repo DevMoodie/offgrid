@@ -256,6 +256,7 @@
           "enabled": true
         }
       ],
+      ["./plugins/with-alternate-icon", { "icon": "./assets/night.icon" }],
       "./plugins/with-store-build",
       "./plugins/with-e2e-local-network",
       [

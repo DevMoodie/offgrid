@@ -24,6 +24,10 @@
         {
           "image-name": "tent.svg",
           "name": "tent"
+        },
+        {
+          "image-name": "ground.svg",
+          "name": "ground"
         }
       ],
       "shadow": {
