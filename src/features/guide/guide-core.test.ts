@@ -259,6 +259,10 @@ describe('cards in the other app languages', () => {
     assert.equal(cardBody(fire, 'zh', '120'), '拨打 119（火警）、120（急救）或 110（报警）。');
     assert.equal(cardBody(fire, 'zh', '999'), '拨打 999。');
     assert.equal(cardBody(make('house-fire', { en: { ...base, body: 'Call 911.' } }), 'zh', '120'), 'Call 119 (fire), 120 (ambulance) or 110 (police).');
+    const heat = make('babies-heat', { health: true, ...zh('应拨打“三个零”（000）呼叫紧急救护。') });
+    assert.equal(cardBody(heat, 'zh', '120'), '应拨打120呼叫紧急救护。');
+    assert.match(cardNotes(heat, 'zh', '120')[0], /000.*120/);
+    assert.equal(cardBody(make('pain', { health: true, ...zh('每日超过4,000毫克') }), 'zh', '120'), '每日超过4,000毫克');
     // Japan's own cards keep their 119.
     assert.equal(cardBody(make('x', { ja: { ...official, body: '119番' } }), 'ja', '112'), '119番');
   });

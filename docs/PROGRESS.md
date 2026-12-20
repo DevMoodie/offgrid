@@ -439,6 +439,21 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Emergency guide in Chinese, from official sources only
+
+- 70 of the 202 cards, 26 of them vital, the most of any added language: 48 from Chinese editions by US, Australian and Finnish
+  bodies, 22 from Taiwan's ministries and fire services, converted to Simplified characters (the card says so). First `high-rise-fire`
+  outside es/en. No native speaker or medic has read them. Sources: `docs/guide-sources/zh.md`; what to check, left out and
+  missing: `docs/guide-review/zh.md`.
+- Missing on purpose (no usable source, or it conflicts with the English card): `cpr-child`, `choking-infant`, `drowning`,
+  `hypothermia`, `tourniquet`, `poisoning` and 44 other vital cards stay in English.
+- Owner to confirm: EPA's "non-commercial" wording (9 cards), Taipei fire service's two notices (7) and Taiwan's defence site (2).
+- Australia's 000 in a Chinese card becomes the local number; "4,000毫克" is left alone.
+- A baby choking never opens the adults' card in a language that has one: it gets the babies' card, in English if need be.
+- Country names in Chinese in the picker, Settings and map titles (`name.zh` in `regions.json`, from Unicode CLDR); the other added
+  languages still show them in English. Searching a country in Chinese works.
+- Environment Canada's strings in Chinese.
+
 ### 2026-12-20 — Simplified Chinese (简体中文), the 12th language
 
 - Interface (12 namespaces), iOS permission prompts and the catalog's 281 texts, code `zh`. Machine-translated; what a

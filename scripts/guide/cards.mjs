@@ -9,7 +9,7 @@ export const cardsDir = path.join(root, 'src/data/guide');
 export const LANGS = ['es', 'en'];
 // Optional languages: a card in one of them is the text of an official source published in that language
 // (copy or excerpt, never our translation or our wording: docs/GUIDE_SOURCES.md); missing ones fall back to English.
-export const EXTRA_LANGS = ['fr', 'de', 'tr', 'ru', 'ar', 'ur', 'hi', 'ja', 'ko'];
+export const EXTRA_LANGS = ['fr', 'de', 'tr', 'ru', 'ar', 'ur', 'hi', 'ja', 'ko', 'zh'];
 const KINDS = ['copy', 'excerpt', 'translation', 'own'];
 const REQUIRED = ['id', 'number', 'title', 'vital', 'health', 'kind', 'source', 'licence', 'keywords'];
 

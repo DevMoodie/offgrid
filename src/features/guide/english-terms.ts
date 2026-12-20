@@ -83,7 +83,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'угарн\\p{L}* газ|угорел',
     tr: 'karbon ?monoksit|soba zehirlen',
     ur: 'کاربن ?مونو',
-    zh: '一氧化碳|(?:煤气|煤烟|瓦斯|co)中毒',
   },
   poisoning: {
     ar: '(?:شرب|ابتلع|بلع)\\p{L}* (?:\\S+ )?(?:ال)?(?:مبيض|كلور|منظف|سم(?!\\p{L})|بطارية|حبوب)|جرعة (?:ال)?زائدة',
@@ -106,21 +105,18 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'дезактивац|смы\\p{L}* .{0,15}радиоактивн|радиоактивн\\p{L}* пыл',
     tr: 'dekontamin|(?:radyoaktif|radyasyon)\\p{L}* .{0,20}(?:temizl|yıka|arın)',
     ur: '(?:تابکار|ریڈی ایشن).{0,20}(?:دھو|صاف|ہٹا)',
-    zh: '(?:辐射|放射性).{0,10}(?:洗|去除|清除)|(?:洗|去除|清除).{0,4}(?:辐射|放射性)',
   },
   'nuclear-explosion': {
     de: '(?:atom|nuklear|kern)(?:explosion|bombe|angriff|waffe|krieg|unfall|schlag)|(?:nuklear|atomar)\\p{L}* (?:explosion|angriff|schlag)|fallout|radioaktiv|super-?gau',
     hi: '(?:परमाणु|न्यूक्लियर) (?:विस्फोट|बम|हमल|युद्ध|दुर्घटना|ब्लास्ट|अटैक)|रेडिएशन .{0,10}(?:रिसाव|लीक)|रेडियोधर्मी',
     tr: 'nükleer (?:patlama|bomba|saldırı|savaş|kaza)|atom bomba|radyoaktif|radyasyon (?:sızınt|kaza|alarm)',
     ur: '(?:ایٹمی|جوہری|نیوکلیئر) (?:دھماک|بم|حمل|جنگ|حادث)|تابکار',
-    zh: '核(?:爆|弹|攻击|打击|泄漏|泄露|事故|辐射)|原子弹.{0,6}(?:爆|袭|怎么办)|放射性(?:尘|沉降)|辐射泄[漏露]',
   },
   'biological-attack': {
     de: 'biologisch\\p{L}* (?:angriff|waffe|anschlag)|biowaffe|bioterror|milzbrand|anthrax',
     hi: 'जैविक (?:हमल|हथियार)|एंथ्रेक्स',
     tr: 'biyolojik (?:saldırı|silah)|şarbon|biyoterör',
     ur: 'حیاتیاتی (?:حمل|ہتھیار)|اینتھریکس',
-    zh: '生物(?:武器|恐怖|袭击|攻击|战剂)|炭疽',
   },
   'toxic-cloud-escape': {
     ar: 'سحابة (?:ال)?(?:سامة|كيميائية|غاز)|غاز.{0,30}(?:أي اتجاه|أين أهرب)|(?:أي اتجاه|أين أهرب).{0,30}(?:غاز|سحابة)',
@@ -139,7 +135,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     fr: "(?:fuite|attaque|accident|rejet|arme)s? chimique|gaz toxique|fuite (?:de |d')(?:chlore|ammoniac|produits? chimique)",
     tr: 'kimyasal (?:saldırı|sızıntı|kaza|silah)|zehirli gaz|(?:klor|amonyak) (?:gazı )?(?:sız|kaça)',
     ur: 'کیمیائی (?:حمل|رساؤ|اخراج|حادث|ہتھیار)|زہریلی گیس|کیمیکل لیک',
-    zh: '(?:化学品|危化品|化学物质|氯气|氨气|液氨).{0,4}泄[漏露]|化学(?:武器|袭击|攻击|事故)|毒气|有毒气体|沙林',
   },
   'unexploded-ordnance': {
     ar: '(?:قذيفة|قنبلة|ذخيرة|صاروخ|لغم) (?:\\S+ )?(?:غير منفجر|لم [تي]نفجر)|ذخائر غير|وجدت (?:قنبلة|قذيفة|لغم|صاروخ)|شظايا (?:ال)?صاروخ',
@@ -174,7 +169,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'воздушн\\p{L}* (?:тревог|удар|нал[её]т)|авиауд|авианал|(?:ракетн|дрон)\\p{L}* (?:удар|атак|обстрел|опасн)|бомб[её]жк|обстрел|бомбардиров|лет[яи]т (?:\\S+ )?(?:ракет|дрон)',
     tr: 'hava (?:saldırısı|alarmı)|füze (?:saldırı|geliyor|düş)|bombardıman|(?:siha|iha|drone|roket) saldırı',
     ur: 'فضائی حمل|میزائل (?:حمل|گر|آ رہ)|بمباری|ڈرون حمل',
-    zh: '空袭|防空警报|轰炸|导弹.{0,6}(?:来|袭|打|落|飞)',
   },
   'crowd-crush': {
     ar: 'تدافع|(?:حشد|زحام|ازدحام) .{0,15}(?:ذعر|هلع|دهس|اختناق)',
@@ -234,7 +228,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'подав(?:ил|ит)|поперхну|застрял\\p{L}* в горл|горле застрял|геймлих',
     tr: 'boğaz\\p{L}* (?:\\S+ ){0,2}(?:kaç|takıl)|heimlich|boğuluyor|boğuldu(?!m)',
     ur: 'گلے میں .{0,15}(?:پھنس|اٹک)|گلا گھٹ',
-    zh: '哽(?:塞|住|到)|噎(?:住|到|着|了)|(?:喉咙|嗓子|气管).{0,6}(?:卡|堵)|卡(?:在|住)了?.{0,3}(?:喉咙|嗓子|气管)|海姆立克|气道异物|(?<!令人)窒息',
   },
   'snake-bite': {
     ar: '(?:لدغ|عض)\\p{L}* (?:\\S+ )?(?:ال)?(?:أفعى|ثعبان|حية)|(?:أفعى|ثعبان|حية) (?:لدغ|عض)',
@@ -304,7 +297,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'слр(?!\\p{L})|сердечно-л[её]гочн|массаж\\p{L}* сердца|искусственн\\p{L}* дыхани|не дышит|остановк\\p{L}* сердца|сердце (?:остановилось|не бь[её]тся)|нет (?:дыхания|пульса)',
     tr: 'kalp masaj|kpr|cpr|suni (?:solunum|teneffüs)|nefes al(?:mıyor|madı)|(?:nefesi?|solunumu?) (?:yok|durdu)|kalbi (?:durdu|atmıyor)|kalp durmas',
     ur: 'cpr|سی پی آر|سانس نہیں لے رہ|سانس (?:رک|بند)|دل (?:کی دھڑکن )?(?:رک|بند)|مصنوعی سانس',
-    zh: '心肺复苏|cpr|人工呼吸|胸外按压|心脏按压|心(?:脏|跳)(?:骤停|停)|没有?呼吸|没了呼吸|停止了?呼吸|呼吸(?:已经)?(?:停|没了)|不呼吸|[没不]喘气|[人他她爸妈].{0,4}没气了|除颤|(?<![a-z])aed(?![a-z])',
   },
   'crush-injury': {
     ar: 'تحت (?:ال)?(?:أنقاض|ركام|سيارة|جرار)|(?:محاصر|عالق) تحت|متلازمة (?:ال)?(?:هرس|سحق)',
@@ -422,7 +414,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'инсульт',
     tr: 'felç (?:geçir|belirti)|inme (?:geçir|belirti)|beyin (?:krizi|kanaması)',
     ur: 'فالج|برین (?:ا?سٹروک|ہیمرج)',
-    zh: '脑卒中|脑梗|脑出血|脑溢血|(?<![其空集当途之])中风(?![险格筝景味力向光])|口眼歪斜|嘴歪|半[边侧]身[子体].{0,4}(?:麻|动不了|没力)',
   },
   'heart-attack': {
     ar: '(?:نوبة|أزمة|جلطة) (?:ال)?قلبية|احتشاء',
@@ -433,7 +424,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'инфаркт|сердечн\\p{L}* приступ',
     tr: 'kalp krizi|enfarktüs',
     ur: 'دل کا دورہ|ہارٹ ?اٹیک',
-    zh: '心梗|心肌梗|心脏病(?:发作|犯)|心绞痛|胸口.{0,4}(?:剧痛|压榨|很痛|好痛|疼得)',
   },
   seizures: {
     ar: 'صرع|تشنج|اختلاج',
@@ -445,7 +435,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'эпилеп|припадок|судорог\\p{L}* у |судорожн|бь[её]тся в судорог',
     tr: 'epilep|sara nöbet|nöbet geçir|havale geçir',
     ur: 'مرگی|دور[ہے] پڑ',
-    zh: '癫痫|羊癫疯|羊角风|惊厥|(?<![腿脚皮肉指])抽搐|口吐白沫',
   },
   bleeding: {
     ar: '[يت]نزف|(?:وقف|إيقاف|أوقف) (?:ال)?نزيف|(?:نزيف|نزف) (?:ال)?(?:شديد|حاد|غزير)',
@@ -457,7 +446,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: '(?:сильн|обильн)\\p{L}* (?:\\S+ )?кров|остан[ао]в\\p{L}* кров|кровь (?:не останавл|хлещет)|истекает кровью',
     tr: 'çok (?:fazla )?kan(?:ıyor|aması| kaybed)|kanama\\p{L}* (?:\\S+ )?dur|(?:şiddetli|ağır|aşırı) kanama',
     ur: 'خون .{0,8}(?:بہہ|بہ رہ|نکل|روک|بند نہیں)',
-    zh: '大出血|大量.{0,3}(?:出血|流血|失血)|(?:出血|流血).{0,8}(?:不止|止不住|很多|严重|停不下)|止血|血.{0,3}(?:止不住|喷)|动脉.{0,4}(?:破|断|出血)',
   },
   'babies-cold': {
     ar: '(?:رضيع|مولود)\\p{L}* (?:\\S+ ){0,4}(?:ال)?(?:برد|بارد|دافئ|تدفئة)|(?:تدفئة|أدفئ|برد) (?:\\S+ ){0,3}(?:ال)?(?:رضيع|مولود)',
@@ -481,7 +469,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: '(?:младен|малыш|грудничк)\\p{L}* .{0,20}(?:жара|жару|жарко|перегрел|обезвож)|(?:жара|жару|жарко) .{0,30}(?:младен|малыш|грудничк)',
     tr: 'bebe\\p{L}* (?:\\S+ ){0,4}(?:çok sıcak|sıcak hava|susuz kal)|sıcak (?:hava|dalga)\\p{L}* .{0,30}bebe',
     ur: '(?:نومولود|شیر خوار|بچے) .{0,15}گرمی|گرمی .{0,20}(?:نومولود|شیر خوار)',
-    zh: '(?:宝宝|婴儿|新生儿).{0,10}(?:太热|很热|高温|脱水|中暑)|(?:太热|很热|高温|脱水|中暑|热浪).{0,10}(?:宝宝|婴儿|新生儿)',
   },
   hypothermia: {
     ar: 'انخفاض (?:(?:في )?درجة )?حرارة (?:ال)?جسم|تجمد من (?:ال)?برد',
@@ -500,7 +487,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     fr: 'coup de chaleur|insolation|épuisement (?:dû à la chaleur|thermique)',
     ru: '(?:теплов|солнечн)\\p{L}* удар',
     tr: '(?:sıcak|güneş) çarp|ısı bitkinli',
-    zh: '中暑(?!假)|热射病|热衰竭|日射病',
   },
   'lithium-batteries': {
     ar: '(?:بطارية|هاتف|باور ?بانك)\\p{L}* (?:\\S+ ){0,2}(?:منتفخ|انتفخ|متورم|تحترق|دخان)',
@@ -548,7 +534,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'пожар\\p{L}* (?:\\S+ ){0,2}(?:высотк|многоэтажк|офис|небоскр)|пожарн\\p{L}* (?:тревог|сигнализац)|лифт\\p{L}* .{0,20}пожар|пожар\\p{L}* .{0,20}лифт',
     tr: '(?:gökdelen|ofis|plaza|yüksek bina|iş ?yeri)\\p{L}* (?:\\S+ ){0,2}yangın|yangın alarm|yangın\\p{L}* .{0,20}asansör|asansör\\p{L}* .{0,20}yangın',
     ur: '(?:دفتر|آفس|اونچی عمارت|ٹاور) .{0,10}آگ|فائر الارم|لفٹ .{0,20}آگ|آگ .{0,20}لفٹ',
-    zh: '(?:高层|高楼|大楼|写字楼|办公楼|公司|楼下|[0-9]楼).{0,6}(?:(?<!不)着火|起火(?!锅)|失火|火灾)|(?:(?<!不)着火|起火(?!锅)|失火|火灾).{0,10}(?:电梯|高层|高楼)|电梯.{0,10}(?:(?<!不)着火|起火(?!锅)|失火|火灾)|火警(?:铃|响|警报)',
   },
   'kitchen-oil-fire': {
     ar: '(?:اشتعل|احترق|يحترق|يشتعل|حريق)\\p{L}* (?:في )?(?:ال)?(?:زيت|مقلاة)|(?:زيت|مقلاة)(?: \\S+){0,3} (?:يحترق|تحترق|يشتعل|تشتعل|اشتعل|مشتعل)',
@@ -559,7 +544,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'масло (?:\\S+ ){0,3}(?:загорел|горит|вспыхн)|(?:загорел|горит|вспыхн)\\p{L}* (?:\\S+ ){0,2}(?:масло|жир|сковород)',
     tr: '(?:yağ|tava)\\p{L}* (?:\\S+ ){0,2}(?:alev|tutuş|yanıyor|yangın)',
     ur: 'تیل میں .{0,4}آگ|(?:کڑاہی|پین) .{0,12}آگ',
-    zh: '(?:(?<![汽煤柴])油|锅).{0,6}(?:烧起来|冒火|(?:(?<!不)着火|起火(?!锅)|失火|火灾))',
   },
   'gas-leak': {
     ar: 'رائحة (?:ال)?غاز|تسرب (?:ال)?غاز|غاز يتسرب',
@@ -571,7 +555,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'запах\\p{L}* газа|пахнет газом|утечк\\p{L}* газа',
     tr: '(?:doğal ?)?gaz (?:kok|kaça|sız)',
     ur: 'گیس .{0,4}(?:بو|بدبو|لیک|خارج|رس)',
-    zh: '(?:燃气|煤气|天然气|瓦斯|液化气).{0,4}(?:味|泄[漏露]|漏|没关)|闻到.{0,6}(?:燃气|煤气|天然气|瓦斯|液化气)|漏(?:燃气|煤气|瓦斯)',
   },
   'house-fire': {
     de: 'es brennt (?:in|im|bei) (?:\\S+ )?(?:wohnung|haus|zimmer|küche|treppenhaus)|(?:wohnungs?|haus|zimmer)brand|(?:wohnung|haus|zimmer|küche) brennt|feuer (?:in|im) (?:\\S+ )?(?:wohnung|haus|zimmer|küche|treppenhaus)',
@@ -580,14 +563,12 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ja: '(?:家|自宅|部屋|アパート|マンション|建物|住宅)[がでのに]?(?:火事|火災|燃え)|家に火が',
     tr: '(?:ev(?!et)|bina|apartman|oda|mutfak|daire)\\p{L}* (?:yangın|yanıyor|alev aldı|tutuştu)',
     ur: '(?:گھر|مکان|عمارت|کمرے|فلیٹ|باورچی خانے) میں .{0,4}آگ',
-    zh: '(?:家|房子|屋|房间|公寓|楼|厨房|卧室|住宅|宿舍).{0,3}(?:(?<!不)着火|起火(?!锅)|失火|火灾)|^(?:救命.{0,2})?(?:着火|起火|失火)了|火灾.{0,6}(?:逃|怎么办)',
   },
   earthquake: {
     de: 'erdbeben|erde bebt',
     fr: 'séisme|tremblement de terre|terre tremble|secousse sismique',
     tr: 'deprem|zelzele|(?:yer|bina) sallan',
     ur: 'زلزل|(?:زمین|عمارت) ہل',
-    zh: '地震|(?:房子|楼|地面|大地).{0,2}(?:在晃|晃动|摇晃)',
   },
   'butane-heater': {
     ar: '(?:مدفأة|دفاية|سخان) (?:ال)?(?:غاز|بوتان)|(?:أسطوانة|قنينة|جرة) (?:ال)?غاز',
@@ -611,7 +592,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'ожог|обж[её]г|обожг|ошпар',
     tr: 'yanık(?! (?:koku|kal))|(?:el|kol|bacağ|parma)\\p{L}* (?:\\S+ ){0,2}(?:yandı|yaktı|haşla)',
     ur: 'جل جان|جلنے (?:پر|کا|سے|کے)|(?:ہاتھ|پاؤں|انگلی|جلد) .{0,6}جل گ',
-    zh: '烧伤|烫伤|灼伤|烫到|(?:手(?!机)|脚|脸|胳膊|腿).{0,3}烫了|开水.{0,4}[烫泼]',
   },
   'water-bleach': {
     ar: '(?:ماء|مياه).{0,25}(?:مبيض|كلور)|(?:مبيض|كلور).{0,25}(?:ماء|مياه)',
@@ -633,14 +613,12 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: '(?:готовить|приготовить) (?:\\S+ )?без (?:электричества|света)|без (?:электричества|света) .{0,15}(?:готовить|приготовить)|мангал .{0,12}(?:дома|в квартире)',
     tr: '(?:elektriksiz|elektrik (?:yokken|olmadan|kesi\\p{L}*)) (?:\\S+ )?(?:yemek|piş|ısın)|(?:mangal|kamp ocağı) .{0,12}(?:evde|içeride|ev içinde)|(?:evde|içeride) mangal',
     ur: 'بجلی کے بغیر .{0,12}(?:کھانا (?:کیسے )?(?:پک|بن)|پکا)|بغیر بجلی .{0,12}(?:کھانا (?:پک|بن)|پکا)|گھر (?:کے اندر|میں) (?:انگیٹھی|کوئلہ)',
-    zh: '(?:停电|没电|没有电).{0,10}(?:做饭|煮|做菜|烹饪|取暖|热饭)|(?:烧烤|木?炭|卡式炉|露营炉).{0,8}(?:室内|屋里|房间)|(?:室内|屋里|房间里?).{0,8}(?:烧烤|烧炭|炭火|卡式炉|露营炉)',
   },
   generators: {
     de: 'generator|stromerzeuger|stromaggregat|notstrom',
     hi: 'जनरेटर|जेनरेटर|जेनेरेटर',
     tr: 'jeneratör',
     ur: 'جنریٹر|جینریٹر',
-    zh: '发电机',
   },
   'flood-return-home': {
     ar: 'بعد (?:ال)?(?:فيضان|سيول|سيل)|لوحة (?:ال)?كهرباء .{0,12}(?:مبلل|ماء|ابتل)',
@@ -652,7 +630,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'после (?:наводнени|затоплени|потопа)|электрощит\\p{L}* .{0,12}(?:намок|мокр|вод)',
     tr: 'sel(?:den)? sonra|(?:sigorta kutusu|elektrik pano)\\p{L}* .{0,12}(?:ıslan|su)',
     ur: 'سیلاب کے بعد|بجلی کا (?:بورڈ|پینل|میٹر) .{0,10}(?:بھیگ|گیلا|پانی)',
-    zh: '(?:洪水|水灾|被淹|淹水|内涝).{0,5}后.{0,10}(?:回家|房子|进屋|电|家)|(?:配电箱|电箱|电闸).{0,6}(?:湿|水|淹)',
   },
   'flash-flood-camping': {
     ar: 'سيول|سيل (?:ال)?(?:مفاجئ|جارف)|فيضان (?:ال)?مفاجئ|(?:خيمة|تخييم|نخيم|أخيم) .{0,25}(?:واد|سيل|أمطار)',
@@ -783,7 +760,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: '(?:горн|высотн)\\p{L}* болезн|горняшк',
     tr: '(?:yükseklik|irtifa|dağ) hastalığı',
     ur: '(?:بلندی|اونچائی) (?:کی بیماری|پر سر)',
-    zh: '高原反应|高反(?![光射应])|高原病|高山病|高原(?:肺|脑)水肿',
   },
   'recovery-position': {
     ar: 'فاقد\\p{L}* (?:ال)?وعي|فقد\\p{L}* (?:ال)?وعي|وضعية (?:ال)?(?:إفاقة|تعافي)|(?:أغمي|مغمى) علي',
@@ -819,7 +795,6 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     ru: 'шоков\\p{L}* состояни|(?:травматическ|болев)\\p{L}* шок|признаки шока',
     tr: 'şoka gir|şok (?:belirti|pozisyon)|şokta',
     ur: 'شاک (?:میں|کی علامات)',
-    zh: '休克',
   },
   'help-without-voice-call': {
     ar: '(?:أصم|صماء|لا أستطيع (?:ال)?(?:كلام|تكلم|تحدث)) .{0,40}(?:طوارئ|112|اتصال|مساعدة|أتصل)|(?:طوارئ|112) .{0,25}(?:رسالة|رسائل|sms|للصم)',
@@ -839,6 +814,5 @@ export const ENGLISH_TERMS: Record<string, Partial<Record<GuideExtraLang, string
     hi: '112 .{0,20}(?:कब|कैसे|कॉल|क्या)|(?:कब|कैसे|क्या) .{0,10}112|(?:इमरजेंसी|आपातकालीन) नंबर',
     ko: '112.{0,14}(?:전화|신고|언제|어떻게|뭐라|무슨|말)|긴급 ?(?:전화|번호)|119.{0,12}(?:뭐라|어떻게|언제)',
     ur: '112 .{0,20}(?:کب|کیسے|کال|کیا)|(?:کب|کیسے|کیا) .{0,10}112|(?:ایمرجنسی|ہنگامی) نمبر',
-    zh: '(?:120|11[29]|999|急救电话|报警电话|报警).{0,14}(?:说什么|怎么说|怎么打|什么时候打)|(?:怎么|什么时候|如何).{0,4}(?:打|拨打?)(?:急救电话|120|11[29]|999)|怎么叫救护车',
   },
 };

@@ -62,6 +62,24 @@ export function norm(s) {
     .trim();
 }
 
+// What ICU leaves in Traditional or turns into a rare character.
+const LEFTOVERS = { '𫫇': '恶', 甦: '苏', 醯: '酰', 谘: '咨', 柺: '拐' };
+const mainland = (s) => s.replace(/[𫫇甦醯谘柺]/gu, (c) => LEFTOVERS[c]);
+
+/**
+ * Traditional Chinese characters as Simplified ones (macOS's ICU transform): the Chinese cards from Taiwan and Hong Kong
+ * are the source's text in Simplified characters, so both sides go through it. Characters only, never words.
+ */
+function simplified(s) {
+  const jxa = `function run(a){ObjC.import('Foundation');const s=$.NSString.stringWithContentsOfFileEncodingError(a[0],4,null);return s.stringByApplyingTransformReverse($('Hant-Hans'),false).js}`;
+  const file = path.join(cache, `${crypto.createHash('sha1').update(s).digest('hex')}.hant`);
+  if (fs.existsSync(`${file}.hans`)) return mainland(fs.readFileSync(`${file}.hans`, 'utf8'));
+  fs.writeFileSync(file, s);
+  const out = execFileSync('osascript', ['-l', 'JavaScript', '-e', jxa, file], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8').trimEnd();
+  fs.writeFileSync(`${file}.hans`, out);
+  return mainland(out);
+}
+
 /** The card's sentences as the check sees them: our bracketed notes and omission marks out, headings of 1–3 words skipped. */
 function sentences(body) {
   const out = [];
@@ -91,7 +109,8 @@ for (const card of cards) {
   const texts = [];
   for (const s of card.sources) {
     try {
-      texts.push(norm(await sourceText(s.url)));
+      const text = await sourceText(s.url);
+      texts.push(norm(card.lang === 'zh' ? simplified(text) : text));
     } catch (e) {
       failed++;
       console.log(`${card.id}.${card.lang}: can't fetch ${s.url} (${e.message})`);

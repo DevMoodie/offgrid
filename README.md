@@ -337,7 +337,7 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
   [docs/i18n-review](docs/i18n-review/README.md). A new language means the interface
   (`src/i18n/locales`, registered in `src/i18n/resources.ts` and `src/i18n/index.ts`), the catalog
   texts (`src/data/catalog.json`), the system strings (`locales/`, listed in `app.json`) and the
-  emergency guide's cards (`src/data/guide/`, Spanish and English only for now).
+  emergency guide's cards (`src/data/guide/`, only from official texts: `docs/GUIDE_SOURCES.md`).
 - **Content**: suggest collections for the catalog (`src/data/catalog.json`).
 
 ## Status

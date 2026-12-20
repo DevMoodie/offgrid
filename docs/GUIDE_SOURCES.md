@@ -1,10 +1,10 @@
 # Emergency guide in other languages: official sources
 
-Which official texts, published in fr, de, tr, ru, ar, ur, hi, ja and ko, can become cards of the emergency guide
-(rules: `docs/emergency-guide/FORMAT.md`, "Other languages"). Researched 2026-12-19. The app is sold ($3.99), so
+Which official texts, published in fr, de, tr, ru, ar, ur, hi, ja, ko and zh, can become cards of the emergency guide
+(rules: `docs/emergency-guide/FORMAT.md`, "Other languages"). Researched 2026-12-19, Chinese 2026-12-20. The app is sold ($3.99), so
 anything non-commercial (NC), no-derivatives (ND) or "all rights reserved" is **not usable**. We copy or excerpt the
 text; we never translate it. Full notes per language (licence quotes, card → page maps, numbers, gaps):
-`docs/guide-sources/{ja-ko,fr-de,ru-tr,hi-ur,ar-multi}.md`.
+`docs/guide-sources/{ja-ko,fr-de,ru-tr,hi-ur,ar-multi,zh}.md`.
 
 Verdicts: **usable** = public domain, CC0, CC BY, or a government open licence that allows commercial reuse and
 excerpts with credit. **ask** = reuse is plausible but needs permission or the terms are unclear. **no** = not usable.
@@ -55,20 +55,25 @@ excerpts with credit. **ask** = reuse is plausible but needs permission or the t
 | Saudi Civil Defense, Saudi Red Crescent, NCEMA, Qatar/Egypt/Jordan/Kuwait ministries | Arab states | ar | — | no terms found / unreachable | **ask** | — |
 | Saudi MOH, UAE u.ae | Saudi Arabia / UAE | ar | — | copying forbidden / all rights reserved | **no** | — |
 | NSW SES, getready.gov.au, BBK translations, IFRC guidelines | AU / DE / IFRC | ar ko hi ur tr ru fr | — | contradictory / none / commercial needs request | **ask** | — |
+| Ready.gov, FEMA, EPA, FDA, HIT, NSW Health, Victoria, Energy Safe Victoria, InfoFinland (Chinese editions) | as above; Energy Safe Victoria (Australia) | zh | see `zh.md` | public domain; CC BY 4.0 | **usable** (EPA's notice mentions non-commercial use: confirm) | 48 cards |
+| 衛生福利部, 食藥署, 疾管署, 消防署, fire services of 臺北, 臺中, 臺南 and 連江, 臺北市防災教育雲, 國防部全民防衛動員署 | Taiwan | zh | see `zh.md` | 政府資料開放授權條款 第1版 or the same open declaration | **usable** (Traditional, converted to Simplified and said so on the card) | 22 cards, most of the first aid |
+| Hong Kong GovHK, Macau, Singapore SCDF and MOH, 中国政府网, 中国疾控中心 | HK / Macau / Singapore / China | zh | — | personal or non-commercial use, or written permission | **no** (ask) | — |
+| 应急管理部, 中国红十字会, 国家卫健委, 国家消防救援局 | China | zh | — | no terms, or site didn't answer | **ask** | — |
 | WHO, UNICEF, ICRC, Health Translations Victoria, Australian Red Cross | international | all | — | NC / permission | **no** | — |
 
-## Coverage (cards imported / 202, 2026-12-19)
+## Coverage (cards imported / 202, 2026-12-20)
 
-| | ko | ar | ru | fr | ja | hi | de | ur | tr |
-|---|---|---|---|---|---|---|---|---|---|
-| Cards | 44 | 38 | 38 | 37 | 36 | 24 | 20 | 7 | 4 |
-| Vital (of 76) | 14 | 9 | 7 | 5 | 10 | 4 | 2 | 1 | 1 |
-| On Android (no health, of 103) | 36 | 33 | 35 | 29 | 31 | 18 | 15 | 3 | 3 |
+| | zh | ko | ar | ru | fr | ja | hi | de | ur | tr |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cards | 70 | 44 | 38 | 38 | 37 | 36 | 24 | 20 | 7 | 4 |
+| Vital (of 76) | 26 | 14 | 9 | 7 | 5 | 10 | 4 | 2 | 1 | 1 |
+| On Android (no health, of 103) | 46 | 36 | 33 | 35 | 29 | 31 | 18 | 15 | 3 | 3 |
 
 Every other card shows in English. **No native speaker has read any of these cards.** What a medic should look at, the
 sentences left out, the conflicts with the English cards and the near misses are in `docs/guide-review/<lang>.md`.
 
-First aid is the gap everywhere except Japanese (gov-online, FDMA) and basic German (oesterreich.gv.at). The best
+First aid is the gap everywhere except Chinese (Taiwan's ministries and fire services), Japanese (gov-online, FDMA) and basic
+German (oesterreich.gv.at). The best
 permission requests to unlock it: France DGSCGC (PSC references), KDCA (Korea), BBK / gesundheit.gv.at (German), AFAD and
 Kızılay (Turkish), NDMA / NIDM India (Hindi, Urdu), МЧС (Russian), Saudi Civil Defense / Red Crescent (Arabic).
 
@@ -76,6 +81,10 @@ Kızılay (Turkish), NDMA / NIDM India (Hindi, Urdu), МЧС (Russian), Saudi Ci
 
 | Country | Numbers |
 |---|---|
+| China | 120 ambulance, 119 fire, 110 police |
+| Hong Kong, Macau | 999 |
+| Taiwan | 119 fire/ambulance, 110 police |
+| Singapore | 995 fire/ambulance, 999 police |
 | Japan | 119 fire/ambulance, 110 police, 118 coast guard, #7119 medical advice, 171 disaster message dial |
 | South Korea | 119 fire/rescue/ambulance, 112 police, 110 government helpline |
 | Russia | 112; 101 fire, 102 police, 103 ambulance, 104 gas |
@@ -88,10 +97,10 @@ Kızılay (Turkish), NDMA / NIDM India (Hindi, Urdu), МЧС (Russian), Saudi Ci
 | UAE | 999 police, 998 ambulance, 997 civil defence |
 | Saudi Arabia | 911 (unified, main regions); 997 ambulance, 998 civil defence, 999 police (press reports only) |
 
-## high-rise-fire: English in all nine languages
+## high-rise-fire: English in nine of the ten languages
 
 Owner's rule (2026-12-19): this card has to tell people to leave by the stairs when they are clear of fire and smoke. A
-language whose usable sources don't say it gets no card. None of them does:
+language whose usable sources don't say it gets no card. Chinese has it, from 臺北市政府消防局. None of the others does:
 
 | Lang | Closest text |
 |---|---|
