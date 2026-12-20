@@ -34,6 +34,7 @@ import {
   pickIndexZoom,
   rankKey,
   splitTown,
+  townAlone,
   rankHits,
   tileRows,
   type AddressRow,
@@ -42,6 +43,7 @@ import {
   type PlaceRow,
 } from './places-core';
 import { beginTask, endTask, updateTask } from './prepare';
+import { isCountryName } from './regions';
 import { forEachLineBlock } from './side-files';
 import { useMapUi } from './store';
 import { resolveMapFile, type MapItem } from './useMapSources';
@@ -655,6 +657,7 @@ type HitRow = { id: number; name: string; names: string; layer: PlaceLayer; kind
  */
 export async function searchPlaces(text: string, near: LatLon | null, limit = 40, current = () => true): Promise<SearchResult[]> {
   let hits = await matchPlaces(text, near, limit);
+  const plain = hits.length;
   // A category word ("hospital", "farmacia"): the nearest places of that kind come before any name match.
   const kinds = near ? categoryKinds(text) : null;
   if (kinds && near) hits = dedupeHits([...(await nearestOfKinds(kinds, near, limit)), ...hits]);
@@ -670,6 +673,13 @@ export async function searchPlaces(text: string, near: LatLon | null, limit = 40
     const inTown = await hitsInTown(text, near, limit, hits.length > 0, current);
     const seen = new Set(inTown.map((h) => h.id));
     hits = [...inTown, ...hits.filter((h) => !seen.has(h.id))];
+  }
+  // "München, Germany", "Madrid 28014": the town itself. Without a comma only when nothing is called that ("Calle México").
+  const town = current() && (!plain || text.includes(',')) ? townAlone(text, isCountryName) : null;
+  if (town) {
+    const named = (await matchPlaces(town, near, limit, 'place')).filter((h) => isNamed(h, town));
+    const seen = new Set(named.map((h) => h.id));
+    hits = [...named, ...hits.filter((h) => !seen.has(h.id))];
   }
   const japanese = parseJapaneseAddress(text);
   if (japanese.length && current()) hits = [...(await japaneseDoorHits(japanese, near)), ...hits];
@@ -742,13 +752,13 @@ const townRadius = (town: Hit) => (town.rank <= 6 ? 25_000 : 8_000);
 
 /**
  * The streets and doors of a query that ends in a town ("Leopoldstraße 50 München"), wherever the
- * user is. With `addressOnly`, only a query with a house number: "San Juan" already found places and
- * isn't the street "San" of a town called Juan.
+ * user is. With `sureOnly`, only a house number with the town clearly after it: "San Juan" already
+ * found places and isn't the street "San" of a town called Juan.
  */
-async function hitsInTown(text: string, near: LatLon | null, limit: number, addressOnly: boolean, current: () => boolean): Promise<Hit[]> {
-  for (const { rest, town } of splitTown(text)) {
+async function hitsInTown(text: string, near: LatLon | null, limit: number, sureOnly: boolean, current: () => boolean): Promise<Hit[]> {
+  for (const { rest, town, guess } of splitTown(text, isCountryName)) {
     const address = parseAddress(rest);
-    if (addressOnly && !address) continue;
+    if (sureOnly && (guess || !address)) continue;
     const towns = (await matchPlaces(town, near, 40, 'place')).filter((h) => isNamed(h, town)).slice(0, 3);
     for (const at of towns) {
       if (!current()) return [];

@@ -40,6 +40,12 @@ export function fold(s: string): string {
     .trim();
 }
 
+/** Whether a text is a country's name, code or another name people give it ("Germany", "USA", "Holanda"). */
+export function isCountryName(text: string): boolean {
+  const q = fold(text);
+  return REGIONS.some((r) => r.type === 'country' && (fold(r.name.es) === q || fold(r.name.en) === q || r.id === q || aliasMatches(r.id, q)));
+}
+
 export type RegionSection = { key: string; title: string; data: Region[] };
 
 /**

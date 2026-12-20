@@ -445,7 +445,13 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   app memory ≤ 410 MB, Berlin–Munich routes by car). "Leopoldstrasse" found nothing and neither did "Leopoldstraße 50 München".
 - `ftsQuery` asks for the "ss" and "ß" spellings of each word and `rankKey` compares with "ss"; `splitTown` +
   `hitsInTown` read a town at the end of an address, in any country. Query side only: no re-indexing, no new packs.
-- Not read yet: a postcode or a country after the town ("…, Madrid 28014", "…, München, Germany").
+- Text after the town is read too ("…, München 80802, Germany", "…, London NW1 6XE, UK"), and a town alone with its
+  postcode or country ("Madrid 28014"). Fixed on the way: "221B Baker Street" was looked for in the village of Street.
+- Checked under Node with the app's importer and `searchPlaces` on the published Germany + UK search files (26 M house
+  numbers): the addresses are found, 12–250 ms on a Mac; plain searches as before except for the "ß" matches.
+  Not checked on a phone.
+- Open: towns of one name ("Hauptstraße 5, Neustadt, Hessen") give one of them, by importance and distance; the state
+  or postcode typed isn't used to choose.
 
 ### 2026-12-20 — Guide and assistant looked at in the app's other languages
 

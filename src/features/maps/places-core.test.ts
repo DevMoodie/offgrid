@@ -32,6 +32,7 @@ import {
   pickIndexZoom,
   rankHits,
   splitTown,
+  townAlone,
   tileRows,
   type Hit,
   type PlaceRow,
@@ -321,19 +322,47 @@ test('"ss" and "ß" find each other', () => {
   assert.equal(rankHits(hits, 'leopoldstrasse', null)[0].id, 2);
 });
 
-test('splitTown reads a town at the end, longest first', () => {
-  const de = [{ rest: 'Leopoldstraße 50', town: 'München' }];
-  assert.deepEqual(splitTown('Leopoldstraße 50 München'), de);
-  assert.deepEqual(splitTown('Leopoldstraße 50, 80802 München'), de);
-  assert.deepEqual(parseAddress(de[0].rest), { street: 'Leopoldstraße', number: '50' });
-  assert.deepEqual(splitTown('Zeil 5 Frankfurt am Main')[0], { rest: 'Zeil 5', town: 'Frankfurt am Main' });
-  // The number first: which words are the town is for the place index to say.
-  assert.deepEqual(splitTown('10 Main Street York'), [
+const country = (s: string) => ['germany', 'alemania', 'uk', 'united kingdom', 'españa', 'méxico'].includes(s.toLowerCase());
+const split = (q: string) => splitTown(q, country).map(({ rest, town }) => ({ rest, town }));
+
+test('splitTown reads the town after a house number, whatever follows it', () => {
+  const de = { rest: 'Leopoldstraße 50', town: 'München' };
+  assert.deepEqual(split('Leopoldstraße 50 München'), [de]);
+  assert.deepEqual(split('Leopoldstraße 50, 80802 München'), [de]);
+  assert.deepEqual(split('Leopoldstraße 50 München 80802'), [de]);
+  assert.deepEqual(split('Leopoldstraße 50, 80802 München, Germany')[0], de);
+  assert.deepEqual(parseAddress(de.rest), { street: 'Leopoldstraße', number: '50' });
+  assert.deepEqual(split('Calle Alcalá, 50, 28014 Madrid, España')[0], { rest: 'Calle Alcalá 50', town: 'Madrid' });
+  assert.deepEqual(split('Zeil 5 Frankfurt am Main')[0], { rest: 'Zeil 5', town: 'Frankfurt am Main' });
+  // Without a comma, "München Germany" is tried before "München": the place index says which is a town.
+  assert.deepEqual(split('Leopoldstraße 50 München Germany').slice(0, 2), [{ ...de, town: 'München Germany' }, de]);
+  // A number in the street's own name.
+  assert.ok(split('Straße des 17 Juni 135, Berlin').some((x) => x.rest === 'Straße des 17 Juni 135' && x.town === 'Berlin'));
+});
+
+test('splitTown reads the town after a number that comes first', () => {
+  const uk = { rest: '221B Baker Street', town: 'London' };
+  assert.deepEqual(split('221B Baker Street, London NW1 6XE, UK')[0], uk);
+  for (const q of ['221B Baker Street London', '221B Baker Street London NW1 6XE', '221B Baker Street London UK', '221B Baker Street London United Kingdom']) {
+    assert.ok(split(q).some((x) => x.rest === uk.rest && x.town === uk.town), q);
+  }
+  assert.deepEqual(split('350 5th Ave, New York, NY 10118, USA')[0], { rest: '350 5th Ave', town: 'New York' });
+  assert.deepEqual(split('10 Main Street York'), [
     { rest: '10 Main', town: 'Street York' },
     { rest: '10 Main Street', town: 'York' },
   ]);
-  assert.deepEqual(splitTown('Leopoldstraße 50'), []);
-  assert.deepEqual(splitTown('München'), []);
+  // Only a guess: "221B Baker Street" isn't "Baker" in the village of Street.
+  assert.ok(splitTown('221B Baker Street', country).every((x) => x.guess));
+  assert.ok(splitTown('221B Baker Street, London', country).every((x) => !x.guess));
+  for (const q of ['Leopoldstraße 50', 'München', '', ' , ']) assert.deepEqual(split(q), [], q);
+});
+
+test('townAlone leaves out a postcode or a country, not a house number', () => {
+  for (const q of ['Madrid 28014', '28014 Madrid', 'Madrid, España', '28014 Madrid, España', 'Madrid 28014 España']) assert.equal(townAlone(q, country), 'Madrid', q);
+  assert.equal(townAlone('London NW1 6XE, UK', country), 'London');
+  assert.equal(townAlone('New York, NY 10118', country), 'New York');
+  assert.equal(townAlone('Las Palmas de Gran Canaria, España', country), 'Las Palmas de Gran Canaria');
+  for (const q of ['Madrid', 'Calle Mayor 5', 'Calle Alcalá 50, 28014 Madrid', 'Leopoldstraße, München', 'España', '']) assert.equal(townAlone(q, country), null, q);
 });
 
 test('isNamed: a town by its name in any language, not by the start of it', () => {

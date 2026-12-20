@@ -883,10 +883,14 @@ brings the streets matching its street part, after the full-text hits, and befor
 the door itself on the best 8 of those streets (`doorHits`: the pack's house numbers of
 that street name within 3 km; `locateHouseNumber`: the door, else between the nearest
 numbers on the same side, else the nearest number ≤ 10 away; kind `address` /
-`address_approx`). A town at the end ("Leopoldstraße 50, 80802 München") is in no street's name: when the
-plain reading finds no door, `splitTown` tries the last words as a town (longest first, up to five) and
-`hitsInTown` looks for the street around the place of exactly that name (25 km for a city, 8 km for the rest);
-without a house number, only when nothing else matched. Japan has no streets in its addresses (blocks inside a chōme):
+`address_approx`). A town ("Leopoldstraße 50, 80802 München, Germany") is in no street's name: when the
+plain reading finds no door, `splitTown` tries what follows the house number or the first comma as a town,
+leaving postcodes out, and `hitsInTown` looks for the street around the place of exactly that name (25 km for a
+city, 8 km for the rest). With the number first and no comma ("10 Downing Street London UK") the town is a guess
+from the last words, tried only when nothing else matched ("221B Baker Street" isn't in the village of Street), and
+so is an address without a number. A town alone with its postcode or country ("Madrid 28014", "München, Germany":
+`townAlone`, `isCountryName`) is that town. A state or a postcode is left out, not used to tell towns of one name
+apart. Japan has no streets in its addresses (blocks inside a chōme):
 `parseJapaneseAddress` reads "台東2丁目5-1", "台東2-5-1", "台東二丁目5番1号" (also after the
 prefecture and city) as the street "台東2丁目" + number "5-1" that places.py writes from
 `addr:quarter` + `addr:neighbourhood` + `addr:block_number` + `addr:housenumber`, and

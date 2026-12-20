@@ -456,18 +456,89 @@ export function parseAddress(text: string): { street: string; number: string } |
 /** Words a town's name is tried with at most ("Las Palmas de Gran Canaria"). */
 const TOWN_WORDS = 5;
 
+type Word = { w: string; segment: number };
+
+const hasDigit = (w: string) => /\d/.test(w);
+const joined = (words: Word[]) => words.map((x) => x.w).join(' ');
+
+/** The words of a query, each with the comma-separated part it is in. */
+const wordsOf = (text: string): Word[] => text.split(',').flatMap((part, segment) => part.split(/\s+/).filter(Boolean).map((w) => ({ w, segment })));
+
+/** Without the postcode at the end ("28014", "NW1 6XE"); a short number is a house's and stays. */
+function dropPostcode(words: Word[]): Word[] {
+  let end = words.length;
+  while (end > 1 && hasDigit(words[end - 1].w) && !/^\d{1,3}$/.test(words[end - 1].w)) end--;
+  return words.slice(0, end);
+}
+
+/** Without what follows a town: postcode, country or its code, or a state's ("NY 10118, USA"). */
+function dropAfterTown(words: Word[], isCountry: (name: string) => boolean): Word[] {
+  let out = dropPostcode(words);
+  for (let k = Math.min(4, out.length - 1); k > 0; k--) {
+    if (!isCountry(joined(out.slice(-k)))) continue;
+    out = dropPostcode(out.slice(0, -k));
+    break;
+  }
+  return out.length > 1 && /^\p{Lu}{2,3}$/u.test(out[out.length - 1].w) ? dropPostcode(out.slice(0, -1)) : out;
+}
+
 /**
- * Ways to read a query as something in a town named at its end, longest town first:
- * "Leopoldstraße 50, 80802 München" → "Leopoldstraße 50" in "München" (a postcode before the
- * town is left out). Only a split whose `town` is a real place means anything: the caller looks it up.
+ * A query that is a town with its postcode or country, without them: "Madrid 28014", "80802 München"
+ * and "München, Germany" → the town. Null when there is nothing to leave out.
  */
-export function splitTown(text: string): { rest: string; town: string }[] {
-  const words = text.split(/[\s,]+/).filter(Boolean);
-  const out: { rest: string; town: string }[] = [];
-  for (let k = 1; k <= TOWN_WORDS && k < words.length; k++) {
-    if (!/^\p{L}/u.test(words[words.length - k])) break;
-    const rest = words.slice(0, -k).join(' ').replace(/(\d.*) \d{4,6}$/, '$1');
-    if (/\p{L}{2}/u.test(rest)) out.unshift({ rest, town: words.slice(-k).join(' ') });
+export function townAlone(text: string, isCountry: (name: string) => boolean): string | null {
+  const words = wordsOf(text);
+  const town = dropAfterTown(words, isCountry);
+  while (town.length > 1 && /^\d{4,6}$/.test(town[0].w)) town.shift();
+  return town.length && town.length < words.length && !town.some((x) => hasDigit(x.w)) ? joined(town) : null;
+}
+
+/** Names of towns to try in what follows an address: each comma part up to its postcode, the longest start first, then its ends. */
+function townsIn(tail: Word[]): string[] {
+  const out: string[] = [];
+  for (const segment of new Set(tail.map((x) => x.segment))) {
+    const part = tail.filter((x) => x.segment === segment);
+    const from = part.findIndex((x) => !hasDigit(x.w));
+    if (from < 0) continue;
+    const to = part.findIndex((x, i) => i > from && hasDigit(x.w));
+    const run = part.slice(from, to < 0 ? undefined : to).slice(0, TOWN_WORDS);
+    for (let k = run.length; k > 0; k--) out.push(joined(run.slice(0, k)));
+    for (let k = 1; k < run.length; k++) out.push(joined(run.slice(k)));
+  }
+  return out;
+}
+
+export type TownSplit = { rest: string; town: string; guess: boolean };
+
+/**
+ * Ways to read a query as something in a town, the likeliest first: "Leopoldstraße 50, 80802 München,
+ * Germany" → "Leopoldstraße 50" in "München". What follows a house number or the first comma is the
+ * town and whatever comes after it; without either, the town is the last words, only a `guess` ("221B
+ * Baker Street" isn't in the village of Street). Only a split whose `town` is a real place means
+ * anything: the caller looks it up.
+ */
+export function splitTown(text: string, isCountry: (name: string) => boolean): TownSplit[] {
+  const words = wordsOf(text);
+  const out: TownSplit[] = [];
+  const add = (head: Word[], town: string, guess = false) => {
+    const rest = joined(head);
+    if (/\p{L}{2}/u.test(rest) && !out.some((o) => o.rest === rest && o.town === town)) out.push({ rest, town, guess });
+  };
+  words.forEach((x, i) => {
+    // The house number is with the street or right after a comma; a long one after it is a postcode.
+    const placed = i > 0 && (x.segment === 0 || words[i - 1].segment !== x.segment);
+    if (!placed || !/^\d{1,5}[a-z]?$/i.test(x.w) || (out.length && /^\d{4}/.test(x.w))) return;
+    for (const town of townsIn(words.slice(i + 1))) add(words.slice(0, i + 1), town);
+  });
+  const comma = words.findIndex((x) => x.segment !== words[0].segment);
+  if (comma > 0) for (const town of townsIn(words.slice(comma))) add(words.slice(0, comma), town);
+  if (!out.length) {
+    for (const all of [dropPostcode(words), dropAfterTown(words, isCountry)]) {
+      for (let k = Math.min(TOWN_WORDS, all.length - 1); k > 0; k--) {
+        const town = all.slice(-k);
+        if (!town.some((x) => hasDigit(x.w))) add(all.slice(0, -k), joined(town), true);
+      }
+    }
   }
   return out;
 }
