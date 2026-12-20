@@ -457,7 +457,11 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   simulator. The other nine added languages still get them in English.
 - Looked at on an iPhone 17e simulator (Release): setup, Home, Maps, emergency sheet, Library, Settings, alerts, guide, assistant.
 
-**Pending:** Android not looked at. Beyond es/en the assistant doesn't search the guide's other cards (a suggested "What goes in an
+- Guide, desk check of the 26 vital Chinese cards (not by a clinician) and of the licences: burns no longer says to soak for
+  30 min without a limit, babies-heat lists fits and loss of consciousness, and the 18 cards under Taiwan's open data licence
+  carry the full attribution it requires (`docs/guide-review/zh.md`, `docs/guide-sources/zh.md`).
+
+**Pending:** a clinician's read of the vital Chinese cards; EPA's terms outside the US (every language). Beyond es/en the assistant doesn't search the guide's other cards (a suggested "What goes in an
 emergency kit?" finds nothing without a library), read map questions or, on Android, spot health questions. Nested bullets in a
 card run together in one paragraph, in every language.
 

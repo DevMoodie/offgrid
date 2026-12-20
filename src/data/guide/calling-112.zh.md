@@ -8,7 +8,7 @@ kind: excerpt
 source: 台北市政府消防局 | 灾害发生后应如何报案？ | https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=50FD75D9FCB486B0 | 12/11/2026
 source: 台湾内政部消防署 | 报案要领 | https://www.nfa.gov.tw/cht/index.php?code=list&ids=68 | 20/12/2026 查阅
 source: 台北市政府消防局防灾教育云 | 立即大声呼救与119报案 | https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=114&TID=5 | 12/08/2021
-licence: 资料来源：台北市政府消防局〈灾害发生后应如何报案？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=50FD75D9FCB486B0），依政府资料开放授权条款－第1版利用。资料来源：台湾内政部消防署〈报案要领〉（https://www.nfa.gov.tw/cht/index.php?code=list&ids=68），依政府资料开放授权条款－第1版利用。资料来源：台北市政府消防局防灾教育云〈立即大声呼救与119报案〉（https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=114&TID=5），依政府网站资料开放宣告利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台北市政府消防局 2026 〈灾害发生后应如何报案？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=50FD75D9FCB486B0），依政府资料开放授权条款－第1版利用。资料来源：台湾内政部消防署 2026 〈报案要领〉（https://www.nfa.gov.tw/cht/index.php?code=list&ids=68），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。资料来源：台北市政府消防局防灾教育云 2021 〈立即大声呼救与119报案〉（https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=114&TID=5），依政府网站资料开放宣告利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: help-without-voice-call, texts-not-calls, radio-alerts, distress-signals, signalling-rescue, road-accident, phones-batteries
 keywords: 119, 120, 110, 112, 999, 急救电话, 报警电话, 火警电话, 怎么叫救护车, 叫救护车, 打电话求救, 报警, 报警说什么, 说清地址, 说明位置, 紧急电话, 紧急呼叫, 求救, 手机定位, 没信号
 ---

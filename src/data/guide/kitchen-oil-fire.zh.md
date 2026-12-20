@@ -6,7 +6,7 @@ vital: yes
 health: no
 kind: excerpt
 source: 台中市政府消防局 | 油锅起火之处置要领 | https://www.fire.taichung.gov.tw/form/index-1.asp?Parser=3,4,24,,,,3314,1 | 02/12/2026
-licence: 资料来源：台中市政府消防局〈油锅起火之处置要领〉（https://www.fire.taichung.gov.tw/form/index-1.asp?Parser=3,4,24,,,,3314,1），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台中市政府消防局 2026 〈油锅起火之处置要领〉（https://www.fire.taichung.gov.tw/form/index-1.asp?Parser=3,4,24,,,,3314,1），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: house-fire, burns, cooking-without-power
 keywords: 油锅起火, 油锅着火, 锅里着火, 厨房着火, 厨房火灾, 炒菜起火, 炸东西起火, 盖锅盖, 不能用水灭火, 油火, 食用油着火, 灶台着火, 抽油烟机起火, 关火, 关煤气, 复燃, 人离火熄
 ---

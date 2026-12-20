@@ -6,6 +6,7 @@ vital: yes
 health: yes
 kind: excerpt
 source: 新南威尔士州卫生部（NSW Health，澳大利亚） | 炎热高温与健康：婴幼儿安全信息（PDF） | https://www.health.nsw.gov.au/summer/Documents/translations/beat-the-heat-babies-and-children-factsheet-simplified-chinese.pdf | 11/2023
+source: 新南威尔士州卫生部（NSW Health，澳大利亚） | 防暑降温保健康：炎热高温与健康信息（PDF） | https://www.health.nsw.gov.au/summer/Documents/translations/beat-the-heat-factsheet-simplified-chinese.pdf | 11/2023
 licence: © 新南威尔士州卫生部（State of New South Wales NSW Ministry of Health），按知识共享署名 4.0（CC BY 4.0）许可使用，最新信息见 www.health.nsw.gov.au。节选。
 note: 000 是澳大利亚的急救电话，1800 022 222 是澳大利亚的健康咨询热线。
 see: heat-stroke, dehydration, extreme-heat, feeding-babies, fever-children, recovery-position, cpr-child
@@ -22,6 +23,20 @@ keywords: 宝宝中暑, 婴儿中暑, 婴儿脱水, 孩子中暑, 宝宝太热, 
 - 身体软弱或无力
 
 你的宝宝或年幼的孩子出现严重脱水或热疾病症状时，应拨打“三个零”（000）呼叫紧急救护。
+
+## 中暑的症状
+
+- 神志不清
+- 口齿不清
+- 骚动不安和精神状态改变
+- 不省人事
+- 体温非常高
+- 呼吸急促
+- 脉搏跳动急促剧烈
+- 皮肤发烫、干燥，或大量出汗
+- 肌肉抽搐或出现癫痫
+
+中暑极其危险，须立即致电“三个零”(000) 求助。
 
 ## 轻度脱水或轻度热疾病
 

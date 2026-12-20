@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台湾卫生福利部 | 预防食品中毒，勿食不明野菇 | https://www.mohw.gov.tw/cp-16-75909-1.html | 13/09/2023
 source: 台湾卫生福利部 | 避免采食不明野菇引发食品中毒 | https://www.mohw.gov.tw/cp-16-80442-1.html | 06/11/2024
-licence: 资料来源：台湾卫生福利部〈预防食品中毒，勿食不明野菇〉（https://www.mohw.gov.tw/cp-16-75909-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部〈避免采食不明野菇引发食品中毒〉（https://www.mohw.gov.tw/cp-16-80442-1.html），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部 2023 〈预防食品中毒，勿食不明野菇〉（https://www.mohw.gov.tw/cp-16-75909-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部 2024 〈避免采食不明野菇引发食品中毒〉（https://www.mohw.gov.tw/cp-16-80442-1.html），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: mushroom-poisoning, poisoning, water-outdoors, emergency-food
 keywords: 野生蘑菇, 野蘑菇, 野生菌, 野菌, 毒蘑菇, 毒菌, 采蘑菇, 捡菌子, 蘑菇能不能吃, 怎么分辨毒蘑菇, 鹅膏, 绿褶菇, 煮熟有毒吗, 蘑菇中毒, 野菜, 野外觅食, 白伞伞
 ---

@@ -8,7 +8,7 @@ kind: excerpt
 source: 台湾卫生福利部 | 识别脑中风 争取时间是关键 | https://www.mohw.gov.tw/fp-16-72139-1.html | 28/10/2022
 source: 台湾卫生福利部 | 抢救脑中风 谨记「临微不乱」 | https://www.mohw.gov.tw/cp-3801-44431-1.html | 05/07/2023
 source: 台湾卫生福利部 | 3大关键行动 预防中风 守护脑健康 | https://www.mohw.gov.tw/cp-16-84338-1.html | 13/03/2026
-licence: 资料来源：台湾卫生福利部〈识别脑中风 争取时间是关键〉（https://www.mohw.gov.tw/fp-16-72139-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部〈抢救脑中风 谨记「临微不乱」〉（https://www.mohw.gov.tw/cp-3801-44431-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部〈3大关键行动 预防中风 守护脑健康〉（https://www.mohw.gov.tw/cp-16-84338-1.html），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部 2022 〈识别脑中风 争取时间是关键〉（https://www.mohw.gov.tw/fp-16-72139-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部 2023 〈抢救脑中风 谨记「临微不乱」〉（https://www.mohw.gov.tw/cp-3801-44431-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部 2026 〈3大关键行动 预防中风 守护脑健康〉（https://www.mohw.gov.tw/cp-16-84338-1.html），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: heart-attack, cpr-adult, recovery-position
 keywords: 中风, 脑卒中, 脑中风, 脑梗, 脑梗死, 脑溢血, 脑出血, 小中风, 短暂性脑缺血, 嘴歪, 口角歪斜, 脸歪, 手脚无力, 半边身子麻, 说话不清, 说不出话, 突然头晕, 突然看不清, 剧烈头痛, 120, 溶栓
 ---

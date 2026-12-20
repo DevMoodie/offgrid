@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台湾卫生福利部食品药物管理署 | 听说吃止痛药会伤肝，这是真的吗？ | https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307 | 31/12/2024
 source: 台湾卫生福利部食品药物管理署 | 听说吃退烧药会伤肝，这是真的吗？ | https://www.fda.gov.tw/TC/newsContent.aspx?cid=5049&id=22396 | 31/12/2024
-licence: 资料来源：台湾卫生福利部食品药物管理署〈听说吃止痛药会伤肝，这是真的吗？〉（https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部食品药物管理署〈听说吃退烧药会伤肝，这是真的吗？〉（https://www.fda.gov.tw/TC/newsContent.aspx?cid=5049&id=22396），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部食品药物管理署 2024 〈听说吃止痛药会伤肝，这是真的吗？〉（https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部食品药物管理署 2024 〈听说吃退烧药会伤肝，这是真的吗？〉（https://www.fda.gov.tw/TC/newsContent.aspx?cid=5049&id=22396），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: first-aid-kit, fever-children, medicines-after-disaster, poisoning
 note: 正文中的“乙酰胺酚”（acetaminophen）就是对乙酰氨基酚，又叫扑热息痛。
 keywords: 对乙酰氨基酚, 扑热息痛, 乙酰胺酚, 泰诺, 必理通, 百服宁, 退烧药, 止痛药, 感冒药, 头痛, 发烧, 最大剂量, 一天最多吃多少, 4000毫克, 4克, 吃多了, 药物过量, 伤肝, 喝酒吃药, 布洛芬

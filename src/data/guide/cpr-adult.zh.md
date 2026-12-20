@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台湾卫生福利部 | 民众版心肺复苏术参考指引摘要表 | https://dep.mohw.gov.tw/DOMA/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html | 23/04/2021
 source: 台北市政府消防局防灾教育云 | 心肺复苏术(CPR+AED) | https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=124&TID=6 | 17/08/2021
-licence: 资料来源：台湾卫生福利部〈民众版心肺复苏术参考指引摘要表〉（https://dep.mohw.gov.tw/DOMA/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html），依政府资料开放授权条款－第1版利用。资料来源：台北市政府消防局防灾教育云〈心肺复苏术(CPR+AED)〉（https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=124&TID=6），依政府网站资料开放宣告利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部 2021 〈民众版心肺复苏术参考指引摘要表〉（https://dep.mohw.gov.tw/DOMA/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。资料来源：台北市政府消防局防灾教育云 2021 〈心肺复苏术(CPR+AED)〉（https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=124&TID=6），依政府网站资料开放宣告利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: cpr-child, recovery-position, drowning, heart-attack, pacemaker-problems
 keywords: 心肺复苏, CPR, 胸外按压, 心脏按压, 人工呼吸, AED, 除颤器, 自动体外除颤器, 心脏骤停, 心搏骤停, 没有呼吸, 没呼吸了, 没有心跳, 叫不醒, 没有反应, 昏倒, 晕倒, 猝死, 濒死喘息, 按压深度, 急救
 ---

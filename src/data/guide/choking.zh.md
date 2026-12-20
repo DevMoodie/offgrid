@@ -6,7 +6,7 @@ vital: yes
 health: yes
 kind: excerpt
 source: 台北市政府消防局 | 异物哽塞急救处置 | https://www.119.gov.taipei/cp.aspx?n=0878BEC80AC87B33 | 29/09/2026
-licence: 资料来源：台北市政府消防局〈异物哽塞急救处置〉（https://www.119.gov.taipei/cp.aspx?n=0878BEC80AC87B33），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台北市政府消防局 2026 〈异物哽塞急救处置〉（https://www.119.gov.taipei/cp.aspx?n=0878BEC80AC87B33），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: cpr-adult, choking-infant, cpr-child
 keywords: 噎住, 噎着了, 卡喉, 卡住喉咙, 异物卡喉, 气道异物, 气道梗阻, 异物哽塞, 海姆立克, 海姆立克急救法, 腹部冲击, 背部拍击, 拍背, 呛到, 吃东西噎住, 喘不上气, 窒息, 说不出话, 孕妇噎住, 小孩噎住
 ---

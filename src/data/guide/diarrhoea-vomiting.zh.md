@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台湾卫生福利部 | 宝贝腹泻，怎么办? | https://www.mohw.gov.tw/cp-3793-40620-1.html | 04/04/2018
 source: 台湾卫生福利部 | 小儿肠胃炎「药」注意 | https://dep.mohw.gov.tw/pro/fp-2731-71748-120.html | 28/09/2022
-licence: 资料来源：台湾卫生福利部〈宝贝腹泻，怎么办?〉（https://www.mohw.gov.tw/cp-3793-40620-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部〈小儿肠胃炎「药」注意〉（https://dep.mohw.gov.tw/pro/fp-2731-71748-120.html），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部 2018 〈宝贝腹泻，怎么办?〉（https://www.mohw.gov.tw/cp-3793-40620-1.html），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部 2022 〈小儿肠胃炎「药」注意〉（https://dep.mohw.gov.tw/pro/fp-2731-71748-120.html），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: dehydration, oral-rehydration-home, handwashing, water-bleach, boiling-water, caring-sick-person, toilets-no-water
 keywords: 腹泻, 拉肚子, 拉稀, 水样便, 呕吐, 吐了, 上吐下泻, 肠胃炎, 诺如病毒, 轮状病毒, 小孩拉肚子, 宝宝腹泻, 脱水, 口服补液盐, 补液, 止泻药, 便血, 食物中毒, 肚子疼
 ---

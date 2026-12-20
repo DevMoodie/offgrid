@@ -285,7 +285,7 @@ const UK_EMERGENCY_RE = /\b999\b/;
 const TW_EMERGENCY_RE = /\b119\b/;
 
 /** Australia's number, as the Chinese text from New South Wales gives it: “三个零”（000）. */
-const AU_EMERGENCY_RE = /“三个零”（000）|(?<![\d,.，])000\b/;
+const AU_EMERGENCY_RE = /“三个零” ?[（(]000[）)]|(?<![\d,.，])000\b/;
 
 /** The number a US (911), UK or Hong Kong (999), Taiwanese (119) or Australian (000) source tells the reader to call, when theirs is another one. */
 function swapsNumber(text: GuideText, lang: GuideLang, emergencyNumber: string): '911' | '999' | '119' | '000' | null {

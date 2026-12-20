@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台北市政府消防局 | 昆虫螫伤及咬伤之处置？ | https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=3D33F717FF005200 | 16/12/2026
 source: 台湾卫生福利部疾病管制署 | 莱姆病 | https://www.cdc.gov.tw/Category/Page/RsYL-ru7GVBwIPUtF_f9kg | 18/05/2021
-licence: 资料来源：台北市政府消防局〈昆虫螫伤及咬伤之处置？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=3D33F717FF005200），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部疾病管制署〈莱姆病〉（https://www.cdc.gov.tw/Category/Page/RsYL-ru7GVBwIPUtF_f9kg），依政府网站资料开放宣告利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台北市政府消防局 2026 〈昆虫螫伤及咬伤之处置？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=3D33F717FF005200），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。资料来源：台湾卫生福利部疾病管制署 2021 〈莱姆病〉（https://www.cdc.gov.tw/Category/Page/RsYL-ru7GVBwIPUtF_f9kg），依政府网站资料开放宣告利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: anaphylaxis, snake-bite, wounds
 keywords: 蜜蜂蜇伤, 马蜂蜇伤, 黄蜂, 胡蜂, 被蜂蜇了, 虫子咬伤, 昆虫叮咬, 蜱虫, 蜱虫叮咬, 草爬子, 壁虱, 拔蜱虫, 镊子, 莱姆病, 红斑, 过敏, 荨麻疹, 冷敷
 ---

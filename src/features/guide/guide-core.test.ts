@@ -262,6 +262,7 @@ describe('cards in the other app languages', () => {
     const heat = make('babies-heat', { health: true, ...zh('应拨打“三个零”（000）呼叫紧急救护。') });
     assert.equal(cardBody(heat, 'zh', '120'), '应拨打120呼叫紧急救护。');
     assert.match(cardNotes(heat, 'zh', '120')[0], /000.*120/);
+    assert.equal(cardBody(make('babies-heat', { health: true, ...zh('须立即致电“三个零”(000) 求助。') }), 'zh', '120'), '须立即致电120 求助。');
     assert.equal(cardBody(make('pain', { health: true, ...zh('每日超过4,000毫克') }), 'zh', '120'), '每日超过4,000毫克');
     // Japan's own cards keep their 119.
     assert.equal(cardBody(make('x', { ja: { ...official, body: '119番' } }), 'ja', '112'), '119番');

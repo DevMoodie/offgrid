@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台湾内政部消防署 | 癫痫请记住，三不二保护 | https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=846 | 04/08/2017
 source: 台北市政府消防局 | 癫痫抽搐发作时之处置？ | https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=E92E871BC6BADD4B | 16/12/2026
-licence: 资料来源：台湾内政部消防署〈癫痫请记住，三不二保护〉（https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=846），依政府资料开放授权条款－第1版利用。资料来源：台北市政府消防局〈癫痫抽搐发作时之处置？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=E92E871BC6BADD4B），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾内政部消防署 2017 〈癫痫请记住，三不二保护〉（https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=846），依政府资料开放授权条款－第1版利用。资料来源：台北市政府消防局 2026 〈癫痫抽搐发作时之处置？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=E92E871BC6BADD4B），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: recovery-position, cpr-adult, cpr-child, low-blood-sugar, head-injury, fever-children
 keywords: 癫痫, 癫痫发作, 羊癫疯, 羊角风, 抽搐, 抽筋, 抽风, 惊厥, 痉挛, 口吐白沫, 全身抖动, 失去意识, 不要塞东西进嘴里, 咬舌头, 侧躺, 发作超过五分钟, 发作后昏睡, 癫痫急救
 ---

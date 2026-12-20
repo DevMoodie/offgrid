@@ -6,7 +6,7 @@ vital: no
 health: yes
 kind: excerpt
 source: 台湾卫生福利部心理健康司 | 灾难心理重建Q&A | https://dep.mohw.gov.tw/domhAoh/cp-334-618-107.html | 27/05/2024
-licence: 资料来源：台湾卫生福利部心理健康司〈灾难心理重建Q&A〉（https://dep.mohw.gov.tw/domhAoh/cp-334-618-107.html），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部心理健康司 2024 〈灾难心理重建Q&A〉（https://dep.mohw.gov.tw/domhAoh/cp-334-618-107.html），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: coping, children-after-disaster, suicidal-thoughts, death-at-home
 keywords: 悲伤, 哀伤, 亲人去世, 失去亲人, 丧亲, 家人死亡, 去世, 丧失, 难过, 内疚, 自责, 哭泣, 麻木, 心理援助, 灾后心理, 创伤, 想念逝者, 失眠, 怎么走出来
 ---

@@ -8,7 +8,7 @@ Read on 2026-12-20 on each publisher's own page. The cards made from them: `docs
 |---|---|---|---|---|
 | Ready.gov (FEMA) | https://www.ready.gov/zh-hans/… | https://www.ready.gov/terms-and-conditions has no copyright clause. US federal work, 17 U.S.C. §105. https://www.fema.gov/about/website-information returned 403; our docs already quote "Most material on FEMA.gov is free of copyright and may be copied and distributed without permission." | usable | most cards |
 | FEMA, Are You Ready? (P-2157, 09/2020) | https://www.ready.gov/sites/default/files/2022-06/ready_are-you-ready-guide_simplified-chinese.pdf | same | usable | heat-stroke, carbon-monoxide, earthquake, nuclear-explosion, flood-return-home and 18 others |
-| EPA | https://www.epa.gov/lep/duandianyushineikongqizhiliang-iaq ; https://www.epa.gov/lep/jinjishijianyushineikongqizhiliang-iaq ; https://www.epa.gov/lep/radiation-protection-chinese-si ; https://www.epa.gov/system/files/documents/2022-09/EPA_Flood-Cleanup-Graphic_RF508_FV%20-%20CHS.pdf | https://www.epa.gov/web-policies-and-procedures/epa-disclaimers : "These documents may be freely distributed and used for non-commercial, scientific and educational purposes. Commercial use of the documents available from the EPA websites may be protected under the U.S. and Foreign Copyright Laws." | usable as a US federal work (§105), as the repo's en/es EPA cards already assume. **To confirm, C: the wording** | carbon-monoxide, cooking-without-power, generators, heating-without-power, candle-safety, keeping-home-cool, potassium-iodide, flood-cleanup-health, wildfire-smoke-ash |
+| EPA | https://www.epa.gov/lep/duandianyushineikongqizhiliang-iaq ; https://www.epa.gov/lep/jinjishijianyushineikongqizhiliang-iaq ; https://www.epa.gov/lep/radiation-protection-chinese-si ; https://www.epa.gov/system/files/documents/2022-09/EPA_Flood-Cleanup-Graphic_RF508_FV%20-%20CHS.pdf | https://www.epa.gov/web-policies-and-procedures/epa-disclaimers : "These documents may be freely distributed and used for non-commercial, scientific and educational purposes. Commercial use of the documents available from the EPA websites may be protected under the U.S. and Foreign Copyright Laws." | usable as a US federal work (§105), as the repo's en/es EPA cards already assume. See C below | carbon-monoxide, cooking-without-power, generators, heating-without-power, candle-safety, keeping-home-cool, potassium-iodide, flood-cleanup-health, wildfire-smoke-ash |
 | FDA | https://www.fda.gov/consumers/anquanshiyongxiaoduxishouye | https://www.fda.gov/about-fda/about-website/website-policies : "Unless otherwise noted, the contents of the FDA website (www.fda.gov) — both text and graphics — are not copyrighted. They are in the public domain and may be republished, reprinted and otherwise used freely by anyone without the need to obtain permission from FDA." | usable | handwashing |
 | Health Information Translations (HIT), emergency series | https://storage.googleapis.com/healthinfotranslations-pdfdocs/… (URL in each card) | Printed on each sheet: "Available for use as a public service without copyright restrictions at www.healthinfotranslations.org." | usable | carbon-monoxide, cooking-without-power, chemical-release, radiation-decontamination, candle-safety, disabilities-older, explosion, handwashing, texts-not-calls |
 | HIT, other sheets (HandWashing_SCH, Influenza_SCh, HeartAttack_SCH, Stroke_SCh, BottleFeeding_SCH, RedCross_Chart) | same site | Footer: "personal, non-commercial use only" | **no** | none |
@@ -57,11 +57,21 @@ That allows selling, excerpts and conversion. Works a page marks as needing cons
 | Mainland: 应急管理部, 中国红十字会 | no reuse terms found | ASK | - |
 | Mainland: 国家卫健委 (412), 国家疾控局 (timeout), 国家消防救援局 (405) | refused or no answer; not worked around, terms unread | ASK | - |
 
-**To confirm, A.** 119.gov.taipei also has a 版權宣告 (https://www.119.gov.taipei/cp.aspx?n=57B1C5124854DADF&s=64EA20DAECEA83A0)
-asking for consent outside fair use. The open declaration covers everything published on the site, for any use, and says no further permission is needed, so it is read as that consent. 7 cards depend on it.
+**A, settled 2026-12-20.** 119.gov.taipei also has a 版權宣告 (https://www.119.gov.taipei/cp.aspx?n=57B1C5124854DADF&s=64EA20DAECEA83A0)
+asking for consent outside fair use. The open declaration covers everything published on the site, for any use, and says no further permission is needed, so it is that consent: the notice asks for "同意或授權", and the declaration grants it for "所有資料與素材", for good ("不會嗣後撤回"). Its one
+exception is works the agency specially marks, and the source pages carry no such mark. 7 cards depend on it.
 
-**To confirm, B.** prepare.mnd.gov.tw licenses "所有資料與素材" of the site under 第1版, but the PDF handbook offered there
-forbids commercial use and changes. Only web-page text was used: air-raid, bleeding.
+**B, settled 2026-12-20.** prepare.mnd.gov.tw licenses "所有資料與素材" of the site under 第1版, but the PDF handbook offered there
+forbids commercial use and changes. Only web-page text was used: air-raid, bleeding. The policy page grants
+第1版 over everything 「臺灣全民安全指引」 publishes, for good.
+
+**C, EPA: settled in the US, open abroad.** The Chinese pages carry no copyright notice of their own, and US law gives federal
+works no copyright (17 U.S.C. §105). The same law's notes say that doesn't cover protection in other countries, and EPA's page
+says commercial use "may be protected under the U.S. and Foreign Copyright Laws". Only EPA can close that. The English and
+Spanish EPA cards stand on the same ground.
+
+**Attribution under 第1版.** The licence (https://data.gov.tw/license, 三(二)) counts as never granted without its 顯名聲明: agency,
+year, title, the set statement and the licence link. The 18 cards that use it carry all of them since 2026-12-20.
 
 ## 3. Who to ask for permission, most useful first
 
@@ -70,7 +80,7 @@ forbids commercial use and changes. Only web-page text was used: air-raid, bleed
 3. 中国红十字会 and 国家卫健委: mainland wording and 120 for all first aid.
 4. Hong Kong 消防處 and 衞生署; Singapore SCDF: full first-aid sets.
 5. 臺北榮總 poison centre: pesticide-poisoning, poisoning.
-6. EPA: confirm commercial use of its Chinese pages (C above).
+6. EPA: commercial use outside the US, for every language (C above).
 7. HIT: its stroke, heart attack, hand washing and bottle feeding sheets. Stroke Foundation (Australia): stroke sheet. NSW SES: flood and storm sheets.
 
 CDC, NZ NEMA and CPSC have Chinese pages that refused automated requests: open them in a normal browser first. CDC may fill

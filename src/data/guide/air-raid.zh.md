@@ -6,7 +6,7 @@ vital: yes
 health: no
 kind: excerpt
 source: 台湾国防部全民防卫动员署《台湾全民安全指引》 | 灾害应对：空袭应对原则 | https://prepare.mnd.gov.tw/emergency-responses | 20/12/2026 查阅
-licence: 资料来源：台湾国防部全民防卫动员署《台湾全民安全指引》〈灾害应对：空袭应对原则〉（https://prepare.mnd.gov.tw/emergency-responses），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾国防部全民防卫动员署 2026 《台湾全民安全指引》〈灾害应对：空袭应对原则〉（https://prepare.mnd.gov.tw/emergency-responses），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: explosion, shelter-in-place, radio-alerts, emergency-kit, bleeding, nuclear-explosion, radio-and-sirens
 keywords: 空袭, 防空警报, 警报声, 轰炸, 导弹, 导弹袭击, 无人机袭击, 火箭弹, 炮击, 爆炸声, 防空洞, 人防工程, 避难所, 地下室, 哪里躲避, 趴下, 双手抱头, 解除警报, 战争, 打仗了
 ---

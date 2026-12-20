@@ -1,6 +1,17 @@
 # Guide cards in Simplified Chinese: review notes
 
-70 cards (26 vital), 2026-12-20, all excerpts. No native speaker and no medic has read them yet.
+70 cards (26 vital), 2026-12-20, all excerpts. No medic has read them.
+
+**Desk check, 2026-12-20, by Claude, not a clinician.** The 26 vital cards were read in full and matched to their sources by
+`check-sources.mjs`; the seven to start with were also compared line by line with the English cards. Every emergency number was
+checked to turn into the reader's own. Two changes, both with official text only:
+- **burns**: the step "持续浸泡冷水30分钟" is out (`[…]`). It set no limit, while the other source, kept below it, says not to soak
+  large burns (risk of chilling).
+- **babies-heat**: NSW Health's heat-stroke signs added (fits, loss of consciousness, hot dry skin) with its "call at once".
+
+Nothing else found that would send someone the wrong way. The gaps below stay for a clinician, first of all:
+radiation-decontamination (no "don't scrub", no "cover wounds"), shock (says to get to hospital fast but gives no number to
+call), choking (no rescue breaths for an unconscious child).
 
 Two groups: 48 cards from Chinese editions published by US, Australian and Finnish bodies (already Simplified), and 22 from
 Taiwanese public bodies, whose Traditional text was converted character by character (the licence line of each card says so).
@@ -18,7 +29,7 @@ Vital cards in bold.
 |---|---|---|
 | **carbon-monoxide** | HIT + EPA + FEMA | "瓦斯炉" is a Taiwan/HK-leaning word for gas stove. No "don't go back in" |
 | **heat-stroke** | FEMA + NSW Health | Follows FEMA and the English card: nothing to drink in heat stroke. NSW's own heat-stroke advice (small sips if able, feet raised) was left out. FEMA says "可能需要紧急医疗" (may need), softer than the English card. Symptoms list both dry skin and heavy sweating. Heat exhaustion: "see a doctor at once if no better", while the English card sends everyone to a clinic |
-| **babies-heat** | NSW Health | Doesn't list seizures, loss of consciousness, or hot dry skin as emergency signs (the English card does). No "no water under 6 months" in so many words: it says breast milk needs no extra water |
+| **babies-heat** | NSW Health | Seizures, loss of consciousness and hot dry skin come from NSW Health's general heat sheet, which names babies as a risk group. No "no water under 6 months" in so many words: it says breast milk needs no extra water |
 | **cooking-without-power** | EPA + HIT + Ready.gov | EPA's sentences on vented appliances are left out and marked `[…]` |
 | **generators** | Ready.gov + EPA + Energy Safe Victoria | One dangerous mistranslation left out, see section 3 |
 | **earthquake** | Ready.gov + FEMA | The headings 伏地 / 掩护 / 抓牢 are ours; the page prints "爬下（或锁好）", "盖住", "扶好". China's usual advice differs in places (see section 4) |
@@ -56,7 +67,7 @@ Vital cards in bold.
 - **cpr-adult**: has the AED, full recoil, 30:2 and hands-only. Doesn't say: lie them on their back, second hand on top, straight arms, pinch the nose, gasping is not breathing.
 - **choking**: 5 back blows then abdominal thrusts. Doesn't give a number of thrusts; compressions at "about 100" a minute; for unconscious children English starts with rescue breaths; no check-up after thrusts. "大拇置" is the source's typo.
 - **bleeding**: pressure, tourniquet 5-8 cm above the wound and note the time, head, chest, objects left in. The neck and "press the chest wound lightly" lines are out (section 3). Two sources: one puts cloth on first, the other says never remove it.
-- **burns**: cooling 20-30 min, cover, no ointments. "泡" adds 30 min of soaking, but not for large or open burns. Says nothing on blisters or on chilling a child.
+- **burns**: cooling 20-30 min, cover, no ointments. Soaking ("泡") only with its "not for large burns" limit. Says nothing on blisters or on chilling a child.
 - **stroke**: smile/arms/speech, note the time, don't drive, call; mini-stroke. "3小時內" is when to reach hospital.
 - **heart-attack**: built from six MOHW news pages. Symptoms incl. arm pain, women's signs, don't drive, CPR+AED if they collapse. Not there: jaw/neck pain, angina vs heart attack. Some sentences open with weather or news, kept because sentences stay whole.
 - **high-rise-fire**: says go down when the way is clear of smoke, else close the door and seal it.

@@ -7,7 +7,7 @@ health: no
 kind: excerpt
 source: 台北市政府消防局防灾教育云 | 小火快逃、浓烟关门 | https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=113&TID=5 | 12/08/2021
 source: 台北市政府消防局 | 火灾发生时之逃生状况及方法？ | https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=6FB1F286840AC217 | 16/12/2026
-licence: 资料来源：台北市政府消防局防灾教育云〈小火快逃、浓烟关门〉（https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=113&TID=5），依政府网站资料开放宣告利用。资料来源：台北市政府消防局〈火灾发生时之逃生状况及方法？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=6FB1F286840AC217），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台北市政府消防局防灾教育云 2021 〈小火快逃、浓烟关门〉（https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=113&TID=5），依政府网站资料开放宣告利用。资料来源：台北市政府消防局 2026 〈火灾发生时之逃生状况及方法？〉（https://www.119.gov.taipei/News_Content.aspx?n=6EEFD6ACA51B8E33&sms=87415A8B9CE81B16&s=6FB1F286840AC217），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: house-fire, calling-112, distress-signals, wheelchair-users, disabilities-older, stuck-in-lift
 keywords: 高楼着火, 高层火灾, 大楼着火, 楼里着火, 办公楼火灾, 火灾逃生, 楼梯逃生, 安全出口, 疏散楼梯, 不要坐电梯, 电梯, 浓烟, 烟雾, 楼道有烟, 关门避难, 湿毛巾堵门缝, 被困火场, 窗口求救, 阳台, 跳楼, 119
 ---

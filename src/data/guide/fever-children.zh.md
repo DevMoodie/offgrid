@@ -7,7 +7,7 @@ health: yes
 kind: excerpt
 source: 台湾卫生福利部食品药物管理署 | 听说用酒精擦澡可以退烧，是真的吗？ | https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=24462 | 29/11/2022
 source: 台湾卫生福利部食品药物管理署 | 幼儿退烧正确给药 | https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=21499 | 03/12/2016
-licence: 资料来源：台湾卫生福利部食品药物管理署〈听说用酒精擦澡可以退烧，是真的吗？〉（https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=24462），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部食品药物管理署〈幼儿退烧正确给药〉（https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=21499），依政府资料开放授权条款－第1版利用。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
+licence: 资料来源：台湾卫生福利部食品药物管理署 2022 〈听说用酒精擦澡可以退烧，是真的吗？〉（https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=24462），依政府资料开放授权条款－第1版利用。资料来源：台湾卫生福利部食品药物管理署 2016 〈幼儿退烧正确给药〉（https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=21499），依政府资料开放授权条款－第1版利用。此开放资料依政府资料开放授权条款（Open Government Data License）进行公众释出，使用者于遵守本条款各项规定之前提下，得利用之。政府资料开放授权条款：https://data.gov.tw/license。由 Offgrid 节选。原文为繁体中文，已转换为简体字。
 see: pain-relievers, dehydration, seizures, caring-sick-person, child-medicine-doses
 keywords: 发烧, 小孩发烧, 宝宝发烧, 婴儿发烧, 孩子发热, 高烧, 38.5度, 39度, 退烧药, 物理降温, 酒精擦身, 冰枕, 手脚冰凉, 发抖, 热性惊厥, 发烧抽搐, 什么时候去医院, 精神不好
 ---
