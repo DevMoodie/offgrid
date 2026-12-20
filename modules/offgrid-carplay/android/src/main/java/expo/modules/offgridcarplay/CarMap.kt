@@ -1,7 +1,8 @@
 // The map on the car's screen (CarMapViewController.swift's twin). Android Auto gives a navigation app
 // a Surface to draw on, not a view: a VirtualDisplay on that surface shows a Presentation holding a
 // MapLibre MapView, with the style JS builds for the phone (the same offline PMTiles, glyphs and
-// sprites), the route line, the destination and the user's position. The host draws its templates
+// sprites; the phone's light map by day, the dark one on ink green at night), the route line, the
+// destination and the user's position in the phone's colours (CarColors, as on CarPlay). The host draws its templates
 // (buttons, maneuver card) on top, so the camera keeps the user inside the visible area it reports.
 // Following: course up and tilted while navigating, north up otherwise; a pan stops following until
 // "recentre" (a zoom doesn't). Position and camera are ours, from the platform's LocationManager.
@@ -164,7 +165,7 @@ class CarMap(private val car: CarContext) : SurfaceCallback {
     val m = map ?: return
     val json =
       styles?.let { if (car.isDarkMode) it.second else it.first }
-        ?: """{"version":8,"sources":{},"layers":[{"id":"background","type":"background","paint":{"background-color":"#d9d6cf"}}]}"""
+        ?: """{"version":8,"sources":{},"layers":[{"id":"background","type":"background","paint":{"background-color":"${CarColors.ground(car.isDarkMode)}"}}]}"""
     if (!force && json == appliedStyle) return
     appliedStyle = json
     m.setStyle(Style.Builder().fromJson(json)) {
@@ -325,20 +326,22 @@ class CarMap(private val car: CarContext) : SurfaceCallback {
   private fun drawLayers() {
     val style = map?.style ?: return
     if (!style.isFullyLoaded) return
-    val blue = "#2E80FA"
+    val night = car.isDarkMode
+    val accent = CarColors.accent(night)
+    val casing = CarColors.casing(night)
     val ahead = if (navigating) remainingRoute() else route
     val line = if (ahead.size > 1) Feature.fromGeometry(LineString.fromLngLats(ahead.map { Point.fromLngLat(it.longitude, it.latitude) })) else null
     source(style, "car-route", line) { id ->
       val width = { a: Float, b: Float -> Expression.interpolate(Expression.exponential(1.5f), Expression.zoom(), Expression.stop(10, a), Expression.stop(18, b)) }
       listOf(
         LineLayer("car-route-casing", id).withProperties(
-          PropertyFactory.lineColor("#0D4099"),
+          PropertyFactory.lineColor(casing),
           PropertyFactory.lineWidth(width(5f, 22f)),
           PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
           PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
         ),
         LineLayer("car-route", id).withProperties(
-          PropertyFactory.lineColor(blue),
+          PropertyFactory.lineColor(accent),
           PropertyFactory.lineWidth(width(3f, 16f)),
           PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
           PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
@@ -347,10 +350,16 @@ class CarMap(private val car: CarContext) : SurfaceCallback {
     }
     source(style, "car-destination", point(destination)) { id ->
       listOf(
+        CircleLayer("car-destination-ring", id).withProperties(
+          PropertyFactory.circleRadius(16f),
+          PropertyFactory.circleOpacity(0f),
+          PropertyFactory.circleStrokeColor(accent),
+          PropertyFactory.circleStrokeWidth(3f),
+        ),
         CircleLayer("car-destination", id).withProperties(
           PropertyFactory.circleRadius(9f),
-          PropertyFactory.circleColor("#E63333"),
-          PropertyFactory.circleStrokeColor("#FFFFFF"),
+          PropertyFactory.circleColor(accent),
+          PropertyFactory.circleStrokeColor(casing),
           PropertyFactory.circleStrokeWidth(3f),
         ),
       )
@@ -359,12 +368,12 @@ class CarMap(private val car: CarContext) : SurfaceCallback {
       listOf(
         CircleLayer("car-user-halo", id).withProperties(
           PropertyFactory.circleRadius(16f),
-          PropertyFactory.circleColor("#332E80FA"),
+          PropertyFactory.circleColor(CarColors.LOCATION_HALO),
           PropertyFactory.circlePitchAlignment(Property.CIRCLE_PITCH_ALIGNMENT_VIEWPORT),
         ),
         CircleLayer("car-user", id).withProperties(
           PropertyFactory.circleRadius(8f),
-          PropertyFactory.circleColor(blue),
+          PropertyFactory.circleColor(CarColors.LOCATION),
           PropertyFactory.circleStrokeColor("#FFFFFF"),
           PropertyFactory.circleStrokeWidth(3f),
           PropertyFactory.circlePitchAlignment(Property.CIRCLE_PITCH_ALIGNMENT_VIEWPORT),
@@ -396,4 +405,18 @@ class CarMap(private val car: CarContext) : SurfaceCallback {
     routeSegment = best.first
     return listOf(best.second) + route.subList(best.first + 1, route.size)
   }
+}
+
+/**
+ * The phone's map colours ("Trail", src/theme/tokens.ts and the Maps tab's layers), CarColors in CarMapViewController.swift's
+ * twin: keep them in step. By day the phone's; at night the orange one step brighter (4.1:1 on the ink ground, 2.8:1 before).
+ */
+private object CarColors {
+  fun accent(night: Boolean) = if (night) "#EA580C" else "#C2410C"
+  /** Around what is drawn on the map: the phone's surface by day, ink at night. */
+  fun casing(night: Boolean) = if (night) "#1D2B22" else "#E1E4D9"
+  /** The map's ground until JS sends the style: mapBg by day, ink at night (carplay.ts). */
+  fun ground(night: Boolean) = if (night) "#1D2B22" else "#E4E7DC"
+  const val LOCATION = "#2563EB"
+  const val LOCATION_HALO = "#332563EB"
 }

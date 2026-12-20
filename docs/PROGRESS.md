@@ -439,6 +439,21 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — CarPlay and Android Auto in the Trail look, day and night
+
+- The car screens still had Nomad Pocket's dark look (black panels, signal yellow route, destination and maneuver
+  symbols; Android Auto a blue route and a red destination). Now the phone's: by day the Maps tab's light map on
+  `mapBg`, the route blaze orange on a `surface` casing, the destination an orange dot in an orange ring, the user
+  `#2563EB`; the maneuver panel is the ink block, each symbol white on an orange tile, as the phone's banner beside
+  the map. At night (the car's own day/night) the dark flavor on `ink`, an ink casing and a brighter orange
+  (`#EA580C`, 4.1:1 on ink; the day orange has 2.8:1). The speed badge follows too.
+- `carplay.ts` sends a light and a dark style (it sent the dark one for both). The app is light only in Info.plist,
+  which the car's window could inherit: the window now takes its style from `CPSessionConfiguration.contentStyle`.
+- Checked: tsc, lint, unit tests; the changed Swift typechecks against the iOS SDK (stubbed MapLibre). **Not seen on a
+  car screen**: this Mac has no Xcode 26.x / iOS 26.5 simulator, which the CarPlay screen needs
+  (`scripts/carplay/carplay-sim.sh`); Kotlin not compiled (no Android prebuild here). Both are off in 1.0.0
+  (`with-carplay` `entitlement: false`, `with-android-auto` `enabled: false`): for a later release.
+
 ### 2026-12-20 — Store pages in 12 languages; Android Auto waits
 
 - Store texts for ar, de, es, fr, hi, ja, ko, ru, tr, ur, zh in `docs/store/locales/` (`python3 scripts/store-locales.py`
@@ -1474,9 +1489,9 @@ check and the release.
   `setCamera` (zoom as altitude) with the template's safe area as padding; without a trip it glides the same way
   north up. While following, the user is a view at the camera's centre (the phone's blue Navigation2 arrow, grey
   with a weak fix; a blue dot without a trip), no longer a layer that jumped at each fix.
-- The look: dark style always (the app is dark only), route yellow on a dark casing, destination a yellow dot in a
+- The look: dark style always (Nomad was dark only), route yellow on a dark casing, destination a yellow dot in a
   yellow ring, maneuver panel the app's dark surface with yellow symbols (`CarColors`). Android Auto gets the dark
-  style too (same JS); its map ignores the new fields.
+  style too (same JS); its map ignores the new fields. (Replaced by Offgrid's Trail look on 2026-12-20.)
 - Checked: `npm run e2e:carplay` 5/5 (Release build, CarPlay simulator); a simulated 12 m/s drive recorded off the
   car screen (`simctl io recordVideo --display=external`): frame-to-frame change never drops to zero (no stop at
   each fix). Pending: a real drive; the phone's navigation E2E (map-14/17) after the `FollowCamera` refactor.

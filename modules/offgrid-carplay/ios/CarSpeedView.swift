@@ -1,5 +1,6 @@
 // The speed on the car's map, as the phone's SpeedBadge draws it: the posted limit as a round sign
-// (white, red ring, black figures) above the GPS speed in a dark panel that turns red past the limit.
+// (white, red ring, black figures) above the GPS speed in a panel (the phone's tile by day, ink at
+// night) that turns red past the limit.
 // JS works out the numbers (carplay-core's carSpeed); this only draws them. It sits at the top
 // left of the map template's safe area, out of the system's panels and buttons: purely visual and
 // never touchable, which is what Apple allows over a navigation app's map (DTS on the developer
@@ -7,16 +8,17 @@
 import CoreText
 import UIKit
 
-/** The phone's sign and panel colours (src/theme/tokens.ts): keep them in step. */
+/** The phone's sign and panel colours (src/theme/tokens.ts): keep them in step. Night: ink with paper figures. */
 private enum SpeedColors {
   static let signFace = CarColors.hex(0xFFFFFF)
   static let signRing = CarColors.hex(0xD93D42)
   static let signText = CarColors.hex(0x18171B)
-  static let text = CarColors.hex(0xF2F2EF)
-  static let textSecondary = CarColors.hex(0x8F8F89)
-  static let border = CarColors.hex(0x232323)
-  static let danger = CarColors.hex(0xFF453A)
-  static let dangerSoft = CarColors.hex(0x3A1513)
+  static let panel = CarColors.dayNight(0xE1E4D9, 0x1D2B22)
+  static let text = CarColors.dayNight(0x1D2B22, 0xEEEFE8)
+  static let textSecondary = CarColors.dayNight(0x3F4D43, 0xA9AF9F)
+  static let border = CarColors.dayNight(0xCDD1C4, 0x3F4D43)
+  static let danger = CarColors.dayNight(0xB42318, 0xFF6B5E)
+  static let dangerSoft = CarColors.dayNight(0xF4D5CF, 0x3A1513)
 }
 
 final class CarSpeedView: UIView {
@@ -43,11 +45,9 @@ final class CarSpeedView: UIView {
     limitLabel.adjustsFontSizeToFitWidth = true
     limitLabel.minimumScaleFactor = 0.6
 
-    panel.backgroundColor = CarColors.surface
     panel.layer.borderWidth = 1
-    panel.layer.borderColor = SpeedColors.border.cgColor
     panel.layer.shadowColor = UIColor.black.cgColor
-    panel.layer.shadowOpacity = 0.5
+    panel.layer.shadowOpacity = 0.3
     panel.layer.shadowRadius = 8
     panel.layer.shadowOffset = CGSize(width: 0, height: 3)
     valueLabel.font = Self.font("SpaceGrotesk-Bold", 19, .semibold)
@@ -89,7 +89,16 @@ final class CarSpeedView: UIView {
 
   required init?(coder: NSCoder) { fatalError("not used") }
 
+  override func traitCollectionDidChange(_ previous: UITraitCollection?) {
+    super.traitCollectionDidChange(previous)
+    // A layer's colour doesn't follow day and night by itself.
+    if traitCollection.userInterfaceStyle != previous?.userInterfaceStyle { show(current) }
+  }
+
+  private var current: CarSpeed?
+
   func show(_ speed: CarSpeed?) {
+    current = speed
     guard let speed else {
       isHidden = true
       return
@@ -101,8 +110,8 @@ final class CarSpeedView: UIView {
     unitLabel.text = speed.unit
     valueLabel.textColor = speed.over ? SpeedColors.danger : SpeedColors.text
     unitLabel.textColor = speed.over ? SpeedColors.danger : SpeedColors.textSecondary
-    panel.backgroundColor = speed.over ? SpeedColors.dangerSoft : CarColors.surface
-    panel.layer.borderColor = (speed.over ? SpeedColors.danger : SpeedColors.border).cgColor
+    panel.backgroundColor = speed.over ? SpeedColors.dangerSoft : SpeedColors.panel
+    panel.layer.borderColor = (speed.over ? SpeedColors.danger : SpeedColors.border).resolvedColor(with: traitCollection).cgColor
   }
 
   private static func font(_ name: String, _ size: CGFloat, _ weight: UIFont.Weight) -> UIFont {

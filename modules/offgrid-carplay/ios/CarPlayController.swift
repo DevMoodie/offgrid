@@ -37,15 +37,23 @@ final class CarPlayController: NSObject, CPMapTemplateDelegate, CPSearchTemplate
   private lazy var endButton = mapButton("xmark") { CarPlayHub.shared.emit("onEnd") }
   /// Which set of map buttons is on the template (CarPlay shows at most four).
   private var navButtons: Bool?
+  /// The car's day and night (its headlights or its setting). The app is light only (Info.plist), which the car's
+  /// window could inherit and keep the map in day at night: the window takes its style from here instead.
+  private var sessionConfiguration: CPSessionConfiguration?
+  private weak var window: CPWindow?
 
   init(interface: CPInterfaceController, window: CPWindow) {
     self.interface = interface
     map = CarMapViewController()
+    self.window = window
     super.init()
     window.rootViewController = map
+    let configuration = CPSessionConfiguration(delegate: self)
+    sessionConfiguration = configuration
+    useCarStyle(configuration.contentStyle)
     mapTemplate.mapDelegate = self
-    // The phone's maneuver banner: the app's dark panel (CarPlay writes on it in white).
-    mapTemplate.guidanceBackgroundColor = CarColors.surface
+    // The phone's maneuver banner beside the map: the ink block, day and night (CarPlay writes on it in white).
+    mapTemplate.guidanceBackgroundColor = CarColors.ink
     mapTemplate.tripEstimateStyle = .dark
     // The map buttons stay when the bar hides (updateBarButtons hides it while navigating).
     mapTemplate.hidesButtonsWithNavigationBar = false
@@ -420,8 +428,8 @@ final class CarPlayController: NSObject, CPMapTemplateDelegate, CPSearchTemplate
     CPTravelEstimates(distanceRemaining: e.distance.measurement, timeRemaining: e.seconds)
   }
 
-  /// routing-core's ManeuverIcon as an SF Symbol, signal yellow on the dark panel like the phone's
-  /// banner; the straight-line arrow turned toward the target.
+  /// routing-core's ManeuverIcon as an SF Symbol, white on a rounded orange tile on the ink panel like the
+  /// phone's banner beside the map; the straight-line arrow turned toward the target.
   private func symbol(for icon: String, rotation: Double = 0) -> UIImage? {
     let names: [String: String] = [
       "start": "location.north.line.fill",
@@ -441,17 +449,25 @@ final class CarPlayController: NSObject, CPMapTemplateDelegate, CPSearchTemplate
     ]
     let config = UIImage.SymbolConfiguration(pointSize: 34, weight: .semibold)
     let image = UIImage(systemName: names[icon] ?? "arrow.up", withConfiguration: config) ?? UIImage(systemName: "arrow.up", withConfiguration: config)
-    guard let tinted = image?.withTintColor(CarColors.accent, renderingMode: .alwaysOriginal) else { return nil }
+    guard let tinted = image?.withTintColor(CarColors.onAccent, renderingMode: .alwaysOriginal) else { return nil }
     // Always drawn into a bitmap: CarPlay tinted some symbol images blue and left others as they were.
-    // Tight round the symbol when it isn't turned; turned inside a square, so a diagonal isn't clipped.
-    let size = rotation == 0 ? tinted.size : CGSize(width: max(tinted.size.width, tinted.size.height), height: max(tinted.size.width, tinted.size.height))
+    // A square tile, so a turned symbol isn't clipped. The panel is ink day and night: the day orange (5.2:1 under white).
+    let side = max(tinted.size.width, tinted.size.height) + 20
+    let size = CGSize(width: side, height: side)
     let format = UIGraphicsImageRendererFormat()
     format.scale = 3
     return UIGraphicsImageRenderer(size: size, format: format).image { ctx in
+      CarColors.accent.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)).setFill()
+      UIBezierPath(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: side * 0.26).fill()
       ctx.cgContext.translateBy(x: size.width / 2, y: size.height / 2)
       ctx.cgContext.rotate(by: rotation * .pi / 180)
       tinted.draw(in: CGRect(x: -tinted.size.width / 2, y: -tinted.size.height / 2, width: tinted.size.width, height: tinted.size.height))
     }
+  }
+
+  /// The map, its overlays and their colours follow the window's style (CarMapViewController.traitCollectionDidChange).
+  private func useCarStyle(_ style: CPContentStyle) {
+    window?.overrideUserInterfaceStyle = style.contains(.dark) ? .dark : .light
   }
 
   private func categoryIcon(_ id: String) -> String {
@@ -462,5 +478,11 @@ final class CarPlayController: NSObject, CPMapTemplateDelegate, CPSearchTemplate
     case "supplies": return "fuelpump"
     default: return "building.columns"
     }
+  }
+}
+
+extension CarPlayController: CPSessionConfigurationDelegate {
+  func sessionConfiguration(_ sessionConfiguration: CPSessionConfiguration, contentStyleChanged contentStyle: CPContentStyle) {
+    useCarStyle(contentStyle)
   }
 }

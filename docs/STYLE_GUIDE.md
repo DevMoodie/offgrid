@@ -8,8 +8,9 @@ signal yellow, corner marks and cut corners), which this fork no longer uses.
 
 **The app is light only.** `app.json` fixes `userInterfaceStyle: "light"`, there is no appearance setting,
 and the theme has one palette (`useTheme()` returns it; `scheme` is always `'light'`, so the map uses the light
-basemap flavor on the `mapBg` ground). CarPlay keeps its own dark map. The reader shows archives with its dark CSS
-(invert, media re-inverted) unless the person turns on **paper** (below).
+basemap flavor on the `mapBg` ground). CarPlay and Android Auto draw that map by day and, when the car turns to
+night, the dark flavor on `ink` with a brighter orange route (`docs/ARCHITECTURE.md`, CarPlay). The reader shows
+archives with its dark CSS (invert, media re-inverted) unless the person turns on **paper** (below).
 
 All tokens live in `src/theme/tokens.ts`. Never hard-code a color, size or radius in
 a screen — use the theme.

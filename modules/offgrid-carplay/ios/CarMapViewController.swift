@@ -1,6 +1,7 @@
 // The car map: MapLibre Native with the style JS builds for the phone (the same offline PMTiles,
-// glyphs and sprites, dark like the app), the route line, the destination and the user, drawn as
-// the phone's Maps tab draws them (CarColors). The system draws its templates (buttons, maneuver
+// glyphs and sprites; the phone's light map by day, the dark basemap on ink green at night, as the
+// car says), the route line, the destination and the user, drawn as the phone's Maps tab draws them
+// (CarColors). The system draws its templates (buttons, maneuver
 // panel) on top, so the camera keeps the user inside the map template's safe area.
 //
 // Following while navigating is the phone's camera: JS computes each move with follow-core (the
@@ -19,22 +20,32 @@ import CoreLocation
 import MapLibre
 import UIKit
 
-/** The phone's map colours (src/theme/tokens.ts and the Maps tab's layers): keep them in step. */
+/**
+ * The phone's map colours ("Trail", src/theme/tokens.ts and the Maps tab's layers): keep them in step. By day they
+ * are the phone's; at night (the car's dark mode) the same marks on the dark map, the orange one step brighter
+ * (Tailwind's orange-600): 4.1:1 against the ink ground, where the day orange has 2.8:1.
+ */
 enum CarColors {
   static func hex(_ rgb: UInt32, _ alpha: CGFloat = 1) -> UIColor {
     UIColor(red: CGFloat((rgb >> 16) & 0xFF) / 255, green: CGFloat((rgb >> 8) & 0xFF) / 255, blue: CGFloat(rgb & 0xFF) / 255, alpha: alpha)
   }
-  /** Signal yellow: the route, the destination, the maneuver symbols. */
-  static let accent = hex(0xFFD60A)
-  /** Panels, and the casing around what is drawn on the map. */
-  static let surface = hex(0x131313)
-  static let onAccent = hex(0x0C0C0C)
-  /** The user's position (puck and arrow). */
-  static let location = hex(0x4C8DF6)
-  /** The arrow with a rough or lost fix. */
-  static let weak = hex(0x5F5F5A)
-  /** The dark basemap's background (@protomaps/basemaps, dark flavour), until JS sends the style. */
-  static let mapBackground = "#34373d"
+  static func dayNight(_ day: UInt32, _ night: UInt32) -> UIColor {
+    UIColor { $0.userInterfaceStyle == .dark ? hex(night) : hex(day) }
+  }
+  /** Blaze orange (`accent`): the route, the destination, the maneuver symbol's tile. */
+  static let accent = dayNight(0xC2410C, 0xEA580C)
+  /** The casing around what is drawn on the map: the phone's `surface` by day, `ink` at night. */
+  static let casing = dayNight(0xE1E4D9, 0x1D2B22)
+  /** Ink green (`ink`): the maneuver panel, day and night, like the phone's banner beside the map. */
+  static let ink = hex(0x1D2B22)
+  /** `onAccent`: the maneuver symbol on its tile, the arrow's edge. */
+  static let onAccent = hex(0xFFFFFF)
+  /** The user's position (`location`: puck and arrow). */
+  static let location = hex(0x2563EB)
+  /** The arrow with a rough or lost fix (`textTertiary`, as FollowArrow draws it). */
+  static let weak = hex(0x56635A)
+  /** The map's ground until JS sends the style: the phone's `mapBg` by day, `ink` at night (carplay.ts). */
+  static func mapBackground(_ traits: UITraitCollection) -> String { traits.userInterfaceStyle == .dark ? "#1D2B22" : "#E4E7DC" }
 }
 
 final class CarMapViewController: UIViewController, MLNMapViewDelegate {
@@ -89,7 +100,7 @@ final class CarMapViewController: UIViewController, MLNMapViewDelegate {
     mapView = map
     // MapLibre's default style is a demo world map fetched from the internet: never. A plain
     // background until JS sends the offline style.
-    map.styleJSON = #"{"version":8,"sources":{},"layers":[{"id":"background","type":"background","paint":{"background-color":"\#(CarColors.mapBackground)"}}]}"#
+    map.styleJSON = #"{"version":8,"sources":{},"layers":[{"id":"background","type":"background","paint":{"background-color":"\#(CarColors.mapBackground(traitCollection))"}}]}"#
     for v in [dot, arrow] as [UIView] {
       v.isHidden = true
       v.isUserInteractionEnabled = false
@@ -132,7 +143,7 @@ final class CarMapViewController: UIViewController, MLNMapViewDelegate {
 
   override func traitCollectionDidChange(_ previous: UITraitCollection?) {
     super.traitCollectionDidChange(previous)
-    // JS sends the dark style for both (the app is dark only); kept so a light one would follow the car.
+    // Day and night follow the car (CarPlayController sets the window's style from the car's content style).
     if traitCollection.userInterfaceStyle != previous?.userInterfaceStyle { applyStyle() }
   }
 
@@ -487,13 +498,15 @@ final class CarMapViewController: UIViewController, MLNMapViewDelegate {
     let ahead = navigating ? remainingRoute() : route
     // MapLibre throws on a polyline with no points (the style loads before any route).
     let line = ahead.count > 1 ? MLNPolylineFeature(coordinates: ahead, count: UInt(ahead.count)) : nil
-    // The phone's route: yellow on a dark casing, the same widths.
+    // Layers are made once per style, and a change of day and night loads the other style: resolved here.
+    func color(_ c: UIColor) -> NSExpression { NSExpression(forConstantValue: c.resolvedColor(with: traitCollection)) }
+    // The phone's route: orange on a light casing (ink at night), the same widths.
     shape("car-route", line) { source in
       let casing = MLNLineStyleLayer(identifier: "car-route-casing", source: source)
-      casing.lineColor = NSExpression(forConstantValue: CarColors.surface)
+      casing.lineColor = color(CarColors.casing)
       casing.lineWidth = NSExpression(forConstantValue: 9)
       let fill = MLNLineStyleLayer(identifier: "car-route", source: source)
-      fill.lineColor = NSExpression(forConstantValue: CarColors.accent)
+      fill.lineColor = color(CarColors.accent)
       fill.lineWidth = NSExpression(forConstantValue: 5.5)
       for l in [casing, fill] {
         l.lineCap = NSExpression(forConstantValue: "round")
@@ -501,17 +514,17 @@ final class CarMapViewController: UIViewController, MLNMapViewDelegate {
       }
       return [casing, fill]
     }
-    // The phone's destination: a yellow dot inside a yellow ring.
+    // The phone's destination: an orange dot inside an orange ring.
     shape("car-destination", point(destination)) { source in
       let ring = MLNCircleStyleLayer(identifier: "car-destination-ring", source: source)
       ring.circleRadius = NSExpression(forConstantValue: 16)
       ring.circleOpacity = NSExpression(forConstantValue: 0)
-      ring.circleStrokeColor = NSExpression(forConstantValue: CarColors.accent)
+      ring.circleStrokeColor = color(CarColors.accent)
       ring.circleStrokeWidth = NSExpression(forConstantValue: 3)
       let dot = MLNCircleStyleLayer(identifier: "car-destination", source: source)
       dot.circleRadius = NSExpression(forConstantValue: 9)
-      dot.circleColor = NSExpression(forConstantValue: CarColors.accent)
-      dot.circleStrokeColor = NSExpression(forConstantValue: CarColors.surface)
+      dot.circleColor = color(CarColors.accent)
+      dot.circleStrokeColor = color(CarColors.casing)
       dot.circleStrokeWidth = NSExpression(forConstantValue: 3)
       return [ring, dot]
     }
@@ -574,7 +587,7 @@ final class CarMapViewController: UIViewController, MLNMapViewDelegate {
   }
 }
 
-/// The phone's navigation arrow (lucide's Navigation2, as FollowArrow draws it): blue with a dark
+/// The phone's navigation arrow (lucide's Navigation2, as FollowArrow draws it): blue with a white
 /// edge, grey with a rough or lost fix. Always points up: the map turns with the car.
 final class CarArrowView: UIView {
   private let shape = CAShapeLayer()
