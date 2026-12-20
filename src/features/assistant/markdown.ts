@@ -9,10 +9,13 @@ export type Inline =
   | { type: 'code'; text: string }
   | { type: 'cite'; n: number };
 
+/** `nested` holds the sub-lists written under the item. */
+export type ListItem = { children: Inline[]; nested: Block[] };
+
 export type Block =
   | { type: 'heading'; level: 1 | 2 | 3; children: Inline[] }
   | { type: 'paragraph'; children: Inline[] }
-  | { type: 'list'; ordered: boolean; start: number; items: Inline[][] }
+  | { type: 'list'; ordered: boolean; start: number; items: ListItem[] }
   | { type: 'code'; text: string; lang: string }
   | { type: 'quote'; children: Inline[] }
   | { type: 'rule' };
@@ -78,6 +81,7 @@ export function parseInline(src: string): Inline[] {
 
 const BULLET = /^\s*[-*•+]\s+(.*)$/;
 const ORDERED = /^\s*(\d{1,3})[.)]\s+(.*)$/;
+const indentOf = (line: string) => /^\s*/.exec(line)![0].replace(/\t/g, '    ').length;
 
 export function parseMarkdown(src: string): Block[] {
   const lines = src.replace(/\r\n?/g, '\n').split('\n');
@@ -131,19 +135,37 @@ export function parseMarkdown(src: string): Block[] {
       flush();
       const ordered = !b;
       const start = o ? Number(o[1]) : 1;
-      const items: string[] = [b ? b[1] : o![2]];
+      const indent = indentOf(line);
+      const items = [{ text: b ? b[1] : o![2], nested: [] as string[] }];
       while (i + 1 < lines.length) {
-        const nb = BULLET.exec(lines[i + 1]);
-        const no = ORDERED.exec(lines[i + 1]);
-        if (ordered ? no : nb) {
-          items.push(ordered ? no![2] : nb![1]);
+        // A blank line ends the list, unless a sub-list follows it.
+        let k = i + 1;
+        while (k < lines.length - 1 && !lines[k].trim()) k++;
+        const next = lines[k];
+        const nb = BULLET.exec(next);
+        const no = ORDERED.exec(next);
+        const item = items[items.length - 1];
+        if ((nb || no) && indentOf(next) >= indent + 2) {
+          item.nested.push(next);
+          i = k;
+        } else if (k > i + 1) {
+          break;
+        } else if (ordered ? no : nb) {
+          items.push({ text: ordered ? no![2] : nb![1], nested: [] });
           i++;
-        } else if (lines[i + 1].trim() && /^\s{2,}/.test(lines[i + 1])) {
-          // Continuation line of the previous item.
-          items[items.length - 1] += ` ${lines[++i].trim()}`;
+        } else if (!nb && !no && next.trim() && /^\s{2,}/.test(next)) {
+          // Continuation line of the previous item, or of its last sub-item.
+          if (item.nested.length) item.nested.push(next);
+          else item.text += ` ${next.trim()}`;
+          i++;
         } else break;
       }
-      blocks.push({ type: 'list', ordered, start, items: items.map(parseInline) });
+      blocks.push({
+        type: 'list',
+        ordered,
+        start,
+        items: items.map((it) => ({ children: parseInline(it.text), nested: parseMarkdown(it.nested.join('\n')) })),
+      });
       continue;
     }
     para.push(trimmed);
@@ -172,9 +194,8 @@ const inlineText = (nodes: Inline[]): string =>
     .replace(/[ \t]{2,}/g, ' ')
     .trim();
 
-/** Readable plain text of an answer for the clipboard: no Markdown syntax, no [n] citation markers. */
-export function toPlainText(src: string): string {
-  return parseMarkdown(src)
+const blocksText = (blocks: Block[]): string[] =>
+  blocks
     .map((b) => {
       switch (b.type) {
         case 'heading':
@@ -182,13 +203,21 @@ export function toPlainText(src: string): string {
         case 'quote':
           return inlineText(b.children);
         case 'list':
-          return b.items.map((it, i) => `${b.ordered ? `${b.start + i}.` : '•'} ${inlineText(it)}`).join('\n');
+          return b.items
+            .flatMap((it, i) => [
+              `${b.ordered ? `${b.start + i}.` : '•'} ${inlineText(it.children)}`,
+              ...blocksText(it.nested).map((t) => t.replace(/^/gm, '   ')),
+            ])
+            .join('\n');
         case 'code':
           return b.text;
         case 'rule':
           return '';
       }
     })
-    .filter(Boolean)
-    .join('\n\n');
+    .filter(Boolean);
+
+/** Readable plain text of an answer for the clipboard: no Markdown syntax, no [n] citation markers. */
+export function toPlainText(src: string): string {
+  return blocksText(parseMarkdown(src)).join('\n\n');
 }

@@ -37,7 +37,7 @@ test('blocks: headings, lists, code, paragraphs', () => {
   assert.equal(ordered.ordered, true);
   assert.equal(ordered.items.length, 2);
   const bullets = blocks[2] as Extract<(typeof blocks)[number], { type: 'list' }>;
-  assert.deepEqual(bullets.items[1], [{ type: 'text', text: 'dos sigue' }]);
+  assert.deepEqual(bullets.items[1], { children: [{ type: 'text', text: 'dos sigue' }], nested: [] });
   assert.deepEqual((blocks[3] as { text: string }).text, 'code();');
   assert.deepEqual((blocks[4] as { children: unknown }).children, [{ type: 'text', text: 'Fin del párrafo.' }]);
 });
@@ -53,4 +53,20 @@ test('unterminated code fence while streaming', () => {
 test('toPlainText strips syntax and citation markers', () => {
   const md = '## Agua\n\nHierve **el agua** un minuto [1].\n\n- Uno [1, 2]\n- Dos\n\n1. A\n2. B\n\n```\nx = 1\n```';
   assert.equal(toPlainText(md), 'Agua\n\nHierve el agua un minuto.\n\n• Uno\n• Dos\n\n1. A\n2. B\n\nx = 1');
+});
+
+test('nested bullets stay separate lines under their item', () => {
+  const md = '1. Compress:\n   - Baby\n   - Child\n     goes on\n2. Breathe\n\n   - Twice\n\n- Wet skin?\n  - Dry it\n    - With a cloth\n- Patches?\n  1. Peel';
+  const blocks = parseMarkdown(md);
+  assert.deepEqual(
+    blocks.map((b) => b.type === 'list' && [b.ordered, b.items.length]),
+    [
+      [true, 2],
+      [false, 2],
+    ],
+  );
+  assert.equal(
+    toPlainText(md),
+    '1. Compress:\n   • Baby\n   • Child goes on\n2. Breathe\n   • Twice\n\n• Wet skin?\n   • Dry it\n      • With a cloth\n• Patches?\n   1. Peel',
+  );
 });

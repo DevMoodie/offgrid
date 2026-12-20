@@ -439,6 +439,15 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Guide and assistant: nested bullets on their own indented lines
+
+`parseMarkdown` had no sub-lists: under a numbered step they were glued into its paragraph ("6. Compressions…: - Baby…
+- Child…"), under a bullet they came out at the same level. A list item now carries its nested lists (any depth, also
+after a blank line, as models write them), drawn indented by `ui/Markdown.tsx` and indented in the copied text. No card
+touched: over the 722 card texts only the 62 with nested bullets change, and only in layout (same words). Seen on an
+iPhone 18 Pro simulator in English: the child and adult CPR cards, and the child one as an assistant answer. Not looked at
+in a right-to-left language, in a model's own answer or on Android.
+
 ### 2026-12-20 — Emergency guide in Chinese, from official sources only
 
 - 70 of the 202 cards, 26 of them vital, the most of any added language: 48 from Chinese editions by US, Australian and Finnish
@@ -462,8 +471,7 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   carry the full attribution it requires (`docs/guide-review/zh.md`, `docs/guide-sources/zh.md`).
 
 **Pending:** a clinician's read of the vital Chinese cards; EPA's terms outside the US (every language). Beyond es/en the assistant doesn't search the guide's other cards (a suggested "What goes in an
-emergency kit?" finds nothing without a library), read map questions or, on Android, spot health questions. Nested bullets in a
-card run together in one paragraph, in every language.
+emergency kit?" finds nothing without a library), read map questions or, on Android, spot health questions.
 
 ### 2026-12-20 — Simplified Chinese (简体中文), the 12th language
 
