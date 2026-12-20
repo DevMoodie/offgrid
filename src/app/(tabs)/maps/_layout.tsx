@@ -3,15 +3,17 @@ import { Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useStackOptions } from '@/components/navigation';
+import { screenLayout } from '@/components/screen-layout';
 
 // Deep links into a sheet (Home → Emergencias) keep the map underneath.
-export const unstable_settings = { initialRouteName: 'index' };
+export const unstable_settings = { anchor: 'index' };
 
 export default function Layout() {
   const { t } = useTranslation('maps');
   const sheet = { presentation: 'formSheet', sheetGrabberVisible: true, headerShown: true } as const;
   return (
-    <Stack screenOptions={useStackOptions()}>
+    // The map itself goes edge to edge and moves only what floats over it.
+    <Stack screenOptions={useStackOptions()} screenLayout={(p) => (p.route.name === 'index' ? p.children : screenLayout(p))}>
       <Stack.Screen name="index" options={{ title: t('title'), headerShown: false }} />
       <Stack.Screen name="regions" options={{ ...sheet, title: t('regions.title'), sheetAllowedDetents: [0.6, 1] }} />
       <Stack.Screen name="pick" options={{ ...sheet, title: t('picker.title'), sheetAllowedDetents: [1] }} />

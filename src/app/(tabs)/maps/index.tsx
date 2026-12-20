@@ -387,7 +387,7 @@ export default function MapScreen() {
   const shift = 2 * userY - size.height;
   // Framing the trip: the free map between the top bar / banner and the panel (and the
   // "Recentrar" pill, there whenever navigating without following).
-  const tripPadding = { top: freeTop + space.lg, bottom: freeBottom + space.lg + (navigating ? 44 + space.md : 0), left: 48, right: 48 + 46 };
+  const tripPadding = { top: freeTop + space.lg, bottom: freeBottom + space.lg + (navigating ? 44 + space.md : 0), left: 48, right: 48 + 46 + insets.right };
 
   // Frame the whole route when the first one arrives and when the mode changes;
   // a reroute keeps the user's framing.
@@ -776,122 +776,125 @@ export default function MapScreen() {
       {style && arrived ? <FollowBeam x={size.width / 2} y={userY} mapBearing={bearing} /> : null}
       {style && arrived ? <FollowArrow x={size.width / 2} y={userY} rotation={northUp ? (travel ?? 0) : 0} /> : null}
 
-      {style && credit ? <MapCredit top={freeTop} /> : null}
+      {/* What floats over the map stays clear of a Duo's side strip; the map runs under it. */}
+      <View style={[StyleSheet.absoluteFill, { right: insets.right }]} pointerEvents="box-none">
+        {style && credit ? <MapCredit top={freeTop} /> : null}
 
-      {style && !navigating && !beside ? (
-        <PressableScale
-          testID="map-search"
-          accessibilityRole="search"
-          accessibilityLabel={t('controls.search')}
-          onPress={() => router.push('/maps/search')}
-          haptic="selection"
-          pressedScale={0.98}
-          style={[styles.search, { top, backgroundColor: colors.surfaceAlt, shadowColor: colors.shadow, borderColor: colors.border }]}>
-          {/* The map's main action: white label and a yellow magnifier, not a faint placeholder. */}
-          <Search size={18} color={colors.accent} strokeWidth={2.2} />
-          <Text variant="callout" numberOfLines={1} style={{ flex: 1 }}>
-            {t('search.placeholder')}
-          </Text>
-        </PressableScale>
-      ) : null}
-
-      {/* Navigating: under the maneuver banner, only what matters on the road. */}
-      <View style={[styles.controls, { top: navigating ? freeTop : top }]} pointerEvents="box-none">
-        {columns ? null : (
-          /* "SOS" in red reads as the emergency button at a glance; a siren icon on the map's grey didn't. */
-          <MapFab
-            testID="map-emergency"
-            accessibilityLabel={t('controls.emergency')}
-            onPress={() => router.push('/maps/emergency')}
-            style={{ backgroundColor: colors.danger, borderColor: colors.danger }}>
-            <Text variant="footnote" weight="800" color="onAccent" style={styles.sos}>
-              SOS
+        {style && !navigating && !beside ? (
+          <PressableScale
+            testID="map-search"
+            accessibilityRole="search"
+            accessibilityLabel={t('controls.search')}
+            onPress={() => router.push('/maps/search')}
+            haptic="selection"
+            pressedScale={0.98}
+            style={[styles.search, { top, backgroundColor: colors.surfaceAlt, shadowColor: colors.shadow, borderColor: colors.border }]}>
+            {/* The map's main action: white label and a yellow magnifier, not a faint placeholder. */}
+            <Search size={18} color={colors.accent} strokeWidth={2.2} />
+            <Text variant="callout" numberOfLines={1} style={{ flex: 1 }}>
+              {t('search.placeholder')}
             </Text>
-          </MapFab>
-        )}
-        {!navigating ? (
-          <>
-            <MapFab icon={Layers} accessibilityLabel={t('controls.regions')} onPress={() => router.push('/maps/regions')} />
-            <MapFab testID="map-points" accessibilityLabel={t('controls.points')} onPress={() => router.push('/maps/points')}>
-              <PointsGlyph off={!pointsShown || hiddenCategories.length >= EMERGENCY_CATEGORIES.length} />
+          </PressableScale>
+        ) : null}
+
+        {/* Navigating: under the maneuver banner, only what matters on the road. */}
+        <View style={[styles.controls, { top: navigating ? freeTop : top }]} pointerEvents="box-none">
+          {columns ? null : (
+            /* "SOS" in red reads as the emergency button at a glance; a siren icon on the map's grey didn't. */
+            <MapFab
+              testID="map-emergency"
+              accessibilityLabel={t('controls.emergency')}
+              onPress={() => router.push('/maps/emergency')}
+              style={{ backgroundColor: colors.danger, borderColor: colors.danger }}>
+              <Text variant="footnote" weight="800" color="onAccent" style={styles.sos}>
+                SOS
+              </Text>
             </MapFab>
-            <MapFab icon={MapPin} accessibilityLabel={t('controls.markers')} onPress={() => router.push('/maps/markers')} />
-          </>
-        ) : null}
-        {Math.abs(bearing) > 1 && !following ? (
-          <MapFab
-            accessibilityLabel={t('controls.north')}
-            onPress={north}>
-            <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-              <Navigation2 size={21} color={hues.medicine} fill={hues.medicine} strokeWidth={1.5} />
-            </View>
-          </MapFab>
-        ) : null}
-        {following ? (
-          // Where north is while the map turns with the user; pressed, the map stays north up.
-          <MapFab
-            testID="map-north-up"
-            accessibilityLabel={t('controls.northUp')}
-            selected={northUp}
-            onPress={() => setNorthUp(!northUp)}
-            style={northUp ? { borderColor: colors.accent, borderWidth: 2 } : undefined}>
-            <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-              <Navigation2 size={21} color={hues.medicine} fill={hues.medicine} strokeWidth={1.5} />
-            </View>
-          </MapFab>
-        ) : null}
-        {following ? (
-          <MapFab testID="map-overview" icon={Route} accessibilityLabel={t('controls.overview')} onPress={overview} />
-        ) : (
-          // Lit while the map follows the user (pressing it then does nothing), plain once they look elsewhere.
-          <MapFab
-            testID="map-locate"
-            accessibilityLabel={t('controls.locate')}
-            onPress={locate}
-            selected={trackUser}
-            style={trackUser ? { borderColor: colors.accent, borderWidth: 2 } : undefined}>
-            {locating ? (
-              <ActivityIndicator color={colors.accent} />
-            ) : trackUser ? (
-              <LocateFixed size={21} color={colors.accent} strokeWidth={2.4} />
-            ) : (
-              <Locate size={21} color={colors.text} strokeWidth={2} />
-            )}
-          </MapFab>
-        )}
-      </View>
-
-      {navigating ? <SpeedBadge bottom={freeBottom + (following ? 0 : 44 + space.sm)} /> : null}
-
-      {navigating && !following ? (
-        <PressableScale
-          testID="map-recenter"
-          accessibilityRole="button"
-          accessibilityLabel={t('controls.recenter')}
-          onPress={() => setTouchedFor(null)}
-          haptic="selection"
-          style={[
-            styles.recenter,
-            { bottom: freeBottom, backgroundColor: colors.surface, shadowColor: colors.shadow, borderColor: colors.border },
-          ]}>
-          <Navigation size={18} color={colors.location} fill={colors.location} />
-          <Text variant="callout">{t('controls.recenter')}</Text>
-        </PressableScale>
-      ) : null}
-
-      {target ? (
-        beside ? null : guidance
-      ) : selected ? (
-        <PlaceCard key={`${selected.lat},${selected.lon}`} place={selected} bottom={cardBottom} />
-      ) : preview ? (
-        <RoutePreviewCard preview={preview} bottom={cardBottom} />
-      ) : null}
-
-      {style && !regions.length && !target && !selected && !preview ? (
-        <View style={[styles.bottom, { bottom: cardBottom }]} pointerEvents="box-none">
-          <EmptyCard home={home} />
+          )}
+          {!navigating ? (
+            <>
+              <MapFab icon={Layers} accessibilityLabel={t('controls.regions')} onPress={() => router.push('/maps/regions')} />
+              <MapFab testID="map-points" accessibilityLabel={t('controls.points')} onPress={() => router.push('/maps/points')}>
+                <PointsGlyph off={!pointsShown || hiddenCategories.length >= EMERGENCY_CATEGORIES.length} />
+              </MapFab>
+              <MapFab icon={MapPin} accessibilityLabel={t('controls.markers')} onPress={() => router.push('/maps/markers')} />
+            </>
+          ) : null}
+          {Math.abs(bearing) > 1 && !following ? (
+            <MapFab
+              accessibilityLabel={t('controls.north')}
+              onPress={north}>
+              <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
+                <Navigation2 size={21} color={hues.medicine} fill={hues.medicine} strokeWidth={1.5} />
+              </View>
+            </MapFab>
+          ) : null}
+          {following ? (
+            // Where north is while the map turns with the user; pressed, the map stays north up.
+            <MapFab
+              testID="map-north-up"
+              accessibilityLabel={t('controls.northUp')}
+              selected={northUp}
+              onPress={() => setNorthUp(!northUp)}
+              style={northUp ? { borderColor: colors.accent, borderWidth: 2 } : undefined}>
+              <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
+                <Navigation2 size={21} color={hues.medicine} fill={hues.medicine} strokeWidth={1.5} />
+              </View>
+            </MapFab>
+          ) : null}
+          {following ? (
+            <MapFab testID="map-overview" icon={Route} accessibilityLabel={t('controls.overview')} onPress={overview} />
+          ) : (
+            // Lit while the map follows the user (pressing it then does nothing), plain once they look elsewhere.
+            <MapFab
+              testID="map-locate"
+              accessibilityLabel={t('controls.locate')}
+              onPress={locate}
+              selected={trackUser}
+              style={trackUser ? { borderColor: colors.accent, borderWidth: 2 } : undefined}>
+              {locating ? (
+                <ActivityIndicator color={colors.accent} />
+              ) : trackUser ? (
+                <LocateFixed size={21} color={colors.accent} strokeWidth={2.4} />
+              ) : (
+                <Locate size={21} color={colors.text} strokeWidth={2} />
+              )}
+            </MapFab>
+          )}
         </View>
-      ) : null}
+
+        {navigating ? <SpeedBadge bottom={freeBottom + (following ? 0 : 44 + space.sm)} /> : null}
+
+        {navigating && !following ? (
+          <PressableScale
+            testID="map-recenter"
+            accessibilityRole="button"
+            accessibilityLabel={t('controls.recenter')}
+            onPress={() => setTouchedFor(null)}
+            haptic="selection"
+            style={[
+              styles.recenter,
+              { bottom: freeBottom, backgroundColor: colors.surface, shadowColor: colors.shadow, borderColor: colors.border },
+            ]}>
+            <Navigation size={18} color={colors.location} fill={colors.location} />
+            <Text variant="callout">{t('controls.recenter')}</Text>
+          </PressableScale>
+        ) : null}
+
+        {target ? (
+          beside ? null : guidance
+        ) : selected ? (
+          <PlaceCard key={`${selected.lat},${selected.lon}`} place={selected} bottom={cardBottom} />
+        ) : preview ? (
+          <RoutePreviewCard preview={preview} bottom={cardBottom} />
+        ) : null}
+
+        {style && !regions.length && !target && !selected && !preview ? (
+          <View style={[styles.bottom, { bottom: cardBottom }]} pointerEvents="box-none">
+            <EmptyCard home={home} />
+          </View>
+        ) : null}
+      </View>
     </View>
   );
 
@@ -899,7 +902,7 @@ export default function MapScreen() {
     // The column comes first and the map second in every layout: opening a Duo or turning an iPad must not remount the map.
     <View style={[styles.root, { flexDirection: columns ? 'row' : 'column-reverse', backgroundColor: colors.bg }]}>
       {beside ? (
-        <View style={columns ? { width: pane } : styles.root}>
+        <View style={columns ? { width: pane } : [styles.root, { paddingLeft: space.sm, paddingRight: insets.right }]}>
           {guidance ?? (
             <>
               <Row gap={space.sm} style={{ paddingTop: top, paddingStart: rail ? space.sm : space.lg, paddingEnd: space.lg, paddingBottom: space.md }}>

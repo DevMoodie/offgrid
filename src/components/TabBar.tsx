@@ -57,7 +57,7 @@ export function TabBar({ children, style, ...rest }: React.ComponentProps<typeof
   }
   if (keyboard) return null;
   return (
-    <View style={{ backgroundColor: colors.bg, paddingBottom: Math.max(insets.bottom - space.sm, space.md), paddingTop: space.sm, paddingHorizontal: space.gutter }}>
+    <View style={{ backgroundColor: colors.bg, paddingBottom: Math.max(insets.bottom - space.sm, space.md), paddingTop: space.sm, paddingLeft: space.gutter, paddingRight: space.gutter + insets.right }}>
       <View {...rest} style={[styles.row, layout.column, style]}>
         <View style={[styles.bar, { backgroundColor: colors.surfaceAlt, borderColor: colors.border, shadowColor: colors.shadow }]}>{items}</View>
         {round}

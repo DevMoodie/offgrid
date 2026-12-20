@@ -1214,7 +1214,7 @@ moves once that has rendered: on Android a tracking camera pulls the map back to
 fix. "North" keeps following. Never with a trip on the map (`trackUser = tracking && !target`): the
 navigation camera below is ours, not this one.
 **Map screen extras**: search pill (opens `maps/search`), red Emergencias FAB
-(`maps/emergency`, also from a Home card via `unstable_settings.initialRouteName`), GeoJSON
+(`maps/emergency`, also from a Home card via `unstable_settings.anchor`), GeoJSON
 layers for emergency points (category colours, labels from z15, tap → place card), the
 selected place (ring), the route line and the straight guidance line; bottom `PlaceCard` (kind, operator/police
 force, ER badge, hours, distance, decimal + UTM, Llévame / Guardar / one Llamar button per phone

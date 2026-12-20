@@ -10,6 +10,7 @@ import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { setNavigatorReadyCheck, whenNavigatorReady } from '@/components/navigation';
+import { screenLayout } from '@/components/screen-layout';
 import { ToastHost } from '@/components/Toast';
 import { EmptyState } from '@/components/ui';
 import { bootstrap } from '@/features/bootstrap';
@@ -93,7 +94,9 @@ function App() {
             headerStyle: { backgroundColor: colors.bg },
             contentStyle: { backgroundColor: colors.bg },
             headerTintColor: colors.text,
-          }}>
+          }}
+          // The tabs' own stacks and the settings' do it for their screens.
+          screenLayout={(p) => (p.route.name === '(tabs)' || p.route.name === 'settings' ? p.children : screenLayout(p))}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
             name="downloads"

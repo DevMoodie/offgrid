@@ -208,6 +208,9 @@ in their feature (`features/catalog/DownloadButton`, `features/courses/CourseCar
   at the fold: nothing lies across it. `split`: only the guide's list beside the card, and Home in wider rows.
   `tableTop`: half open on a table with the fold across; a guide card shows one step at a time (`GuideSteps`, large type
   above, buttons below) and a trip puts the map above and its directions below.
+- **iPhone Duo's side strip.** Its camera and clock sit down the right side, as a right safe-area inset. Every `Stack`
+  passes `screenLayout` (`components/screen-layout.tsx`), so screens don't handle it. Only the map opts out, to run
+  under the strip: what floats over it goes inside the view that ends at `insets.right`.
 - **Other screens on a wide window:** content is a centred column of `layout.maxContentWidth` (720 pt).
   `Screen` does it; screens with their own `ScrollView`/`FlatList` spread `layout.column`
   into the content container style. Full-bleed content (map, reader) stays full width.

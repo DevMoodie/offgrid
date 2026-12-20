@@ -446,14 +446,20 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   fold, which the new module `nomad-fold` reads. Half open on a table: a guide card one step at a time, and a trip with
   the map above and its directions below.
 - Seen running: iPad Pro 11" on its side and upright, turned in the middle of a trip; an Android tablet (1280 × 800 dp)
-  both ways; an Android foldable open, turned, half open and closed. **Not seen yet: iPhone Duo**, and the trip half
-  open on a table.
+  both ways; an Android foldable open, turned, half open and closed; iPhone Duo (simulator) closed, half open, open and
+  turned, with a trip carried over as it opened and then half open on a table.
+- iPhone Duo keeps its camera and clock in a strip down the right side (an 84 pt right inset, no top one). It covered
+  the settings button on Home, text in the setup and the map's first buttons. `components/screen-layout.tsx`, the
+  `screenLayout` of every stack, keeps screens clear of it, measured where each one really is; the map runs under it and
+  moves only its buttons and cards. **Not seen yet with that wrapper: an ordinary iPhone, an iPad and Android**, and the
+  Library on the Duo.
 - Bugs found on the way, on phones too:
   - Home kept the old emergency number after a change of country until a restart: the React Compiler caches a call
     without arguments for good. `emergencyNumber()` now gets the two countries it depends on.
   - A link from another tab into a tab not opened yet (Home's "Emergency services nearby", its readiness rows, the
     guide, the assistant's map answers, the search) left its page as the tab's only one, with no way back to the map
-    or the Library. They pass `withAnchor: true`, and every tab's stack has an `initialRouteName`.
+    or the Library. They pass `withAnchor: true`, and Maps, Library and the assistant set
+    `unstable_settings.anchor`.
   - Android: the model button in the assistant's header had square corners. Home's drawn map stopped short of the
     tile's right and bottom edges.
 

@@ -74,7 +74,7 @@ function ToastPill() {
       exiting={FadeOutDown.duration(200)}
       pointerEvents="none"
       accessibilityLiveRegion="polite"
-      style={[styles.toast, { bottom, backgroundColor: colors.ink, shadowColor: colors.shadow }]}>
+      style={[styles.toast, { bottom, right: space.gutter + insets.right, backgroundColor: colors.ink, shadowColor: colors.shadow }]}>
       <View style={[styles.badge, { backgroundColor: colors.accent }]}>
         <Check size={14} color={colors.onAccent} strokeWidth={3} />
       </View>
