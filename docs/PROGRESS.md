@@ -478,6 +478,16 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 **Pending:** not tried with a real model (Apple's was unavailable on the Mac, no `llama-server`) or in the app. Outside es/en, checked and left as it is:
 - Map questions: none of 50 typed ones is understood, and a model's map call is dropped too (`intentFromModel` wants es/en words).
 
+### 2026-12-20 — Alerts server: the rate limit can't be dodged
+
+- The limits per IP read `req.ip`, the first `X-Forwarded-For` address, which the caller writes: a new made-up address
+  each time had no limit. `callerIp()` takes the last one, which Google's front end appends (checked on the deployed
+  server, on both its URLs); IPv6 counts by /64. Deployed and tried live: 63 requests with 63 made-up addresses, 60
+  let through, then 429.
+- The whole pushed history (541 commits, branches, tags) searched for keys: none, nor the real APNs, test-push or
+  Firebase values.
+
+
 ### 2026-12-20 — Guide and assistant: nested bullets on their own indented lines
 
 `parseMarkdown` had no sub-lists: under a numbered step they were glued into its paragraph ("6. Compressions…: - Baby…

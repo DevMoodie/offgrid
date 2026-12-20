@@ -1672,7 +1672,7 @@ region `europe-west1`, one instance at most. `server/firebase.json` deploys it w
   keeps checking GDACS); elsewhere GDACS + quakes. Alerts of the sources the phone checks itself, issued before it
   registered here (`seededAt`), are recorded without a push; MeteoAlarm, which only the server reads, is pushed at
   once. A MeteoAlarm push body ends with the issuing service and the time of issue (MeteoAlarm's terms).
-- `api` (`api.ts`): `POST /v1/register` (checked body, 60/h per IP; works out the zones of a new or moved cell;
+- `api` (`api.ts`): `POST /v1/register` (checked body, 60/h per IP, the last `X-Forwarded-For` address: the first is whatever the caller says; works out the zones of a new or moved cell;
   answers the sources it pushes and the zones), `DELETE /v1/register` (tombstone), `POST /v1/alerts` (body
   `{token}`: the MeteoAlarm warnings covering that row's cell, with their CAP's texts and issuer; 240/h per IP; the
   phone has no region shapes), `GET /health` (one Firestore read, shared for 20 s; 503 when the last poll is over

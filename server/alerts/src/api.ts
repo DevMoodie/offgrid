@@ -40,6 +40,18 @@ function limited(kind: keyof typeof LIMITS, ip: string, now: number): boolean {
   return recent.length > LIMITS[kind];
 }
 
+/**
+ * Who is asking, for the limits. Google's front end appends the address that really connected to X-Forwarded-For, so only
+ * the last one counts: `req.ip` is the first, which the caller can make up. IPv6 by /64, what one connection usually has.
+ */
+export function callerIp(forwarded: string | undefined, fallback: string | undefined): string {
+  const ip = forwarded?.split(',').pop()?.trim() || fallback || 'unknown';
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [head, tail] = ip.split('::').map((part) => part.split(':').filter(Boolean));
+  const groups = tail ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
+  return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':');
+}
+
 /** The cell's zones for the sources that name zones (NWS in the US, MeteoAlarm's EMMA regions in Europe). */
 async function zonesOf(cell: Registration['cell'], country: string | null): Promise<string[]> {
   if (country === 'us') return nwsZonesOf(cell);
@@ -113,6 +125,7 @@ export function parseRegistration(b: Record<string, unknown>): Omit<Registration
 
 export async function handle(req: Request, secrets: { testPush: string; apns: () => ApnsKey }): Promise<Reply> {
   const now = Date.now();
+  const ip = callerIp(req.get('x-forwarded-for'), req.ip);
   const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
 
   if (req.method === 'GET' && req.path === '/health') {
@@ -124,7 +137,7 @@ export async function handle(req: Request, secrets: { testPush: string; apns: ()
   }
 
   if (req.path === '/v1/register' && (req.method === 'POST' || req.method === 'DELETE')) {
-    if (limited('register', req.ip ?? 'unknown', now)) return reply(429, { error: 'too many requests' });
+    if (limited('register', ip, now)) return reply(429, { error: 'too many requests' });
     if (req.method === 'DELETE') {
       if (typeof body.token !== 'string' || body.token.length > 4096) return reply(400, { error: 'token' });
       await buryReg(regId(body.token), now);
@@ -151,7 +164,7 @@ export async function handle(req: Request, secrets: { testPush: string; apns: ()
   }
 
   if (req.method === 'POST' && req.path === '/v1/alerts') {
-    if (limited('alerts', req.ip ?? 'unknown', now)) return reply(429, { error: 'too many requests' });
+    if (limited('alerts', ip, now)) return reply(429, { error: 'too many requests' });
     if (typeof body.token !== 'string' || body.token.length > 4096) return reply(400, { error: 'token' });
     const reg = await getReg(regId(body.token));
     if (!reg) return reply(404, { error: 'not registered' });
