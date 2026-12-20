@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { alertsOfAemetBundle, parseEccc, parseMeteoalarmAtom, parseNws, parseUsgs, xmlFilesOfTarGz, type Alert } from './core.ts';
+import { alertsOfAemetBundle, parseEccc, parseMeteoalarmAtom, parseNws, parseUsgs, wordsFor, xmlFilesOfTarGz, type Alert } from './core.ts';
 import { coversCell, matching, plan, pushedSources, snapCell, type Registration } from './match.ts';
 
 const fixture = (name: string) => readFileSync(new URL(`../../../src/features/alerts/fixtures/${name}`, import.meta.url));
@@ -142,4 +142,12 @@ test('a quake near the cell is pushed with distance; quakes off or far away are 
   assert.equal(plan(usgs, { ...near, prefs: { minLevel: 'orange', quakes: false } }, now).pushes.length, 0);
   const far = { ...near, cell: snapCell({ lat: q.point!.lat > 0 ? q.point!.lat - 30 : q.point!.lat + 30, lon: q.point!.lon }) };
   assert.equal(plan(usgs, far, now).pushes.length, (q.mag ?? 0) >= 6 ? p.length : 0);
+});
+
+test('words in Chinese, which has no singular, and English for a language the server lacks', () => {
+  const zh = wordsFor('zh', 'Asia/Shanghai');
+  assert.equal(zh.lang, 'zh');
+  assert.equal(zh.t('alerts:notifyMore', { count: 1 }), '另有 1 条官方预警');
+  assert.equal(zh.t('alerts:warningTitle', { level: zh.t('alerts:levelName.orange'), what: zh.t('alerts:hazard.wind') }), '橙色预警 · 大风');
+  assert.equal(wordsFor('ko', undefined).lang, 'en');
 });

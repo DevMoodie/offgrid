@@ -448,6 +448,8 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 - PingFang SC named on iOS, so Chinese never takes Japanese glyph shapes; Android uses the system font.
 - Directions: Valhalla has no Chinese, so `maps/directions-zh.ts` writes them, shown and spoken (zh-CN voice).
 - Vital-question patterns for the 74 emergencies, each with a test, and 24 ordinary questions that must open no card.
+- The alerts server words its pushes in Chinese too (`server/alerts/src/core.ts`), once deployed; the other eight languages
+  still get English.
 - In mainland China a guide card that isn't about health now gives 119, 120 and 110 (in English cards too): it said to call
   120, which only sends ambulances, for a fire.
 
