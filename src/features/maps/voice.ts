@@ -13,7 +13,7 @@ import { useSettings } from '@/stores/settings';
 
 import NomadVoice from '../../../modules/nomad-voice';
 import { useGuidance } from './guidance';
-import { speedLimitAt, valhallaLanguage, type Route } from './routing-core';
+import { speedLimitAt, directionsLocale, type Route } from './routing-core';
 import { SPEED_WATCH, watchSpeed } from './speed-core';
 import { isNewWay, keysOf, lowerFirst, nextCue, spokenDistance, START_KEY } from './voice-core';
 
@@ -29,8 +29,8 @@ let speedWatch = SPEED_WATCH;
 let chimedAt = 0;
 const CHIME_MS = 400;
 
-/** The directions' locale (routing-core valhallaLanguage): the phrases around them and the voice follow it. */
-const voiceLanguage = () => valhallaLanguage(i18n.language);
+/** The directions' locale (routing-core directionsLocale): the phrases around them and the voice follow it. */
+const voiceLanguage = () => directionsLocale(i18n.language);
 const voiceLng = () => voiceLanguage().slice(0, 2);
 
 /** One sentence spoken now (the assistant's map answer to a dictated question). Silent without a voice for the language. */

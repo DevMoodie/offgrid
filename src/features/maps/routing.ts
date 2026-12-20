@@ -204,7 +204,7 @@ async function openPack(pack: RoutePackItem) {
 
 async function routeIn(pack: RoutePackItem, input: Omit<RouteRequestInput, 'language'>): Promise<Route> {
   await openPack(pack);
-  const route = parseRoute(await NomadRoute.route(routeRequest({ ...input, language: i18n.language })), input.costing);
+  const route = parseRoute(await NomadRoute.route(routeRequest({ ...input, language: i18n.language })), input.costing, i18n.language);
   // By car, the posted limits along it, from the same pack while it's open (the speed sign while
   // driving). Without them the trip goes on; no sign is shown.
   if (input.costing !== 'auto' || route.shape.length < 2) return route;

@@ -15,7 +15,8 @@
         "ur": "طبی لائبریری",
         "hi": "मेडिकल लाइब्रेरी",
         "ja": "医学ライブラリ",
-        "ko": "의학 자료실"
+        "ko": "의학 자료실",
+        "zh": "医学资料库"
       },
       "description": {
         "es": "Libros y guías de medicina de campo y de emergencia.",
@@ -28,7 +29,8 @@
         "ur": "میدانی اور ایمرجنسی طب کی کتابیں اور گائیڈز۔",
         "hi": "फ़ील्ड और आपातकालीन चिकित्सा की किताबें और गाइड।",
         "ja": "野外医療・救急医療の書籍とガイド。",
-        "ko": "야전 의학과 응급 의학 서적 및 가이드."
+        "ko": "야전 의학과 응급 의학 서적 및 가이드.",
+        "zh": "野外医学和急救医学书籍与指南。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim",
@@ -51,7 +53,8 @@
         "ur": "NHS ادویات A تا Z",
         "hi": "NHS दवाएं A से Z",
         "ja": "NHS 医薬品A–Z",
-        "ko": "NHS 의약품 A to Z"
+        "ko": "NHS 의약품 A to Z",
+        "zh": "NHS 药品大全（A–Z）"
       },
       "description": {
         "es": "Cómo funcionan los medicamentos, dosis, efectos secundarios e interacciones.",
@@ -64,7 +67,8 @@
         "ur": "ادویات کیسے کام کرتی ہیں، خوراک، مضر اثرات اور باہمی تعامل۔",
         "hi": "दवाएं कैसे काम करती हैं, खुराक, साइड इफ़ेक्ट और दूसरी दवाओं के साथ असर।",
         "ja": "薬の働き、用量、副作用、飲み合わせ。",
-        "ko": "약의 작용, 용량, 부작용, 상호작용."
+        "ko": "약의 작용, 용량, 부작용, 상호작용.",
+        "zh": "药物的作用、剂量、副作用和相互作用。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim",
@@ -87,7 +91,8 @@
         "ur": "عسکری طب",
         "hi": "सैन्य चिकित्सा",
         "ja": "軍事医学",
-        "ko": "군 의학"
+        "ko": "군 의학",
+        "zh": "军事医学"
       },
       "description": {
         "es": "Manuales de medicina táctica y de campaña.",
@@ -100,7 +105,8 @@
         "ur": "جنگی اور میدانی طب کے مینوئل۔",
         "hi": "टैक्टिकल और फ़ील्ड चिकित्सा के मैनुअल।",
         "ja": "戦術医療・野外医療のマニュアル。",
-        "ko": "전술 의학 및 야전 의학 교범."
+        "ko": "전술 의학 및 야전 의학 교범.",
+        "zh": "战术医学和野外医学手册。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-05.zim",
@@ -123,7 +129,8 @@
         "ur": "CDC: مسافروں کی صحت",
         "hi": "CDC यात्री स्वास्थ्य",
         "ja": "CDC 渡航者の健康",
-        "ko": "CDC 여행자 건강"
+        "ko": "CDC 여행자 건강",
+        "zh": "CDC 旅行者健康"
       },
       "description": {
         "es": "Prevención de enfermedades, salud en viajes y brotes, de los CDC de EE. UU.",
@@ -136,7 +143,8 @@
         "ur": "امریکی CDC کی جانب سے بیماریوں سے بچاؤ، سفر کے دوران صحت اور وباؤں کے بارے میں معلومات۔",
         "hi": "अमेरिकी CDC से बीमारियों से बचाव, यात्रा के दौरान सेहत और प्रकोप की जानकारी।",
         "ja": "米国CDCによる感染症予防、渡航時の健康、流行情報。",
-        "ko": "미국 CDC(질병통제예방센터)의 질병 예방, 여행 건강, 감염병 유행 정보."
+        "ko": "미국 CDC(질병통제예방센터)의 질병 예방, 여행 건강, 감염병 유행 정보.",
+        "zh": "美国疾病控制与预防中心（CDC）提供的疾病预防、旅行健康和疫情信息。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim",
@@ -159,7 +167,8 @@
         "ur": "MedlinePlus",
         "hi": "MedlinePlus",
         "ja": "MedlinePlus",
-        "ko": "MedlinePlus"
+        "ko": "MedlinePlus",
+        "zh": "MedlinePlus"
       },
       "description": {
         "es": "Enciclopedia de salud de los NIH: enfermedades, síntomas, fármacos y suplementos.",
@@ -172,7 +181,8 @@
         "ur": "NIH کا عام صارفین کے لیے صحت کا انسائیکلوپیڈیا: بیماریاں، طبی حالتیں، ادویات اور سپلیمنٹس۔",
         "hi": "आम लोगों के लिए NIH का स्वास्थ्य विश्वकोश: बीमारियां, स्थितियां, दवाएं और सप्लीमेंट।",
         "ja": "NIHの一般向け健康百科：病気、症状、薬、サプリメント。",
-        "ko": "NIH의 일반인용 건강 백과사전: 질병, 증상, 약, 보충제."
+        "ko": "NIH의 일반인용 건강 백과사전: 질병, 증상, 약, 보충제.",
+        "zh": "美国国立卫生研究院（NIH）的大众健康百科：疾病、病症、药物和膳食补充剂。"
       },
       "language": "en",
       "sameAs": "medlineplus",
@@ -196,7 +206,8 @@
         "ur": "WikiMed طبی انسائیکلوپیڈیا",
         "hi": "WikiMed मेडिकल विश्वकोश",
         "ja": "WikiMed 医学百科事典",
-        "ko": "WikiMed 의학 백과사전"
+        "ko": "WikiMed 의학 백과사전",
+        "zh": "WikiMed 医学百科"
       },
       "description": {
         "es": "Artículos médicos de Wikipedia en inglés, con imágenes.",
@@ -209,7 +220,8 @@
         "ur": "وکیپیڈیا سے منتخب طبی مضامین، تصاویر کے ساتھ۔",
         "hi": "विकिपीडिया से चुने गए चिकित्सा लेख, तस्वीरों के साथ।",
         "ja": "Wikipediaから厳選した医学記事（画像つき）。",
-        "ko": "Wikipedia에서 엄선한 의학 문서, 이미지 포함."
+        "ko": "Wikipedia에서 엄선한 의학 문서, 이미지 포함.",
+        "zh": "精选自维基百科的医学条目，含图片。"
       },
       "language": "en",
       "sameAs": "wikipedia_medicine",
@@ -233,7 +245,8 @@
         "ur": "LibreTexts طب",
         "hi": "LibreTexts चिकित्सा",
         "ja": "LibreTexts 医学",
-        "ko": "LibreTexts 의학"
+        "ko": "LibreTexts 의학",
+        "zh": "LibreTexts 医学"
       },
       "description": {
         "es": "Libros de texto abiertos de medicina y ciencias de la salud.",
@@ -246,7 +259,8 @@
         "ur": "طب اور صحت کے علوم کی اوپن نصابی کتب۔",
         "hi": "चिकित्सा और स्वास्थ्य विज्ञान की मुफ़्त पाठ्यपुस्तकें।",
         "ja": "オープンな医学・健康科学の教科書。",
-        "ko": "공개 의학 및 보건과학 교과서."
+        "ko": "공개 의학 및 보건과학 교과서.",
+        "zh": "开放的医学与健康科学教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_med_2025-01.zim",
@@ -271,7 +285,8 @@
         "ur": "LibrePathology",
         "hi": "LibrePathology",
         "ja": "LibrePathology",
-        "ko": "LibrePathology"
+        "ko": "LibrePathology",
+        "zh": "LibrePathology"
       },
       "description": {
         "es": "Referencia de anatomía patológica para identificar enfermedades.",
@@ -284,7 +299,8 @@
         "ur": "بیماریوں کی شناخت کے لیے پیتھالوجی کا حوالہ۔",
         "hi": "बीमारियों की पहचान के लिए पैथोलॉजी संदर्भ।",
         "ja": "病気の特定に役立つ病理学の資料。",
-        "ko": "질병 판별을 위한 병리학 참고 자료."
+        "ko": "질병 판별을 위한 병리학 참고 자료.",
+        "zh": "用于识别疾病的病理学参考资料。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/librepathology_en_all_maxi_2026-09.zim",
@@ -307,7 +323,8 @@
         "ur": "طبی وکیپیڈیا (ہسپانوی)",
         "hi": "मेडिकल विकिपीडिया (स्पेनिश)",
         "ja": "医学Wikipedia（スペイン語）",
-        "ko": "의학 Wikipedia(스페인어)"
+        "ko": "의학 Wikipedia(스페인어)",
+        "zh": "维基百科医学版（西班牙语）"
       },
       "description": {
         "es": "Más de 50 000 artículos de medicina y salud de Wikipedia en español, sin imágenes.",
@@ -320,7 +337,8 @@
         "ur": "ہسپانوی وکیپیڈیا سے طب اور صحت کے 50,000 سے زیادہ مضامین، صرف متن۔",
         "hi": "स्पेनिश विकिपीडिया से चिकित्सा और स्वास्थ्य के 50,000 से ज़्यादा लेख, सिर्फ़ टेक्स्ट।",
         "ja": "スペイン語版Wikipediaの医学・健康記事50,000件以上（テキストのみ）。",
-        "ko": "스페인어 Wikipedia의 의학·건강 문서 50,000개 이상, 텍스트만."
+        "ko": "스페인어 Wikipedia의 의학·건강 문서 50,000개 이상, 텍스트만.",
+        "zh": "西班牙语维基百科中超过 5 万篇医学与健康条目，仅文字。"
       },
       "language": "es",
       "sameAs": "wikipedia_medicine",
@@ -344,7 +362,8 @@
         "ur": "MedlinePlus (ہسپانوی)",
         "hi": "MedlinePlus (स्पेनिश)",
         "ja": "MedlinePlus（スペイン語）",
-        "ko": "MedlinePlus(스페인어)"
+        "ko": "MedlinePlus(스페인어)",
+        "zh": "MedlinePlus（西班牙语）"
       },
       "description": {
         "es": "Información de salud de la Biblioteca Nacional de Medicina de EE. UU.: enfermedades, medicamentos y pruebas.",
@@ -357,7 +376,8 @@
         "ur": "امریکی نیشنل لائبریری آف میڈیسن سے صحت کی معلومات: طبی حالتیں، ادویات اور ٹیسٹ۔",
         "hi": "अमेरिकी नेशनल लाइब्रेरी ऑफ़ मेडिसिन से स्वास्थ्य जानकारी: स्थितियां, दवाएं और जांचें।",
         "ja": "米国国立医学図書館の健康情報：病気、薬、検査。",
-        "ko": "미국 국립의학도서관의 건강 정보: 질환, 약, 검사."
+        "ko": "미국 국립의학도서관의 건강 정보: 질환, 약, 검사.",
+        "zh": "美国国家医学图书馆的健康信息：病症、药物和检查。"
       },
       "language": "es",
       "sameAs": "medlineplus",
@@ -381,7 +401,8 @@
         "ur": "TED: بیماریاں",
         "hi": "TED: बीमारियां",
         "ja": "TED：病気",
-        "ko": "TED: 질병"
+        "ko": "TED: 질병",
+        "zh": "TED：疾病"
       },
       "description": {
         "es": "Charlas TED sobre enfermedades, epidemias y tratamientos, con subtítulos en español.",
@@ -394,7 +415,8 @@
         "ur": "بیماریوں، وباؤں اور علاج پر TED تقاریر، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "बीमारियों, महामारियों और इलाज पर TED टॉक, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "病気、感染症の流行、治療についてのTEDトーク。多言語字幕つき。",
-        "ko": "질병, 감염병 유행, 치료에 관한 TED 강연, 다국어 자막 제공."
+        "ko": "질병, 감염병 유행, 치료에 관한 TED 강연, 다국어 자막 제공.",
+        "zh": "关于疾病、流行病和治疗的 TED 演讲，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_disease_2026-09.zim",
@@ -417,7 +439,8 @@
         "ur": "پانی کی صفائی کی لائبریری",
         "hi": "जल शुद्धिकरण लाइब्रेरी",
         "ja": "水処理ライブラリ",
-        "ko": "수처리 자료실"
+        "ko": "수처리 자료실",
+        "zh": "水处理资料库"
       },
       "description": {
         "es": "Cómo recoger, filtrar y potabilizar agua.",
@@ -430,7 +453,8 @@
         "ur": "پینے کا پانی جمع کرنا، چھاننا اور صاف کرنا۔",
         "hi": "पीने का पानी इकट्ठा करना, छानना और साफ़ करना।",
         "ja": "飲料水の確保、ろ過、浄化。",
-        "ko": "식수 모으기, 거르기, 정화하기."
+        "ko": "식수 모으기, 거르기, 정화하기.",
+        "zh": "饮用水的收集、过滤和净化。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim",
@@ -452,7 +476,8 @@
         "ur": "تیاری کرنے والوں کے لیے خوراک",
         "hi": "तैयारी करने वालों के लिए भोजन",
         "ja": "備える人のための食料",
-        "ko": "프레퍼를 위한 식량"
+        "ko": "프레퍼를 위한 식량",
+        "zh": "应急食品储备"
       },
       "description": {
         "es": "Recetas y técnicas para preparar y conservar alimentos.",
@@ -465,7 +490,8 @@
         "ur": "کھانا تیار کرنے اور محفوظ رکھنے کی ترکیبیں اور طریقے۔",
         "hi": "खाना बनाने और सुरक्षित रखने की रेसिपी और तरीके।",
         "ja": "食料の調理と保存のレシピと技術。",
-        "ko": "식품을 조리하고 보존하는 레시피와 기술."
+        "ko": "식품을 조리하고 보존하는 레시피와 기술.",
+        "zh": "食物制作与保存的食谱和方法。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/zimgit-food-preparation_en_2025-04.zim",
@@ -487,7 +513,8 @@
         "ur": "گرہوں کی لائبریری",
         "hi": "गांठों की लाइब्रेरी",
         "ja": "結び方ライブラリ",
-        "ko": "매듭 자료실"
+        "ko": "매듭 자료실",
+        "zh": "绳结大全"
       },
       "description": {
         "es": "Guías ilustradas de nudos, amarres, escalas y suturas.",
@@ -500,7 +527,8 @@
         "ur": "گرہوں، بندشوں، رسی کی سیڑھیوں اور ٹانکوں کی تصویری گائیڈز۔",
         "hi": "गांठों, बंधनों, सीढ़ियों और टांकों की चित्रों वाली गाइड।",
         "ja": "結び方、縛り方、縄ばしご、縫合の図解ガイド。",
-        "ko": "매듭, 결속, 사다리, 봉합에 관한 그림 가이드."
+        "ko": "매듭, 결속, 사다리, 봉합에 관한 그림 가이드.",
+        "zh": "绳结、捆扎、绳梯和缝合的图解指南。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim",
@@ -522,7 +550,8 @@
         "ur": "Canadian Prepper: سردیوں کی تیاری",
         "hi": "Canadian Prepper: सर्दियों की तैयारी",
         "ja": "Canadian Prepper：冬の備え",
-        "ko": "Canadian Prepper: 겨울 대비"
+        "ko": "Canadian Prepper: 겨울 대비",
+        "zh": "Canadian Prepper：冬季防备"
       },
       "description": {
         "es": "Vídeos sobre supervivencia en invierno y emergencias con frío extremo.",
@@ -535,7 +564,8 @@
         "ur": "سردیوں میں بقا اور شدید سردی کی ایمرجنسی کے لیے ویڈیو گائیڈز۔",
         "hi": "सर्दियों में सर्वाइवल और ठंड के मौसम की आपात स्थितियों के लिए वीडियो गाइड।",
         "ja": "冬のサバイバルと寒冷時の緊急事態についての動画ガイド。",
-        "ko": "겨울철 생존과 혹한 비상 상황을 위한 영상 가이드."
+        "ko": "겨울철 생존과 혹한 비상 상황을 위한 영상 가이드.",
+        "zh": "冬季生存和严寒紧急情况的视频指南。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/canadian-prepper_en_winterprepping_2026-08.zim",
@@ -557,7 +587,8 @@
         "ur": "Canadian Prepper: Bug Out Roll",
         "hi": "Canadian Prepper: Bug Out Roll",
         "ja": "Canadian Prepper：持ち出しロール",
-        "ko": "Canadian Prepper: 대피용 롤"
+        "ko": "Canadian Prepper: 대피용 롤",
+        "zh": "Canadian Prepper：撤离装备卷"
       },
       "description": {
         "es": "Vídeos sobre cómo elegir el equipo de tu mochila de evacuación.",
@@ -570,7 +601,8 @@
         "ur": "انخلا کے بیگ کے لیے ضروری سامان کا انتخاب۔",
         "hi": "अपने इमरजेंसी बैग (बग-आउट बैग) के लिए ज़रूरी सामान चुनना।",
         "ja": "非常用持ち出し袋に入れる必須装備の選び方。",
-        "ko": "대피 가방에 넣을 필수 장비 고르기."
+        "ko": "대피 가방에 넣을 필수 장비 고르기.",
+        "zh": "如何为应急包挑选必备装备。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/canadian-prepper_en_bugoutroll_2026-10.zim",
@@ -592,7 +624,8 @@
         "ur": "Ready.gov",
         "hi": "Ready.gov",
         "ja": "Ready.gov",
-        "ko": "Ready.gov"
+        "ko": "Ready.gov",
+        "zh": "Ready.gov"
       },
       "description": {
         "es": "Guía oficial de EE. UU. para planificar ante desastres: clima, incendios, evacuación y kits.",
@@ -605,7 +638,8 @@
         "ur": "آفات کے لیے امریکہ کی سرکاری منصوبہ بندی: موسم، آگ، انخلا کے منصوبے اور ایمرجنسی کٹس۔",
         "hi": "आपदाओं के लिए अमेरिका की आधिकारिक योजना: मौसम, आग, निकासी योजनाएं और आपातकालीन किट।",
         "ja": "米国政府の公式防災計画：気象、火災、避難計画、防災セット。",
-        "ko": "미국 정부 공식 재난 대비: 기상, 화재, 대피 계획, 비상용품."
+        "ko": "미국 정부 공식 재난 대비: 기상, 화재, 대피 계획, 비상용품.",
+        "zh": "美国官方防灾指南：天气、火灾、撤离计划和应急物资。"
       },
       "language": "en",
       "sameAs": "readygov",
@@ -628,7 +662,8 @@
         "ur": "The Great Outdoors سوال و جواب",
         "hi": "द ग्रेट आउटडोर्स सवाल-जवाब",
         "ja": "アウトドア Q&A",
-        "ko": "The Great Outdoors Q&A"
+        "ko": "The Great Outdoors Q&A",
+        "zh": "户外活动问答"
       },
       "description": {
         "es": "Preguntas y respuestas sobre senderismo, acampada, orientación y habilidades en la naturaleza.",
@@ -641,7 +676,8 @@
         "ur": "پیدل سفر، کیمپنگ، راستہ تلاش کرنے اور بیابان کی مہارتوں پر جواب شدہ سوالات۔",
         "hi": "हाइकिंग, कैंपिंग, रास्ता खोजने और जंगल में रहने के कौशल पर जवाब दिए गए सवाल।",
         "ja": "ハイキング、キャンプ、ナビゲーション、野外技術についての回答済みの質問。",
-        "ko": "하이킹, 캠핑, 길찾기, 야생 기술에 관한 질문과 답변."
+        "ko": "하이킹, 캠핑, 길찾기, 야생 기술에 관한 질문과 답변.",
+        "zh": "徒步、露营、导航和野外技能问答。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim",
@@ -663,7 +699,8 @@
         "ur": "شوقیہ ریڈیو سوال و جواب",
         "hi": "हैम रेडियो सवाल-जवाब",
         "ja": "アマチュア無線 Q&A",
-        "ko": "아마추어 무선 Q&A"
+        "ko": "아마추어 무선 Q&A",
+        "zh": "业余无线电问答"
       },
       "description": {
         "es": "Equipos de radio, antenas, licencias y comunicaciones de emergencia.",
@@ -676,7 +713,8 @@
         "ur": "ریڈیو آلات، اینٹینا، لائسنس اور ایمرجنسی رابطے۔",
         "hi": "रेडियो उपकरण, एंटीना, लाइसेंस और आपातकालीन संचार।",
         "ja": "無線機器、アンテナ、免許、非常通信。",
-        "ko": "무선 장비, 안테나, 자격증, 비상 통신."
+        "ko": "무선 장비, 안테나, 자격증, 비상 통신.",
+        "zh": "无线电设备、天线、执照和应急通信。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim",
@@ -698,7 +736,8 @@
         "ur": "Canadian Prepper: Bug Out Concepts",
         "hi": "Canadian Prepper: Bug Out Concepts",
         "ja": "Canadian Prepper：避難の考え方",
-        "ko": "Canadian Prepper: 대피 개념"
+        "ko": "Canadian Prepper: 대피 개념",
+        "zh": "Canadian Prepper：撤离理念"
       },
       "description": {
         "es": "Estrategias y planificación para evacuar en una emergencia.",
@@ -711,7 +750,8 @@
         "ur": "ایمرجنسی انخلا کی حکمت عملیاں اور منصوبہ بندی۔",
         "hi": "आपातकालीन निकासी की रणनीतियां और योजना।",
         "ja": "緊急避難の戦略と計画。",
-        "ko": "비상 대피 전략과 계획."
+        "ko": "비상 대피 전략과 계획.",
+        "zh": "紧急撤离的策略与规划。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/canadian-prepper_en_bugoutconcepts_2026-08.zim",
@@ -733,7 +773,8 @@
         "ur": "Urban Prepper",
         "hi": "Urban Prepper",
         "ja": "Urban Prepper",
-        "ko": "Urban Prepper"
+        "ko": "Urban Prepper",
+        "zh": "Urban Prepper"
       },
       "description": {
         "es": "Serie de vídeos sobre preparación ante emergencias en la ciudad.",
@@ -746,7 +787,8 @@
         "ur": "شہری علاقوں میں ایمرجنسی کی تیاری پر ویڈیو سیریز۔",
         "hi": "शहरों में आपात स्थिति की तैयारी पर वीडियो सीरीज़।",
         "ja": "都市での防災についての動画シリーズ。",
-        "ko": "도시 재난 대비에 관한 영상 시리즈."
+        "ko": "도시 재난 대비에 관한 영상 시리즈.",
+        "zh": "城市应急准备系列视频。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/urban-prepper_en_all_2026-08.zim",
@@ -768,7 +810,8 @@
         "ur": "Canadian Prepper: خوراک کی تیاری",
         "hi": "Canadian Prepper: भोजन की तैयारी",
         "ja": "Canadian Prepper：食料の備蓄",
-        "ko": "Canadian Prepper: 식량 대비"
+        "ko": "Canadian Prepper: 식량 대비",
+        "zh": "Canadian Prepper：食物储备"
       },
       "description": {
         "es": "Almacenamiento de alimentos a largo plazo y comidas de supervivencia.",
@@ -781,7 +824,8 @@
         "ur": "طویل مدت تک خوراک ذخیرہ کرنا اور بقا کے کھانے۔",
         "hi": "लंबे समय तक खाना जमा करके रखना और सर्वाइवल भोजन।",
         "ja": "食料の長期保存とサバイバル食。",
-        "ko": "장기 식량 보관과 생존 식단."
+        "ko": "장기 식량 보관과 생존 식단.",
+        "zh": "食物长期储存和应急餐食。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/canadian-prepper_en_preppingfood_2026-10.zim",
@@ -803,7 +847,8 @@
         "ur": "آفت کے بعد کے وسائل کی لائبریری",
         "hi": "आपदा के बाद की संसाधन लाइब्रेरी",
         "ja": "災害後の資料ライブラリ",
-        "ko": "재난 이후 자료실"
+        "ko": "재난 이후 자료실",
+        "zh": "灾后资料库"
       },
       "description": {
         "es": "Refugio, saneamiento, recuperación de materiales y reconstrucción tras un desastre.",
@@ -816,7 +861,8 @@
         "ur": "آفت کے بعد پناہ، صفائی ستھرائی، کارآمد سامان بچانا اور بحالی۔",
         "hi": "आपदा के बाद आश्रय, साफ़-सफ़ाई, बचा हुआ सामान निकालना और दोबारा खड़ा होना।",
         "ja": "災害後の避難所、衛生、資材の回収、復旧。",
-        "ko": "재난 이후의 대피처, 위생, 자재 회수, 복구."
+        "ko": "재난 이후의 대피처, 위생, 자재 회수, 복구.",
+        "zh": "灾后的栖身处、卫生、物资抢救和恢复。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim",
@@ -838,7 +884,8 @@
         "ur": "Hundred Rabbits",
         "hi": "Hundred Rabbits",
         "ja": "Hundred Rabbits",
-        "ko": "Hundred Rabbits"
+        "ko": "Hundred Rabbits",
+        "zh": "Hundred Rabbits"
       },
       "description": {
         "es": "Notas sobre vida low-tech: energía solar, agua, comida y reparaciones tras una década fuera de la red.",
@@ -851,7 +898,8 @@
         "ur": "سادہ ٹیکنالوجی والی زندگی پر عملی نوٹس — گرڈ سے ہٹ کر ایک دہائی کے تجربے سے شمسی توانائی، پانی، خوراک اور مرمت۔",
         "hi": "कम तकनीक वाले जीवन पर फ़ील्ड नोट्स — सौर ऊर्जा, पानी, भोजन और मरम्मत, ग्रिड से दूर बिताए एक दशक से।",
         "ja": "ローテクな暮らしの記録 — オフグリッドで10年過ごした経験から、太陽光、水、食料、修理について。",
-        "ko": "10년간의 오프그리드 생활에서 얻은 로우테크 생활 기록 — 태양광, 물, 식량, 수리."
+        "ko": "10년간의 오프그리드 생활에서 얻은 로우테크 생활 기록 — 태양광, 물, 식량, 수리.",
+        "zh": "低技术生活笔记：十年离网生活中的太阳能、用水、食物和维修经验。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/100r.co_en_all_2026-08.zim",
@@ -873,7 +921,8 @@
         "ur": "Project Gutenberg: عسکری سائنس",
         "hi": "Project Gutenberg: सैन्य विज्ञान",
         "ja": "Project Gutenberg：軍事学",
-        "ko": "Project Gutenberg: 군사학"
+        "ko": "Project Gutenberg: 군사학",
+        "zh": "古登堡计划：军事科学"
       },
       "description": {
         "es": "Clásicos de estrategia, táctica y manuales de campaña.",
@@ -886,7 +935,8 @@
         "ur": "کلاسیکی عسکری حکمت عملی، جنگی چالیں اور میدانی مینوئل۔",
         "hi": "सैन्य रणनीति, युक्तियों और फ़ील्ड मैनुअल की क्लासिक किताबें।",
         "ja": "古典的な軍事戦略、戦術、野外教範。",
-        "ko": "고전 군사 전략, 전술, 야전 교범."
+        "ko": "고전 군사 전략, 전술, 야전 교범.",
+        "zh": "经典军事战略、战术和野战手册。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-u_2026-03.zim",
@@ -908,7 +958,8 @@
         "ur": "CD3WD: موزوں ٹیکنالوجی",
         "hi": "CD3WD: उपयुक्त तकनीक",
         "ja": "CD3WD：適正技術",
-        "ko": "CD3WD: 적정 기술"
+        "ko": "CD3WD: 적정 기술",
+        "zh": "CD3WD：适用技术"
       },
       "description": {
         "es": "Guías prácticas de producción de alimentos, agua, construcción y fabricación a pequeña escala.",
@@ -921,7 +972,8 @@
         "ur": "خوراک کی پیداوار، پانی اور صفائی، تعمیرات اور گاؤں کی سطح پر تیاری کی عملی گائیڈز۔",
         "hi": "खाद्य उत्पादन, पानी और स्वच्छता, निर्माण और गांव के स्तर पर उत्पादन की व्यावहारिक गाइड।",
         "ja": "食料生産、上下水道と衛生、建設、村規模のものづくりの実用ガイド。",
-        "ko": "식량 생산, 상하수도와 위생, 건축, 마을 규모 제조에 관한 실용 가이드."
+        "ko": "식량 생산, 상하수도와 위생, 건축, 마을 규모 제조에 관한 실용 가이드.",
+        "zh": "粮食生产、供水与卫生、建筑和村镇小规模制造的实用指南。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/cd3wdproject.org_en_all_2025-11.zim",
@@ -943,7 +995,8 @@
         "ur": "WikiRoca (اسکاؤٹنگ، ہسپانوی)",
         "hi": "WikiRoca (स्काउटिंग, स्पेनिश)",
         "ja": "WikiRoca（スカウト、スペイン語）",
-        "ko": "WikiRoca(스카우트, 스페인어)"
+        "ko": "WikiRoca(스카우트, 스페인어)",
+        "zh": "WikiRoca（童军，西班牙语）"
       },
       "description": {
         "es": "Conocimiento scout en español: acampada, nudos, orientación, primeros auxilios y juegos.",
@@ -956,7 +1009,8 @@
         "ur": "ہسپانوی اسکاؤٹنگ وکی: کیمپنگ، گرہیں، سمت شناسی، ابتدائی طبی امداد اور کھیل۔",
         "hi": "स्पेनिश स्काउटिंग विकी: कैंपिंग, गांठें, दिशा-ज्ञान, प्राथमिक उपचार और खेल।",
         "ja": "スペイン語のスカウトwiki：キャンプ、結び方、オリエンテーリング、応急手当、ゲーム。",
-        "ko": "스페인어 스카우트 위키: 캠핑, 매듭, 오리엔티어링, 응급처치, 놀이."
+        "ko": "스페인어 스카우트 위키: 캠핑, 매듭, 오리엔티어링, 응급처치, 놀이.",
+        "zh": "西班牙语童军维基：露营、绳结、定向、急救和游戏。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/other/scoutwiki.org_es_all_maxi_2026-10.zim",
@@ -978,7 +1032,8 @@
         "ur": "Ready.gov (ہسپانوی)",
         "hi": "Ready.gov (स्पेनिश)",
         "ja": "Ready.gov（スペイン語）",
-        "ko": "Ready.gov(스페인어)"
+        "ko": "Ready.gov(스페인어)",
+        "zh": "Ready.gov（西班牙语）"
       },
       "description": {
         "es": "Guía oficial para prepararse ante desastres: kits de emergencia, planes familiares, clima extremo y evacuación.",
@@ -991,7 +1046,8 @@
         "ur": "آفات کی تیاری کے لیے ہسپانوی میں سرکاری رہنمائی: کٹس، خاندانی منصوبے، شدید موسم اور انخلا۔",
         "hi": "स्पेनिश में आपदा की तैयारी के लिए आधिकारिक मार्गदर्शन: किट, परिवार प्लान, खराब मौसम और निकासी।",
         "ja": "スペイン語の公式防災ガイド：防災セット、家族の防災計画、荒天、避難。",
-        "ko": "스페인어로 된 공식 재난 대비 안내: 비상용품, 가족 계획, 악천후, 대피."
+        "ko": "스페인어로 된 공식 재난 대비 안내: 비상용품, 가족 계획, 악천후, 대피.",
+        "zh": "西班牙语官方防灾指南：应急物资、家庭计划、恶劣天气和撤离。"
       },
       "language": "es",
       "sameAs": "readygov",
@@ -1014,7 +1070,8 @@
         "ur": "TED: پانی",
         "hi": "TED: पानी",
         "ja": "TED：水",
-        "ko": "TED: 물"
+        "ko": "TED: 물",
+        "zh": "TED：水"
       },
       "description": {
         "es": "Charlas TED sobre agua potable, escasez y saneamiento, con subtítulos en español.",
@@ -1027,7 +1084,8 @@
         "ur": "صاف پانی، پانی کی کمی اور صفائی ستھرائی پر TED تقاریر، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "साफ़ पानी, पानी की कमी और स्वच्छता पर TED टॉक, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "安全な水、水不足、衛生についてのTEDトーク。多言語字幕つき。",
-        "ko": "깨끗한 물, 물 부족, 위생에 관한 TED 강연, 다국어 자막 제공."
+        "ko": "깨끗한 물, 물 부족, 위생에 관한 TED 강연, 다국어 자막 제공.",
+        "zh": "关于清洁用水、缺水和卫生的 TED 演讲，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_water_2026-09.zim",
@@ -1049,7 +1107,8 @@
         "ur": "Wikibooks",
         "hi": "Wikibooks",
         "ja": "Wikibooks",
-        "ko": "Wikibooks"
+        "ko": "Wikibooks",
+        "zh": "维基教科书"
       },
       "description": {
         "es": "Libros de texto abiertos de matemáticas, ciencias, informática y más.",
@@ -1062,7 +1121,8 @@
         "ur": "ریاضی، سائنس، کمپیوٹنگ اور بہت کچھ پر اوپن نصابی کتب۔",
         "hi": "गणित, विज्ञान, कंप्यूटिंग और बहुत कुछ पर मुफ़्त पाठ्यपुस्तकें।",
         "ja": "数学、科学、コンピューターなどのオープンな教科書。",
-        "ko": "수학, 과학, 컴퓨터 등을 다루는 공개 교과서."
+        "ko": "수학, 과학, 컴퓨터 등을 다루는 공개 교과서.",
+        "zh": "开放教科书，涵盖数学、科学、计算机等。"
       },
       "language": "en",
       "sameAs": "wikibooks_nopic",
@@ -1085,7 +1145,8 @@
         "ur": "TED-Ed",
         "hi": "TED-Ed",
         "ja": "TED-Ed",
-        "ko": "TED-Ed"
+        "ko": "TED-Ed",
+        "zh": "TED-Ed"
       },
       "description": {
         "es": "Lecciones animadas de ciencia, historia, literatura y más, con subtítulos.",
@@ -1098,7 +1159,8 @@
         "ur": "سائنس، تاریخ، ادب اور بہت کچھ پر اینیمیٹڈ ویڈیو اسباق۔",
         "hi": "विज्ञान, इतिहास, साहित्य और बहुत कुछ पर एनिमेटेड वीडियो पाठ।",
         "ja": "科学、歴史、文学などのアニメーション動画レッスン。",
-        "ko": "과학, 역사, 문학 등에 관한 애니메이션 영상 강의."
+        "ko": "과학, 역사, 문학 등에 관한 애니메이션 영상 강의.",
+        "zh": "科学、历史、文学等主题的动画视频课。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_ted-ed_2026-09.zim",
@@ -1120,7 +1182,8 @@
         "ur": "Wikiversity",
         "hi": "Wikiversity",
         "ja": "Wikiversity",
-        "ko": "Wikiversity"
+        "ko": "Wikiversity",
+        "zh": "维基学院"
       },
       "description": {
         "es": "Tutoriales, cursos y materiales de aprendizaje para todos los niveles.",
@@ -1133,7 +1196,8 @@
         "ur": "ہر سطح کے لیے ٹیوٹوریلز، کورسز اور تعلیمی مواد۔",
         "hi": "हर स्तर के लिए ट्यूटोरियल, कोर्स और पढ़ाई की सामग्री।",
         "ja": "あらゆるレベル向けのチュートリアル、コース、学習教材。",
-        "ko": "모든 수준을 위한 튜토리얼, 강좌, 학습 자료."
+        "ko": "모든 수준을 위한 튜토리얼, 강좌, 학습 자료.",
+        "zh": "适合各种水平的教程、课程和学习资料。"
       },
       "language": "en",
       "sameAs": "wikiversity",
@@ -1158,7 +1222,8 @@
         "ur": "LibreTexts ریاضی",
         "hi": "LibreTexts गणित",
         "ja": "LibreTexts 数学",
-        "ko": "LibreTexts 수학"
+        "ko": "LibreTexts 수학",
+        "zh": "LibreTexts 数学"
       },
       "description": {
         "es": "Libros abiertos de matemáticas, del álgebra al cálculo.",
@@ -1171,7 +1236,8 @@
         "ur": "ریاضی کی اوپن نصابی کتب، الجبرا سے کیلکولس تک۔",
         "hi": "बीजगणित से कलन तक, गणित की मुफ़्त पाठ्यपुस्तकें।",
         "ja": "代数から微積分までのオープンな数学教科書。",
-        "ko": "대수학부터 미적분학까지 공개 수학 교과서."
+        "ko": "대수학부터 미적분학까지 공개 수학 교과서.",
+        "zh": "从代数到微积分的开放数学教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_math_2026-01.zim",
@@ -1195,7 +1261,8 @@
         "ur": "LibreTexts طبیعیات",
         "hi": "LibreTexts भौतिकी",
         "ja": "LibreTexts 物理学",
-        "ko": "LibreTexts 물리학"
+        "ko": "LibreTexts 물리학",
+        "zh": "LibreTexts 物理"
       },
       "description": {
         "es": "Cursos y libros de texto de física.",
@@ -1208,7 +1275,8 @@
         "ur": "طبیعیات کے کورسز اور نصابی کتب۔",
         "hi": "भौतिकी के कोर्स और पाठ्यपुस्तकें।",
         "ja": "物理学のコースと教科書。",
-        "ko": "물리학 강좌와 교과서."
+        "ko": "물리학 강좌와 교과서.",
+        "zh": "物理课程和教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_phys_2026-01.zim",
@@ -1232,7 +1300,8 @@
         "ur": "LibreTexts کیمیا",
         "hi": "LibreTexts रसायन विज्ञान",
         "ja": "LibreTexts 化学",
-        "ko": "LibreTexts 화학"
+        "ko": "LibreTexts 화학",
+        "zh": "LibreTexts 化学"
       },
       "description": {
         "es": "Cursos y libros de texto de química.",
@@ -1245,7 +1314,8 @@
         "ur": "کیمیا کے کورسز اور نصابی کتب۔",
         "hi": "रसायन विज्ञान के कोर्स और पाठ्यपुस्तकें।",
         "ja": "化学のコースと教科書。",
-        "ko": "화학 강좌와 교과서."
+        "ko": "화학 강좌와 교과서.",
+        "zh": "化学课程和教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_chem_2025-01.zim",
@@ -1267,7 +1337,8 @@
         "ur": "LibreTexts حیاتیات",
         "hi": "LibreTexts जीव विज्ञान",
         "ja": "LibreTexts 生物学",
-        "ko": "LibreTexts 생물학"
+        "ko": "LibreTexts 생물학",
+        "zh": "LibreTexts 生物"
       },
       "description": {
         "es": "Cursos y libros de texto de biología.",
@@ -1280,7 +1351,8 @@
         "ur": "حیاتیات کے کورسز اور نصابی کتب۔",
         "hi": "जीव विज्ञान के कोर्स और पाठ्यपुस्तकें।",
         "ja": "生物学のコースと教科書。",
-        "ko": "생물학 강좌와 교과서."
+        "ko": "생물학 강좌와 교과서.",
+        "zh": "生物课程和教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim",
@@ -1302,7 +1374,8 @@
         "ur": "Wikibooks (تصاویر کے ساتھ)",
         "hi": "Wikibooks (तस्वीरों के साथ)",
         "ja": "Wikibooks（画像つき）",
-        "ko": "Wikibooks(이미지 포함)"
+        "ko": "Wikibooks(이미지 포함)",
+        "zh": "维基教科书（含图片）"
       },
       "description": {
         "es": "Libros de texto abiertos con todas sus ilustraciones y diagramas.",
@@ -1315,7 +1388,8 @@
         "ur": "مکمل تصاویر اور خاکوں کے ساتھ اوپن نصابی کتب۔",
         "hi": "पूरे चित्रों और आरेखों के साथ मुफ़्त पाठ्यपुस्तकें।",
         "ja": "図版や図表をすべて収録したオープンな教科書。",
-        "ko": "그림과 도표가 모두 담긴 공개 교과서."
+        "ko": "그림과 도표가 모두 담긴 공개 교과서.",
+        "zh": "开放教科书，含全部插图和示意图。"
       },
       "language": "en",
       "sameAs": "wikibooks_maxi",
@@ -1338,7 +1412,8 @@
         "ur": "TED کانفرنس",
         "hi": "TED कॉन्फ़्रेंस",
         "ja": "TEDカンファレンス",
-        "ko": "TED 콘퍼런스"
+        "ko": "TED 콘퍼런스",
+        "zh": "TED 大会"
       },
       "description": {
         "es": "Charlas de la conferencia principal de TED, con subtítulos.",
@@ -1351,7 +1426,8 @@
         "ur": "TED کانفرنس کی مرکزی تقاریر، سب ٹائٹلز کے ساتھ۔",
         "hi": "TED कॉन्फ़्रेंस के मुख्य टॉक, सबटाइटल के साथ।",
         "ja": "TEDカンファレンスのメイントーク。字幕つき。",
-        "ko": "TED 메인 콘퍼런스 강연, 자막 제공."
+        "ko": "TED 메인 콘퍼런스 강연, 자막 제공.",
+        "zh": "TED 主会场演讲，配有字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_ted-conference_2026-09.zim",
@@ -1373,7 +1449,8 @@
         "ur": "LibreTexts انسانی علوم",
         "hi": "LibreTexts मानविकी",
         "ja": "LibreTexts 人文学",
-        "ko": "LibreTexts 인문학"
+        "ko": "LibreTexts 인문학",
+        "zh": "LibreTexts 人文"
       },
       "description": {
         "es": "Literatura, filosofía, historia y ciencias sociales.",
@@ -1386,7 +1463,8 @@
         "ur": "ادب، فلسفہ، تاریخ اور سماجی علوم۔",
         "hi": "साहित्य, दर्शन, इतिहास और सामाजिक विज्ञान।",
         "ja": "文学、哲学、歴史、社会科学。",
-        "ko": "문학, 철학, 역사, 사회과학."
+        "ko": "문학, 철학, 역사, 사회과학.",
+        "zh": "文学、哲学、历史和社会科学。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_human_2026-07.zim",
@@ -1408,7 +1486,8 @@
         "ur": "LibreTexts ارضیاتی علوم",
         "hi": "LibreTexts भू-विज्ञान",
         "ja": "LibreTexts 地球科学",
-        "ko": "LibreTexts 지구과학"
+        "ko": "LibreTexts 지구과학",
+        "zh": "LibreTexts 地球科学"
       },
       "description": {
         "es": "Ciencias de la Tierra, geología y medio ambiente.",
@@ -1421,7 +1500,8 @@
         "ur": "زمینی سائنس، ارضیات اور ماحولیاتی مطالعہ۔",
         "hi": "पृथ्वी विज्ञान, भूविज्ञान और पर्यावरण अध्ययन।",
         "ja": "地球科学、地質学、環境学。",
-        "ko": "지구과학, 지질학, 환경학."
+        "ko": "지구과학, 지질학, 환경학.",
+        "zh": "地球科学、地质学和环境研究。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_geo_2026-01.zim",
@@ -1443,7 +1523,8 @@
         "ur": "LibreTexts انجینئرنگ",
         "hi": "LibreTexts इंजीनियरिंग",
         "ja": "LibreTexts 工学",
-        "ko": "LibreTexts 공학"
+        "ko": "LibreTexts 공학",
+        "zh": "LibreTexts 工程"
       },
       "description": {
         "es": "Cursos de ingeniería y referencias técnicas.",
@@ -1456,7 +1537,8 @@
         "ur": "انجینئرنگ کے کورسز اور تکنیکی حوالہ جات۔",
         "hi": "इंजीनियरिंग के कोर्स और तकनीकी संदर्भ।",
         "ja": "工学のコースと技術資料。",
-        "ko": "공학 강좌와 기술 참고 자료."
+        "ko": "공학 강좌와 기술 참고 자료.",
+        "zh": "工程课程和技术参考资料。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_eng_2025-01.zim",
@@ -1478,7 +1560,8 @@
         "ur": "LibreTexts کاروبار",
         "hi": "LibreTexts बिज़नेस",
         "ja": "LibreTexts ビジネス",
-        "ko": "LibreTexts 경영"
+        "ko": "LibreTexts 경영",
+        "zh": "LibreTexts 商业"
       },
       "description": {
         "es": "Libros de empresa, economía y gestión.",
@@ -1491,7 +1574,8 @@
         "ur": "کاروبار، معاشیات اور انتظام کی نصابی کتب۔",
         "hi": "बिज़नेस, अर्थशास्त्र और प्रबंधन की पाठ्यपुस्तकें।",
         "ja": "ビジネス、経済学、経営学の教科書。",
-        "ko": "경영, 경제, 관리 교과서."
+        "ko": "경영, 경제, 관리 교과서.",
+        "zh": "商业、经济学和管理学教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_biz_2026-01.zim",
@@ -1513,7 +1597,8 @@
         "ur": "Wikibooks (ہسپانوی)",
         "hi": "Wikibooks (स्पेनिश)",
         "ja": "Wikibooks（スペイン語）",
-        "ko": "Wikibooks(스페인어)"
+        "ko": "Wikibooks(스페인어)",
+        "zh": "维基教科书（西班牙语）"
       },
       "description": {
         "es": "Libros de texto libres en español sobre ciencias, idiomas, informática y más.",
@@ -1526,7 +1611,8 @@
         "ur": "سائنس، زبانوں، کمپیوٹنگ اور بہت کچھ پر ہسپانوی میں مفت نصابی کتب۔",
         "hi": "विज्ञान, भाषाओं, कंप्यूटिंग और बहुत कुछ पर स्पेनिश में मुफ़्त पाठ्यपुस्तकें।",
         "ja": "科学、語学、コンピューターなどのスペイン語の無料教科書。",
-        "ko": "과학, 언어, 컴퓨터 등을 다루는 무료 스페인어 교과서."
+        "ko": "과학, 언어, 컴퓨터 등을 다루는 무료 스페인어 교과서.",
+        "zh": "免费的西班牙语教科书，涵盖科学、语言、计算机等。"
       },
       "language": "es",
       "sameAs": "wikibooks_nopic",
@@ -1549,7 +1635,8 @@
         "ur": "Wikivoyage (ہسپانوی)",
         "hi": "Wikivoyage (स्पेनिश)",
         "ja": "Wikivoyage（スペイン語）",
-        "ko": "Wikivoyage(스페인어)"
+        "ko": "Wikivoyage(스페인어)",
+        "zh": "维基导游（西班牙语）"
       },
       "description": {
         "es": "Guía de viajes colaborativa: destinos, transporte, alojamiento y consejos.",
@@ -1562,7 +1649,8 @@
         "ur": "ہسپانوی میں مشترکہ سفری گائیڈ: منزلیں، ٹرانسپورٹ، رہائش اور مشورے۔",
         "hi": "स्पेनिश में मिलकर बनाई गई यात्रा गाइड: जगहें, यातायात, ठहरने की जगहें और सुझाव।",
         "ja": "スペイン語の共同編集の旅行ガイド：目的地、交通、宿泊、ヒント。",
-        "ko": "스페인어 공동 여행 가이드: 여행지, 교통, 숙소, 팁."
+        "ko": "스페인어 공동 여행 가이드: 여행지, 교통, 숙소, 팁.",
+        "zh": "众人协作编写的西班牙语旅行指南：目的地、交通、住宿和建议。"
       },
       "language": "es",
       "sameAs": "wikivoyage_nopic",
@@ -1585,7 +1673,8 @@
         "ur": "Vikidia (ہسپانوی)",
         "hi": "Vikidia (स्पेनिश)",
         "ja": "Vikidia（スペイン語）",
-        "ko": "Vikidia(스페인어)"
+        "ko": "Vikidia(스페인어)",
+        "zh": "Vikidia（西班牙语）"
       },
       "description": {
         "es": "Enciclopedia en español escrita para niños y jóvenes de 8 a 13 años.",
@@ -1598,7 +1687,8 @@
         "ur": "8 سے 13 سال کے قارئین کے لیے لکھا گیا ہسپانوی انسائیکلوپیڈیا۔",
         "hi": "8 से 13 साल के पाठकों के लिए लिखा गया स्पेनिश विश्वकोश।",
         "ja": "8〜13歳の読者向けに書かれたスペイン語の百科事典。",
-        "ko": "8~13세 독자를 위해 쓴 스페인어 백과사전."
+        "ko": "8~13세 독자를 위해 쓴 스페인어 백과사전.",
+        "zh": "面向 8 至 13 岁读者的西班牙语百科全书。"
       },
       "language": "es",
       "sameAs": "vikidia",
@@ -1621,7 +1711,8 @@
         "ur": "Wiktionary (ہسپانوی)",
         "hi": "Wiktionary (स्पेनिश)",
         "ja": "Wiktionary（スペイン語）",
-        "ko": "Wiktionary(스페인어)"
+        "ko": "Wiktionary(스페인어)",
+        "zh": "维基词典（西班牙语）"
       },
       "description": {
         "es": "Diccionario libre en español: definiciones, etimologías, sinónimos y traducciones.",
@@ -1634,7 +1725,8 @@
         "ur": "مفت ہسپانوی لغت: معانی، اشتقاق، مترادفات اور ترجمے۔",
         "hi": "मुफ़्त स्पेनिश शब्दकोश: परिभाषाएं, शब्द-उत्पत्ति, समानार्थी शब्द और अनुवाद।",
         "ja": "無料のスペイン語辞書：定義、語源、類義語、翻訳。",
-        "ko": "무료 스페인어 사전: 정의, 어원, 동의어, 번역."
+        "ko": "무료 스페인어 사전: 정의, 어원, 동의어, 번역.",
+        "zh": "免费西班牙语词典：释义、词源、同义词和翻译。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_es_all_nopic_2026-09.zim",
@@ -1656,7 +1748,8 @@
         "ur": "Wikisource (ہسپانوی)",
         "hi": "Wikisource (स्पेनिश)",
         "ja": "Wikisource（スペイン語）",
-        "ko": "Wikisource(스페인어)"
+        "ko": "Wikisource(스페인어)",
+        "zh": "维基文库（西班牙语）"
       },
       "description": {
         "es": "Biblioteca de textos en español de dominio público: literatura, historia y documentos.",
@@ -1669,7 +1762,8 @@
         "ur": "عوامی ملکیت کے ہسپانوی متون کی لائبریری: ادب، تاریخ اور دستاویزات۔",
         "hi": "पब्लिक डोमेन के स्पेनिश लेखों की लाइब्रेरी: साहित्य, इतिहास और दस्तावेज़।",
         "ja": "パブリックドメインのスペイン語文献のライブラリ：文学、歴史、文書。",
-        "ko": "퍼블릭 도메인 스페인어 텍스트 도서관: 문학, 역사, 문서."
+        "ko": "퍼블릭 도메인 스페인어 텍스트 도서관: 문학, 역사, 문서.",
+        "zh": "公有领域西班牙语文献库：文学、历史和文件。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/wikisource/wikisource_es_all_nopic_2026-10.zim",
@@ -1691,7 +1785,8 @@
         "ur": "Wikiquote (ہسپانوی)",
         "hi": "Wikiquote (स्पेनिश)",
         "ja": "Wikiquote（スペイン語）",
-        "ko": "Wikiquote(스페인어)"
+        "ko": "Wikiquote(스페인어)",
+        "zh": "维基语录（西班牙语）"
       },
       "description": {
         "es": "Colección de citas célebres, proverbios y refranes en español.",
@@ -1704,7 +1799,8 @@
         "ur": "ہسپانوی میں مشہور اقوال اور کہاوتوں کا مجموعہ۔",
         "hi": "स्पेनिश में मशहूर कथनों और कहावतों का संग्रह।",
         "ja": "スペイン語の名言とことわざ集。",
-        "ko": "스페인어 명언과 속담 모음."
+        "ko": "스페인어 명언과 속담 모음.",
+        "zh": "西班牙语名言和谚语集。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/wikiquote/wikiquote_es_all_nopic_2026-10.zim",
@@ -1726,7 +1822,8 @@
         "ur": "Project Gutenberg (ہسپانوی)",
         "hi": "Project Gutenberg (स्पेनिश)",
         "ja": "Project Gutenberg（スペイン語）",
-        "ko": "Project Gutenberg(스페인어)"
+        "ko": "Project Gutenberg(스페인어)",
+        "zh": "古登堡计划（西班牙语）"
       },
       "description": {
         "es": "Más de mil libros clásicos en español de dominio público.",
@@ -1739,7 +1836,8 @@
         "ur": "ہسپانوی میں عوامی ملکیت کی ایک ہزار سے زیادہ کلاسیکی کتابیں۔",
         "hi": "स्पेनिश में पब्लिक डोमेन की एक हज़ार से ज़्यादा क्लासिक किताबें।",
         "ja": "パブリックドメインのスペイン語の古典1,000冊以上。",
-        "ko": "퍼블릭 도메인 스페인어 고전 도서 1,000권 이상."
+        "ko": "퍼블릭 도메인 스페인어 고전 도서 1,000권 이상.",
+        "zh": "一千多部公有领域的西班牙语经典著作。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/gutenberg/gutenberg_es_all_2026-01.zim",
@@ -1761,7 +1859,8 @@
         "ur": "Wikibooks تصاویر کے ساتھ (ہسپانوی)",
         "hi": "Wikibooks तस्वीरों के साथ (स्पेनिश)",
         "ja": "Wikibooks 画像つき（スペイン語）",
-        "ko": "Wikibooks 이미지 포함(스페인어)"
+        "ko": "Wikibooks 이미지 포함(스페인어)",
+        "zh": "维基教科书，含图片（西班牙语）"
       },
       "description": {
         "es": "Los libros de texto de Wikilibros con todas sus ilustraciones.",
@@ -1774,7 +1873,8 @@
         "ur": "ہسپانوی Wikibooks کی نصابی کتب، تمام تصاویر کے ساتھ۔",
         "hi": "सभी चित्रों के साथ स्पेनिश Wikibooks की पाठ्यपुस्तकें।",
         "ja": "図版をすべて収録したスペイン語のWikibooks教科書。",
-        "ko": "그림이 모두 담긴 스페인어 Wikibooks 교과서."
+        "ko": "그림이 모두 담긴 스페인어 Wikibooks 교과서.",
+        "zh": "西班牙语维基教科书，含全部插图。"
       },
       "language": "es",
       "sameAs": "wikibooks_maxi",
@@ -1797,7 +1897,8 @@
         "ur": "لکڑی کا کام سوال و جواب",
         "hi": "लकड़ी का काम सवाल-जवाब",
         "ja": "木工 Q&A",
-        "ko": "목공 Q&A"
+        "ko": "목공 Q&A",
+        "zh": "木工问答"
       },
       "description": {
         "es": "Preguntas y respuestas sobre carpintería, ensambles y trabajo con madera.",
@@ -1810,7 +1911,8 @@
         "ur": "بڑھئی کے کام، جوڑائی اور لکڑی کی دستکاری پر سوال و جواب۔",
         "hi": "बढ़ईगीरी, जोड़ाई और लकड़ी की कारीगरी पर सवाल-जवाब।",
         "ja": "大工仕事、継ぎ手、木工細工のQ&A。",
-        "ko": "목수 일, 짜맞춤, 목공예에 관한 Q&A."
+        "ko": "목수 일, 짜맞춤, 목공예에 관한 Q&A.",
+        "zh": "木工、榫接和木艺问答。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/woodworking.stackexchange.com_en_all_2026-10.zim",
@@ -1832,7 +1934,8 @@
         "ur": "گاڑیوں کی دیکھ بھال سوال و جواب",
         "hi": "गाड़ियों का रखरखाव सवाल-जवाब",
         "ja": "自動車整備 Q&A",
-        "ko": "자동차 정비 Q&A"
+        "ko": "자동차 정비 Q&A",
+        "zh": "机动车保养问答"
       },
       "description": {
         "es": "Reparación y mantenimiento de coches y motos.",
@@ -1845,7 +1948,8 @@
         "ur": "کار اور موٹر سائیکل کی مرمت اور دیکھ بھال۔",
         "hi": "कार और मोटरसाइकिल की मरम्मत और रखरखाव।",
         "ja": "車とバイクの修理と整備。",
-        "ko": "자동차와 오토바이 수리 및 정비."
+        "ko": "자동차와 오토바이 수리 및 정비.",
+        "zh": "汽车和摩托车的维修与保养。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-10.zim",
@@ -1867,7 +1971,8 @@
         "ur": "خود مرمت اور گھر کی بہتری سوال و جواب",
         "hi": "DIY और घर सुधार सवाल-जवाब",
         "ja": "DIY・住まいの修繕 Q&A",
-        "ko": "DIY 및 집수리 Q&A"
+        "ko": "DIY 및 집수리 Q&A",
+        "zh": "DIY 与家居维修问答"
       },
       "description": {
         "es": "Reparaciones del hogar, electricidad, fontanería y construcción.",
@@ -1880,7 +1985,8 @@
         "ur": "گھریلو مرمت، بجلی، پلمبنگ اور تعمیرات۔",
         "hi": "घर की मरम्मत, बिजली, प्लंबिंग और निर्माण।",
         "ja": "家の修理、電気、配管、建築。",
-        "ko": "집수리, 전기, 배관, 건축."
+        "ko": "집수리, 전기, 배관, 건축.",
+        "zh": "房屋维修、电气、水管和施工。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim",
@@ -1902,7 +2008,8 @@
         "ur": "iFixit مرمت گائیڈز",
         "hi": "iFixit मरम्मत गाइड",
         "ja": "iFixit 修理ガイド",
-        "ko": "iFixit 수리 가이드"
+        "ko": "iFixit 수리 가이드",
+        "zh": "iFixit 维修指南"
       },
       "description": {
         "es": "Guías de reparación paso a paso para electrónica, electrodomésticos y vehículos.",
@@ -1915,7 +2022,8 @@
         "ur": "الیکٹرانکس، گھریلو آلات اور گاڑیوں کے لیے مرحلہ وار مرمت گائیڈز۔",
         "hi": "इलेक्ट्रॉनिक्स, घरेलू उपकरणों और गाड़ियों के लिए कदम-दर-कदम मरम्मत गाइड।",
         "ja": "電子機器、家電、乗り物の手順つき修理ガイド。",
-        "ko": "전자제품, 가전, 차량의 단계별 수리 가이드."
+        "ko": "전자제품, 가전, 차량의 단계별 수리 가이드.",
+        "zh": "电子产品、家用电器和车辆的分步维修指南。"
       },
       "language": "en",
       "sameAs": "ifixit",
@@ -1938,7 +2046,8 @@
         "ur": "Low-tech Magazine",
         "hi": "Low-tech Magazine",
         "ja": "Low-tech Magazine",
-        "ko": "Low-tech Magazine"
+        "ko": "Low-tech Magazine",
+        "zh": "Low-tech Magazine"
       },
       "description": {
         "es": "Artículos sobre tecnologías sencillas y sostenibles: energía, calor, transporte y herramientas. Parte en español.",
@@ -1951,7 +2060,8 @@
         "ur": "سادہ اور پائیدار ٹیکنالوجی پر مضامین — توانائی، گرمائش، ٹرانسپورٹ اور اوزار۔ کئی زبانوں میں۔",
         "hi": "सरल, टिकाऊ तकनीक पर लेख — ऊर्जा, हीटिंग, यातायात और औज़ार। कई भाषाओं में।",
         "ja": "シンプルで持続可能な技術についての記事 — エネルギー、暖房、交通、道具。多言語。",
-        "ko": "단순하고 지속 가능한 기술에 관한 글 — 에너지, 난방, 교통, 도구. 다국어."
+        "ko": "단순하고 지속 가능한 기술에 관한 글 — 에너지, 난방, 교통, 도구. 다국어.",
+        "zh": "介绍简单、可持续技术的文章：能源、供暖、交通和工具。多语言。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/zimit/solar.lowtechmagazine.com_mul_all_2025-01.zim",
@@ -1973,7 +2083,8 @@
         "ur": "iFixit (ہسپانوی)",
         "hi": "iFixit (स्पेनिश)",
         "ja": "iFixit（スペイン語）",
-        "ko": "iFixit(스페인어)"
+        "ko": "iFixit(스페인어)",
+        "zh": "iFixit（西班牙语）"
       },
       "description": {
         "es": "Guías de reparación paso a paso para móviles, ordenadores, electrodomésticos y más.",
@@ -1986,7 +2097,8 @@
         "ur": "فونز، کمپیوٹرز، گھریلو آلات اور بہت کچھ کے لیے ہسپانوی میں مرحلہ وار مرمت گائیڈز۔",
         "hi": "फ़ोन, कंप्यूटर, घरेलू उपकरणों और बहुत कुछ के लिए स्पेनिश में कदम-दर-कदम मरम्मत गाइड।",
         "ja": "スマートフォン、パソコン、家電などのスペイン語の手順つき修理ガイド。",
-        "ko": "휴대폰, 컴퓨터, 가전 등의 스페인어 단계별 수리 가이드."
+        "ko": "휴대폰, 컴퓨터, 가전 등의 스페인어 단계별 수리 가이드.",
+        "zh": "手机、电脑、家用电器等的西班牙语分步维修指南。"
       },
       "language": "es",
       "sameAs": "ifixit",
@@ -2009,7 +2121,8 @@
         "ur": "FOSS Cooking",
         "hi": "FOSS Cooking",
         "ja": "FOSS Cooking",
-        "ko": "FOSS Cooking"
+        "ko": "FOSS Cooking",
+        "zh": "FOSS Cooking"
       },
       "description": {
         "es": "Recetas y guías de cocina rápidas y sencillas.",
@@ -2022,7 +2135,8 @@
         "ur": "جلدی اور آسان کھانا پکانے کی گائیڈز اور ترکیبیں۔",
         "hi": "खाना बनाने की जल्दी और आसान गाइड और रेसिपी।",
         "ja": "手軽で簡単な料理ガイドとレシピ。",
-        "ko": "빠르고 쉬운 요리 가이드와 레시피."
+        "ko": "빠르고 쉬운 요리 가이드와 레시피.",
+        "zh": "简单快手的烹饪指南和食谱。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/foss.cooking_en_all_2026-05.zim",
@@ -2044,7 +2158,8 @@
         "ur": "Based.Cooking",
         "hi": "Based.Cooking",
         "ja": "Based.Cooking",
-        "ko": "Based.Cooking"
+        "ko": "Based.Cooking",
+        "zh": "Based.Cooking"
       },
       "description": {
         "es": "Recetas sencillas y prácticas de la comunidad.",
@@ -2057,7 +2172,8 @@
         "ur": "کمیونٹی کی جانب سے سادہ، عملی ترکیبیں۔",
         "hi": "समुदाय की ओर से सरल, व्यावहारिक रेसिपी।",
         "ja": "コミュニティによるシンプルで実用的なレシピ。",
-        "ko": "커뮤니티가 모은 간단하고 실용적인 레시피."
+        "ko": "커뮤니티가 모은 간단하고 실용적인 레시피.",
+        "zh": "社区分享的简单实用食谱。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/zimit/based.cooking_en_all_2026-08.zim",
@@ -2079,7 +2195,8 @@
         "ur": "باغبانی سوال و جواب",
         "hi": "बागवानी सवाल-जवाब",
         "ja": "園芸 Q&A",
-        "ko": "원예 Q&A"
+        "ko": "원예 Q&A",
+        "zh": "园艺问答"
       },
       "description": {
         "es": "Cultivar tus propios alimentos, cuidado de plantas y paisajismo.",
@@ -2092,7 +2209,8 @@
         "ur": "اپنی خوراک خود اگانا، پودوں کی دیکھ بھال اور زمین کی آرائش۔",
         "hi": "अपना खाना खुद उगाना, पौधों की देखभाल और लैंडस्केपिंग।",
         "ja": "食べ物の栽培、植物の手入れ、造園。",
-        "ko": "먹거리 직접 기르기, 식물 관리, 조경."
+        "ko": "먹거리 직접 기르기, 식물 관리, 조경.",
+        "zh": "自种食物、植物养护和庭院造景。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim",
@@ -2114,7 +2232,8 @@
         "ur": "کھانا پکانا سوال و جواب",
         "hi": "खाना बनाना सवाल-जवाब",
         "ja": "料理 Q&A",
-        "ko": "요리 Q&A"
+        "ko": "요리 Q&A",
+        "zh": "烹饪问答"
       },
       "description": {
         "es": "Técnicas de cocina, seguridad alimentaria y recetas.",
@@ -2127,7 +2246,8 @@
         "ur": "کھانا پکانے کے طریقے، خوراک کی حفاظت اور ترکیبیں۔",
         "hi": "खाना बनाने के तरीके, खाद्य सुरक्षा और रेसिपी।",
         "ja": "調理技術、食品の安全、レシピ。",
-        "ko": "조리 기술, 식품 안전, 레시피."
+        "ko": "조리 기술, 식품 안전, 레시피.",
+        "zh": "烹饪技巧、食品安全和食谱。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/cooking.stackexchange.com_en_all_2026-10.zim",
@@ -2149,7 +2269,8 @@
         "ur": "Learning Self-Reliance",
         "hi": "Learning Self-Reliance",
         "ja": "Learning Self-Reliance",
-        "ko": "Learning Self-Reliance"
+        "ko": "Learning Self-Reliance",
+        "zh": "学习自给自足"
       },
       "description": {
         "es": "Vídeos sobre apicultura, cría de animales y vida autosuficiente.",
@@ -2162,7 +2283,8 @@
         "ur": "شہد کی مکھیاں پالنے، مویشی پالنے اور پائیدار زندگی پر ویڈیوز۔",
         "hi": "मधुमक्खी पालन, पशुपालन और टिकाऊ जीवन पर वीडियो।",
         "ja": "養蜂、家畜の飼育、持続可能な暮らしについての動画。",
-        "ko": "양봉, 가축 사육, 지속 가능한 생활에 관한 영상."
+        "ko": "양봉, 가축 사육, 지속 가능한 생활에 관한 영상.",
+        "zh": "关于养蜂、畜牧和可持续生活的视频。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-09.zim",
@@ -2184,7 +2306,8 @@
         "ur": "Project Gutenberg: زراعت",
         "hi": "Project Gutenberg: कृषि",
         "ja": "Project Gutenberg：農業",
-        "ko": "Project Gutenberg: 농업"
+        "ko": "Project Gutenberg: 농업",
+        "zh": "古登堡计划：农业"
       },
       "description": {
         "es": "Textos clásicos sobre cultivo, ganadería, horticultura y conservación de alimentos.",
@@ -2197,7 +2320,8 @@
         "ur": "کاشتکاری، مویشی پالنے، کاشت اور خوراک محفوظ کرنے پر کلاسیکی متون۔",
         "hi": "खेती, पशुपालन, फ़सल उगाने और खाना सुरक्षित रखने पर क्लासिक किताबें।",
         "ja": "農業、畜産、栽培、食品保存についての古典。",
-        "ko": "농사, 가축 사육, 재배, 식품 보존에 관한 고전."
+        "ko": "농사, 가축 사육, 재배, 식품 보존에 관한 고전.",
+        "zh": "关于耕作、畜牧、栽培和食物保存的经典著作。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-s_2026-03.zim",
@@ -2219,7 +2343,8 @@
         "ur": "TED: باغبانی",
         "hi": "TED: बागवानी",
         "ja": "TED：園芸",
-        "ko": "TED: 원예"
+        "ko": "TED: 원예",
+        "zh": "TED：园艺"
       },
       "description": {
         "es": "Charlas TED sobre huertos, jardinería urbana y cultivo de alimentos, con subtítulos en español.",
@@ -2232,7 +2357,8 @@
         "ur": "باغات، شہری کاشت اور غذائی پودوں پر TED تقاریر، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "बगीचों, शहरी खेती और खाने वाले पौधों पर TED टॉक, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "庭、都市での栽培、食用植物についてのTEDトーク。多言語字幕つき。",
-        "ko": "정원, 도시 농업, 식용 식물에 관한 TED 강연, 다국어 자막 제공."
+        "ko": "정원, 도시 농업, 식용 식물에 관한 TED 강연, 다국어 자막 제공.",
+        "zh": "关于花园、城市种植和食用植物的 TED 演讲，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_gardening_2026-09.zim",
@@ -2254,7 +2380,8 @@
         "ur": "TED: کاشتکاری",
         "hi": "TED: खेती",
         "ja": "TED：農業経営",
-        "ko": "TED: 농사"
+        "ko": "TED: 농사",
+        "zh": "TED：耕种"
       },
       "description": {
         "es": "Charlas TED sobre cultivo y producción de alimentos, con subtítulos en español.",
@@ -2267,7 +2394,8 @@
         "ur": "کاشتکاری اور خوراک کی پیداوار پر TED تقاریر، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "खेती और खाद्य उत्पादन पर TED टॉक, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "農業と食料生産についてのTEDトーク。多言語字幕つき。",
-        "ko": "농사와 식량 생산에 관한 TED 강연, 다국어 자막 제공."
+        "ko": "농사와 식량 생산에 관한 TED 강연, 다국어 자막 제공.",
+        "zh": "关于耕种和粮食生产的 TED 演讲，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_farming_2026-09.zim",
@@ -2289,7 +2417,8 @@
         "ur": "TED: زراعت",
         "hi": "TED: कृषि",
         "ja": "TED：農業",
-        "ko": "TED: 농업"
+        "ko": "TED: 농업",
+        "zh": "TED：农业"
       },
       "description": {
         "es": "Charlas TED sobre agricultura, suelos y sistemas alimentarios, con subtítulos en español.",
@@ -2302,7 +2431,8 @@
         "ur": "زراعت، مٹی اور غذائی نظاموں پر TED تقاریر، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "कृषि, मिट्टी और खाद्य प्रणालियों पर TED टॉक, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "農業、土壌、食料システムについてのTEDトーク。多言語字幕つき。",
-        "ko": "농업, 토양, 식량 시스템에 관한 TED 강연, 다국어 자막 제공."
+        "ko": "농업, 토양, 식량 시스템에 관한 TED 강연, 다국어 자막 제공.",
+        "zh": "关于农业、土壤和粮食体系的 TED 演讲，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_agriculture_2026-09.zim",
@@ -2324,7 +2454,8 @@
         "ur": "freeCodeCamp",
         "hi": "freeCodeCamp",
         "ja": "freeCodeCamp",
-        "ko": "freeCodeCamp"
+        "ko": "freeCodeCamp",
+        "zh": "freeCodeCamp"
       },
       "description": {
         "es": "Ejercicios interactivos de programación: JavaScript, algoritmos y estructuras de datos.",
@@ -2337,7 +2468,8 @@
         "ur": "پروگرامنگ کی انٹرایکٹو مشقیں: JavaScript، الگورتھم اور ڈیٹا اسٹرکچرز۔",
         "hi": "इंटरैक्टिव प्रोग्रामिंग अभ्यास: JavaScript, एल्गोरिदम और डेटा स्ट्रक्चर।",
         "ja": "対話型のプログラミング演習：JavaScript、アルゴリズム、データ構造。",
-        "ko": "대화형 프로그래밍 연습: JavaScript, 알고리즘, 자료구조."
+        "ko": "대화형 프로그래밍 연습: JavaScript, 알고리즘, 자료구조.",
+        "zh": "互动编程练习：JavaScript、算法和数据结构。"
       },
       "language": "en",
       "sameAs": "freecodecamp",
@@ -2362,7 +2494,8 @@
         "ur": "Python دستاویزات",
         "hi": "Python डॉक्यूमेंटेशन",
         "ja": "Python ドキュメント",
-        "ko": "Python 문서"
+        "ko": "Python 문서",
+        "zh": "Python 文档"
       },
       "description": {
         "es": "Referencia completa del lenguaje Python.",
@@ -2375,7 +2508,8 @@
         "ur": "Python زبان کا مکمل حوالہ۔",
         "hi": "Python भाषा का पूरा संदर्भ।",
         "ja": "Python言語の完全なリファレンス。",
-        "ko": "Python 언어 전체 레퍼런스."
+        "ko": "Python 언어 전체 레퍼런스.",
+        "zh": "完整的 Python 语言参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_python_2026-08.zim",
@@ -2397,7 +2531,8 @@
         "ur": "JavaScript دستاویزات",
         "hi": "JavaScript डॉक्यूमेंटेशन",
         "ja": "JavaScript ドキュメント",
-        "ko": "JavaScript 문서"
+        "ko": "JavaScript 문서",
+        "zh": "JavaScript 文档"
       },
       "description": {
         "es": "Referencia y guías de JavaScript de MDN.",
@@ -2410,7 +2545,8 @@
         "ur": "MDN کا JavaScript حوالہ اور گائیڈز۔",
         "hi": "MDN का JavaScript संदर्भ और गाइड।",
         "ja": "MDNのJavaScriptリファレンスとガイド。",
-        "ko": "MDN JavaScript 레퍼런스와 가이드."
+        "ko": "MDN JavaScript 레퍼런스와 가이드.",
+        "zh": "MDN 的 JavaScript 参考和指南。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-10.zim",
@@ -2432,7 +2568,8 @@
         "ur": "HTML دستاویزات",
         "hi": "HTML डॉक्यूमेंटेशन",
         "ja": "HTML ドキュメント",
-        "ko": "HTML 문서"
+        "ko": "HTML 문서",
+        "zh": "HTML 文档"
       },
       "description": {
         "es": "Referencia de elementos y atributos HTML de MDN.",
@@ -2445,7 +2582,8 @@
         "ur": "MDN کا HTML عناصر اور خصوصیات کا حوالہ۔",
         "hi": "MDN का HTML एलिमेंट और एट्रिब्यूट संदर्भ।",
         "ja": "MDNのHTML要素・属性リファレンス。",
-        "ko": "MDN HTML 요소 및 속성 레퍼런스."
+        "ko": "MDN HTML 요소 및 속성 레퍼런스.",
+        "zh": "MDN 的 HTML 元素和属性参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_html_2026-10.zim",
@@ -2467,7 +2605,8 @@
         "ur": "CSS دستاویزات",
         "hi": "CSS डॉक्यूमेंटेशन",
         "ja": "CSS ドキュメント",
-        "ko": "CSS 문서"
+        "ko": "CSS 문서",
+        "zh": "CSS 文档"
       },
       "description": {
         "es": "Referencia de propiedades y selectores CSS de MDN.",
@@ -2480,7 +2619,8 @@
         "ur": "MDN کا CSS خصوصیات اور سلیکٹرز کا حوالہ۔",
         "hi": "MDN का CSS प्रॉपर्टी और सिलेक्टर संदर्भ।",
         "ja": "MDNのCSSプロパティ・セレクターリファレンス。",
-        "ko": "MDN CSS 속성 및 선택자 레퍼런스."
+        "ko": "MDN CSS 속성 및 선택자 레퍼런스.",
+        "zh": "MDN 的 CSS 属性和选择器参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_css_2026-10.zim",
@@ -2502,7 +2642,8 @@
         "ur": "Arduino سوال و جواب",
         "hi": "Arduino सवाल-जवाब",
         "ja": "Arduino Q&A",
-        "ko": "Arduino Q&A"
+        "ko": "Arduino Q&A",
+        "zh": "Arduino 问答"
       },
       "description": {
         "es": "Proyectos con microcontroladores Arduino.",
@@ -2515,7 +2656,8 @@
         "ur": "Arduino مائیکروکنٹرولر پروجیکٹس۔",
         "hi": "Arduino माइक्रोकंट्रोलर प्रोजेक्ट।",
         "ja": "Arduinoマイコンのプロジェクト。",
-        "ko": "Arduino 마이크로컨트롤러 프로젝트."
+        "ko": "Arduino 마이크로컨트롤러 프로젝트.",
+        "zh": "Arduino 微控制器项目。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/arduino.stackexchange.com_en_all_2026-10.zim",
@@ -2537,7 +2679,8 @@
         "ur": "Raspberry Pi سوال و جواب",
         "hi": "Raspberry Pi सवाल-जवाब",
         "ja": "Raspberry Pi Q&A",
-        "ko": "Raspberry Pi Q&A"
+        "ko": "Raspberry Pi Q&A",
+        "zh": "树莓派问答"
       },
       "description": {
         "es": "Proyectos y resolución de problemas con Raspberry Pi.",
@@ -2550,7 +2693,8 @@
         "ur": "Raspberry Pi پروجیکٹس اور مسائل کا حل۔",
         "hi": "Raspberry Pi प्रोजेक्ट और समस्याओं का हल।",
         "ja": "Raspberry Piのプロジェクトとトラブルシューティング。",
-        "ko": "Raspberry Pi 프로젝트와 문제 해결."
+        "ko": "Raspberry Pi 프로젝트와 문제 해결.",
+        "zh": "树莓派项目与故障排除。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/raspberrypi.stackexchange.com_en_all_2026-10.zim",
@@ -2572,7 +2716,8 @@
         "ur": "Node.js دستاویزات",
         "hi": "Node.js डॉक्यूमेंटेशन",
         "ja": "Node.js ドキュメント",
-        "ko": "Node.js 문서"
+        "ko": "Node.js 문서",
+        "zh": "Node.js 文档"
       },
       "description": {
         "es": "Referencia de la API de Node.js.",
@@ -2585,7 +2730,8 @@
         "ur": "Node.js API کا حوالہ۔",
         "hi": "Node.js API संदर्भ।",
         "ja": "Node.jsのAPIリファレンス。",
-        "ko": "Node.js API 레퍼런스."
+        "ko": "Node.js API 레퍼런스.",
+        "zh": "Node.js API 参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_node_2026-08.zim",
@@ -2607,7 +2753,8 @@
         "ur": "React دستاویزات",
         "hi": "React डॉक्यूमेंटेशन",
         "ja": "React ドキュメント",
-        "ko": "React 문서"
+        "ko": "React 문서",
+        "zh": "React 文档"
       },
       "description": {
         "es": "Referencia de la librería React.",
@@ -2620,7 +2767,8 @@
         "ur": "React لائبریری کا حوالہ۔",
         "hi": "React लाइब्रेरी संदर्भ।",
         "ja": "Reactライブラリのリファレンス。",
-        "ko": "React 라이브러리 레퍼런스."
+        "ko": "React 라이브러리 레퍼런스.",
+        "zh": "React 库参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_react_2026-05.zim",
@@ -2642,7 +2790,8 @@
         "ur": "Git دستاویزات",
         "hi": "Git डॉक्यूमेंटेशन",
         "ja": "Git ドキュメント",
-        "ko": "Git 문서"
+        "ko": "Git 문서",
+        "zh": "Git 文档"
       },
       "description": {
         "es": "Referencia del sistema de control de versiones Git.",
@@ -2655,7 +2804,8 @@
         "ur": "Git ورژن کنٹرول کا حوالہ۔",
         "hi": "Git वर्शन कंट्रोल संदर्भ।",
         "ja": "Gitバージョン管理のリファレンス。",
-        "ko": "Git 버전 관리 레퍼런스."
+        "ko": "Git 버전 관리 레퍼런스.",
+        "zh": "Git 版本控制参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_git_2026-10.zim",
@@ -2677,7 +2827,8 @@
         "ur": "الیکٹرانکس سوال و جواب",
         "hi": "इलेक्ट्रॉनिक्स सवाल-जवाब",
         "ja": "電子工作 Q&A",
-        "ko": "전자공학 Q&A"
+        "ko": "전자공학 Q&A",
+        "zh": "电子技术问答"
       },
       "description": {
         "es": "Diseño de circuitos, componentes e ingeniería eléctrica.",
@@ -2690,7 +2841,8 @@
         "ur": "سرکٹ ڈیزائن، پرزے اور الیکٹریکل انجینئرنگ۔",
         "hi": "सर्किट डिज़ाइन, कंपोनेंट और इलेक्ट्रिकल इंजीनियरिंग।",
         "ja": "回路設計、電子部品、電気工学。",
-        "ko": "회로 설계, 부품, 전기공학."
+        "ko": "회로 설계, 부품, 전기공학.",
+        "zh": "电路设计、元器件和电气工程。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim",
@@ -2712,7 +2864,8 @@
         "ur": "روبوٹکس سوال و جواب",
         "hi": "रोबोटिक्स सवाल-जवाब",
         "ja": "ロボット工学 Q&A",
-        "ko": "로봇공학 Q&A"
+        "ko": "로봇공학 Q&A",
+        "zh": "机器人问答"
       },
       "description": {
         "es": "Proyectos de robótica y automatización.",
@@ -2725,7 +2878,8 @@
         "ur": "روبوٹکس پروجیکٹس اور آٹومیشن۔",
         "hi": "रोबोटिक्स प्रोजेक्ट और ऑटोमेशन।",
         "ja": "ロボットのプロジェクトと自動化。",
-        "ko": "로봇 프로젝트와 자동화."
+        "ko": "로봇 프로젝트와 자동화.",
+        "zh": "机器人项目与自动化。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/stack_exchange/robotics.stackexchange.com_en_all_2026-10.zim",
@@ -2747,7 +2901,8 @@
         "ur": "Docker دستاویزات",
         "hi": "Docker डॉक्यूमेंटेशन",
         "ja": "Docker ドキュメント",
-        "ko": "Docker 문서"
+        "ko": "Docker 문서",
+        "zh": "Docker 文档"
       },
       "description": {
         "es": "Referencia y guías de contenedores Docker.",
@@ -2760,7 +2915,8 @@
         "ur": "Docker کنٹینر کا حوالہ اور گائیڈز۔",
         "hi": "Docker कंटेनर संदर्भ और गाइड।",
         "ja": "Dockerコンテナのリファレンスとガイド。",
-        "ko": "Docker 컨테이너 레퍼런스와 가이드."
+        "ko": "Docker 컨테이너 레퍼런스와 가이드.",
+        "zh": "Docker 容器参考和指南。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_docker_2026-10.zim",
@@ -2782,7 +2938,8 @@
         "ur": "Bash دستاویزات",
         "hi": "Bash डॉक्यूमेंटेशन",
         "ja": "Bash ドキュメント",
-        "ko": "Bash 문서"
+        "ko": "Bash 문서",
+        "zh": "Bash 文档"
       },
       "description": {
         "es": "Referencia de la shell Bash y comandos de Linux.",
@@ -2795,7 +2952,8 @@
         "ur": "Bash شیل اور Linux کمانڈز کا حوالہ۔",
         "hi": "Bash शेल और Linux कमांड संदर्भ।",
         "ja": "BashシェルとLinuxコマンドのリファレンス。",
-        "ko": "Bash 셸과 Linux 명령어 레퍼런스."
+        "ko": "Bash 셸과 Linux 명령어 레퍼런스.",
+        "zh": "Bash shell 和 Linux 命令参考。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim",
@@ -2817,7 +2975,8 @@
         "ur": "freeCodeCamp (ہسپانوی)",
         "hi": "freeCodeCamp (स्पेनिश)",
         "ja": "freeCodeCamp（スペイン語）",
-        "ko": "freeCodeCamp(스페인어)"
+        "ko": "freeCodeCamp(스페인어)",
+        "zh": "freeCodeCamp（西班牙语）"
       },
       "description": {
         "es": "Cursos interactivos de programación en español: JavaScript, algoritmos y retos.",
@@ -2830,7 +2989,8 @@
         "ur": "ہسپانوی میں پروگرامنگ کے انٹرایکٹو کورسز: JavaScript، الگورتھم اور چیلنجز۔",
         "hi": "स्पेनिश में इंटरैक्टिव प्रोग्रामिंग कोर्स: JavaScript, एल्गोरिदम और चुनौतियां।",
         "ja": "スペイン語の対話型プログラミングコース：JavaScript、アルゴリズム、課題。",
-        "ko": "스페인어 대화형 프로그래밍 강좌: JavaScript, 알고리즘, 도전 과제."
+        "ko": "스페인어 대화형 프로그래밍 강좌: JavaScript, 알고리즘, 도전 과제.",
+        "zh": "西班牙语互动编程课程：JavaScript、算法和挑战。"
       },
       "language": "es",
       "sameAs": "freecodecamp",
@@ -2855,7 +3015,8 @@
         "ur": "وکیپیڈیا پر کمپیوٹنگ (ہسپانوی)",
         "hi": "विकिपीडिया पर कंप्यूटिंग (स्पेनिश)",
         "ja": "Wikipediaのコンピューター記事（スペイン語）",
-        "ko": "Wikipedia 컴퓨터 분야(스페인어)"
+        "ko": "Wikipedia 컴퓨터 분야(스페인어)",
+        "zh": "维基百科计算机版（西班牙语）"
       },
       "description": {
         "es": "Selección de artículos de Wikipedia en español sobre informática y ordenadores.",
@@ -2868,7 +3029,8 @@
         "ur": "کمپیوٹرز اور کمپیوٹنگ کے بارے میں ہسپانوی وکیپیڈیا کے منتخب مضامین۔",
         "hi": "कंप्यूटर और कंप्यूटिंग पर स्पेनिश विकिपीडिया के चुने हुए लेख।",
         "ja": "スペイン語版Wikipediaから選んだ、コンピューターと情報処理の記事。",
-        "ko": "컴퓨터와 컴퓨팅에 관한 스페인어 Wikipedia 문서 모음."
+        "ko": "컴퓨터와 컴퓨팅에 관한 스페인어 Wikipedia 문서 모음.",
+        "zh": "西班牙语维基百科中计算机相关条目精选。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_es_computer_nopic_2026-10.zim",
@@ -2890,7 +3052,8 @@
         "ur": "Stack Overflow ہسپانوی میں",
         "hi": "स्पेनिश में Stack Overflow",
         "ja": "スペイン語版 Stack Overflow",
-        "ko": "Stack Overflow 스페인어판"
+        "ko": "Stack Overflow 스페인어판",
+        "zh": "Stack Overflow 西班牙语版"
       },
       "description": {
         "es": "Preguntas y respuestas de programación en español.",
@@ -2903,7 +3066,8 @@
         "ur": "ہسپانوی میں پروگرامنگ کے سوالات اور جوابات۔",
         "hi": "स्पेनिश में प्रोग्रामिंग के सवाल-जवाब।",
         "ja": "スペイン語のプログラミングQ&A。",
-        "ko": "스페인어 프로그래밍 질문과 답변."
+        "ko": "스페인어 프로그래밍 질문과 답변.",
+        "zh": "西班牙语编程问答。"
       },
       "language": "es",
       "url": "https://download.kiwix.org/zim/stack_exchange/es.stackoverflow.com_mul_all_2026-10.zim",
@@ -2925,7 +3089,8 @@
         "ur": "TED: کمپیوٹرز",
         "hi": "TED: कंप्यूटर",
         "ja": "TED：コンピューター",
-        "ko": "TED: 컴퓨터"
+        "ko": "TED: 컴퓨터",
+        "zh": "TED：计算机"
       },
       "description": {
         "es": "Charlas TED sobre ordenadores, internet e inteligencia artificial, con subtítulos en español.",
@@ -2938,7 +3103,8 @@
         "ur": "کمپیوٹرز، انٹرنیٹ اور AI پر TED تقاریر، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "कंप्यूटर, इंटरनेट और AI पर TED टॉक, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "コンピューター、インターネット、AIについてのTEDトーク。多言語字幕つき。",
-        "ko": "컴퓨터, 인터넷, AI에 관한 TED 강연, 다국어 자막 제공."
+        "ko": "컴퓨터, 인터넷, AI에 관한 TED 강연, 다국어 자막 제공.",
+        "zh": "关于计算机、互联网和人工智能的 TED 演讲，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_computers_2026-09.zim",
@@ -2960,7 +3126,8 @@
         "ur": "PhET سمولیشنز (ہسپانوی)",
         "hi": "PhET सिमुलेशन (स्पेनिश)",
         "ja": "PhETシミュレーション（スペイン語）",
-        "ko": "PhET 시뮬레이션(스페인어)"
+        "ko": "PhET 시뮬레이션(스페인어)",
+        "zh": "PhET 互动仿真（西班牙语）"
       },
       "description": {
         "es": "Simulaciones interactivas de física, química, biología y matemáticas de la Universidad de Colorado.",
@@ -2973,7 +3140,8 @@
         "ur": "یونیورسٹی آف کولوراڈو کی طبیعیات، کیمیا، حیاتیات اور ریاضی کی انٹرایکٹو سمولیشنز، ہسپانوی میں۔",
         "hi": "कोलोराडो विश्वविद्यालय के भौतिकी, रसायन, जीव विज्ञान और गणित के इंटरैक्टिव सिमुलेशन, स्पेनिश में।",
         "ja": "コロラド大学による物理、化学、生物、数学の対話型シミュレーション（スペイン語）。",
-        "ko": "콜로라도 대학교의 물리, 화학, 생물, 수학 대화형 시뮬레이션, 스페인어판."
+        "ko": "콜로라도 대학교의 물리, 화학, 생물, 수학 대화형 시뮬레이션, 스페인어판.",
+        "zh": "科罗拉多大学的物理、化学、生物和数学互动仿真实验，西班牙语。"
       },
       "language": "es",
       "sameAs": "phet",
@@ -2998,7 +3166,8 @@
         "ur": "Wikiversity (ہسپانوی)",
         "hi": "Wikiversity (स्पेनिश)",
         "ja": "Wikiversity（スペイン語）",
-        "ko": "Wikiversity(스페인어)"
+        "ko": "Wikiversity(스페인어)",
+        "zh": "维基学院（西班牙语）"
       },
       "description": {
         "es": "Cursos y materiales de aprendizaje libres en español.",
@@ -3011,7 +3180,8 @@
         "ur": "ہسپانوی میں مفت کورسز اور تعلیمی مواد۔",
         "hi": "स्पेनिश में मुफ़्त कोर्स और पढ़ाई की सामग्री।",
         "ja": "スペイン語の無料コースと学習教材。",
-        "ko": "스페인어 무료 강좌와 학습 자료."
+        "ko": "스페인어 무료 강좌와 학습 자료.",
+        "zh": "免费的西班牙语课程和学习资料。"
       },
       "language": "es",
       "sameAs": "wikiversity",
@@ -3036,7 +3206,8 @@
         "ur": "TED: ریاضی",
         "hi": "TED: गणित",
         "ja": "TED：数学",
-        "ko": "TED: 수학"
+        "ko": "TED: 수학",
+        "zh": "TED：数学"
       },
       "description": {
         "es": "Charlas y lecciones TED sobre matemáticas, con subtítulos en español.",
@@ -3049,7 +3220,8 @@
         "ur": "ریاضی پر TED تقاریر اور اسباق، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "गणित पर TED टॉक और पाठ, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "数学についてのTEDトークとレッスン。多言語字幕つき。",
-        "ko": "수학에 관한 TED 강연과 강의, 다국어 자막 제공."
+        "ko": "수학에 관한 TED 강연과 강의, 다국어 자막 제공.",
+        "zh": "关于数学的 TED 演讲和课程，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_math_2026-09.zim",
@@ -3073,7 +3245,8 @@
         "ur": "TED: انسانی جسم",
         "hi": "TED: मानव शरीर",
         "ja": "TED：人体",
-        "ko": "TED: 인체"
+        "ko": "TED: 인체",
+        "zh": "TED：人体"
       },
       "description": {
         "es": "Charlas y lecciones TED sobre anatomía y funcionamiento del cuerpo, con subtítulos en español.",
@@ -3086,7 +3259,8 @@
         "ur": "اناٹومی اور جسم کیسے کام کرتا ہے اس پر TED تقاریر اور اسباق، کئی زبانوں میں سب ٹائٹلز کے ساتھ۔",
         "hi": "शरीर की बनावट और शरीर कैसे काम करता है, इस पर TED टॉक और पाठ, कई भाषाओं में सबटाइटल के साथ।",
         "ja": "解剖学と体のしくみについてのTEDトークとレッスン。多言語字幕つき。",
-        "ko": "해부학과 몸의 작동 원리에 관한 TED 강연과 강의, 다국어 자막 제공."
+        "ko": "해부학과 몸의 작동 원리에 관한 TED 강연과 강의, 다국어 자막 제공.",
+        "zh": "关于解剖学和人体运作的 TED 演讲和课程，配有多语言字幕。"
       },
       "language": "mul",
       "url": "https://download.kiwix.org/zim/ted/ted_mul_human-body_2026-09.zim",
@@ -3111,7 +3285,8 @@
         "ur": "PhET سمولیشنز",
         "hi": "PhET सिमुलेशन",
         "ja": "PhETシミュレーション",
-        "ko": "PhET 시뮬레이션"
+        "ko": "PhET 시뮬레이션",
+        "zh": "PhET 互动仿真"
       },
       "description": {
         "es": "Simulaciones interactivas de ciencias y matemáticas.",
@@ -3124,7 +3299,8 @@
         "ur": "یونیورسٹی آف کولوراڈو کی سائنس اور ریاضی کی انٹرایکٹو سمولیشنز۔",
         "hi": "कोलोराडो विश्वविद्यालय के विज्ञान और गणित के इंटरैक्टिव सिमुलेशन।",
         "ja": "コロラド大学による科学と数学の対話型シミュレーション。",
-        "ko": "콜로라도 대학교의 과학·수학 대화형 시뮬레이션."
+        "ko": "콜로라도 대학교의 과학·수학 대화형 시뮬레이션.",
+        "zh": "科罗拉多大学的科学和数学互动仿真实验。"
       },
       "language": "en",
       "sameAs": "phet",
@@ -3149,7 +3325,8 @@
         "ur": "LibreTexts شماریات",
         "hi": "LibreTexts सांख्यिकी",
         "ja": "LibreTexts 統計学",
-        "ko": "LibreTexts 통계학"
+        "ko": "LibreTexts 통계학",
+        "zh": "LibreTexts 统计学"
       },
       "description": {
         "es": "Cursos y libros de estadística.",
@@ -3162,7 +3339,8 @@
         "ur": "شماریات کے کورسز اور نصابی کتب۔",
         "hi": "सांख्यिकी के कोर्स और पाठ्यपुस्तकें।",
         "ja": "統計学のコースと教科書。",
-        "ko": "통계학 강좌와 교과서."
+        "ko": "통계학 강좌와 교과서.",
+        "zh": "统计学课程和教科书。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_stats_2026-01.zim",
@@ -3186,7 +3364,8 @@
         "ur": "حیاتیات کے کورسز",
         "hi": "जीव विज्ञान कोर्स",
         "ja": "生物学コース",
-        "ko": "생물학 강좌"
+        "ko": "생물학 강좌",
+        "zh": "生物课程"
       },
       "description": {
         "es": "Materiales docentes de biología de la Universidad De Montfort.",
@@ -3199,7 +3378,8 @@
         "ur": "ڈی مونٹفورٹ یونیورسٹی کے حیاتیات کے تدریسی وسائل۔",
         "hi": "De Montfort University से जीव विज्ञान पढ़ाने के संसाधन।",
         "ja": "デ・モントフォート大学の生物学教材。",
-        "ko": "드몽포르 대학교의 생물학 교육 자료."
+        "ko": "드몽포르 대학교의 생물학 교육 자료.",
+        "zh": "德蒙福特大学的生物教学资源。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/biologycourses_en_all_2026-09.zim",
@@ -3223,7 +3403,8 @@
         "ur": "Python ٹیوٹوریلز (Corey Schafer)",
         "hi": "Python ट्यूटोरियल (Corey Schafer)",
         "ja": "Pythonチュートリアル（Corey Schafer）",
-        "ko": "Python 튜토리얼(Corey Schafer)"
+        "ko": "Python 튜토리얼(Corey Schafer)",
+        "zh": "Python 教程（Corey Schafer）"
       },
       "description": {
         "es": "Curso en vídeo de Python, desde lo básico hasta temas avanzados.",
@@ -3236,7 +3417,8 @@
         "ur": "Python پر ویڈیو کورس، بنیادی باتوں سے اعلیٰ موضوعات تک۔",
         "hi": "Python पर वीडियो कोर्स, बुनियादी बातों से एडवांस्ड विषयों तक।",
         "ja": "基礎から応用までのPython動画講座。",
-        "ko": "기초부터 고급 주제까지 다루는 Python 영상 강좌."
+        "ko": "기초부터 고급 주제까지 다루는 Python 영상 강좌.",
+        "zh": "Python 视频课程，从基础到进阶。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/videos/coreyms_en_python-tutorials_2026-09.zim",
@@ -3260,7 +3442,8 @@
         "ur": "ہسپانوی وکیپیڈیا: فوری حوالہ",
         "hi": "स्पेनिश विकिपीडिया: झटपट संदर्भ",
         "ja": "Wikipedia スペイン語版：クイックリファレンス",
-        "ko": "스페인어 Wikipedia: 빠른 참고"
+        "ko": "스페인어 Wikipedia: 빠른 참고",
+        "zh": "西班牙语维基百科：速查"
       },
       "description": {
         "es": "Los 50.000 mejores artículos, resumidos y casi sin imágenes. Ideal para consultas rápidas.",
@@ -3273,7 +3456,8 @@
         "ur": "50,000 بہترین مضامین، خلاصے کی شکل میں اور کم سے کم تصاویر کے ساتھ۔ جلدی معلومات کے لیے بہترین۔",
         "hi": "50,000 सबसे अच्छे लेख, सारांश के रूप में, बहुत कम तस्वीरों के साथ। जल्दी कुछ देखने के लिए बढ़िया।",
         "ja": "厳選された50,000記事を要約、画像は最小限。すばやく調べるのに最適。",
-        "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요."
+        "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요.",
+        "zh": "最优质的 5 万篇条目的摘要，图片极少，适合快速查阅。"
       },
       "language": "es",
       "sameAs": "wikipedia_top_mini",
@@ -3296,7 +3480,8 @@
         "ur": "ہسپانوی وکیپیڈیا: مقبول مضامین",
         "hi": "स्पेनिश विकिपीडिया: लोकप्रिय लेख",
         "ja": "Wikipedia スペイン語版：人気記事",
-        "ko": "스페인어 Wikipedia: 인기 문서"
+        "ko": "스페인어 Wikipedia: 인기 문서",
+        "zh": "西班牙语维基百科：热门条目"
       },
       "description": {
         "es": "Los 50.000 mejores artículos completos, sin imágenes.",
@@ -3309,7 +3494,8 @@
         "ur": "50,000 بہترین مضامین مکمل، تصاویر کے بغیر۔",
         "hi": "50,000 सबसे अच्छे लेख पूरे, बिना तस्वीरों के।",
         "ja": "厳選された50,000記事の全文、画像なし。",
-        "ko": "엄선된 문서 50,000개 전문, 이미지 없음."
+        "ko": "엄선된 문서 50,000개 전문, 이미지 없음.",
+        "zh": "最优质的 5 万篇条目全文，不含图片。"
       },
       "language": "es",
       "sameAs": "wikipedia_top_nopic",
@@ -3332,7 +3518,8 @@
         "ur": "ہسپانوی وکیپیڈیا: مکمل (مختصر)",
         "hi": "स्पेनिश विकिपीडिया: पूरा (संक्षिप्त)",
         "ja": "Wikipedia スペイン語版：全記事（コンパクト）",
-        "ko": "스페인어 Wikipedia: 전체(요약본)"
+        "ko": "스페인어 Wikipedia: 전체(요약본)",
+        "zh": "西班牙语维基百科：完整版（精简）"
       },
       "description": {
         "es": "Los más de 2 millones de artículos, resumidos.",
@@ -3345,7 +3532,8 @@
         "ur": "2 ملین سے زیادہ تمام مضامین، خلاصے کی شکل میں۔",
         "hi": "सभी 2+ मिलियन लेख, सारांश के रूप में।",
         "ja": "200万以上の全記事を要約。",
-        "ko": "200만 개 이상의 전체 문서를 요약."
+        "ko": "200만 개 이상의 전체 문서를 요약.",
+        "zh": "全部 200 多万篇条目的摘要。"
       },
       "language": "es",
       "sameAs": "wikipedia_all_mini",
@@ -3368,7 +3556,8 @@
         "ur": "ہسپانوی وکیپیڈیا: مکمل (تصاویر کے بغیر)",
         "hi": "स्पेनिश विकिपीडिया: पूरा (बिना तस्वीरों के)",
         "ja": "Wikipedia スペイン語版：全記事（画像なし）",
-        "ko": "스페인어 Wikipedia: 전체(이미지 없음)"
+        "ko": "스페인어 Wikipedia: 전체(이미지 없음)",
+        "zh": "西班牙语维基百科：完整版（无图片）"
       },
       "description": {
         "es": "Los más de 2 millones de artículos completos, sin imágenes.",
@@ -3381,7 +3570,8 @@
         "ur": "2 ملین سے زیادہ تمام مضامین مکمل، تصاویر کے بغیر۔",
         "hi": "सभी 2+ मिलियन लेख पूरे, बिना तस्वीरों के।",
         "ja": "200万以上の全記事の全文、画像なし。",
-        "ko": "200만 개 이상의 전체 문서 전문, 이미지 없음."
+        "ko": "200만 개 이상의 전체 문서 전문, 이미지 없음.",
+        "zh": "全部 200 多万篇条目全文，不含图片。"
       },
       "language": "es",
       "sameAs": "wikipedia_all_nopic",
@@ -3404,7 +3594,8 @@
         "ur": "ہسپانوی وکیپیڈیا: مکمل (تصاویر کے ساتھ)",
         "hi": "स्पेनिश विकिपीडिया: पूरा (तस्वीरों के साथ)",
         "ja": "Wikipedia スペイン語版：全記事（画像つき）",
-        "ko": "스페인어 Wikipedia: 전체(이미지 포함)"
+        "ko": "스페인어 Wikipedia: 전체(이미지 포함)",
+        "zh": "西班牙语维基百科：完整版（含图片）"
       },
       "description": {
         "es": "Los más de 2 millones de artículos con todas sus imágenes. Requiere mucho espacio.",
@@ -3417,7 +3608,8 @@
         "ur": "2 ملین سے زیادہ تمام مضامین، ہر تصویر کے ساتھ۔ بہت زیادہ جگہ درکار ہے۔",
         "hi": "सभी 2+ मिलियन लेख, हर तस्वीर के साथ। बहुत ज़्यादा जगह चाहिए।",
         "ja": "200万以上の全記事をすべての画像つきで。大容量が必要です。",
-        "ko": "200만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요."
+        "ko": "200만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요.",
+        "zh": "全部 200 多万篇条目及所有图片，需要大量存储空间。"
       },
       "language": "es",
       "sameAs": "wikipedia_all_maxi",
@@ -3440,7 +3632,8 @@
         "ur": "انگریزی وکیپیڈیا: فوری حوالہ",
         "hi": "अंग्रेज़ी विकिपीडिया: झटपट संदर्भ",
         "ja": "Wikipedia 英語版：クイックリファレンス",
-        "ko": "영어 Wikipedia: 빠른 참고"
+        "ko": "영어 Wikipedia: 빠른 참고",
+        "zh": "英语维基百科：速查"
       },
       "description": {
         "es": "Los 50.000 mejores artículos, resumidos y casi sin imágenes. Ideal para consultas rápidas.",
@@ -3453,7 +3646,8 @@
         "ur": "50,000 بہترین مضامین، خلاصے کی شکل میں اور کم سے کم تصاویر کے ساتھ۔ جلدی معلومات کے لیے بہترین۔",
         "hi": "50,000 सबसे अच्छे लेख, सारांश के रूप में, बहुत कम तस्वीरों के साथ। जल्दी कुछ देखने के लिए बढ़िया।",
         "ja": "厳選された50,000記事を要約、画像は最小限。すばやく調べるのに最適。",
-        "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요."
+        "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요.",
+        "zh": "最优质的 5 万篇条目的摘要，图片极少，适合快速查阅。"
       },
       "language": "en",
       "sameAs": "wikipedia_top_mini",
@@ -3476,7 +3670,8 @@
         "ur": "انگریزی وکیپیڈیا: مقبول مضامین",
         "hi": "अंग्रेज़ी विकिपीडिया: लोकप्रिय लेख",
         "ja": "Wikipedia 英語版：人気記事",
-        "ko": "영어 Wikipedia: 인기 문서"
+        "ko": "영어 Wikipedia: 인기 문서",
+        "zh": "英语维基百科：热门条目"
       },
       "description": {
         "es": "Los 50.000 mejores artículos completos, sin imágenes.",
@@ -3489,7 +3684,8 @@
         "ur": "50,000 بہترین مضامین مکمل، تصاویر کے بغیر۔",
         "hi": "50,000 सबसे अच्छे लेख पूरे, बिना तस्वीरों के।",
         "ja": "厳選された50,000記事の全文、画像なし。",
-        "ko": "엄선된 문서 50,000개 전문, 이미지 없음."
+        "ko": "엄선된 문서 50,000개 전문, 이미지 없음.",
+        "zh": "最优质的 5 万篇条目全文，不含图片。"
       },
       "language": "en",
       "sameAs": "wikipedia_top_nopic",
@@ -3512,7 +3708,8 @@
         "ur": "انگریزی وکیپیڈیا: مکمل (مختصر)",
         "hi": "अंग्रेज़ी विकिपीडिया: पूरा (संक्षिप्त)",
         "ja": "Wikipedia 英語版：全記事（コンパクト）",
-        "ko": "영어 Wikipedia: 전체(요약본)"
+        "ko": "영어 Wikipedia: 전체(요약본)",
+        "zh": "英语维基百科：完整版（精简）"
       },
       "description": {
         "es": "Los más de 6 millones de artículos, resumidos.",
@@ -3525,7 +3722,8 @@
         "ur": "6 ملین سے زیادہ تمام مضامین، خلاصے کی شکل میں۔",
         "hi": "सभी 6+ मिलियन लेख, सारांश के रूप में।",
         "ja": "600万以上の全記事を要約。",
-        "ko": "600만 개 이상의 전체 문서를 요약."
+        "ko": "600만 개 이상의 전체 문서를 요약.",
+        "zh": "全部 600 多万篇条目的摘要。"
       },
       "language": "en",
       "sameAs": "wikipedia_all_mini",
@@ -3548,7 +3746,8 @@
         "ur": "انگریزی وکیپیڈیا: مکمل (تصاویر کے بغیر)",
         "hi": "अंग्रेज़ी विकिपीडिया: पूरा (बिना तस्वीरों के)",
         "ja": "Wikipedia 英語版：全記事（画像なし）",
-        "ko": "영어 Wikipedia: 전체(이미지 없음)"
+        "ko": "영어 Wikipedia: 전체(이미지 없음)",
+        "zh": "英语维基百科：完整版（无图片）"
       },
       "description": {
         "es": "Los más de 6 millones de artículos completos, sin imágenes.",
@@ -3561,7 +3760,8 @@
         "ur": "6 ملین سے زیادہ تمام مضامین مکمل، تصاویر کے بغیر۔",
         "hi": "सभी 6+ मिलियन लेख पूरे, बिना तस्वीरों के।",
         "ja": "600万以上の全記事の全文、画像なし。",
-        "ko": "600만 개 이상의 전체 문서 전문, 이미지 없음."
+        "ko": "600만 개 이상의 전체 문서 전문, 이미지 없음.",
+        "zh": "全部 600 多万篇条目全文，不含图片。"
       },
       "language": "en",
       "sameAs": "wikipedia_all_nopic",
@@ -3584,7 +3784,8 @@
         "ur": "انگریزی وکیپیڈیا: مکمل (تصاویر کے ساتھ)",
         "hi": "अंग्रेज़ी विकिपीडिया: पूरा (तस्वीरों के साथ)",
         "ja": "Wikipedia 英語版：全記事（画像つき）",
-        "ko": "영어 Wikipedia: 전체(이미지 포함)"
+        "ko": "영어 Wikipedia: 전체(이미지 포함)",
+        "zh": "英语维基百科：完整版（含图片）"
       },
       "description": {
         "es": "Los más de 6 millones de artículos con todas sus imágenes. Requiere mucho espacio.",
@@ -3597,7 +3798,8 @@
         "ur": "6 ملین سے زیادہ تمام مضامین، ہر تصویر کے ساتھ۔ بہت زیادہ جگہ درکار ہے۔",
         "hi": "सभी 6+ मिलियन लेख, हर तस्वीर के साथ। बहुत ज़्यादा जगह चाहिए।",
         "ja": "600万以上の全記事をすべての画像つきで。大容量が必要です。",
-        "ko": "600만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요."
+        "ko": "600만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요.",
+        "zh": "全部 600 多万篇条目及所有图片，需要大量存储空间。"
       },
       "language": "en",
       "sameAs": "wikipedia_all_maxi",
@@ -3620,7 +3822,8 @@
         "ur": "Vikidia",
         "hi": "Vikidia",
         "ja": "Vikidia",
-        "ko": "Vikidia"
+        "ko": "Vikidia",
+        "zh": "Vikidia"
       },
       "description": {
         "es": "Enciclopedia en inglés escrita para niños y jóvenes de 8 a 13 años.",
@@ -3633,7 +3836,8 @@
         "ur": "8 سے 13 سال کے قارئین کے لیے لکھا گیا انسائیکلوپیڈیا۔",
         "hi": "8 से 13 साल के पाठकों के लिए लिखा गया विश्वकोश।",
         "ja": "8〜13歳の読者向けに書かれた百科事典。",
-        "ko": "8~13세 독자를 위해 쓴 백과사전."
+        "ko": "8~13세 독자를 위해 쓴 백과사전.",
+        "zh": "面向 8 至 13 岁读者的百科全书。"
       },
       "language": "en",
       "sameAs": "vikidia",
@@ -3656,7 +3860,8 @@
         "ur": "Wikivoyage",
         "hi": "Wikivoyage",
         "ja": "Wikivoyage",
-        "ko": "Wikivoyage"
+        "ko": "Wikivoyage",
+        "zh": "维基导游"
       },
       "description": {
         "es": "Guía de viajes colaborativa en inglés: destinos, transporte, alojamiento y consejos.",
@@ -3669,7 +3874,8 @@
         "ur": "مشترکہ سفری گائیڈ: منزلیں، ٹرانسپورٹ، رہائش اور مشورے۔",
         "hi": "मिलकर बनाई गई यात्रा गाइड: जगहें, यातायात, ठहरने की जगहें और सुझाव।",
         "ja": "共同編集の旅行ガイド：目的地、交通、宿泊、ヒント。",
-        "ko": "공동 여행 가이드: 여행지, 교통, 숙소, 팁."
+        "ko": "공동 여행 가이드: 여행지, 교통, 숙소, 팁.",
+        "zh": "众人协作编写的旅行指南：目的地、交通、住宿和建议。"
       },
       "language": "en",
       "sameAs": "wikivoyage_nopic",
@@ -3692,7 +3898,8 @@
         "ur": "Gardenology",
         "hi": "Gardenology",
         "ja": "Gardenology",
-        "ko": "Gardenology"
+        "ko": "Gardenology",
+        "zh": "Gardenology"
       },
       "description": {
         "es": "Enciclopedia de plantas y huerto: cómo cultivar cada una, compost, semillas y plagas.",
@@ -3705,7 +3912,8 @@
         "ur": "پودوں اور باغبانی کا انسائیکلوپیڈیا: ہر پودا کیسے اگائیں، کھاد، بیج اور کیڑے۔",
         "hi": "पौधों और बागवानी का विश्वकोश: हर पौधा कैसे उगाएं, खाद, बीज और कीट।",
         "ja": "植物と園芸の百科事典：植物ごとの育て方、堆肥、種、害虫。",
-        "ko": "식물·원예 백과사전: 식물별 재배법, 퇴비, 씨앗, 병해충."
+        "ko": "식물·원예 백과사전: 식물별 재배법, 퇴비, 씨앗, 병해충.",
+        "zh": "植物与园艺百科：各种植物的种法、堆肥、种子和病虫害。"
       },
       "language": "en",
       "url": "https://download.kiwix.org/zim/other/gardenology.org_en_all_2026-09.zim",
@@ -3730,7 +3938,8 @@
         "ur": "طب",
         "hi": "चिकित्सा",
         "ja": "医療",
-        "ko": "의학"
+        "ko": "의학",
+        "zh": "医学"
       },
       "description": {
         "es": "Referencias médicas, primeros auxilios y enciclopedias de salud para emergencias.",
@@ -3743,7 +3952,8 @@
         "ur": "ایمرجنسی کے لیے طبی حوالہ جات، ابتدائی طبی امداد اور صحت کے انسائیکلوپیڈیا۔",
         "hi": "आपात स्थितियों के लिए चिकित्सा संदर्भ, प्राथमिक उपचार और स्वास्थ्य विश्वकोश।",
         "ja": "緊急時のための医学資料、応急手当、健康百科。",
-        "ko": "긴급 상황을 위한 의학 참고 자료, 응급처치, 건강 백과사전."
+        "ko": "긴급 상황을 위한 의학 참고 자료, 응급처치, 건강 백과사전.",
+        "zh": "应对紧急情况的医学参考、急救和健康百科。"
       },
       "tiers": [
         {
@@ -3759,7 +3969,8 @@
             "ur": "ضروری",
             "hi": "ज़रूरी",
             "ja": "基本",
-            "ko": "필수"
+            "ko": "필수",
+            "zh": "必备"
           },
           "description": {
             "es": "Primeros auxilios, medicamentos y atención de emergencia. Empieza por aquí.",
@@ -3772,7 +3983,8 @@
             "ur": "ابتدائی طبی امداد، ادویات اور ایمرجنسی نگہداشت۔ یہاں سے شروع کریں۔",
             "hi": "प्राथमिक उपचार, दवाएं और आपातकालीन देखभाल। यहां से शुरू करें।",
             "ja": "応急手当、薬、救急処置。まずはここから。",
-            "ko": "응급처치, 의약품, 응급 치료. 여기서 시작하세요."
+            "ko": "응급처치, 의약품, 응급 치료. 여기서 시작하세요.",
+            "zh": "急救、药物和紧急救护。从这里开始。"
           },
           "recommended": true,
           "resources": [
@@ -3795,7 +4007,8 @@
             "ur": "معیاری",
             "hi": "सामान्य",
             "ja": "標準",
-            "ko": "표준"
+            "ko": "표준",
+            "zh": "标准"
           },
           "description": {
             "es": "Enciclopedias de salud completas.",
@@ -3808,7 +4021,8 @@
             "ur": "عام صارفین کے لیے صحت کے مکمل انسائیکلوپیڈیا۔",
             "hi": "आम लोगों के लिए पूरे स्वास्थ्य विश्वकोश।",
             "ja": "一般向けの総合健康百科。",
-            "ko": "일반인용 건강 백과사전 전체."
+            "ko": "일반인용 건강 백과사전 전체.",
+            "zh": "完整的大众健康百科。"
           },
           "includesTier": "medicine-essential",
           "resources": [
@@ -3830,7 +4044,8 @@
             "ur": "جامع",
             "hi": "विस्तृत",
             "ja": "充実",
-            "ko": "종합"
+            "ko": "종합",
+            "zh": "全面"
           },
           "description": {
             "es": "Libros de texto, patología y vídeos de nivel profesional.",
@@ -3843,7 +4058,8 @@
             "ur": "پیشہ ورانہ نصابی کتب، پیتھالوجی اور ویڈیوز۔",
             "hi": "पेशेवर पाठ्यपुस्तकें, पैथोलॉजी और वीडियो।",
             "ja": "専門的な教科書、病理学、動画。",
-            "ko": "전문 교과서, 병리학, 영상."
+            "ko": "전문 교과서, 병리학, 영상.",
+            "zh": "专业教科书、病理学和视频。"
           },
           "includesTier": "medicine-standard",
           "resources": [
@@ -3870,7 +4086,8 @@
         "ur": "بقا اور تیاری",
         "hi": "सर्वाइवल और तैयारी",
         "ja": "サバイバルと防災",
-        "ko": "생존 및 재난 대비"
+        "ko": "생존 및 재난 대비",
+        "zh": "生存与应急准备"
       },
       "description": {
         "es": "Preparación ante emergencias, evacuación y habilidades de supervivencia.",
@@ -3883,7 +4100,8 @@
         "ur": "ایمرجنسی کی تیاری، انخلا کی منصوبہ بندی اور بقا کی مہارتیں۔",
         "hi": "आपात स्थिति की तैयारी, निकासी की योजना और सर्वाइवल कौशल।",
         "ja": "防災、避難計画、サバイバル技術。",
-        "ko": "재난 대비, 대피 계획, 생존 기술."
+        "ko": "재난 대비, 대피 계획, 생존 기술.",
+        "zh": "应急准备、撤离规划和生存技能。"
       },
       "tiers": [
         {
@@ -3899,7 +4117,8 @@
             "ur": "ضروری",
             "hi": "ज़रूरी",
             "ja": "基本",
-            "ko": "필수"
+            "ko": "필수",
+            "zh": "必备"
           },
           "description": {
             "es": "Agua, comida, nudos, refugio y qué hacer tras un desastre. Lo básico para una emergencia.",
@@ -3912,7 +4131,8 @@
             "ur": "پانی، خوراک، گرہیں، پناہ گاہ اور آفت کے بعد کیا کریں۔ ایمرجنسی کی بنیادی باتیں۔",
             "hi": "पानी, भोजन, गांठें, आश्रय और आपदा के बाद क्या करें। आपात स्थिति के लिए बुनियादी बातें।",
             "ja": "水、食料、結び方、避難所、災害後にすべきこと。緊急時の基本。",
-            "ko": "물, 식량, 매듭, 대피처, 재난 이후 할 일. 긴급 상황의 기본."
+            "ko": "물, 식량, 매듭, 대피처, 재난 이후 할 일. 긴급 상황의 기본.",
+            "zh": "水、食物、绳结、栖身处，以及灾后该怎么做。应对紧急情况的基础内容。"
           },
           "recommended": true,
           "resources": [
@@ -3936,7 +4156,8 @@
             "ur": "معیاری",
             "hi": "सामान्य",
             "ja": "標準",
-            "ko": "표준"
+            "ko": "표준",
+            "zh": "标准"
           },
           "description": {
             "es": "Planes oficiales ante desastres, habilidades de campo y radiocomunicación.",
@@ -3949,7 +4170,8 @@
             "ur": "آفات کی سرکاری منصوبہ بندی، میدانی مہارتیں اور ریڈیو رابطہ۔",
             "hi": "आपदाओं के लिए आधिकारिक योजना, फ़ील्ड कौशल और रेडियो संचार।",
             "ja": "公式の防災計画、野外技術、無線通信。",
-            "ko": "공식 재난 대비 계획, 야외 기술, 무선 통신."
+            "ko": "공식 재난 대비 계획, 야외 기술, 무선 통신.",
+            "zh": "官方防灾指南、野外技能和无线电通信。"
           },
           "includesTier": "survival-essential",
           "resources": [
@@ -3974,7 +4196,8 @@
             "ur": "جامع",
             "hi": "विस्तृत",
             "ja": "充実",
-            "ko": "종합"
+            "ko": "종합",
+            "zh": "全面"
           },
           "description": {
             "es": "Biblioteca completa: vídeos de preparación, alimentos a largo plazo, vida fuera de la red y tecnología apropiada.",
@@ -3987,7 +4210,8 @@
             "ur": "مکمل لائبریری: تیاری کی ویڈیوز، طویل مدتی خوراک، گرڈ سے ہٹ کر زندگی اور موزوں ٹیکنالوجی۔",
             "hi": "पूरी लाइब्रेरी: तैयारी के वीडियो, लंबे समय का भोजन भंडार, ग्रिड से दूर जीवन और उपयुक्त तकनीक।",
             "ja": "総合ライブラリ：防災動画、長期保存食、オフグリッド生活、適正技術。",
-            "ko": "전체 자료실: 재난 대비 영상, 장기 식량, 오프그리드 생활, 적정 기술."
+            "ko": "전체 자료실: 재난 대비 영상, 장기 식량, 오프그리드 생활, 적정 기술.",
+            "zh": "完整资料库：应急准备视频、长期食物储备、离网生活和适用技术。"
           },
           "includesTier": "survival-standard",
           "resources": [
@@ -4017,7 +4241,8 @@
         "ur": "تعلیم اور حوالہ",
         "hi": "शिक्षा और संदर्भ",
         "ja": "教育と参考資料",
-        "ko": "교육 및 참고 자료"
+        "ko": "교육 및 참고 자료",
+        "zh": "教育与参考"
       },
       "description": {
         "es": "Libros de texto, diccionarios, bibliotecas y vídeos educativos para aprender por tu cuenta.",
@@ -4030,7 +4255,8 @@
         "ur": "خود سیکھنے کے لیے نصابی کتب، لغات، لائبریریاں اور تعلیمی ویڈیوز۔",
         "hi": "खुद से सीखने के लिए पाठ्यपुस्तकें, शब्दकोश, लाइब्रेरी और शैक्षिक वीडियो।",
         "ja": "独学のための教科書、辞書、図書館、教育動画。",
-        "ko": "독학을 위한 교과서, 사전, 도서관, 교육 영상."
+        "ko": "독학을 위한 교과서, 사전, 도서관, 교육 영상.",
+        "zh": "供自学使用的教科书、词典、文库和教育视频。"
       },
       "tiers": [
         {
@@ -4046,7 +4272,8 @@
             "ur": "ضروری",
             "hi": "ज़रूरी",
             "ja": "基本",
-            "ko": "필수"
+            "ko": "필수",
+            "zh": "必备"
           },
           "description": {
             "es": "Libros de texto, una enciclopedia para niños y una guía de viajes, solo texto.",
@@ -4059,7 +4286,8 @@
             "ur": "نصابی کتب، بچوں کے لیے انسائیکلوپیڈیا اور سفری گائیڈ، صرف متن۔",
             "hi": "पाठ्यपुस्तकें, बच्चों के लिए विश्वकोश और यात्रा गाइड, सिर्फ़ टेक्स्ट।",
             "ja": "教科書、子ども向け百科事典、旅行ガイド（テキストのみ）。",
-            "ko": "교과서, 어린이 백과사전, 여행 가이드, 텍스트만."
+            "ko": "교과서, 어린이 백과사전, 여행 가이드, 텍스트만.",
+            "zh": "教科书、儿童百科和旅行指南，仅文字。"
           },
           "recommended": true,
           "resources": [
@@ -4083,7 +4311,8 @@
             "ur": "معیاری",
             "hi": "सामान्य",
             "ja": "標準",
-            "ko": "표준"
+            "ko": "표준",
+            "zh": "标准"
           },
           "description": {
             "es": "Diccionario, literatura clásica, vídeos educativos y libros de ciencias.",
@@ -4096,7 +4325,8 @@
             "ur": "لغت، کلاسیکی ادب، تعلیمی ویڈیوز اور سائنس و ریاضی کی نصابی کتب۔",
             "hi": "शब्दकोश, क्लासिक साहित्य, शैक्षिक वीडियो और STEM पाठ्यपुस्तकें।",
             "ja": "辞書、古典文学、教育動画、STEMの教科書。",
-            "ko": "사전, 고전 문학, 교육 영상, STEM 교과서."
+            "ko": "사전, 고전 문학, 교육 영상, STEM 교과서.",
+            "zh": "词典、经典文学、教育视频和理工科教科书。"
           },
           "includesTier": "education-essential",
           "resources": [
@@ -4125,7 +4355,8 @@
             "ur": "جامع",
             "hi": "विस्तृत",
             "ja": "充実",
-            "ko": "종합"
+            "ko": "종합",
+            "zh": "全面"
           },
           "description": {
             "es": "Biblioteca educativa completa con libros ilustrados y charlas TED.",
@@ -4138,7 +4369,8 @@
             "ur": "تصویری نصابی کتب اور TED تقاریر کے ساتھ مکمل تعلیمی لائبریری۔",
             "hi": "चित्रों वाली पाठ्यपुस्तकों और TED टॉक के साथ पूरी शैक्षिक लाइब्रेरी।",
             "ja": "図版つきの教科書とTEDトークを含む総合教育ライブラリ。",
-            "ko": "그림이 담긴 교과서와 TED 강연을 포함한 전체 교육 자료실."
+            "ko": "그림이 담긴 교과서와 TED 강연을 포함한 전체 교육 자료실.",
+            "zh": "完整的教育资料库，含插图教科书和 TED 演讲。"
           },
           "includesTier": "education-standard",
           "resources": [
@@ -4169,7 +4401,8 @@
         "ur": "خود مرمت",
         "hi": "DIY और मरम्मत",
         "ja": "DIYと修理",
-        "ko": "DIY 및 수리"
+        "ko": "DIY 및 수리",
+        "zh": "DIY 与维修"
       },
       "description": {
         "es": "Arréglalo tú mismo: guías de reparación, hogar, carpintería y mecánica.",
@@ -4182,7 +4415,8 @@
         "ur": "خود ٹھیک کریں: مرمت گائیڈز، گھر کی بہتری، لکڑی کا کام اور گاڑیاں۔",
         "hi": "खुद ठीक करें: मरम्मत गाइड, घर सुधार, लकड़ी का काम और गाड़ियां।",
         "ja": "自分で直す：修理ガイド、住まいの修繕、木工、乗り物。",
-        "ko": "직접 고치기: 수리 가이드, 집수리, 목공, 차량."
+        "ko": "직접 고치기: 수리 가이드, 집수리, 목공, 차량.",
+        "zh": "自己动手修：维修指南、家居维修、木工和车辆。"
       },
       "tiers": [
         {
@@ -4198,7 +4432,8 @@
             "ur": "ضروری",
             "hi": "ज़रूरी",
             "ja": "基本",
-            "ko": "필수"
+            "ko": "필수",
+            "zh": "必备"
           },
           "description": {
             "es": "Conocimientos básicos de carpintería y mantenimiento de vehículos.",
@@ -4211,7 +4446,8 @@
             "ur": "مرمت کی بنیادی معلومات: لکڑی کا کام اور گاڑیوں کی دیکھ بھال۔",
             "hi": "मरम्मत का बुनियादी ज्ञान: लकड़ी का काम और गाड़ियों का रखरखाव।",
             "ja": "修理の基本知識：木工と車両整備。",
-            "ko": "핵심 수리 지식: 목공과 차량 정비."
+            "ko": "핵심 수리 지식: 목공과 차량 정비.",
+            "zh": "核心维修知识：木工和车辆保养。"
           },
           "recommended": true,
           "resources": [
@@ -4232,7 +4468,8 @@
             "ur": "معیاری",
             "hi": "सामान्य",
             "ja": "標準",
-            "ko": "표준"
+            "ko": "표준",
+            "zh": "标准"
           },
           "description": {
             "es": "Tecnología sencilla y miles de preguntas sobre el hogar.",
@@ -4245,7 +4482,8 @@
             "ur": "سادہ ٹیکنالوجی کے حل اور گھر کی بہتری کے ہزاروں جوابات۔",
             "hi": "कम तकनीक वाले समाधान और घर सुधार पर हज़ारों जवाब।",
             "ja": "ローテクな解決策と、住まいの修繕に関する数千の回答。",
-            "ko": "로우테크 해결책과 수천 개의 집수리 답변."
+            "ko": "로우테크 해결책과 수천 개의 집수리 답변.",
+            "zh": "低技术方案和数千条家居维修解答。"
           },
           "includesTier": "diy-essential",
           "resources": [
@@ -4266,7 +4504,8 @@
             "ur": "جامع",
             "hi": "विस्तृत",
             "ja": "充実",
-            "ko": "종합"
+            "ko": "종합",
+            "zh": "全面"
           },
           "description": {
             "es": "Guías paso a paso para reparar electrónica y electrodomésticos.",
@@ -4279,7 +4518,8 @@
             "ur": "الیکٹرانکس اور گھریلو آلات کے لیے مرحلہ وار گائیڈز۔",
             "hi": "इलेक्ट्रॉनिक्स और घरेलू उपकरणों के लिए कदम-दर-कदम गाइड।",
             "ja": "電子機器と家電の手順つきガイド。",
-            "ko": "전자제품과 가전의 단계별 가이드."
+            "ko": "전자제품과 가전의 단계별 가이드.",
+            "zh": "电子产品和家用电器的分步指南。"
           },
           "includesTier": "diy-standard",
           "resources": [
@@ -4304,7 +4544,8 @@
         "ur": "زراعت اور خوراک",
         "hi": "कृषि और भोजन",
         "ja": "農業と食料",
-        "ko": "농업 및 식량"
+        "ko": "농업 및 식량",
+        "zh": "农业与食物"
       },
       "description": {
         "es": "Cultiva y prepara tu propia comida: huerto, cocina y conservación.",
@@ -4317,7 +4558,8 @@
         "ur": "اپنی خوراک خود اگائیں اور تیار کریں: باغبانی، کھانا پکانا اور محفوظ کرنا۔",
         "hi": "अपना खाना खुद उगाएं और बनाएं: बागवानी, खाना बनाना और सुरक्षित रखना।",
         "ja": "食べ物を自分で育てて調理する：園芸、料理、保存。",
-        "ko": "먹거리를 직접 기르고 준비하기: 원예, 요리, 보존."
+        "ko": "먹거리를 직접 기르고 준비하기: 원예, 요리, 보존.",
+        "zh": "自己种植和制作食物：园艺、烹饪和保存。"
       },
       "tiers": [
         {
@@ -4333,7 +4575,8 @@
             "ur": "ضروری",
             "hi": "ज़रूरी",
             "ja": "基本",
-            "ko": "필수"
+            "ko": "필수",
+            "zh": "必备"
           },
           "description": {
             "es": "Cómo cultivar un huerto, recetas rápidas y cocina sencilla.",
@@ -4346,7 +4589,8 @@
             "ur": "سبزیوں کا باغ کیسے لگائیں، جلدی بننے والی ترکیبیں اور سادہ کھانا پکانا۔",
             "hi": "सब्ज़ियों का बगीचा कैसे लगाएं, झटपट रेसिपी और आसान खाना।",
             "ja": "家庭菜園の作り方、手早いレシピ、簡単な料理。",
-            "ko": "텃밭 가꾸기, 빠른 레시피, 간단한 요리."
+            "ko": "텃밭 가꾸기, 빠른 레시피, 간단한 요리.",
+            "zh": "如何打理菜园、快手食谱和简单烹饪。"
           },
           "recommended": true,
           "resources": [
@@ -4368,7 +4612,8 @@
             "ur": "معیاری",
             "hi": "सामान्य",
             "ja": "標準",
-            "ko": "표준"
+            "ko": "표준",
+            "zh": "标准"
           },
           "description": {
             "es": "Huerto, cocina y conservación de alimentos.",
@@ -4381,7 +4626,8 @@
             "ur": "باغبانی، کھانا پکانا اور خوراک محفوظ کرنا۔",
             "hi": "बागवानी, खाना बनाना और खाना सुरक्षित रखना।",
             "ja": "園芸、料理、食品の保存。",
-            "ko": "원예, 요리, 식품 보존."
+            "ko": "원예, 요리, 식품 보존.",
+            "zh": "园艺、烹饪和食物保存。"
           },
           "includesTier": "agriculture-essential",
           "resources": [
@@ -4405,7 +4651,8 @@
             "ur": "جامع",
             "hi": "विस्तृत",
             "ja": "充実",
-            "ko": "종합"
+            "ko": "종합",
+            "zh": "全面"
           },
           "description": {
             "es": "Autosuficiencia: vídeos de granja y textos agrícolas clásicos.",
@@ -4418,7 +4665,8 @@
             "ur": "خود کفالت: دیہی خود انحصاری کی ویڈیوز اور زراعت کے کلاسیکی متون۔",
             "hi": "आत्मनिर्भरता: खेती-बाड़ी के वीडियो और कृषि की क्लासिक किताबें।",
             "ja": "自給自足：ホームステッドの動画と農業の古典。",
-            "ko": "자급자족: 자급 농가 생활 영상과 고전 농업 문헌."
+            "ko": "자급자족: 자급 농가 생활 영상과 고전 농업 문헌.",
+            "zh": "自给自足：家庭农场视频和经典农业著作。"
           },
           "includesTier": "agriculture-standard",
           "resources": [
@@ -4444,7 +4692,8 @@
         "ur": "کمپیوٹنگ اور ٹیکنالوجی",
         "hi": "कंप्यूटिंग और तकनीक",
         "ja": "コンピューターと技術",
-        "ko": "컴퓨터 및 기술"
+        "ko": "컴퓨터 및 기술",
+        "zh": "计算机与技术"
       },
       "description": {
         "es": "Programación, electrónica y documentación técnica para makers y desarrolladores.",
@@ -4457,7 +4706,8 @@
         "ur": "بنانے والوں اور ڈویلپرز کے لیے پروگرامنگ، الیکٹرانکس اور تکنیکی دستاویزات۔",
         "hi": "मेकर्स और डेवलपर्स के लिए प्रोग्रामिंग, इलेक्ट्रॉनिक्स और तकनीकी डॉक्यूमेंटेशन।",
         "ja": "メイカーや開発者向けのプログラミング、電子工作、技術文書。",
-        "ko": "메이커와 개발자를 위한 프로그래밍, 전자공학, 기술 문서."
+        "ko": "메이커와 개발자를 위한 프로그래밍, 전자공학, 기술 문서.",
+        "zh": "面向创客和开发者的编程、电子技术和技术文档。"
       },
       "tiers": [
         {
@@ -4473,7 +4723,8 @@
             "ur": "بنیادی",
             "hi": "बुनियादी",
             "ja": "入門",
-            "ko": "기본"
+            "ko": "기본",
+            "zh": "基础"
           },
           "description": {
             "es": "Aprende a programar con ejercicios interactivos y la documentación básica.",
@@ -4486,7 +4737,8 @@
             "ur": "انٹرایکٹو مشقوں اور بنیادی دستاویزات کے ساتھ کوڈنگ سیکھیں۔",
             "hi": "इंटरैक्टिव अभ्यासों और मुख्य डॉक्यूमेंटेशन से कोडिंग सीखें।",
             "ja": "対話型の演習と基本ドキュメントでプログラミングを学ぶ。",
-            "ko": "대화형 연습과 핵심 문서로 코딩 배우기."
+            "ko": "대화형 연습과 핵심 문서로 코딩 배우기.",
+            "zh": "通过互动练习和核心文档学习编程。"
           },
           "resources": [
             "freecodecamp_es_all",
@@ -4511,7 +4763,8 @@
             "ur": "معیاری",
             "hi": "सामान्य",
             "ja": "標準",
-            "ko": "표준"
+            "ko": "표준",
+            "zh": "标准"
           },
           "description": {
             "es": "Preguntas de programación, Arduino, Raspberry Pi y más documentación.",
@@ -4524,7 +4777,8 @@
             "ur": "پروگرامنگ سوال و جواب، Arduino، Raspberry Pi اور مزید دستاویزات۔",
             "hi": "प्रोग्रामिंग सवाल-जवाब, Arduino, Raspberry Pi और ज़्यादा डॉक्यूमेंटेशन।",
             "ja": "プログラミングQ&A、Arduino、Raspberry Piとその他のドキュメント。",
-            "ko": "프로그래밍 Q&A, Arduino, Raspberry Pi 및 추가 문서."
+            "ko": "프로그래밍 Q&A, Arduino, Raspberry Pi 및 추가 문서.",
+            "zh": "编程问答、Arduino、树莓派及更多文档。"
           },
           "includesTier": "computing-basic",
           "resources": [
@@ -4549,7 +4803,8 @@
             "ur": "جامع",
             "hi": "विस्तृत",
             "ja": "充実",
-            "ko": "종합"
+            "ko": "종합",
+            "zh": "全面"
           },
           "description": {
             "es": "Electrónica a fondo, robótica y charlas sobre tecnología.",
@@ -4562,7 +4817,8 @@
             "ur": "الیکٹرانکس، روبوٹکس اور ٹیکنالوجی پر تفصیلی تقاریر۔",
             "hi": "इलेक्ट्रॉनिक्स, रोबोटिक्स और तकनीक पर गहराई से टॉक।",
             "ja": "電子工作、ロボット工学、テクノロジーのトークを詳しく。",
-            "ko": "심화 전자공학, 로봇공학, 기술 강연."
+            "ko": "심화 전자공학, 로봇공학, 기술 강연.",
+            "zh": "深入的电子技术、机器人和科技演讲。"
           },
           "includesTier": "computing-standard",
           "resources": [
@@ -4592,7 +4848,8 @@
           "ur": "فوری حوالہ",
           "hi": "झटपट संदर्भ",
           "ja": "クイックリファレンス",
-          "ko": "빠른 참고"
+          "ko": "빠른 참고",
+          "zh": "速查"
         },
         "description": {
           "es": "Los 50.000 mejores artículos, resumidos y casi sin imágenes. Ideal para consultas rápidas.",
@@ -4605,7 +4862,8 @@
           "ur": "50,000 بہترین مضامین، خلاصے کی شکل میں اور کم سے کم تصاویر کے ساتھ۔ جلدی معلومات کے لیے بہترین۔",
           "hi": "50,000 सबसे अच्छे लेख, सारांश के रूप में, बहुत कम तस्वीरों के साथ। जल्दी कुछ देखने के लिए बढ़िया।",
           "ja": "厳選された50,000記事を要約、画像は最小限。すばやく調べるのに最適。",
-          "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요."
+          "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요.",
+          "zh": "最优质的 5 万篇条目的摘要，图片极少，适合快速查阅。"
         }
       },
       {
@@ -4622,7 +4880,8 @@
           "ur": "مقبول مضامین",
           "hi": "लोकप्रिय लेख",
           "ja": "人気記事",
-          "ko": "인기 문서"
+          "ko": "인기 문서",
+          "zh": "热门条目"
         },
         "description": {
           "es": "Los 50.000 mejores artículos completos, sin imágenes.",
@@ -4635,7 +4894,8 @@
           "ur": "50,000 بہترین مضامین مکمل، تصاویر کے بغیر۔",
           "hi": "50,000 सबसे अच्छे लेख पूरे, बिना तस्वीरों के।",
           "ja": "厳選された50,000記事の全文、画像なし。",
-          "ko": "엄선된 문서 50,000개 전문, 이미지 없음."
+          "ko": "엄선된 문서 50,000개 전문, 이미지 없음.",
+          "zh": "最优质的 5 万篇条目全文，不含图片。"
         }
       },
       {
@@ -4652,7 +4912,8 @@
           "ur": "مکمل (مختصر)",
           "hi": "पूरा (संक्षिप्त)",
           "ja": "全記事（コンパクト）",
-          "ko": "전체(요약본)"
+          "ko": "전체(요약본)",
+          "zh": "完整版（精简）"
         },
         "description": {
           "es": "Los más de 2 millones de artículos, resumidos.",
@@ -4665,7 +4926,8 @@
           "ur": "2 ملین سے زیادہ تمام مضامین، خلاصے کی شکل میں۔",
           "hi": "सभी 2+ मिलियन लेख, सारांश के रूप में।",
           "ja": "200万以上の全記事を要約。",
-          "ko": "200만 개 이상의 전체 문서를 요약."
+          "ko": "200만 개 이상의 전체 문서를 요약.",
+          "zh": "全部 200 多万篇条目的摘要。"
         }
       },
       {
@@ -4682,7 +4944,8 @@
           "ur": "مکمل (تصاویر کے بغیر)",
           "hi": "पूरा (बिना तस्वीरों के)",
           "ja": "全記事（画像なし）",
-          "ko": "전체(이미지 없음)"
+          "ko": "전체(이미지 없음)",
+          "zh": "完整版（无图片）"
         },
         "description": {
           "es": "Los más de 2 millones de artículos completos, sin imágenes.",
@@ -4695,7 +4958,8 @@
           "ur": "2 ملین سے زیادہ تمام مضامین مکمل، تصاویر کے بغیر۔",
           "hi": "सभी 2+ मिलियन लेख पूरे, बिना तस्वीरों के।",
           "ja": "200万以上の全記事の全文、画像なし。",
-          "ko": "200만 개 이상의 전체 문서 전문, 이미지 없음."
+          "ko": "200만 개 이상의 전체 문서 전문, 이미지 없음.",
+          "zh": "全部 200 多万篇条目全文，不含图片。"
         }
       },
       {
@@ -4712,7 +4976,8 @@
           "ur": "مکمل (تصاویر کے ساتھ)",
           "hi": "पूरा (तस्वीरों के साथ)",
           "ja": "全記事（画像つき）",
-          "ko": "전체(이미지 포함)"
+          "ko": "전체(이미지 포함)",
+          "zh": "完整版（含图片）"
         },
         "description": {
           "es": "Los más de 2 millones de artículos con todas sus imágenes. Requiere mucho espacio.",
@@ -4725,7 +4990,8 @@
           "ur": "2 ملین سے زیادہ تمام مضامین، ہر تصویر کے ساتھ۔ بہت زیادہ جگہ درکار ہے۔",
           "hi": "सभी 2+ मिलियन लेख, हर तस्वीर के साथ। बहुत ज़्यादा जगह चाहिए।",
           "ja": "200万以上の全記事をすべての画像つきで。大容量が必要です。",
-          "ko": "200만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요."
+          "ko": "200만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요.",
+          "zh": "全部 200 多万篇条目及所有图片，需要大量存储空间。"
         }
       }
     ],
@@ -4744,7 +5010,8 @@
           "ur": "فوری حوالہ",
           "hi": "झटपट संदर्भ",
           "ja": "クイックリファレンス",
-          "ko": "빠른 참고"
+          "ko": "빠른 참고",
+          "zh": "速查"
         },
         "description": {
           "es": "Los 50.000 mejores artículos, resumidos y casi sin imágenes. Ideal para consultas rápidas.",
@@ -4757,7 +5024,8 @@
           "ur": "50,000 بہترین مضامین، خلاصے کی شکل میں اور کم سے کم تصاویر کے ساتھ۔ جلدی معلومات کے لیے بہترین۔",
           "hi": "50,000 सबसे अच्छे लेख, सारांश के रूप में, बहुत कम तस्वीरों के साथ। जल्दी कुछ देखने के लिए बढ़िया।",
           "ja": "厳選された50,000記事を要約、画像は最小限。すばやく調べるのに最適。",
-          "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요."
+          "ko": "엄선된 문서 50,000개를 요약하고 이미지는 최소화했어요. 빠르게 찾아보기에 좋아요.",
+          "zh": "最优质的 5 万篇条目的摘要，图片极少，适合快速查阅。"
         }
       },
       {
@@ -4774,7 +5042,8 @@
           "ur": "مقبول مضامین",
           "hi": "लोकप्रिय लेख",
           "ja": "人気記事",
-          "ko": "인기 문서"
+          "ko": "인기 문서",
+          "zh": "热门条目"
         },
         "description": {
           "es": "Los 50.000 mejores artículos completos, sin imágenes.",
@@ -4787,7 +5056,8 @@
           "ur": "50,000 بہترین مضامین مکمل، تصاویر کے بغیر۔",
           "hi": "50,000 सबसे अच्छे लेख पूरे, बिना तस्वीरों के।",
           "ja": "厳選された50,000記事の全文、画像なし。",
-          "ko": "엄선된 문서 50,000개 전문, 이미지 없음."
+          "ko": "엄선된 문서 50,000개 전문, 이미지 없음.",
+          "zh": "最优质的 5 万篇条目全文，不含图片。"
         }
       },
       {
@@ -4804,7 +5074,8 @@
           "ur": "مکمل (مختصر)",
           "hi": "पूरा (संक्षिप्त)",
           "ja": "全記事（コンパクト）",
-          "ko": "전체(요약본)"
+          "ko": "전체(요약본)",
+          "zh": "完整版（精简）"
         },
         "description": {
           "es": "Los más de 6 millones de artículos, resumidos.",
@@ -4817,7 +5088,8 @@
           "ur": "6 ملین سے زیادہ تمام مضامین، خلاصے کی شکل میں۔",
           "hi": "सभी 6+ मिलियन लेख, सारांश के रूप में।",
           "ja": "600万以上の全記事を要約。",
-          "ko": "600만 개 이상의 전체 문서를 요약."
+          "ko": "600만 개 이상의 전체 문서를 요약.",
+          "zh": "全部 600 多万篇条目的摘要。"
         }
       },
       {
@@ -4834,7 +5106,8 @@
           "ur": "مکمل (تصاویر کے بغیر)",
           "hi": "पूरा (बिना तस्वीरों के)",
           "ja": "全記事（画像なし）",
-          "ko": "전체(이미지 없음)"
+          "ko": "전체(이미지 없음)",
+          "zh": "完整版（无图片）"
         },
         "description": {
           "es": "Los más de 6 millones de artículos completos, sin imágenes.",
@@ -4847,7 +5120,8 @@
           "ur": "6 ملین سے زیادہ تمام مضامین مکمل، تصاویر کے بغیر۔",
           "hi": "सभी 6+ मिलियन लेख पूरे, बिना तस्वीरों के।",
           "ja": "600万以上の全記事の全文、画像なし。",
-          "ko": "600만 개 이상의 전체 문서 전문, 이미지 없음."
+          "ko": "600만 개 이상의 전체 문서 전문, 이미지 없음.",
+          "zh": "全部 600 多万篇条目全文，不含图片。"
         }
       },
       {
@@ -4864,7 +5138,8 @@
           "ur": "مکمل (تصاویر کے ساتھ)",
           "hi": "पूरा (तस्वीरों के साथ)",
           "ja": "全記事（画像つき）",
-          "ko": "전체(이미지 포함)"
+          "ko": "전체(이미지 포함)",
+          "zh": "完整版（含图片）"
         },
         "description": {
           "es": "Los más de 6 millones de artículos con todas sus imágenes. Requiere mucho espacio.",
@@ -4877,7 +5152,8 @@
           "ur": "6 ملین سے زیادہ تمام مضامین، ہر تصویر کے ساتھ۔ بہت زیادہ جگہ درکار ہے۔",
           "hi": "सभी 6+ मिलियन लेख, हर तस्वीर के साथ। बहुत ज़्यादा जगह चाहिए।",
           "ja": "600万以上の全記事をすべての画像つきで。大容量が必要です。",
-          "ko": "600만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요."
+          "ko": "600만 개 이상의 전체 문서와 모든 이미지. 공간이 많이 필요해요.",
+          "zh": "全部 600 多万篇条目及所有图片，需要大量存储空间。"
         }
       }
     ]
@@ -4898,7 +5174,8 @@
         "ur": "ریاضی",
         "hi": "गणित",
         "ja": "数学",
-        "ko": "수학"
+        "ko": "수학",
+        "zh": "数学"
       }
     },
     {
@@ -4916,7 +5193,8 @@
         "ur": "سائنس",
         "hi": "विज्ञान",
         "ja": "科学",
-        "ko": "과학"
+        "ko": "과학",
+        "zh": "科学"
       }
     },
     {
@@ -4934,7 +5212,8 @@
         "ur": "پروگرامنگ",
         "hi": "प्रोग्रामिंग",
         "ja": "プログラミング",
-        "ko": "프로그래밍"
+        "ko": "프로그래밍",
+        "zh": "编程"
       }
     },
     {
@@ -4952,7 +5231,8 @@
         "ur": "صحت",
         "hi": "स्वास्थ्य",
         "ja": "健康",
-        "ko": "건강"
+        "ko": "건강",
+        "zh": "健康"
       }
     },
     {
@@ -4970,7 +5250,8 @@
         "ur": "عمومی علوم",
         "hi": "सामान्य अध्ययन",
         "ja": "一般教養",
-        "ko": "일반 교양"
+        "ko": "일반 교양",
+        "zh": "通识"
       }
     }
   ],

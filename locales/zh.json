@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Offgrid 使用你的位置，在离线地图上显示你在哪里、测量距离，并引导你前往地点和应急点；导航时锁定屏幕后也会使用。",
+    "NSMicrophoneUsageDescription": "只有当你在助手中轻点听写按钮、用语音输入问题时，Offgrid 才会使用麦克风。音频在你的设备上处理，绝不会保存或发送。",
+    "NSSpeechRecognitionUsageDescription": "当你向助手口述问题时，Offgrid 会在你的设备上离线把语音转成文字。",
+    "NSPhotoLibraryUsageDescription": "Offgrid 不会访问你的照片。部分内置库能够读取照片图库中的图片，但 App 从不请求访问。"
+  }
+}

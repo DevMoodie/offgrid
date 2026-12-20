@@ -9,7 +9,7 @@ import { englishVitalCard, extraVitalCard } from './vital-terms.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const cards: GuideCard[] = read('../../data/guide.json').cards;
-const LANGS: GuideExtraLang[] = ['ar', 'de', 'fr', 'hi', 'ja', 'ko', 'ru', 'tr', 'ur'];
+const LANGS: GuideExtraLang[] = ['ar', 'de', 'fr', 'hi', 'ja', 'ko', 'ru', 'tr', 'ur', 'zh'];
 const find = (lang: GuideExtraLang, q: string) => extraVitalCard(cards, q, lang)?.id ?? null;
 
 test('a suggested question lands on its card where the language has it, and on no other', () => {
@@ -138,6 +138,20 @@ test('the English card, asked other ways', () => {
     ['hi', 'पेट में गैस की बू', null],
     ['ar', 'يدي احترقت', 'burns'],
     ['ja', '鼻血が止まらない', null],
+    ['zh', '我爸爸没有呼吸了！', 'cpr-adult'],
+    ['zh', '孩子没呼吸了', 'cpr-child'],
+    ['zh', '宝宝噎住了', 'choking-infant'],
+    ['zh', '快！家里着火了', 'house-fire'],
+    ['zh', '流鼻血止不住', null],
+    ['zh', '手上沾了硫酸，烧伤了', 'chemical-burns'],
+    ['zh', '怀孕了，大出血', 'pregnancy-early-emergencies'],
+    // Typed in Traditional.
+    ['zh', '爸爸倒在地上沒有呼吸', 'cpr-adult'],
+    ['zh', '心肺復甦術怎麼做', 'cpr-adult'],
+    ['zh', '廚房有瓦斯味', 'gas-leak'],
+    ['zh', '媽媽好像中風了', 'stroke'],
+    ['zh', '怎么预防中风', null],
+    ['zh', '1976年唐山地震', null],
     ['de', 'Wie pflanze ich Tomaten?', null],
   ];
   for (const [lang, q, id] of asks) assert.equal(english(lang, q), id, `${lang}: ${q}`);

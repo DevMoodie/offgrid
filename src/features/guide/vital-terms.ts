@@ -7,7 +7,7 @@ import { cardText, type GuideCard, type GuideExtraLang, type GuideLang } from '.
 
 /**
  * Per language, card id → regular expression source, tried in this order. Each starts at the start of a word (Arabic:
- * after its attached particles; Japanese has no word spaces) and may stop inside one, since most of these languages inflect.
+ * after its attached particles; Japanese and Chinese have no word spaces) and may stop inside one, since most of these languages inflect.
  */
 const TERMS: Record<GuideExtraLang, Record<string, string>> = {
   ar: {
@@ -80,11 +80,20 @@ const TERMS: Record<GuideExtraLang, Record<string, string>> = {
   },
   tr: { 'calling-112': '112.{0,20}(?:ne söyle|ne zaman)|(?:ne söyle|ne zaman).{0,20}112' },
   ur: { 'heat-stroke': 'ہیٹ ا?سٹروک|لو لگ' },
+  zh: {
+  },
 };
 
 /** Longer messages tell a story with several problems in it: the model's. */
 const MAX_WORDS = 20;
-const MAX_JA_CHARS = 60;
+const MAX_CHARS: Partial<Record<GuideExtraLang, number>> = { ja: 60, zh: 40 };
+
+/** The characters of the Chinese terms that Traditional script writes another way: those phones use the app in Simplified, and still type in Traditional. */
+const TRADITIONAL =
+  '丟嚴個臨麼習買雲產價傷體側儲兒關內寫農衝凍淨擊剛劑劇辦動臥壓廁廚發後聽嗆嚨響啞噴聲壺備復夠頭婦媽嬰學寶宮對尋導塵層島帳帶乾應廢開異彈強當徵懷驚戰護報撥擠撿換搖敵斷時暈機殺條來槍樓氣沈沒洩瀉潑潔灑澇漲溫濕濺靈災爐煙燒燙熱現電瘋癇癲鹽著礫礙鹼禍離箏緊紅線練經結絞綜縮聾膚腫脹脈髒腦腳脫臉捨蘇藥營慮蟲蝕補襲見視覺觸識話誤說諾貨質蹤車軋輪轟輕輻邊過這進鋼錢鐵鈴鍋間閘聞險難霧預顫風飛飪飯飲驟魚甦';
+const SIMPLIFIED =
+  '丢严个临么习买云产价伤体侧储儿关内写农冲冻净击刚剂剧办动卧压厕厨发后听呛咙响哑喷声壶备复够头妇妈婴学宝宫对寻导尘层岛帐带干应废开异弹强当征怀惊战护报拨挤捡换摇敌断时晕机杀条来枪楼气沉没泄泻泼洁洒涝涨温湿溅灵灾炉烟烧烫热现电疯痫癫盐着砾碍碱祸离筝紧红线练经结绞综缩聋肤肿胀脉脏脑脚脱脸舍苏药营虑虫蚀补袭见视觉触识话误说诺货质踪车轧轮轰轻辐边过这进钢钱铁铃锅间闸闻险难雾预颤风飞饪饭饮骤鱼苏';
+const simplified = (q: string) => q.replace(/\p{Script=Han}/gu, (c) => SIMPLIFIED[TRADITIONAL.indexOf(c)] ?? c);
 
 /** Without accents or Arabic vowel signs, as people type ("أول" ~ "اول", "séisme" ~ "seisme"). */
 const plain = (s: string) =>
@@ -99,21 +108,23 @@ const fold = (s: string) => plain(s).toLowerCase().replace(/\s+/g, ' ').trim();
 const words = (source: string) => new RegExp(plain(source), 'u');
 
 /** A baby (under a year) or a child: the adult CPR card is not for them. */
-const BABY_WORDS = 'baby|säugling|neugeboren|bébé|nourrisson|nouveau-né|bebe[kğ]|yenidoğan|младен|новорожд|грудничк|رضيع|مولود|शिशु|नवजात|شیر خوار|نومولود|赤ちゃん|乳児|新生児|아기|영아|신생아';
+const BABY_WORDS = 'baby|säugling|neugeboren|bébé|nourrisson|nouveau-né|bebe[kğ]|yenidoğan|младен|новорожд|грудничк|رضيع|مولود|शिशु|नवजात|شیر خوار|نومولود|赤ちゃん|乳児|新生児|아기|영아|신생아|宝宝|婴儿|新生儿|婴幼儿';
 const BABY = words(BABY_WORDS);
-const CHILD = words(`${BABY_WORDS}|kind|enfant|çocu[kğ]|реб[её]н|малыш|дет[ия]|طفل|أطفال|बच्च|بچ[ہےی]|幼児|小児|子ども|子供|こども|아이|유아|어린이|소아`);
+const CHILD = words(`${BABY_WORDS}|kind|enfant|çocu[kğ]|реб[её]н|малыш|дет[ия]|طفل|أطفال|बच्च|بچ[ہےی]|幼児|小児|子ども|子供|こども|아이|유아|어린이|소아|孩子|小孩|儿童|幼儿|娃`);
 
 /** Getting ready beforehand, or asking what something costs: the vital cards are for while it happens. */
-const PREPARING = words('استعد|vorbereit|prepar|तैयार|備え|対策|準備|대비|준비|подготов|hazırl|تیاری|(?<!\\p{L})(?:preise?|prix|цен[аы]|سعر|أسعار)(?!\\p{L})|fiyat|कीमत|قیمت|値段|価格|가격');
+const PREPARING = words('استعد|vorbereit|prepar|तैयार|備え|対策|準備|대비|준비|подготов|hazırl|تیاری|(?<!\\p{L})(?:preise?|prix|цен[аы]|سعر|أسعار)(?!\\p{L})|fiyat|कीमत|قیمت|値段|価格|가격|准备|防备|预防|演练|演习|储备|多少钱|价格');
 
 /** What names the emergency but is another matter, with its own card or a doctor's: a nosebleed, a period, pregnancy; a chemical burn. */
 const NOT: Record<string, RegExp> = {
   bleeding: words(
-    'nase|schwanger|periode|menstru|(?<!\\p{L})nez(?!\\p{L})|enceinte|grossesse|règles|из носа|беремен|месячн|burn[ua]|hamile|(?<!\\p{L})adet|أنف|حامل|حمل|(?:ال)?دورة|नाक|गर्भ|माहवारी|ناک|حاملہ|حیض|ماہواری|鼻|妊娠|生理|코피|코에서|임신|생리',
+    'nase|schwanger|periode|menstru|(?<!\\p{L})nez(?!\\p{L})|enceinte|grossesse|règles|из носа|беремен|месячн|burn[ua]|hamile|(?<!\\p{L})adet|أنف|حامل|حمل|(?:ال)?دورة|नाक|गर्भ|माहवारी|ناک|حاملہ|حیض|ماہواری|鼻|妊娠|生理|코피|코에서|임신|생리|怀孕|孕妇|月经|例假|经期|大姨妈',
   ),
   // A knitting pattern.
   tourniquet: words('(?<!\\p{L})вяза'),
-  burns: words('chemi|säure|chimi|acide|химич|кислот|kimyas|asit|كيميا|حمض|रसाय|रासाय|तेज़ाब|کیمی|تیزاب|化学|薬品|화학|산성'),
+  burns: words('chemi|säure|chimi|acide|химич|кислот|kimyas|asit|كيميا|حمض|रसाय|रासाय|तेज़ाब|کیمی|تیزاب|化学|薬品|화학|산성|强酸|强碱|硫酸|盐酸|腐蚀'),
+  // A fish bone in the throat blocks no airway.
+  choking: words('鱼刺|鱼骨'),
 };
 
 const compiled = new Map<GuideExtraLang, Record<'own' | 'english', [string, RegExp][]>>();
@@ -123,7 +134,7 @@ function termsOf(lang: GuideExtraLang) {
   let lists = compiled.get(lang);
   if (!lists) {
     // Spelled out: \p{L} and its like in every pattern made the first question take ten times as long to compile.
-    const start = lang === 'ja' ? '' : `(?<=^|[\\s.!?؟।…'"«»“”„()¿¡/-])${lang === 'ar' ? '(?:[وف]?(?:[بك]?ال|لل|[بكل])?)' : ''}`;
+    const start = lang === 'ja' || lang === 'zh' ? '' : `(?<=^|[\\s.!?؟।…'"«»“”„()¿¡/-])${lang === 'ar' ? '(?:[وف]?(?:[بك]?ال|لل|[بكل])?)' : ''}`;
     const compile = (terms: [string, string][]) => terms.map(([id, source]): [string, RegExp] => [id, new RegExp(`${start}(?:${plain(source)})`, 'u')]);
     const english = Object.entries(ENGLISH_TERMS).flatMap(([id, by]): [string, string][] => (by[lang] ? [[id, by[lang]]] : []));
     lists = { own: compile(Object.entries(TERMS[lang])), english: compile(english) };
@@ -134,8 +145,10 @@ function termsOf(lang: GuideExtraLang) {
 
 /** The question folded, or null when it is too long, about getting ready, or about history (a year: "the 1995 earthquake"). */
 function asked(question: string, lang: GuideExtraLang): string | null {
-  const q = fold(question.replace(/[,،、;:]/g, ' '));
-  if (lang === 'ja' ? q.length > MAX_JA_CHARS : q.split(' ').length > MAX_WORDS) return null;
+  const folded = fold(question.replace(/[,،、;:]/g, ' '));
+  const q = lang === 'zh' ? simplified(folded) : folded;
+  const maxChars = MAX_CHARS[lang];
+  if (maxChars ? q.length > maxChars : q.split(' ').length > MAX_WORDS) return null;
   return /(?<!\d)(?:1[89]|20)\d\d(?!\d)/.test(q) || PREPARING.test(q) ? null : q;
 }
 

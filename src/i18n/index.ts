@@ -11,7 +11,7 @@ import { directionStep } from './direction';
 import { resources, type Namespace } from './resources';
 
 /** In the order the language pickers show them. */
-export const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'tr', 'ru', 'ar', 'ur', 'hi', 'ja', 'ko'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'tr', 'ru', 'ar', 'ur', 'hi', 'ja', 'ko', 'zh'] as const;
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 /** Each language in its own name, for the pickers (never translated). */
@@ -27,11 +27,12 @@ export const LANGUAGE_NAMES: Record<AppLanguage, string> = {
   hi: 'हिन्दी',
   ja: '日本語',
   ko: '한국어',
+  zh: '简体中文',
 };
 
 /** Scripts the theme picks fonts and text rules for (theme/tokens.ts). */
-export type Script = 'latin' | 'cyrillic' | 'arabic' | 'urdu' | 'devanagari' | 'japanese' | 'korean';
-const SCRIPTS: Partial<Record<AppLanguage, Script>> = { ru: 'cyrillic', ar: 'arabic', ur: 'urdu', hi: 'devanagari', ja: 'japanese', ko: 'korean' };
+export type Script = 'latin' | 'cyrillic' | 'arabic' | 'urdu' | 'devanagari' | 'japanese' | 'korean' | 'chinese';
+const SCRIPTS: Partial<Record<AppLanguage, Script>> = { ru: 'cyrillic', ar: 'arabic', ur: 'urdu', hi: 'devanagari', ja: 'japanese', ko: 'korean', zh: 'chinese' };
 export const scriptOf = (lang: string): Script => SCRIPTS[lang as AppLanguage] ?? 'latin';
 export const isRTL = (lang: string) => lang === 'ar' || lang === 'ur';
 
@@ -41,7 +42,8 @@ const isSupported = (l: unknown): l is AppLanguage => (SUPPORTED_LANGUAGES as re
 
 /**
  * The app language from the device's preferred languages, in order: the first the app has, a Spanish co-official
- * one counting as Spanish (Catalan first, then English: Spanish), else English.
+ * one counting as Spanish (Catalan first, then English: Spanish), else English. Chinese is Simplified only: a phone in
+ * Traditional Chinese (same `zh` code) gets it too.
  */
 export function deviceLanguage(): AppLanguage {
   for (const { languageCode } of getLocales()) {

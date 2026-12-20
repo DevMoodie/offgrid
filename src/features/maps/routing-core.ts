@@ -2,6 +2,7 @@
 // (modules/nomad-route) takes, reading its answers, choosing a routing pack, and
 // following a route from GPS fixes. Pure TypeScript (no `@/` aliases) so node's test
 // runner loads it.
+import { chineseDirections, type DirectionsInput } from './directions-zh.ts';
 import { bboxHas, bearingDegrees, distanceMeters, fitBox, wrapLon, type LatLon } from './geo.ts';
 
 export const COSTINGS = ['auto', 'pedestrian', 'bicycle'] as const;
@@ -19,7 +20,7 @@ export function valhallaConfig(defaults: Json, tileExtract: string): string {
   return JSON.stringify(config);
 }
 
-/** Valhalla's narrative locale per app language; Urdu (no Valhalla locale) gets English. */
+/** Valhalla's narrative locale per app language; Urdu and Chinese (no Valhalla locale) get English, and Chinese is then written by directions-zh. */
 const VALHALLA_LOCALES: Record<string, string> = {
   en: 'en-US',
   es: 'es-ES',
@@ -33,8 +34,11 @@ const VALHALLA_LOCALES: Record<string, string> = {
   ko: 'ko-KR',
 };
 
-/** The locale route directions (and the voice that speaks them) use for an app language. */
+/** The locale Valhalla writes the directions in for an app language. */
 export const valhallaLanguage = (lang: string) => VALHALLA_LOCALES[lang] ?? 'en-US';
+
+/** The locale of the directions as shown and spoken. */
+export const directionsLocale = (lang: string) => (lang === 'zh' ? 'zh-CN' : valhallaLanguage(lang));
 
 export type RouteRequestInput = {
   from: LatLon;
@@ -192,7 +196,8 @@ export function speedLimitRequest(shape: [number, number][], costing: Costing): 
  * nothing for an unknown limit, and "unlimited" (or 255) for a road without one: neither shows a number.
  */
 export function parseSpeedLimits(json: string): SpeedLimit[] {
-  const edges = (JSON.parse(json) as { edges?: { speed_limit?: number | string; begin_shape_index?: number; end_shape_index?: number }[] }).edges ?? [];
+  const edges =
+    (JSON.parse(json) as { edges?: { speed_limit?: number | string; begin_shape_index?: number; end_shape_index?: number }[] }).edges ?? [];
   const out: SpeedLimit[] = [];
   for (const e of edges) {
     if (typeof e.begin_shape_index !== 'number' || typeof e.end_shape_index !== 'number') continue;
@@ -233,18 +238,13 @@ export function speedLimitAt(limits: SpeedLimit[] | undefined, segment: number):
   return limits.find((l) => segment >= l.from && segment < l.to)?.kmh ?? null;
 }
 
-type ValhallaManeuver = {
-  type: number;
-  instruction: string;
+type ValhallaManeuver = DirectionsInput & {
   verbal_pre_transition_instruction?: string;
   verbal_transition_alert_instruction?: string;
-  verbal_multi_cue?: boolean;
-  street_names?: string[];
   length: number;
   time: number;
   begin_shape_index: number;
   end_shape_index: number;
-  roundabout_exit_count?: number;
 };
 
 type ValhallaTrip = {
@@ -253,8 +253,8 @@ type ValhallaTrip = {
   legs: { shape: string; maneuvers: ValhallaManeuver[] }[];
 };
 
-/** Reads a Valhalla JSON route answer (one or more legs, kilometres). */
-export function parseRoute(json: string, costing: Costing): Route {
+/** Reads a Valhalla JSON route answer (one or more legs, kilometres); `language`: the app's, for directions Valhalla can't write. */
+export function parseRoute(json: string, costing: Costing, language?: string): Route {
   const trip = (JSON.parse(json) as { trip: ValhallaTrip }).trip;
   const perUnit = trip.units === 'miles' ? 1609.344 : 1000;
   const shape: [number, number][] = [];
@@ -264,12 +264,16 @@ export function parseRoute(json: string, costing: Costing): Route {
     const points = decodePolyline(leg.shape);
     // Legs share their joining point.
     shape.push(...(shape.length ? points.slice(1) : points));
-    for (const m of leg.maneuvers) {
+    for (const [i, m] of leg.maneuvers.entries()) {
       maneuvers.push({
         type: m.type,
-        instruction: m.instruction,
-        verbal: m.verbal_pre_transition_instruction ?? null,
-        alert: m.verbal_transition_alert_instruction ?? null,
+        ...(language === 'zh'
+          ? chineseDirections(leg.maneuvers, i, costing === 'pedestrian')
+          : {
+              instruction: m.instruction,
+              verbal: m.verbal_pre_transition_instruction ?? null,
+              alert: m.verbal_transition_alert_instruction ?? null,
+            }),
         multiCue: !!m.verbal_multi_cue,
         streets: m.street_names ?? [],
         distanceM: m.length * perUnit,
@@ -315,7 +319,8 @@ export function routingErrorKind(message: string): RoutingErrorKind {
 export type Coverage = { bbox: [number, number, number, number]; cells?: number[] | null };
 
 // lon 180 (or past it, unwrapped) is the first column again, not the next row's.
-export const cellOf = (p: LatLon) => (Math.floor(p.lat) + 90) * 360 + (Math.floor(p.lon >= 180 || p.lon < -180 ? wrapLon(p.lon) : p.lon) + 180);
+export const cellOf = (p: LatLon) =>
+  (Math.floor(p.lat) + 90) * 360 + (Math.floor(p.lon >= 180 || p.lon < -180 ? wrapLon(p.lon) : p.lon) + 180);
 
 const inBBox = bboxHas; // a pack across the antimeridian (Fiji) has west > east
 
@@ -478,7 +483,8 @@ export function packsCovering(packs: ManifestPack[], p: LatLon): ManifestPack[] 
 export function packToFetch(packs: ManifestPack[], installed: (packId: string) => boolean, from: LatLon, to: LatLon): ManifestPack | null {
   const STEPS = 20;
   const points = [to, from];
-  for (let i = 1; i < STEPS; i++) points.push({ lat: from.lat + ((to.lat - from.lat) * i) / STEPS, lon: from.lon + ((to.lon - from.lon) * i) / STEPS });
+  for (let i = 1; i < STEPS; i++)
+    points.push({ lat: from.lat + ((to.lat - from.lat) * i) / STEPS, lon: from.lon + ((to.lon - from.lon) * i) / STEPS });
   for (const p of points) {
     const here = packsCovering(packs, p);
     if (here.length && !here.some((pack) => installed(pack.id))) return here[0];

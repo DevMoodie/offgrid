@@ -36,7 +36,7 @@ export type GuideCard = {
 } & Partial<Record<GuideExtraLang, GuideText>>;
 
 /** Languages a card may also have: official texts published in them (docs/GUIDE_SOURCES.md); else English. */
-export type GuideExtraLang = 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko';
+export type GuideExtraLang = 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko' | 'zh';
 export type GuideLang = Lang | GuideExtraLang;
 
 /** The language a card shows in for someone using the app in `lang`: theirs when the card has it, else English. */
@@ -51,7 +51,7 @@ export function cardText(card: GuideCard, lang: GuideLang): GuideText {
 
 /**
  * Cards containing every word of `query`, those that say it in their title or keywords first. For the languages the
- * index below doesn't know (its stems and stop words are Spanish and English, and Japanese has no word spaces).
+ * index below doesn't know (its stems and stop words are Spanish and English, and Japanese and Chinese have no word spaces).
  */
 export function findCards(cards: GuideCard[], query: string, lang: GuideLang): GuideCard[] {
   const fold = (s: string) => s.normalize('NFKC').toLocaleLowerCase(lang);
@@ -245,7 +245,7 @@ const PROVENANCE: Record<Lang, Record<Exclude<GuideKind, 'own'>, string>> = {
 };
 
 /** Our few words around a card in the other languages ({n}: the person's emergency number); its text is the source's. */
-const EXTRA: Record<GuideExtraLang, { source: string; number: string; us911: string; uk999?: string }> = {
+const EXTRA: Record<GuideExtraLang, { source: string; number: string; us911: string; uk999?: string; tw119?: string }> = {
   fr: { source: 'Extrait de :', number: 'Numéro d’urgence : {n}.', us911: 'Le texte original vient des États-Unis et indique le 911 ; votre numéro d’urgence, le {n}, est affiché à sa place.' },
   de: { source: 'Auszug aus:', number: 'Notrufnummer: {n}.', us911: 'Der Originaltext stammt aus den USA und nennt 911; hier steht stattdessen Ihre Notrufnummer {n}.' },
   tr: { source: 'Alıntı:', number: 'Acil durum numarası: {n}.', us911: 'Özgün metin ABD kaynaklıdır ve 911 der; burada sizin acil durum numaranız {n} gösterilir.' },
@@ -254,6 +254,13 @@ const EXTRA: Record<GuideExtraLang, { source: string; number: string; us911: str
   ur: { source: 'اقتباس از:', number: 'ہنگامی نمبر: {n}۔', us911: 'اصل متن امریکہ کا ہے اور اس میں 911 لکھا ہے؛ یہاں اس کی جگہ آپ کا ہنگامی نمبر {n} دکھایا گیا ہے۔', uk999: 'اصل متن برطانیہ کا ہے اور اس میں 999 لکھا ہے؛ یہاں اس کی جگہ آپ کا ہنگامی نمبر {n} دکھایا گیا ہے۔' },
   hi: { source: 'अंश, स्रोत:', number: 'आपातकालीन नंबर: {n}।', us911: 'मूल पाठ अमेरिका का है और उसमें 911 लिखा है; यहाँ उसकी जगह आपका आपातकालीन नंबर {n} दिखाया गया है।', uk999: 'मूल पाठ यूनाइटेड किंगडम का है और उसमें 999 लिखा है; यहाँ उसकी जगह आपका आपातकालीन नंबर {n} दिखाया गया है।' },
   ja: { source: '抜粋元：', number: '緊急通報番号：{n}', us911: '原文は米国のもので「911」と書かれています。ここではお使いの地域の緊急通報番号 {n} を表示しています。' },
+  zh: {
+    source: '摘自：',
+    number: '紧急电话：{n}。',
+    us911: '原文来自美国，写的是 911；这里已换成您所在地的紧急电话：{n}。',
+    uk999: '原文写的是 999；这里已换成您所在地的紧急电话：{n}。',
+    tw119: '原文来自台湾，写的是 119；这里已换成您所在地的紧急电话：{n}。',
+  },
   ko: { source: '발췌 출처:', number: '긴급 전화번호: {n}', us911: '원문은 미국 자료로 911이라고 되어 있으며, 여기에는 사용자의 긴급 전화번호 {n}을(를) 표시합니다.' },
 };
 
@@ -273,12 +280,25 @@ const REVERSED_911_RE = /\b1-1-9\b/g;
 
 const UK_EMERGENCY_RE = /\b999\b/;
 
-/** The number a US (911) or UK (999) source tells the reader to call, when theirs is another one. */
-function swapsNumber(text: GuideText, emergencyNumber: string): '911' | '999' | null {
+/** Taiwan's number for fire and ambulance, in Chinese cards (Japan's is the same, and its cards are for Japan). */
+const TW_EMERGENCY_RE = /\b119\b/;
+
+/** The number a US (911), UK or Hong Kong (999) or Taiwanese (119) source tells the reader to call, when theirs is another one. */
+function swapsNumber(text: GuideText, lang: GuideLang, emergencyNumber: string): '911' | '999' | '119' | null {
   if (text.kind === 'own') return null;
-  const said = US_EMERGENCY_RE.test(text.body) ? '911' : UK_EMERGENCY_RE.test(text.body) ? '999' : null;
+  const said = US_EMERGENCY_RE.test(text.body) ? '911' : UK_EMERGENCY_RE.test(text.body) ? '999' : lang === 'zh' && TW_EMERGENCY_RE.test(text.body) ? '119' : null;
   return said === emergencyNumber ? null : said;
 }
+
+/** Mainland China has one number per service, and 120 (the app's) only sends ambulances. */
+const CHINA_NUMBERS: Partial<Record<GuideLang, string>> = {
+  zh: '119（火警）、120（急救）或 110（报警）',
+  en: '119 (fire), 120 (ambulance) or 110 (police)',
+};
+
+/** What a card tells the reader to call: their emergency number, and in China all three unless the card is about health. */
+const toCall = (card: GuideCard, lang: GuideLang, emergencyNumber: string) =>
+  (emergencyNumber === '120' && !card.health && CHINA_NUMBERS[cardLang(card, lang)]) || emergencyNumber;
 
 /**
  * The card's text as the app shows it: the source's, except that "911" (or a UK source's "999") becomes the person's
@@ -288,8 +308,8 @@ function swapsNumber(text: GuideText, emergencyNumber: string): '911' | '999' | 
 export function cardBody(card: GuideCard, lang: GuideLang, emergencyNumber: string): string {
   const t = cardText(card, lang);
   const body = t.kind === 'own' ? t.body : t.body.replace(REVERSED_911_RE, '911');
-  const said = swapsNumber(t, emergencyNumber);
-  return said ? body.replace(said === '911' ? /\b9-?1-?1\b/g : /\b999\b/g, emergencyNumber) : body;
+  const said = swapsNumber(t, cardLang(card, lang), emergencyNumber);
+  return said ? body.replace(said === '911' ? /\b9-?1-?1\b/g : new RegExp(`\\b${said}\\b`, 'g'), toCall(card, lang, emergencyNumber)) : body;
 }
 
 /** A US source that sends the reader to US Poison Control (its number, or just "poison control center"). */
@@ -333,21 +353,23 @@ export function cardNotes(card: GuideCard, appLang: GuideLang, emergencyNumber: 
   const lang = cardLang(card, appLang);
   const t = cardText(card, lang);
   const out: string[] = [];
+  const number = toCall(card, lang, emergencyNumber);
   if (isExtra(lang)) {
-    const swapped = swapsNumber(t, emergencyNumber);
-    const label = (swapped === '911' ? EXTRA[lang].us911 : swapped ? EXTRA[lang].uk999 : null) ?? EXTRA[lang].number;
-    if (swapped || card.health || card.vital) out.push(label.replace('{n}', emergencyNumber));
+    const swapped = swapsNumber(t, lang, emergencyNumber);
+    const { us911, uk999, tw119, number: plain } = EXTRA[lang];
+    const label = (swapped === '911' ? us911 : swapped === '999' ? uk999 : swapped ? tw119 : null) ?? plain;
+    if (swapped || card.health || card.vital) out.push(label.replace('{n}', number));
     if (t.note) out.push(t.note);
     return out;
   }
-  if (swapsNumber(t, emergencyNumber)) {
+  if (swapsNumber(t, lang, emergencyNumber)) {
     out.push(
       lang === 'es'
         ? `El texto original es de EE. UU. y dice 911; aquí aparece tu número de emergencias, el ${emergencyNumber}.`
-        : `The original text is from the US and says 911; here it shows your emergency number, ${emergencyNumber}.`,
+        : `The original text is from the US and says 911; here it shows your emergency number, ${number}.`,
     );
   } else if (card.health || card.vital) {
-    out.push(lang === 'es' ? `Número de emergencias: ${emergencyNumber}.` : `Emergency number: ${emergencyNumber}.`);
+    out.push(lang === 'es' ? `Número de emergencias: ${emergencyNumber}.` : `Emergency number: ${number}.`);
   }
   const poison = poisonNote(t, lang, country);
   if (poison) out.push(poison);

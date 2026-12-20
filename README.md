@@ -333,7 +333,7 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
   [docs/OFFICIAL_POINTS_WORLD.md](docs/OFFICIAL_POINTS_WORLD.md)). The big gaps: India, China,
   Indonesia, Pakistan, Nigeria and Brazil.
 - **Translations**: the interface speaks English, Spanish, French, German, Turkish, Russian, Arabic,
-  Urdu, Hindi, Japanese and Korean. The nine newest need native speakers to check them: start from
+  Urdu, Hindi, Japanese, Korean and Simplified Chinese. The ten newest need native speakers to check them: start from
   [docs/i18n-review](docs/i18n-review/README.md). A new language means the interface
   (`src/i18n/locales`, registered in `src/i18n/resources.ts` and `src/i18n/index.ts`), the catalog
   texts (`src/data/catalog.json`), the system strings (`locales/`, listed in `app.json`) and the

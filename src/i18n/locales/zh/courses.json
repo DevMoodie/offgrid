@@ -1,0 +1,23 @@
+{
+  "myCourses": "我的课程",
+  "myCoursesEmpty": "还没有课程",
+  "myCoursesEmptyBody": "下载课程，离线学习。我们会逐课保存你的进度。",
+  "explore": "浏览课程",
+  "all": "全部",
+  "lessons_other": "{{count}} 课",
+  "percent": "已完成 {{value}}%",
+  "continue": "继续",
+  "start": "开始学习",
+  "next": "下一课：{{title}}",
+  "syllabus": "课程大纲",
+  "syllabusEmpty": "这门课程没有结构化的大纲。打开后可以自由浏览，浏览记录会计入进度。",
+  "openCourse": "打开课程",
+  "markDone": "标为已学完",
+  "markUndone": "标为未学完",
+  "reset": "重置进度",
+  "resetConfirm": "你在这门课程中的进度将被清除。",
+  "downloadToStart": "下载后即可离线学习。",
+  "lastOpened": "上次打开：{{when}}",
+  "completed": "课程已学完！",
+  "building": "正在准备大纲…"
+}

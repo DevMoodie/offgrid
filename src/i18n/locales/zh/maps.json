@@ -1,0 +1,497 @@
+{
+  "title": "地图",
+  "controls": {
+    "regions": "你的地图",
+    "markers": "已保存的地点",
+    "north": "恢复正北朝上",
+    "locate": "显示我的位置",
+    "search": "搜索",
+    "emergency": "紧急求助",
+    "recenter": "回到中心",
+    "overview": "路线全览",
+    "northUp": "正北朝上",
+    "points": "地图上的地点"
+  },
+  "empty": {
+    "title": "下载你所在国家或地区的地图",
+    "body": "你现在看到的是基础世界地图，没有街道。下载你所在国家或地区的地图，即可离线查看街道、路线和应急点。",
+    "country": "下载 {{name}}",
+    "pickCountry": "选择国家或地区",
+    "downloadingTitle": "正在下载 {{name}}",
+    "downloadingBody": "下载完成后，这里会离线显示它的街道、路线和应急点。下载期间可以继续使用 App。",
+    "stoppedTitle": "{{name}} 的下载已中断",
+    "stoppedBody": "已下载的部分会保留：重试时从中断处继续。",
+    "percent": "{{pct}}%",
+    "seeDownloads": "查看下载"
+  },
+  "loadingAssets": "正在准备离线地图…",
+  "credit": "© OpenStreetMap 贡献者",
+  "location": {
+    "deniedTitle": "定位已关闭",
+    "deniedBody": "请在“设置”中允许访问位置，以便在地图上查看你在哪里。定位使用 GPS，离线也可用。",
+    "openSettings": "打开设置",
+    "unavailable": "无法获取你的位置。请到室外再试。"
+  },
+  "regions": {
+    "title": "你的地图",
+    "intro": "每个国家或地区都包含完整细节的地图、离线导航和应急点。",
+    "world": "基础世界地图",
+    "worldBody": "只有国家、大城市和主要道路，没有街道。随 App 附带。",
+    "included": "已包含",
+    "addCountry": "添加国家或地区",
+    "addFirstCountry": "下载你所在的国家或地区",
+    "addCountryBody": "地图、导航和应急点",
+    "other": "其他地图",
+    "withRouting": "地图和导航",
+    "mapOnly": "地图",
+    "routingOnly": "仅导航",
+    "downloadingPct": "下载中… {{pct}}%",
+    "preparingPct": "正在准备搜索和应急点… {{pct}}%",
+    "failed": "下载已中断",
+    "retry": "重试",
+    "deleteTitle": "删除 {{name}}？",
+    "deleteBody": "将释放 {{size}} 空间。你可以随时重新下载。",
+    "update": "更新",
+    "updateAvailable": "有更新的地图",
+    "updateBody": "地图有新版本（{{size}}）。请趁联网时下载。"
+  },
+  "picker": {
+    "title": "选择国家或地区",
+    "search": "搜索国家或地区",
+    "suggested": "你的国家或地区",
+    "noResults": "没有与“{{query}}”匹配的国家或地区"
+  },
+  "continent": {
+    "europe": "欧洲",
+    "africa": "非洲",
+    "asia": "亚洲",
+    "north-america": "北美洲",
+    "south-america": "南美洲",
+    "oceania": "大洋洲",
+    "antarctica": "南极洲"
+  },
+  "download": {
+    "group": "{{name}} 地图",
+    "titleWorld": "基础世界地图",
+    "estimating": "正在计算大小…",
+    "size": "下载大小",
+    "free": "这台设备可用空间 {{size}}",
+    "notEnough": "空间不足：需要 {{needed}}，目前可用 {{free}}。",
+    "offline": "需要联网才能下载地图。下载后即可离线使用。",
+    "estimateFailed": "无法计算大小：{{error}}",
+    "action": "下载 · {{size}}"
+  },
+  "points": {
+    "title": "地图上的地点",
+    "show": "在地图上显示",
+    "showBody": "来自你已下载地图的医院、水源、避难所等。放大地图即可看到。",
+    "legend": "各颜色的含义",
+    "kinds": {
+      "health": "医院、卫生服务中心、药店、除颤器和救护车",
+      "security": "警察、消防站和军事设施",
+      "water": "饮用水、泉水、避难所和紧急集合点",
+      "supplies": "超市、五金店和加油站",
+      "official": "政府机构、大使馆和领事馆"
+    },
+    "footer": "轻点地点可查看详情、拨打电话或前往。按距离排序的完整列表在“SOS”中。"
+  },
+  "markers": {
+    "title": "已保存的地点",
+    "emptyTitle": "没有已保存的地点",
+    "emptyBody": "长按地图上的任意位置即可放置标记。",
+    "new": "新地点",
+    "edit": "地点",
+    "name": "名称",
+    "namePlaceholder": "例如：营地、水源…",
+    "note": "备注",
+    "notePlaceholder": "可选",
+    "defaultName": "标记 {{n}}",
+    "showOnMap": "在地图上显示",
+    "deleteTitle": "删除“{{name}}”？",
+    "coordinates": "坐标",
+    "takeMeThere": "带我去"
+  },
+  "search": {
+    "placeholder": "搜索地点、街道或坐标",
+    "hint": "可搜索已下载地图中的城镇、街道和地点，也可以输入坐标：十进制度、度分秒或 UTM。",
+    "noMaps": "下载地图后即可离线搜索。在此之前可以粘贴坐标。",
+    "indexing": "正在准备 {{name}} 的搜索… {{percent}}%",
+    "noResults": "你的地图中没有与“{{query}}”匹配的结果",
+    "coordinates": "前往这个坐标",
+    "recent": {
+      "title": "最近",
+      "clear": "清除",
+      "clearTitle": "清除最近搜索？",
+      "clearBody": "将清除你在搜索中选过的地点。已保存的地点会保留。"
+    }
+  },
+  "place": {
+    "takeMeThere": "带我去",
+    "save": "保存",
+    "saved": "已保存",
+    "callNumber": "拨打 {{number}}",
+    "close": "关闭",
+    "emergencyYes": "有急诊",
+    "emergencyNo": "没有急诊",
+    "hours": "营业时间：{{hours}}",
+    "openNow": "营业中",
+    "closedNow": "已打烊"
+  },
+  "call": {
+    "failedTitle": "无法拨打电话",
+    "failedBody": "如果这台设备不能打电话，请用其他电话拨打 {{number}}。",
+    "invalid": "“{{number}}”不像是电话号码。",
+    "chooseTitle": "选择号码"
+  },
+  "guidance": {
+    "start": "开始",
+    "toward": "前往 {{name}}",
+    "straightLine": "直线指引：不沿道路或小径",
+    "arrived": "已到达",
+    "arrivedEnds": "引导将在一分钟后自动结束。",
+    "stop": "结束",
+    "waiting": "正在等待 GPS…",
+    "accuracy": "精度 ± {{distance}}",
+    "noCompass": "没有指南针：箭头以地图正北为准",
+    "deniedTitle": "定位已关闭",
+    "deniedBody": "引导需要你的位置。定位使用 GPS，离线也可用。",
+    "time": {
+      "auto": "驾车 {{time}}",
+      "pedestrian": "步行 {{time}}",
+      "bicycle": "骑行 {{time}}"
+    },
+    "notice": "正在导航"
+  },
+  "emergency": {
+    "title": "紧急求助",
+    "call": "拨打 {{number}}",
+    "callAmbulance": "拨打 {{number}}（急救）",
+    "callPolice": "拨打 {{number}}（报警）",
+    "numberIn": "{{country}} 的紧急电话。",
+    "numberInAmbulance": "{{country}} 没有统一的紧急电话：这是急救（救护车）电话。",
+    "numberInPolice": "{{country}} 没有统一的紧急电话：这是报警电话。",
+    "share": "分享我的位置",
+    "shareMessage": "我的位置：{{coords}}（UTM {{utm}}），精度 ± {{accuracy}}，时间 {{time}}。{{url}}",
+    "myPosition": "你的位置",
+    "fromMapCenter": "没有定位：距离从地图中心算起",
+    "locating": "正在获取你的位置…",
+    "category": {
+      "health": "医疗",
+      "security": "安全",
+      "water": "水和避难所",
+      "supplies": "物资",
+      "official": "机构"
+    },
+    "empty": "已下载的区域中没有这类地点。",
+    "noDataTitle": "应急点",
+    "noDataBody": "联网后，你的地图的应急点会自动下载。",
+    "noRegions": "请下载你所在国家或地区的地图：其中包含医院、药店、饮用水和避难所。",
+    "pickRegion": "选择国家或地区",
+    "fetch": "下载 · {{name}}",
+    "fetching": "正在下载 {{name}}… {{done}}/{{total}}",
+    "failed": "无法下载 {{name}}：{{error}}",
+    "offline": "需要联网才能下载应急点。",
+    "regionInfo_other": "{{count}} 个地点 · {{date}}",
+    "regions": "各地图的应急点",
+    "refresh": "更新",
+    "source": "数据来自 OpenStreetMap，部分国家或地区还来自官方医疗机构名录。信息可能不完整或已过时：遇到紧急情况，请拨打 {{number}}。",
+    "preparingTitle": "正在准备应急点",
+    "preparingBody": "正在下载你的地图中的医院、药店、饮用水和避难所…",
+    "bundled": "随地图附带",
+    "regionFromTiles_other": "地图中的 {{count}} 个地点"
+  },
+  "police": {
+    "guardiaCivil": "西班牙国民警卫队（Guardia Civil）",
+    "nacional": "国家警察",
+    "local": "地方警察",
+    "autonomica": "大区警察"
+  },
+  "dir": {
+    "0": "北",
+    "1": "东北",
+    "2": "东",
+    "3": "东南",
+    "4": "南",
+    "5": "西南",
+    "6": "西",
+    "7": "西北"
+  },
+  "kind": {
+    "hospital": "医院",
+    "clinic": "卫生服务中心",
+    "pharmacy": "药店",
+    "defibrillator": "除颤器（AED）",
+    "ambulance_station": "急救站",
+    "police": "警察局",
+    "fire_station": "消防站",
+    "military": "军事设施",
+    "drinking_water": "饮用水",
+    "spring": "泉水",
+    "shelter": "避难所",
+    "assembly_point": "紧急集合点",
+    "fuel": "加油站",
+    "supermarket": "超市",
+    "hardware": "五金店",
+    "townhall": "市政厅",
+    "embassy": "大使馆或领事馆",
+    "country": "国家或地区",
+    "region": "地区",
+    "city": "城市",
+    "town": "城镇",
+    "village": "村庄",
+    "hamlet": "小村落",
+    "locality": "地方",
+    "suburb": "街区",
+    "neighbourhood": "街区",
+    "quarter": "街区",
+    "macrohood": "城区",
+    "isolated_dwelling": "独立住宅",
+    "street": "街道",
+    "path": "小径",
+    "place": "地点",
+    "doctors": "诊所",
+    "dentist": "牙科",
+    "veterinary": "宠物医院",
+    "water_point": "取水点",
+    "toilets": "公共厕所",
+    "restaurant": "餐厅",
+    "cafe": "咖啡馆",
+    "bar": "酒吧",
+    "pub": "小酒馆",
+    "fast_food": "快餐",
+    "hotel": "酒店",
+    "hostel": "青年旅舍",
+    "guest_house": "民宿",
+    "camp_site": "露营地",
+    "alpine_hut": "山间小屋",
+    "school": "学校",
+    "university": "大学",
+    "college": "学院",
+    "kindergarten": "幼儿园",
+    "library": "图书馆",
+    "station": "车站",
+    "bus_stop": "公交站",
+    "bus_station": "汽车站",
+    "aerodrome": "机场",
+    "ferry_terminal": "轮渡码头",
+    "parking": "停车场",
+    "charging_station": "充电站",
+    "bank": "银行",
+    "atm": "自动取款机",
+    "post_office": "邮局",
+    "park": "公园",
+    "garden": "花园",
+    "playground": "游乐场",
+    "peak": "山峰",
+    "viewpoint": "观景点",
+    "beach": "海滩",
+    "forest": "森林",
+    "nature_reserve": "自然保护区",
+    "national_park": "国家公园",
+    "protected_area": "保护区",
+    "museum": "博物馆",
+    "attraction": "景点",
+    "artwork": "艺术品",
+    "monument": "纪念碑",
+    "memorial": "纪念设施",
+    "castle": "城堡",
+    "ruins": "遗迹",
+    "archaeological_site": "考古遗址",
+    "place_of_worship": "宗教场所",
+    "cemetery": "墓地",
+    "theatre": "剧院",
+    "cinema": "电影院",
+    "stadium": "体育场",
+    "sports_centre": "体育中心",
+    "marina": "游艇码头",
+    "convenience": "便利店",
+    "bakery": "面包店",
+    "marketplace": "集市",
+    "courthouse": "法院",
+    "community_centre": "社区中心",
+    "social_facility": "社会服务机构",
+    "nursing_home": "养老院",
+    "administrative": "行政区",
+    "residential": "住宅区",
+    "industrial": "工业区",
+    "address": "地址",
+    "address_approx": "大致地址",
+    "marker": "已保存的地点"
+  },
+  "route": {
+    "costing": {
+      "auto": "驾车",
+      "pedestrian": "步行",
+      "bicycle": "骑行"
+    },
+    "remaining": "{{distance}} · {{time}} · {{eta}} 到达",
+    "left": "{{distance}} · {{eta}} 到达",
+    "steps": "路线详情",
+    "stepsTitle": "路线详情",
+    "computing": "正在规划路线…",
+    "noPack": "下载该区域的导航数据，即可沿道路和小径行进。",
+    "summary": "{{distance}} · {{time}}",
+    "toll": "收费",
+    "ferry": "轮渡",
+    "noRoute": "没有进行中的路线。",
+    "error": {
+      "noRoad": "起点或终点附近没有道路或小径。",
+      "noPath": "以这种出行方式，两点之间没有通路。",
+      "tooFar": "距离太远，不适合这种出行方式。",
+      "other": "无法找到路线。",
+      "unavailable": "此版本不支持路线规划。"
+    },
+    "lastStretch": "路线到此为止：请跟随箭头前往目的地。"
+  },
+  "packs": {
+    "download": "下载该国家或地区的导航"
+  },
+  "country": {
+    "map": "完整细节的地图",
+    "mapFull": "每一条街道、小径和每一栋建筑。",
+    "mapReduced": "街道和公路。这个国家面积很大：细节略有减少，以便手机能放下。",
+    "routing": "离线导航",
+    "routingBody": "驾车、步行和骑行路线，带逐步指引。",
+    "routingMissing": "这个国家或地区暂时没有导航：会按直线引导你前往目的地。",
+    "points": "应急点和街道",
+    "pointsBody": "医院、药店、警察、饮用水和避难所，以及可搜索的每一条街道。",
+    "wifiHint": "最好连着 Wi‑Fi 并给手机充电。下载期间可以继续使用 App。",
+    "routingUnknown": "离线时无法查询。请联网后再试。",
+    "regionsTitle": "区域",
+    "regionsBody": "每个区域都包含地图、导航和应急点。先下载你所在的区域，其他的随时可以添加。",
+    "regionsBodyShared": "每个区域都包含完整细节的地图。{{name}} 全境的导航、搜索和应急点（{{size}}）随第一个区域一起下载，因此跨区域的路线也能使用。",
+    "regionsBodySharedIn": "每个区域都包含完整细节的地图。{{name}} 全境的导航、搜索和应急点已在手机上。",
+    "allRegions": "{{name}} 全境",
+    "onPhone": "在这部手机上",
+    "chooseRegion": "请至少选择一个区域",
+    "removeRegion": "删除 {{name}}",
+    "crossRegions": "两个已下载的区域之间，路线是连贯的；前往未下载的区域时，按直线引导。"
+  },
+  "parts": {
+    "us-west": {
+      "name": "西部",
+      "states": "加利福尼亚、华盛顿、俄勒冈、内华达、亚利桑那、犹他、科罗拉多、新墨西哥、爱达荷、蒙大拿和怀俄明"
+    },
+    "us-midwest": {
+      "name": "中西部",
+      "states": "伊利诺伊、俄亥俄、密歇根、印第安纳、威斯康星、明尼苏达、艾奥瓦、密苏里、堪萨斯、内布拉斯加和南北达科他"
+    },
+    "us-northeast": {
+      "name": "东北部",
+      "states": "纽约、宾夕法尼亚、新泽西、马萨诸塞、康涅狄格、罗得岛、佛蒙特、新罕布什尔和缅因"
+    },
+    "us-south": {
+      "name": "南部",
+      "states": "得克萨斯、佛罗里达、佐治亚、南北卡罗来纳、弗吉尼亚、田纳西、亚拉巴马、路易斯安那、肯塔基、马里兰、华盛顿哥伦比亚特区等"
+    },
+    "us-alaska": {
+      "name": "阿拉斯加",
+      "states": ""
+    },
+    "us-hawaii": {
+      "name": "夏威夷",
+      "states": ""
+    },
+    "ca-bc-yukon": {
+      "name": "不列颠哥伦比亚和育空",
+      "states": "温哥华、维多利亚、基洛纳和怀特霍斯"
+    },
+    "ca-prairies": {
+      "name": "草原地区",
+      "states": "艾伯塔、萨斯喀彻温和马尼托巴"
+    },
+    "ca-ontario": {
+      "name": "安大略",
+      "states": ""
+    },
+    "ca-quebec": {
+      "name": "魁北克",
+      "states": ""
+    },
+    "ca-atlantic": {
+      "name": "大西洋地区",
+      "states": "新不伦瑞克、新斯科舍、爱德华王子岛以及纽芬兰和拉布拉多"
+    },
+    "ca-nwt": {
+      "name": "西北地区",
+      "states": ""
+    },
+    "ca-nunavut": {
+      "name": "努纳武特",
+      "states": ""
+    },
+    "ru-central": {
+      "name": "中部",
+      "states": "莫斯科、沃罗涅日、雅罗斯拉夫尔、图拉、梁赞和斯摩棱斯克"
+    },
+    "ru-northwest": {
+      "name": "西北部",
+      "states": "圣彼得堡、加里宁格勒、摩尔曼斯克、阿尔汉格尔斯克和卡累利阿"
+    },
+    "ru-south": {
+      "name": "南部",
+      "states": "顿河畔罗斯托夫、克拉斯诺达尔、索契、伏尔加格勒、阿斯特拉罕和北高加索"
+    },
+    "ru-volga": {
+      "name": "伏尔加",
+      "states": "下诺夫哥罗德、喀山、萨马拉、乌法、彼尔姆和萨拉托夫"
+    },
+    "ru-ural": {
+      "name": "乌拉尔",
+      "states": "叶卡捷琳堡、车里雅宾斯克、秋明和苏尔古特"
+    },
+    "ru-siberia": {
+      "name": "西伯利亚",
+      "states": "新西伯利亚、鄂木斯克、克拉斯诺亚尔斯克、伊尔库茨克和巴尔瑙尔"
+    },
+    "ru-far-east": {
+      "name": "远东",
+      "states": "符拉迪沃斯托克、哈巴罗夫斯克、雅库茨克、堪察加和萨哈林"
+    }
+  },
+  "voice": {
+    "in": "{{distance}}后，{{instruction}}",
+    "unit": {
+      "m_other": "{{value}} 米",
+      "km_other": "{{value}} 公里",
+      "ft_other": "{{value}} 英尺",
+      "yd_other": "{{value}} 码",
+      "mi_other": "{{value}} 英里"
+    },
+    "mute": "关闭语音导航",
+    "unmute": "开启语音导航"
+  },
+  "carplay": {
+    "destinations": "目的地",
+    "search": "搜索",
+    "saved": "已保存",
+    "savedEmpty": "在手机的地图上保存地点，即可在这里使用。",
+    "emergency": "附近的应急点",
+    "searchEmpty": "已下载的地图中没有结果。",
+    "go": "出发",
+    "rerouting": "正在重新规划路线…",
+    "noLocation": "正在等待 GPS…",
+    "straightLine": "直线指引：不沿道路",
+    "lineTo": "朝{{dir}}方向前进（直线）",
+    "noPermission": "请在手机上允许访问位置，以便导航。",
+    "via": "经 {{street}}",
+    "exit": "{{n}} 号出口",
+    "alongAt": "沿路线 {{distance}}"
+  },
+  "speed": {
+    "now": "时速 {{value}} {{unit}}",
+    "limit": "限速 {{value}} {{unit}}"
+  },
+  "preview": {
+    "title": "从 {{from}} 到 {{to}}",
+    "straight": "直线距离 {{distance}}：没有覆盖这段行程的导航数据。",
+    "fromHereOnly": "导航始终从你所在的位置开始。",
+    "mode": {
+      "auto": "驾车",
+      "pedestrian": "步行",
+      "bicycle": "骑行"
+    },
+    "avoiding": "正在避开预警区域。",
+    "avoidFailed": "在同一份导航数据内找不到绕开预警区域的路线。"
+  }
+}

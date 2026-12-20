@@ -19,7 +19,9 @@
       "ur": "./locales/ur.json",
       "hi": "./locales/hi.json",
       "ja": "./locales/ja.json",
-      "ko": "./locales/ko.json"
+      "ko": "./locales/ko.json",
+      "zh-Hans": "./locales/zh.json",
+      "zh-Hant": "./locales/zh.json"
     },
     "ios": {
       "icon": "./assets/expo.icon",
@@ -173,7 +175,9 @@
               "ur",
               "hi",
               "ja",
-              "ko"
+              "ko",
+              "zh-Hans",
+              "zh-Hant"
             ],
             "android": [
               "en",
@@ -186,7 +190,9 @@
               "ur",
               "hi",
               "ja",
-              "ko"
+              "ko",
+              "zh-Hans",
+              "zh-Hant"
             ]
           }
         }

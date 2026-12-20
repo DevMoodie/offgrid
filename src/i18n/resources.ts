@@ -131,6 +131,18 @@ import urPrepare from './locales/ur/prepare.json';
 import urReader from './locales/ur/reader.json';
 import urSettings from './locales/ur/settings.json';
 import urUpdates from './locales/ur/updates.json';
+import zhAlerts from './locales/zh/alerts.json';
+import zhAssistant from './locales/zh/assistant.json';
+import zhCommon from './locales/zh/common.json';
+import zhCourses from './locales/zh/courses.json';
+import zhGuide from './locales/zh/guide.json';
+import zhHome from './locales/zh/home.json';
+import zhLibrary from './locales/zh/library.json';
+import zhMaps from './locales/zh/maps.json';
+import zhPrepare from './locales/zh/prepare.json';
+import zhReader from './locales/zh/reader.json';
+import zhSettings from './locales/zh/settings.json';
+import zhUpdates from './locales/zh/updates.json';
 
 export const resources = {
   en: {
@@ -244,6 +256,20 @@ export const resources = {
     reader: urReader,
     settings: urSettings,
     updates: urUpdates,
+  },
+  zh: {
+    alerts: zhAlerts,
+    assistant: zhAssistant,
+    common: zhCommon,
+    courses: zhCourses,
+    guide: zhGuide,
+    home: zhHome,
+    library: zhLibrary,
+    maps: zhMaps,
+    prepare: zhPrepare,
+    reader: zhReader,
+    settings: zhSettings,
+    updates: zhUpdates,
   },
   hi: {
     alerts: hiAlerts,

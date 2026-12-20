@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { chineseDirections } from './directions-zh.ts';
 import {
+  directionsLocale,
   valhallaLanguage,
   assetUrl,
   bridgeLimitGaps,
@@ -77,6 +79,27 @@ test('valhallaLanguage: directions in the app language when Valhalla has it, Eng
   assert.equal(valhallaLanguage('ar'), 'ar-SA');
   assert.equal(valhallaLanguage('ur'), 'en-US');
   assert.equal(valhallaLanguage('xx'), 'en-US');
+  assert.equal(valhallaLanguage('zh'), 'en-US');
+  assert.equal(directionsLocale('zh'), 'zh-CN');
+  assert.equal(directionsLocale('ja'), 'ja-JP');
+});
+
+test('Chinese directions, which Valhalla has no words for', () => {
+  const said = parseRoute(MADRID, 'auto', 'zh').maneuvers;
+  assert.equal(said[0].instruction, '沿 Calle de Tetuán 向东北出发。');
+  assert.equal(said[0].alert, null);
+  assert.equal(said[1].verbal, '左转，进入 Plaza del Carmen，然后右转，进入 Calle de la Salud。');
+  assert.equal(said[2].alert, '右转，进入 Calle de la Salud。');
+  assert.ok(said.some((m) => m.type === 26 && m.instruction.startsWith('进入环岛，从第 1 个出口驶出')));
+  assert.equal(said[said.length - 1].instruction, '到达目的地。');
+  assert.ok(parseRoute(MADRID, 'pedestrian', 'zh').maneuvers.every((m) => !m.instruction.includes('行驶')));
+  const motorway = {
+    type: 20,
+    instruction: 'x',
+    sign: { exit_number_elements: [{ text: '12B' }], exit_toward_elements: [{ text: '机场' }] },
+  };
+  assert.equal(chineseDirections([motorway], 0, false).instruction, '从右侧 12B 号出口驶出，往机场方向。');
+  assert.equal(chineseDirections([{ type: 35, instruction: 'Take the bus.' }], 0, true).instruction, 'Take the bus。');
 });
 
 test('routeRequest', () => {

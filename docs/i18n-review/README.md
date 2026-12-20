@@ -1,6 +1,6 @@
 # Interface translations: review for native speakers
 
-The nine languages added in December 2026 (fr, de, tr, ru, ar, ur, hi, ja, ko) were machine-translated from English
+The ten languages added in December 2026 (fr, de, tr, ru, ar, ur, hi, ja, ko, zh) were machine-translated from English
 and have not yet been checked by a native speaker. Each file below lists the strings the translator was unsure of,
 and the safety-critical ones (calling, alerts, first aid, warnings) are marked "safety-critical, please confirm".
 
@@ -15,6 +15,7 @@ and the safety-critical ones (calling, alerts, first aid, warnings) are marked "
 | Hindi | [hi.md](hi.md) | everyday Hindi, "आप" |
 | Japanese | [ja.md](ja.md) | です/ます, short noun labels |
 | Korean | [ko.md](ko.md) | 해요체, short noun labels |
+| Simplified Chinese | [zh.md](zh.md) | mainland usage, 你, short verb buttons |
 
 To fix a string, edit `src/i18n/locales/<lang>/<namespace>.json` (the key is `<namespace>:<key>` in the tables),
 `locales/<lang>.json` for iOS permission prompts (`system:`), or the `<lang>` field in `src/data/catalog.json`
@@ -29,6 +30,7 @@ To fix a string, edit `src/i18n/locales/<lang>/<namespace>.json` (the key is `<n
   `assistant:map.missing.*` and the suggestions won't trigger anything in the other languages yet.
 - Country and region names (Spanish or English), official alert texts (as the issuing agency publishes them).
 - Turn-by-turn directions in Urdu (Valhalla has no Urdu locale): they come in English, spoken by an English voice.
+  Valhalla has no Chinese either: those directions are our own (`src/features/maps/directions-zh.ts`).
 
 ## Source-side issues the translators found
 

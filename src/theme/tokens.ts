@@ -117,9 +117,9 @@ export const script: Script = scriptOf(bootLanguage);
 
 /**
  * Fonts per script. Space Grotesk covers Latin (Turkish included) but not Cyrillic, CJK, Devanagari or Arabic:
- * Russian gets IBM Plex Sans (Plex Mono has Cyrillic too); Japanese, Korean, Hindi and Arabic the system font, which
- * on Android is Noto (Sans CJK, Devanagari, Naskh Arabic) and on iOS Apple's (Hiragino named so Kanji take Japanese
- * forms on a phone in another language); Urdu Noto Nastaliq Urdu (bundled on Android, built into iOS).
+ * Russian gets IBM Plex Sans (Plex Mono has Cyrillic too); Japanese, Korean, Chinese, Hindi and Arabic the system font, which
+ * on Android is Noto (Sans CJK, Devanagari, Naskh Arabic) and on iOS Apple's (Hiragino and PingFang SC named so Kanji and
+ * Hanzi take Japanese and Chinese forms on a phone in another language); Urdu Noto Nastaliq Urdu (bundled on Android, built into iOS).
  * ponytail: Noto Sans JP/KR not bundled (~10 MB each); bundle Noto Sans JP if Android shows Chinese glyph forms.
  */
 const FONTS: Record<Script, { ui?: string; mono?: string }> = {
@@ -130,6 +130,7 @@ const FONTS: Record<Script, { ui?: string; mono?: string }> = {
   cyrillic: { ui: 'IBM Plex Sans', mono: 'IBM Plex Mono' },
   japanese: { ui: Platform.OS === 'ios' ? 'Hiragino Sans' : undefined },
   korean: {},
+  chinese: { ui: Platform.OS === 'ios' ? 'PingFang SC' : undefined },
   devanagari: {},
   arabic: {},
   urdu: { ui: 'Noto Nastaliq Urdu' },
@@ -142,7 +143,7 @@ export const scriptHasCase = script === 'latin' || script === 'cyrillic';
  * Line height relative to the Latin design: Devanagari's marks above and below, Arabic's, and Nastaliq's steep
  * diagonal stacks need taller lines or they clip. Applied by <Text> to every line height it renders.
  */
-export const lineHeightScale = { latin: 1, cyrillic: 1, japanese: 1.1, korean: 1.1, devanagari: 1.25, arabic: 1.2, urdu: 1.8 }[script];
+export const lineHeightScale = { latin: 1, cyrillic: 1, japanese: 1.1, korean: 1.1, chinese: 1.1, devanagari: 1.25, arabic: 1.2, urdu: 1.8 }[script];
 
 /** UI font: text, titles and figures (Space Grotesk in Latin). Uppercase labels use `monoFamily` through `typography`. */
 export const fontFamily = FONTS[script].ui;

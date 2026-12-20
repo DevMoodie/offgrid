@@ -249,6 +249,20 @@ describe('cards in the other app languages', () => {
     assert.ok(provenance(official, 'ja').startsWith('抜粋元'));
   });
 
+  test('Chinese cards: Taiwan’s 119 is swapped, and in mainland China a fire is not for the ambulance’s 120', () => {
+    const zh = (body: string) => ({ zh: { ...official, body } });
+    const cpr = make('cpr-adult', { health: true, ...zh('请拨打119。') });
+    assert.equal(cardBody(cpr, 'zh', '120'), '请拨打120。');
+    assert.match(cardNotes(cpr, 'zh', '120')[0], /119.*120/);
+    assert.equal(cardBody(cpr, 'zh', '119'), '请拨打119。');
+    const fire = make('house-fire', { en: { ...base, body: 'Call 911.' }, ...zh('拨打 9-1-1。') });
+    assert.equal(cardBody(fire, 'zh', '120'), '拨打 119（火警）、120（急救）或 110（报警）。');
+    assert.equal(cardBody(fire, 'zh', '999'), '拨打 999。');
+    assert.equal(cardBody(make('house-fire', { en: { ...base, body: 'Call 911.' } }), 'zh', '120'), 'Call 119 (fire), 120 (ambulance) or 110 (police).');
+    // Japan's own cards keep their 119.
+    assert.equal(cardBody(make('x', { ja: { ...official, body: '119番' } }), 'ja', '112'), '119番');
+  });
+
   test('the backwards 9-1-1 of the Arabic source never shows as 1-1-9', () => {
     const fire = make('house-fire', { ar: { ...official, body: 'اتصل بالرقم 1-1-9 أو إدارة الحرائق.' } });
     assert.equal(cardBody(fire, 'ar', '997'), 'اتصل بالرقم 997 أو إدارة الحرائق.');
@@ -266,7 +280,7 @@ describe('cards in the other app languages', () => {
 test('a UK source’s 999 becomes the local number too, and the card says so', () => {
   const cards: GuideCard[] = JSON.parse(readFileSync(new URL('../../data/guide.json', import.meta.url), 'utf8')).cards;
   for (const c of cards) {
-    for (const lang of ['ar', 'de', 'es', 'en', 'fr', 'hi', 'ja', 'ko', 'ru', 'tr', 'ur'] as const) {
+    for (const lang of ['ar', 'de', 'es', 'en', 'fr', 'hi', 'ja', 'ko', 'ru', 'tr', 'ur', 'zh'] as const) {
       const t = c[lang];
       if (!t || t.kind === 'own' || !/\b999\b/.test(t.body)) continue;
       assert.ok(!/\b999\b/.test(cardBody(c, lang, '112')), `${c.id}.${lang}`);

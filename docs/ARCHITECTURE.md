@@ -1186,6 +1186,9 @@ with `.notifyOthersOnDeactivation` (`UIBackgroundModes: audio`); Android `TextTo
 navigation-guidance audio attributes and transient may-duck focus (silent without a TTS engine or
 a voice for the language). Speaker button in the navigation bar (`guidance-voice`, setting
 `navVoice`, on by default).
+The directions' language is Valhalla's where it has the app's; Urdu gets English. Valhalla has no Chinese, so
+`directions-zh.ts` writes those sentences from the maneuver's type, street and signs (`parseRoute`'s `language`), and
+`directionsLocale` gives the voice zh-CN.
 **Lifecycle**: `startGuidance()` is the single "take me there" entry (place card, saved places,
 Emergencias, search); when location is denied it shows an alert with "Open Settings" instead of
 doing nothing. Guidance ends by itself 60 s after arrival and the screen only stays awake while
@@ -1477,7 +1480,7 @@ started on the phone shows in the car and the other way round.
   `src/data/guide.json` (`--check` fails when stale; the pre-commit hook runs it);
   `node scripts/guide/check-sources.mjs [id…]` fetches each source and lists every sentence of a copied card it
   can't find there.
-- **Other languages.** Spanish and English are complete; ar, de, fr, hi, ja, ko, ru, tr and ur hold only the cards an
+- **Other languages.** Spanish and English are complete; ar, de, fr, hi, ja, ko, ru, tr, ur and zh hold only the cards an
   official source published in that language with a licence that allows it (`docs/GUIDE_SOURCES.md`, `docs/guide-review/`).
   `cardText` gives the reader's language or falls back to English, and the guide screens say so. In those
   languages the assistant answers with a vital card only when the question names its emergency (`vital-terms.ts`, strict
@@ -1495,7 +1498,7 @@ started on the phone shows in the car and the other way round.
   is false and keeps one index per language.
 - **Vital answers** (`chats.ts`). A question (intent `search`) whose best card is vital with coverage ≥ 0.5
   and reach ≥ 0.75 is answered with `cardAnswer`: header, the card's text unchanged but for a US source's "911"
-  or a UK source's "999", shown as the local number from `emergencyNumber()` (`cardBody`; the guide screen does the same), the notes outside it
+  or a UK source's "999" (in Chinese cards, Taiwan's "119" too), shown as the local number from `emergencyNumber()` (`cardBody`; the guide screen does the same; in mainland China, whose 120 only sends ambulances, a card that isn't about health gives 119, 120 and 110), the notes outside it
   (that the original says 911 or 999, or the number; for a US source's Poison Control, Spain's toxicology line to people in
   Spain or that 1-800-222-1222 only works in the US; the card's own `note`) and its provenance, cited as
   source [1] (`guide` / card id). No model call: it's instant, the same on every model, and nothing is

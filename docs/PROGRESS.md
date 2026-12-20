@@ -439,6 +439,18 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Simplified Chinese (简体中文), the 12th language
+
+- Interface (12 namespaces), iOS permission prompts and the catalog's 281 texts, code `zh`. Machine-translated; what a
+  native speaker should check first: `docs/i18n-review/zh.md`.
+- A phone in Traditional Chinese gets it too, rather than English: iOS doesn't match `zh-Hant` to `zh-Hans`, so
+  `app.json` lists both, with the same strings. The vital-question patterns also read Traditional characters.
+- PingFang SC named on iOS, so Chinese never takes Japanese glyph shapes; Android uses the system font.
+- Directions: Valhalla has no Chinese, so `maps/directions-zh.ts` writes them, shown and spoken (zh-CN voice).
+- Vital-question patterns for the 74 emergencies, each with a test, and 24 ordinary questions that must open no card.
+- In mainland China a guide card that isn't about health now gives 119, 120 and 110 (in English cards too): it said to call
+  120, which only sends ambulances, for a fire.
+
 ### 2026-12-20 — Official alerts for Canada: Environment and Climate Change Canada
 
 Phones in Canada got only GDACS's disasters; now they get ECCC's warnings, watches and statements, in the app and from

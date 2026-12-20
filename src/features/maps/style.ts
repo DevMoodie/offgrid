@@ -93,7 +93,7 @@ export function buildMapStyle(opts: {
   };
   for (const s of opts.sources) {
     style.sources[s.id] = { type: 'vector', url: pmtilesUrl(s.fileUri, s.version), attribution: ATTRIBUTION };
-    for (const layer of layers(s.id, flavor, { lang: opts.lang })) {
+    for (const layer of layers(s.id, flavor, { lang: opts.lang === 'zh' ? 'zh-Hans' : opts.lang })) {
       if (layer.type === 'background') continue;
       style.layers.push({ ...skipOurPois(tameServiceRoads(layer as Layer, layer.id), layer.id), id: `${s.id}:${layer.id}` } as Layer);
     }

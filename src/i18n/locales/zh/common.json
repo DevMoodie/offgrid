@@ -1,0 +1,95 @@
+{
+  "appName": "Offgrid",
+  "tabs": {
+    "home": "首页",
+    "library": "书库",
+    "maps": "地图",
+    "courses": "课程",
+    "assistant": "助手"
+  },
+  "actions": {
+    "download": "下载",
+    "downloadSize": "下载 · {{size}}",
+    "open": "打开",
+    "cancel": "取消",
+    "pause": "暂停",
+    "resume": "继续",
+    "retry": "重试",
+    "delete": "删除",
+    "done": "完成",
+    "close": "关闭",
+    "continue": "继续",
+    "clear": "清除",
+    "save": "保存",
+    "back": "返回"
+  },
+  "status": {
+    "installed": "已安装",
+    "queued": "排队中",
+    "running": "下载中",
+    "paused": "已暂停",
+    "processing": "准备中",
+    "failed": "失败",
+    "done": "已完成",
+    "cancelled": "已取消",
+    "notInstalled": "未安装"
+  },
+  "storage": {
+    "notEnough": "空间不足：需要 {{needed}} 可用空间（已计入排队中的下载和系统预留空间），目前只有 {{free}}。",
+    "notEnoughShort": "存储空间不足"
+  },
+  "downloads": {
+    "title": "下载",
+    "empty": "没有正在进行的下载",
+    "emptyBody": "你下载的内容及其进度会显示在这里。",
+    "eta": "剩余 {{time}}",
+    "active_other": "{{count}} 个下载进行中",
+    "queuedCount_other": "{{count}} 个排队中",
+    "finished": "“{{title}}”已可离线使用",
+    "preparing": "正在准备搜索和应急点",
+    "percent": "{{pct}}%",
+    "preparingTitle": "正在准备 {{name}}",
+    "missing_other": "这台设备上缺少 {{count}} 项已下载的内容。请趁联网时重新下载。",
+    "needsConnection": "需要联网才能下载。",
+    "keepAwake": "下载时屏幕会保持常亮。如果离开 App，下载可能会变慢或暂停。",
+    "waiting": {
+      "wifi": "等待 Wi‑Fi",
+      "offline": "等待网络连接"
+    },
+    "wifi": {
+      "title": "仅用 Wi‑Fi 下载",
+      "bodyOne": "你正在使用移动数据。连上 Wi‑Fi 后会开始下载“{{title}}”。",
+      "bodyMany_other": "你正在使用移动数据。连上 Wi‑Fi 后会开始 {{count}} 个下载。",
+      "wait": "等待 Wi‑Fi",
+      "useMobileData": "使用移动数据",
+      "useMobileDataAll": "全部使用移动数据"
+    },
+    "error": {
+      "secure": "无法建立安全连接，可能被当前网络拦截：请换一个 Wi‑Fi 或改用移动数据。",
+      "offline": "没有网络连接。请联网后重试。",
+      "server": "服务器没有正常响应（错误 {{status}}）。请稍后重试。",
+      "integrity": "收到的文件已损坏，已丢弃。请重试。",
+      "restored": "这项下载没有随备份恢复。请重试以重新下载。",
+      "other": "下载已中断。请重试。"
+    }
+  },
+  "errors": {
+    "generic": "出错了",
+    "screenFailed": "无法显示此页面。你下载的内容仍在手机上。"
+  },
+  "health": {
+    "disclaimer": "仅供参考，不是医疗建议。遇到紧急情况，请寻求专业救助。"
+  },
+  "language": {
+    "es": "西班牙语",
+    "en": "英语",
+    "mul": "多语言"
+  },
+  "included": {
+    "label": "已包含",
+    "in": "已包含在“{{name}}”中。",
+    "open": "已包含在 {{name}} 中。打开",
+    "hint": "如果只想保留这个版本，请先删除“{{name}}”。",
+    "openIncluding": "打开“{{name}}”"
+  }
+}
