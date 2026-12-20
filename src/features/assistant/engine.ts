@@ -278,6 +278,9 @@ class LlamaEngine implements Engine {
     let raw = '';
     let text = '';
     let calling = false;
+    // With thinking on, the template opens <think> itself: until the parser reports reasoning or the
+    // closing tag arrives, what streams in may be reasoning, so none of it is shown.
+    let pastReasoning = !extra.enable_thinking;
     const result = await ctx.completion(
       {
         // llama.rn's message type omits tool_calls / tool_call_id; the native side reads them.
@@ -307,6 +310,8 @@ class LlamaEngine implements Engine {
           } else {
             raw += data.token;
           }
+          if (data.reasoning_content || raw.includes('<think>') || raw.includes('</think>')) pastReasoning = true;
+          if (!pastReasoning) return;
           const next = stripToolCalls(stripThinking(raw));
           if (next !== text) {
             text = next;
