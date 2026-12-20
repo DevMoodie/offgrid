@@ -660,6 +660,8 @@ describe('guardNotFound: no answers from memory after a search', () => {
     assert.equal(guardNotFound("I couldn't find this in your library, but bleach is mostly salt water.", 'en'), NOT_FOUND_ANSWER.en);
     // While it streams: from the moment the opening says so.
     assert.equal(guardNotFound('No lo he encontrado', 'es'), NOT_FOUND_ANSWER.es);
+    assert.equal(guardNotFound('我在你的书库中没有找到相关内容。漂白水是海盐溶液。', 'zh'), NOT_FOUND_ANSWER.zh);
+    assert.equal(guardNotFound('用手表也能找到北方。', 'zh'), '用手表也能找到北方。');
   });
 
   test('answers with sources, or that only mention it later, stay', () => {

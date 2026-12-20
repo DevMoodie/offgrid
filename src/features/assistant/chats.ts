@@ -43,6 +43,7 @@ import {
   systemPrompt,
   tokensToChars,
   trimHistory,
+  type AnswerLang,
   type Lang,
   type Turn,
 } from './rag-core';
@@ -329,6 +330,8 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   useChat.setState({ streaming });
 
   const lang = languageFor(text, history);
+  const appLang = i18n.language as GuideLang;
+  const answerLang: AnswerLang = appLang === 'zh' ? 'zh' : lang;
   const health = isHealthQuestion(text);
   let answerText = '';
   let sources: MessageSource[] = [];
@@ -372,10 +375,10 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   // A question with "Use my library" on but nothing installed to look in: no answer from memory.
   const noLibrary = !mapCard && !noHealth && st.useLibrary && !library && guessIntent(text, history) === 'search';
   if (noHealth) {
-    answerText = noHealthAnswer(lang, emergencyNumber().number);
+    answerText = noHealthAnswer(answerLang, emergencyNumber().number);
     patchStreaming({ phase: 'generating', text: answerText });
   } else if (noLibrary) {
-    answerText = NO_LIBRARY_ANSWER[lang];
+    answerText = NO_LIBRARY_ANSWER[answerLang];
     patchStreaming({ phase: 'generating', text: answerText });
   }
   // A vital protocol (CPR, choking, bleeding, bleach doses…) is answered with the guide's card, word for word,
@@ -383,7 +386,6 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   const canCard = !mapCard && !noHealth && !noLibrary;
   // In the app's other languages the guide has some cards too: one answers a question that names its emergency.
   // `searched` stays false for it, so "Search my library" is offered under it (and then skips it).
-  const appLang = i18n.language as GuideLang;
   const extra = canCard && !forceSearch ? extraVitalCard(guideCards(), text, appLang) : null;
   let vital = extra ?? (canCard && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null);
   const showCard = async (card: GuideCard, cardIn: GuideLang, intro = '') => {
@@ -488,7 +490,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
         if (cancelled()) return;
         // Nothing in the library: say so, never an answer from the model's memory (NOT_FOUND_ANSWER).
         if (!sources.length && !r.overflow) {
-          answerText = NOT_FOUND_ANSWER[lang];
+          answerText = NOT_FOUND_ANSWER[answerLang];
           patchStreaming({ phase: 'generating', text: answerText });
           return;
         }
@@ -503,7 +505,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
         const r = await retrieve(text, lang, contextBudget, { history, query: q || undefined, queryEn: en });
         keep(r);
         patchStreaming({ phase: 'generating' });
-        if (!r.sources.length && !r.overflow) return { final: NOT_FOUND_ANSWER[lang] };
+        if (!r.sources.length && !r.overflow) return { final: NOT_FOUND_ANSWER[answerLang] };
         return buildToolResult(r.sources, lang);
       };
       const tools: SearchTool[] = [];
@@ -536,7 +538,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
         tools,
         onText: (raw) => {
           // An answer that only says "not found" and goes on from memory is cut there.
-          const t = guardNotFound(raw, lang);
+          const t = guardNotFound(raw, answerLang);
           answerText = t;
           const now = Date.now();
           // An empty text resets the bubble (a tool call replaced a preamble): never throttle it.
@@ -546,7 +548,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
           }
         },
       });
-      answerText = guardNotFound(res.text, lang) || answerText;
+      answerText = guardNotFound(res.text, answerLang) || answerText;
       stopped = res.stopped;
     });
   } catch (e) {

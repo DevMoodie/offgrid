@@ -3,6 +3,8 @@
 // construction. No React Native or `@/` imports so `node --test` can load it.
 
 export type Lang = 'es' | 'en';
+/** The fixed answers below also exist in Chinese; the app's other languages still show them in English. */
+export type AnswerLang = Lang | 'zh';
 
 // ---------------------------------------------------------------------------
 // Tokenizer
@@ -401,7 +403,7 @@ export function readableDocTitle(title: string, archiveTitle: string): string {
 }
 
 /** Answers that say the library had nothing ("No lo he encontrado en tu biblioteca"). */
-const NOT_FOUND_RE = /no lo he encontrado|no he encontrado|couldn['’]?t find|could not find|did not find|didn['’]?t find/i;
+const NOT_FOUND_RE = /no lo he encontrado|no he encontrado|couldn['’]?t find|could not find|did not find|didn['’]?t find|书库[^，。]{0,8}(?:没有?找到|未找到|找不到)|(?:没有?|未能?)在[^，。]{0,8}书库[^，。]{0,4}找到/i;
 /** The not-found sentence alone, as the model's first line, before an answer that cites sources. */
 const LONE_NOT_FOUND_RE = /^\s*(?:no lo he encontrado en tu biblioteca|i couldn['’]?t find this in your library)[.!]?\s*\n+/i;
 
@@ -410,15 +412,17 @@ const LONE_NOT_FOUND_RE = /^\s*(?:no lo he encontrado en tu biblioteca|i couldn[
  * models invent with confidence (Qwen 0.8B called bleach "a sea salt solution" unfit for water),
  * and in an emergency a wrong answer is worse than none.
  */
-export const NOT_FOUND_ANSWER: Record<Lang, string> = {
+export const NOT_FOUND_ANSWER: Record<AnswerLang, string> = {
   es: 'No lo he encontrado en tu biblioteca. Para no darte información que podría ser incorrecta, no respondo de memoria. Prueba con otras palabras o descarga guías sobre el tema en Biblioteca.',
   en: "I couldn't find this in your library. So as not to give you information that could be wrong, I don't answer from memory. Try other words, or download guides on the topic from the Library.",
+  zh: '在你的书库中没有找到相关内容。为避免给出可能有误的信息，我不会凭记忆回答。请换个说法再试，或到书库下载相关指南。',
 };
 
 /** The same when there is no library at all to look in (with "Use my library" on): a question gets no answer from memory. */
-export const NO_LIBRARY_ANSWER: Record<Lang, string> = {
+export const NO_LIBRARY_ANSWER: Record<AnswerLang, string> = {
   es: 'Aún no tienes guías ni artículos en tu biblioteca, así que no puedo comprobarlo. Para no darte información que podría ser incorrecta, no respondo de memoria. Descarga guías en Biblioteca, o desactiva «Usar mi biblioteca» para hablar solo con el modelo.',
   en: "Your library has no guides or articles yet, so I can't check this. So as not to give you information that could be wrong, I don't answer from memory. Download guides from the Library, or turn off \"Use my library\" to talk to the model alone.",
+  zh: '你的书库里还没有指南或文章，我无法核实。为避免给出可能有误的信息，我不会凭记忆回答。请到书库下载指南，或关闭“使用我的书库”，只与模型对话。',
 };
 
 /**
@@ -436,12 +440,12 @@ export const NO_MODEL_ANSWER: Record<Lang, string> = {
 search says so too, then invents). Applied while it streams too,
  * so the invented part never shows; an answer that goes on to cite a source is kept whole.
  */
-export function guardNotFound(answer: string, lang: Lang): string {
+export function guardNotFound(answer: string, lang: AnswerLang): string {
   // "No lo he encontrado en tu biblioteca." on its own and then an answer from the sources (Apple FM
   // did it): the opening contradicts the rest, so it goes.
   if (citedNumbers(answer).length) return answer.replace(LONE_NOT_FOUND_RE, '');
   const lead = answer.trimStart().slice(0, 200);
-  const end = lead.search(/[.!?\n]/);
+  const end = lead.search(/[.!?。！？\n]/);
   return NOT_FOUND_RE.test(end >= 0 ? lead.slice(0, end + 1) : lead) ? NOT_FOUND_ANSWER[lang] : answer;
 }
 
@@ -912,7 +916,8 @@ const HEALTH_NOTE: Record<Lang, string> = {
  * Builds without health features (src/lib/health.ts): Google Play lets only organization accounts ship an
  * assistant that gives medical answers. Health questions get this fixed answer instead of the model's.
  */
-export function noHealthAnswer(lang: Lang, emergencyNumber: string): string {
+export function noHealthAnswer(lang: AnswerLang, emergencyNumber: string): string {
+  if (lang === 'zh') return `此版本不回答健康或急救问题。如遇紧急情况，请拨打 ${emergencyNumber}。`;
   return lang === 'es'
     ? `En esta versión no respondo preguntas de salud ni de primeros auxilios. Si es una emergencia, llama al ${emergencyNumber}.`
     : `In this version I don't answer health or first-aid questions. In an emergency, call ${emergencyNumber}.`;

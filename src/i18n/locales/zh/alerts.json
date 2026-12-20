@@ -131,7 +131,7 @@
     "on": "开",
     "off": "关",
     "enabled": "接收官方预警",
-    "enabledBody": "来自 AEMET（西班牙）、MeteoAlarm（35 个欧洲国家）、NWS（美国）、ECCC（加拿大）或 GDACS（其他地区）的气象预警，以及来自 USGS 和 EMSC 的地震信息。",
+    "enabledBody": "气象：AEMET（西班牙）、MeteoAlarm（欧洲 35 国）、NWS（美国）、ECCC（加拿大）、GDACS（其他地区）；地震：USGS 和 EMSC。",
     "level": "通知的最低级别",
     "levelBody": "黄色预警始终会显示在列表中。",
     "quakes": "附近的地震",

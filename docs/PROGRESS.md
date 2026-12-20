@@ -453,6 +453,13 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 - Country names in Chinese in the picker, Settings and map titles (`name.zh` in `regions.json`, from Unicode CLDR); the other added
   languages still show them in English. Searching a country in Chinese works.
 - Environment Canada's strings in Chinese.
+- The assistant's fixed answers ("not in your library", "no library yet", no health answers) in Chinese; seen in English on the
+  simulator. The other nine added languages still get them in English.
+- Looked at on an iPhone 17e simulator (Release): setup, Home, Maps, emergency sheet, Library, Settings, alerts, guide, assistant.
+
+**Pending:** Android not looked at. Beyond es/en the assistant doesn't search the guide's other cards (a suggested "What goes in an
+emergency kit?" finds nothing without a library), read map questions or, on Android, spot health questions. Nested bullets in a
+card run together in one paragraph, in every language.
 
 ### 2026-12-20 — Simplified Chinese (简体中文), the 12th language
 
