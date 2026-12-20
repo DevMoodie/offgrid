@@ -112,6 +112,7 @@ headings of a word or two may be ours (FORMAT.md, rule 3), and so are the interf
 - `check-sources.mjs` finds every sentence except in cards taken from some Arabic, Hindi and Urdu PDFs, whose text layer
   is scrambled (those were compared with the rendered pages), and one German sentence with a hidden tooltip in it. It
   doesn't check headings of up to three words, which in Japanese means no heading at all.
-- Ready.gov's Arabic stores 911 as "1-1-9"; the app turns it into the reader's own number like any other 911.
+- Ready.gov's Arabic stores 911 as "1-1-9"; the app turns it into the reader's own number like any other 911. The UK
+  sources' 999 is turned the same way.
 - Owner's decision (2026-12-19): the cards ship without waiting for a native speaker's review. Still worth doing, vital
   cards first; so are the permission requests above.

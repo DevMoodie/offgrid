@@ -8,7 +8,6 @@ kind: excerpt
 source: UK Health Security Agency (GOV.UK) | Staying safe in hot weather – Urdu (ہیٹ ایگزاسٹشن اور ہیٹ اسٹروک; ٹھنڈا کیسے ہوں) | https://assets.publishing.service.gov.uk/media/6a4fc93ac3d64d94cacab719/Staying_safe_in_hot_weather___Urdu.pdf | 21/07/2026
 licence: UK Health Security Agency۔ Contains public sector information licensed under the Open Government Licence v3.0 (Open Government Licence v3.0 کے تحت لائسنس یافتہ سرکاری شعبے کی معلومات)۔ یہ اصل متن کا ایک اقتباس ہے۔
 see: cpr-adult, recovery-position, shock
-note: 999 یونائیٹڈ کنگڈم کا ہنگامی نمبر ہے۔
 keywords: لو لگنا, لو, ہیٹ اسٹروک, گرمی لگنا, گرمی سے بے ہوشی, گرمی سے کمزوری, ہیٹ ایگزاسشن, تیز بخار دھوپ, پسینہ نہیں آ رہا, گرمی سے سر درد, جسم ٹھنڈا کرنا, دورے, الجھن
 ---
 ## ہیٹ اسٹروک

@@ -262,3 +262,16 @@ describe('cards in the other app languages', () => {
     assert.deepEqual(findCards([flood, quake], '  ', 'ja'), []);
   });
 });
+
+test('a UK source’s 999 becomes the local number too, and the card says so', () => {
+  const cards: GuideCard[] = JSON.parse(readFileSync(new URL('../../data/guide.json', import.meta.url), 'utf8')).cards;
+  for (const c of cards) {
+    for (const lang of ['ar', 'de', 'es', 'en', 'fr', 'hi', 'ja', 'ko', 'ru', 'tr', 'ur'] as const) {
+      const t = c[lang];
+      if (!t || t.kind === 'own' || !/\b999\b/.test(t.body)) continue;
+      assert.ok(!/\b999\b/.test(cardBody(c, lang, '112')), `${c.id}.${lang}`);
+      assert.match(cardNotes(c, lang, '112')[0], /999.*112/, `${c.id}.${lang}`);
+      assert.equal(cardBody(c, lang, '999'), t.body);
+    }
+  }
+});

@@ -447,6 +447,18 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   `hitsInTown` read a town at the end of an address, in any country. Query side only: no re-indexing, no new packs.
 - Not read yet: a postcode or a country after the town ("…, Madrid 28014", "…, München, Germany").
 
+### 2026-12-20 — Guide and assistant looked at in the app's other languages
+
+Release build on the iPhone Air simulator: Arabic and Urdu (Home, guide, cards, assistant), a Hindi and a Japanese card,
+the assistant in Korean, French and German. Fixed: English cards read left to right inside the Arabic/Urdu app; the
+quote bar, text field alignment and "go to Library" arrow follow the direction; Urdu no longer cut off in badges, the
+chat field and source chips. The UK's 999 (heat stroke in ar, hi, ur) becomes the local number as 911 already did, with
+a note. A card answer typed with no model installed was hidden between the model banner and the keyboard, in every
+language: the keyboard now closes first.
+
+**Pending:** Russian and Turkish screens and Android not looked at. In a language without the card (CPR in German), the
+assistant with no model replies in English that it needs one, though the guide has the card in English.
+
 ### 2026-12-19 — Assistant: vital cards in the app's other languages
 
 A question in the app's language that names an emergency ("地震のときは?", "집에 불이 났어요") is answered with that language's
@@ -466,7 +478,7 @@ source's backwards "1-1-9" becomes the local number. `guide.json` grew from 1.5 
 
 The cards ship without waiting for a native speaker's review (owner's decision); none has read them yet.
 
-**Pending:** the screens haven't been looked at on a simulator (Arabic and Urdu right to left above all). The ten
+The ten
 es/en cards `check-sources.mjs` lists as missing sentences were compared with fresh copies of their sources: eight are
 extraction artefacts (page breaks, ligatures, our checker dropping the source's own brackets, a dose table),
 `winter-storm.en` now has Ready.gov's current wording, and `shelter-in-place.en` keeps the five lines on sealing a

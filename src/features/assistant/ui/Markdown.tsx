@@ -68,7 +68,8 @@ export const Markdown = memo(function Markdown({ text, onCite, citable, caret }:
   const caretNode = caret ? <Text tint={colors.accent}> ▍</Text> : null;
 
   return (
-    <View style={styles.root}>
+    // The text's own direction, not the app's: an English card in the Arabic app reads left to right.
+    <View style={[styles.root, { direction: /[\u0600-\u06ff]/.test(text) ? 'rtl' : 'ltr' }]}>
       {blocks.map((b, i) => {
         const last = i === blocks.length - 1;
         const tail = last ? caretNode : null;
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
   list: { gap: space.xs },
   item: { flexDirection: 'row', gap: space.sm },
   marker: { minWidth: 18 },
-  quote: { borderLeftWidth: 3, paddingLeft: space.md },
+  quote: { borderStartWidth: 3, paddingStart: space.md },
   rule: { height: StyleSheet.hairlineWidth, marginVertical: space.xs },
   code: { borderRadius: radius.md, borderCurve: 'continuous' },
 });

@@ -1,10 +1,10 @@
 import { ArrowUp, Library, Mic, Square } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { I18nManager, StyleSheet, TextInput, View } from 'react-native';
 
 import { PressableScale, Text } from '@/components/ui';
-import { fontFamily, monoFamily, radius, space, typography, useTheme } from '@/theme';
+import { fontFamily, lineHeightScale, monoFamily, radius, space, typography, useTheme } from '@/theme';
 
 import { joinDictation } from '../dictation-core';
 import { useDictation } from '../dictation';
@@ -149,11 +149,12 @@ const styles = StyleSheet.create({
   },
   input: {
     fontSize: typography.body.fontSize,
-    lineHeight: 22,
-    minHeight: 24,
+    lineHeight: Math.round(22 * lineHeightScale),
+    minHeight: Math.round(24 * lineHeightScale),
     maxHeight: 140,
     paddingHorizontal: space.xs,
     paddingVertical: 0,
+    textAlign: I18nManager.isRTL ? 'right' : 'left',
     textAlignVertical: 'top',
   },
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

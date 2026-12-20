@@ -2,7 +2,7 @@ import { router, Stack } from 'expo-router';
 import { AlertCircle, ChevronDown, Cpu, History, Library, SquarePen, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Dimensions, FlatList, ScrollView, StyleSheet, View, type HostInstance } from 'react-native';
+import { ActivityIndicator, Dimensions, FlatList, I18nManager, Keyboard, ScrollView, StyleSheet, View, type HostInstance } from 'react-native';
 import Animated, { useAnimatedKeyboard, useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -82,10 +82,13 @@ export default function AssistantScreen() {
   const listRef = useRef<FlatList<Row_>>(null);
   useEffect(() => {
     if (!reveal || rows[0]?.key !== reveal || rows.length < 2) return;
+    // With the keyboard up and the model banner above it, nothing of the card shows: close it, then scroll in the room left.
+    const typing = Keyboard.isVisible();
+    if (typing) Keyboard.dismiss();
     const timer = setTimeout(() => {
       listRef.current?.scrollToIndex({ index: 1, viewPosition: 1, animated: true });
       revealed();
-    }, 60);
+    }, typing ? 400 : 60);
     return () => clearTimeout(timer);
   }, [reveal, rows]);
 
@@ -217,7 +220,7 @@ function NoLibraryCard() {
             {t('noLibrary.body')}
           </Text>
           <Text variant="footnote" weight="600" color="accent" style={{ marginTop: space.xs }}>
-            {t('noLibrary.action')} →
+            {t('noLibrary.action')} {I18nManager.isRTL ? '←' : '→'}
           </Text>
         </View>
       </Row>

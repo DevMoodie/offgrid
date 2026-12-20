@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: 8,
-    height: 22,
+    minHeight: 22,
     borderRadius: radius.pill,
     alignSelf: 'flex-start',
   },
@@ -220,6 +220,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: radius.md,
   },
-  searchInput: { flex: 1, fontSize: typography.body.fontSize, paddingVertical: 0 },
+  searchInput: { flex: 1, textAlign: I18nManager.isRTL ? 'right' : 'left', fontSize: typography.body.fontSize, paddingVertical: 0 },
   empty: { alignItems: 'center', justifyContent: 'center', gap: space.md, paddingVertical: space.huge, paddingHorizontal: space.xxl },
 });

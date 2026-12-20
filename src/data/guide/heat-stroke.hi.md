@@ -9,7 +9,6 @@ source: UK Health Security Agency (GOV.UK) | Staying safe in hot weather – Hin
 source: Health Information Translations | बिजली बंद होना (अत्यधिक ताप) | https://storage.googleapis.com/healthinfotranslations-pdfdocs/Power_Outages_Hindi_final.pdf | 24/09/2019
 licence: UK Health Security Agency। Contains public sector information licensed under the Open Government Licence v3.0 (Open Government Licence v3.0 के अंतर्गत लाइसेंस प्राप्त सार्वजनिक क्षेत्र की जानकारी)। यह मूल पाठ का एक अंश है। Health Information Translations (कोलंबस, ओहायो, अमेरिका) की सामग्री, जो www.healthinfotranslations.org पर बिना कॉपीराइट प्रतिबंध के सार्वजनिक सेवा के रूप में उपलब्ध है। यह मूल पाठ का एक अंश है।
 see: cpr-adult, recovery-position, shock
-note: 999 यूनाइटेड किंगडम का आपातकालीन नंबर है।
 keywords: लू लगना, लू, हीट स्ट्रोक, हीटस्ट्रोक, गर्मी से बेहोशी, गर्मी से थकावट, तेज बुखार धूप, चक्कर आना, पसीना नहीं आ रहा, सिरदर्द गर्मी, शरीर ठंडा करना, गर्मी में बेहोश
 ---
 ## हीटस्ट्रोक (लू लगना)

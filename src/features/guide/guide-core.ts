@@ -245,14 +245,14 @@ const PROVENANCE: Record<Lang, Record<Exclude<GuideKind, 'own'>, string>> = {
 };
 
 /** Our few words around a card in the other languages ({n}: the person's emergency number); its text is the source's. */
-const EXTRA: Record<GuideExtraLang, { source: string; number: string; us911: string }> = {
+const EXTRA: Record<GuideExtraLang, { source: string; number: string; us911: string; uk999?: string }> = {
   fr: { source: 'Extrait de :', number: 'Numéro d’urgence : {n}.', us911: 'Le texte original vient des États-Unis et indique le 911 ; votre numéro d’urgence, le {n}, est affiché à sa place.' },
   de: { source: 'Auszug aus:', number: 'Notrufnummer: {n}.', us911: 'Der Originaltext stammt aus den USA und nennt 911; hier steht stattdessen Ihre Notrufnummer {n}.' },
   tr: { source: 'Alıntı:', number: 'Acil durum numarası: {n}.', us911: 'Özgün metin ABD kaynaklıdır ve 911 der; burada sizin acil durum numaranız {n} gösterilir.' },
   ru: { source: 'Фрагмент из:', number: 'Номер экстренной помощи: {n}.', us911: 'Исходный текст — из США, в нём указан номер 911; здесь вместо него показан ваш номер экстренной помощи: {n}.' },
-  ar: { source: 'مقتطف من:', number: 'رقم الطوارئ: {n}.', us911: 'النص الأصلي من الولايات المتحدة ويذكر الرقم 911؛ يظهر هنا رقم الطوارئ لديك: {n}.' },
-  ur: { source: 'اقتباس از:', number: 'ہنگامی نمبر: {n}۔', us911: 'اصل متن امریکہ کا ہے اور اس میں 911 لکھا ہے؛ یہاں اس کی جگہ آپ کا ہنگامی نمبر {n} دکھایا گیا ہے۔' },
-  hi: { source: 'अंश, स्रोत:', number: 'आपातकालीन नंबर: {n}।', us911: 'मूल पाठ अमेरिका का है और उसमें 911 लिखा है; यहाँ उसकी जगह आपका आपातकालीन नंबर {n} दिखाया गया है।' },
+  ar: { source: 'مقتطف من:', number: 'رقم الطوارئ: {n}.', us911: 'النص الأصلي من الولايات المتحدة ويذكر الرقم 911؛ يظهر هنا رقم الطوارئ لديك: {n}.', uk999: 'النص الأصلي من المملكة المتحدة ويذكر الرقم 999؛ يظهر هنا رقم الطوارئ لديك: {n}.' },
+  ur: { source: 'اقتباس از:', number: 'ہنگامی نمبر: {n}۔', us911: 'اصل متن امریکہ کا ہے اور اس میں 911 لکھا ہے؛ یہاں اس کی جگہ آپ کا ہنگامی نمبر {n} دکھایا گیا ہے۔', uk999: 'اصل متن برطانیہ کا ہے اور اس میں 999 لکھا ہے؛ یہاں اس کی جگہ آپ کا ہنگامی نمبر {n} دکھایا گیا ہے۔' },
+  hi: { source: 'अंश, स्रोत:', number: 'आपातकालीन नंबर: {n}।', us911: 'मूल पाठ अमेरिका का है और उसमें 911 लिखा है; यहाँ उसकी जगह आपका आपातकालीन नंबर {n} दिखाया गया है।', uk999: 'मूल पाठ यूनाइटेड किंगडम का है और उसमें 999 लिखा है; यहाँ उसकी जगह आपका आपातकालीन नंबर {n} दिखाया गया है।' },
   ja: { source: '抜粋元：', number: '緊急通報番号：{n}', us911: '原文は米国のもので「911」と書かれています。ここではお使いの地域の緊急通報番号 {n} を表示しています。' },
   ko: { source: '발췌 출처:', number: '긴급 전화번호: {n}', us911: '원문은 미국 자료로 911이라고 되어 있으며, 여기에는 사용자의 긴급 전화번호 {n}을(를) 표시합니다.' },
 };
@@ -271,20 +271,25 @@ const US_EMERGENCY_RE = /\b(?:9-?1-?1|1-1-9)\b/;
 /** Ready.gov's Arabic pages store 9-1-1 backwards, so that right-to-left text shows it the right way round. */
 const REVERSED_911_RE = /\b1-1-9\b/g;
 
-/** Whether the text is a US source's that tells the reader to call 911 while their number is another one. */
-function swapsNumber(text: GuideText, emergencyNumber: string): boolean {
-  return text.kind !== 'own' && emergencyNumber !== '911' && US_EMERGENCY_RE.test(text.body);
+const UK_EMERGENCY_RE = /\b999\b/;
+
+/** The number a US (911) or UK (999) source tells the reader to call, when theirs is another one. */
+function swapsNumber(text: GuideText, emergencyNumber: string): '911' | '999' | null {
+  if (text.kind === 'own') return null;
+  const said = US_EMERGENCY_RE.test(text.body) ? '911' : UK_EMERGENCY_RE.test(text.body) ? '999' : null;
+  return said === emergencyNumber ? null : said;
 }
 
 /**
- * The card's text as the app shows it: the source's, except that "911" becomes the person's own emergency number
- * when it isn't 911 (a vital card read in a hurry must not send someone in Spain to dial 911). A note outside the
- * text says the original says 911. Our own cards never tell anyone to call 911, so they stay as written.
+ * The card's text as the app shows it: the source's, except that "911" (or a UK source's "999") becomes the person's
+ * own emergency number when it is another one (a vital card read in a hurry must not send someone in Spain to dial
+ * 911). A note outside the text says what the original says. Our own cards never name either, so they stay as written.
  */
 export function cardBody(card: GuideCard, lang: GuideLang, emergencyNumber: string): string {
   const t = cardText(card, lang);
   const body = t.kind === 'own' ? t.body : t.body.replace(REVERSED_911_RE, '911');
-  return swapsNumber(t, emergencyNumber) ? body.replace(/\b9-?1-?1\b/g, emergencyNumber) : body;
+  const said = swapsNumber(t, emergencyNumber);
+  return said ? body.replace(said === '911' ? /\b9-?1-?1\b/g : /\b999\b/g, emergencyNumber) : body;
 }
 
 /** A US source that sends the reader to US Poison Control (its number, or just "poison control center"). */
@@ -330,7 +335,8 @@ export function cardNotes(card: GuideCard, appLang: GuideLang, emergencyNumber: 
   const out: string[] = [];
   if (isExtra(lang)) {
     const swapped = swapsNumber(t, emergencyNumber);
-    if (swapped || card.health || card.vital) out.push(EXTRA[lang][swapped ? 'us911' : 'number'].replace('{n}', emergencyNumber));
+    const label = (swapped === '911' ? EXTRA[lang].us911 : swapped ? EXTRA[lang].uk999 : null) ?? EXTRA[lang].number;
+    if (swapped || card.health || card.vital) out.push(label.replace('{n}', emergencyNumber));
     if (t.note) out.push(t.note);
     return out;
   }

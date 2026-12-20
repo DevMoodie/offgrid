@@ -1487,14 +1487,14 @@ started on the phone shows in the car and the other way round.
   the question missed ("no respira" is CPR for adults, not drowning). `guide.ts` drops the health cards when `HEALTH_FEATURES`
   is false and keeps one index per language.
 - **Vital answers** (`chats.ts`). A question (intent `search`) whose best card is vital with coverage ≥ 0.5
-  and reach ≥ 0.75 is answered with `cardAnswer`: header, the card's text unchanged but for a US source's "911",
-  shown as the local number from `emergencyNumber()` (`cardBody`; the guide screen does the same), the notes outside it
-  (that the original says 911, or the number; for a US source's Poison Control, Spain's toxicology line to people in
+  and reach ≥ 0.75 is answered with `cardAnswer`: header, the card's text unchanged but for a US source's "911"
+  or a UK source's "999", shown as the local number from `emergencyNumber()` (`cardBody`; the guide screen does the same), the notes outside it
+  (that the original says 911 or 999, or the number; for a US source's Poison Control, Spain's toxicology line to people in
   Spain or that 1-800-222-1222 only works in the US; the card's own `note`) and its provenance, cited as
   source [1] (`guide` / card id). No model call: it's instant, the same on every model, and nothing is
   paraphrased (a 2 s "Buscando en la guía de emergencias…" comes first, `GUIDE_PAUSE_MS`: a whole page appearing at
   once read as a glitch; the chat then scrolls so the question sits at the top and the card reads from its first
-  line, `reveal`, while answers written as they come stay pinned to the bottom), and it works with **no model**: without one the chat still opens, a banner over the composer
+  line, `reveal`, closing the keyboard first, while answers written as they come stay pinned to the bottom), and it works with **no model**: without one the chat still opens, a banner over the composer
   (`ui/ModelBanner.tsx`) recommends the model that fits the device (`recommendModel`) with its download button
   (or the built-in model where there is one), and any other question gets `NO_MODEL_ANSWER` instead of an error.
   The empty chat suggests questions from `suggestions.ts` (`ui/Suggestions.tsx`): four cards that fill in one after
