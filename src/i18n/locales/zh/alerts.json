@@ -37,6 +37,7 @@
     "aemet": "AEMET",
     "meteoalarm": "MeteoAlarm",
     "nws": "NWS",
+    "eccc": "加拿大环境与气候变化部（ECCC）",
     "usgs": "USGS",
     "emsc": "EMSC",
     "gdacs": "GDACS"
@@ -68,7 +69,7 @@
     "badge": "新",
     "title": "你所在地的官方预警",
     "body": "当国家气象部门针对你所在区域发布橙色或红色预警，或附近发生强震时，我们会通知你，让你趁还有网络时做好准备。",
-    "privacy": "你的位置只保存在手机上。为了及时提醒你，我们的服务器只会收到你所在的约 10 公里见方的网格；在美国，NWS 会收到取整到约 5 公里的所在区域。",
+    "privacy": "你的位置只保存在手机上。为了及时提醒你，我们的服务器只会收到你所在的约 10 公里见方的网格；在美国，NWS 会收到取整到约 5 公里的所在区域；在加拿大，ECCC 会收到这个 10 公里见方的网格。",
     "enable": "开启预警",
     "notNow": "暂不",
     "enabled": "官方预警已开启",
@@ -98,7 +99,7 @@
     "offline": "离线：正在显示上次保存的数据。",
     "off": "官方预警已关闭",
     "offBody": "开启后可查看你所在区域的气象预警和地震信息。",
-    "credits": "数据：© AEMET · EUMETNET – MeteoAlarm 及其各国气象机构（CC BY 4.0）· NOAA/NWS · USGS · EMSC-CSEM · GDACS（EC JRC、UN OCHA）。"
+    "credits": "数据：© AEMET · EUMETNET – MeteoAlarm 及其各国气象机构（CC BY 4.0）· NOAA/NWS · Environment and Climate Change Canada · USGS · EMSC-CSEM · GDACS（EC JRC、UN OCHA）。"
   },
   "detail": {
     "official": "官方原文",
@@ -130,7 +131,7 @@
     "on": "开",
     "off": "关",
     "enabled": "接收官方预警",
-    "enabledBody": "来自 AEMET（西班牙）、MeteoAlarm（35 个欧洲国家）、NWS（美国）或 GDACS（其他地区）的气象预警，以及来自 USGS 和 EMSC 的地震信息。",
+    "enabledBody": "来自 AEMET（西班牙）、MeteoAlarm（35 个欧洲国家）、NWS（美国）、ECCC（加拿大）或 GDACS（其他地区）的气象预警，以及来自 USGS 和 EMSC 的地震信息。",
     "level": "通知的最低级别",
     "levelBody": "黄色预警始终会显示在列表中。",
     "quakes": "附近的地震",
@@ -138,7 +139,7 @@
     "position": "使用的位置",
     "positionNone": "暂无",
     "positionAt": "大致位置（约 100 米）· {{ago}}",
-    "positionBody": "只保存在你的手机上，并在你打开 App 时更新。为了及时提醒你，Offgrid 的预警服务器只会收到你所在的约 10 公里见方的网格。在美国，位置还会取整到约 5 公里后发送给 NWS，以查询该地点的预警。",
+    "positionBody": "只保存在你的手机上，并在你打开 App 时更新。为了及时提醒你，Offgrid 的预警服务器只会收到你所在的约 10 公里见方的网格。在美国，位置还会取整到约 5 公里后发送给 NWS，以查询该地点的预警。在加拿大，这个 10 公里见方的网格也会发送给加拿大环境与气候变化部（ECCC），以查询其预警。",
     "sources": "查询的来源",
     "backgroundBody": "检查时间由系统决定：两次检查之间可能相隔几个小时，在 iPhone 上或彻底关闭 App 时尤其如此。每次打开 App 都会检查。",
     "runs": "最近的检查",

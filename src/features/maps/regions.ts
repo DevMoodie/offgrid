@@ -13,7 +13,7 @@ export type Region = {
   type: 'country' | 'subdivision';
   parent?: string;
   continent: Continent;
-  name: { es: string; en: string };
+  name: { es: string; en: string; zh?: string };
   bbox: BBox;
 };
 
@@ -28,7 +28,7 @@ export function getRegion(id: string): Region | undefined {
 }
 
 export function regionName(r: Region, lang: string): string {
-  return lang === 'es' ? r.name.es : r.name.en;
+  return (lang === 'es' ? r.name.es : lang === 'zh' ? r.name.zh : null) ?? r.name.en;
 }
 
 /** Lower-case, accent-free form for search ("Cataluña" → "cataluna"). */
@@ -43,7 +43,7 @@ export function fold(s: string): string {
 /** Whether a text is a country's name, code or another name people give it ("Germany", "USA", "Holanda"). */
 export function isCountryName(text: string): boolean {
   const q = fold(text);
-  return REGIONS.some((r) => r.type === 'country' && (fold(r.name.es) === q || fold(r.name.en) === q || r.id === q || aliasMatches(r.id, q)));
+  return REGIONS.some((r) => r.type === 'country' && (fold(r.name.es) === q || fold(r.name.en) === q || r.name.zh === q || r.id === q || aliasMatches(r.id, q)));
 }
 
 export type RegionSection = { key: string; title: string; data: Region[] };
@@ -60,7 +60,7 @@ export function groupCountries(
   suggested?: string | null,
 ): RegionSection[] {
   const q = fold(query);
-  const match = (r: Region) => !q || fold(r.name.es).includes(q) || fold(r.name.en).includes(q) || r.id === q || aliasMatches(r.id, q);
+  const match = (r: Region) => !q || fold(r.name.es).includes(q) || fold(r.name.en).includes(q) || !!r.name.zh?.includes(q) || r.id === q || aliasMatches(r.id, q);
   const sort = (a: Region, b: Region) => regionName(a, lang).localeCompare(regionName(b, lang), lang);
   const sections: RegionSection[] = [];
   const top = suggested ? byId.get(suggested) : undefined;

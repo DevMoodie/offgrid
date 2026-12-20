@@ -273,14 +273,14 @@
     "evacuateNone": "没有标出区域的预警覆盖你所在的位置。",
     "evacuateNote": "请先遵循官方指示：有时留在室内最安全。以下是预警区域外最近的地点。",
     "evacuateNoPlace": "在已安装的地图中，该区域外找不到避难所或紧急集合点。",
-    "tripTitle": "为前往 {{name}} 做准备",
+    "tripTitle": "为前往{{name}}做准备",
     "tripMapYes": "你已有地图和路线：可以离线使用。",
     "tripMapNoRoutes": "你有地图，但没有导航数据：只能按直线引导。",
     "tripMapNo": "你没有这个国家或地区的地图：请趁有网时下载。",
     "tripDownloading": "正在下载这个国家或地区的地图。",
     "tripNumber": "当地的紧急电话：{{number}}",
     "tripNoEmbassy": "在地图上找不到{{home}}大使馆。",
-    "tripDownload": "下载 {{name}} 地图",
+    "tripDownload": "下载{{name}}地图",
     "tripNote": "出发前：趁联网时下载缺少的内容，并检查你的家庭应急计划。",
     "chip": "在地图上查看 {{name}}"
   }
