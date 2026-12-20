@@ -1486,7 +1486,7 @@ started on the phone shows in the car and the other way round.
   languages the assistant answers with a vital card only when the question names its emergency (`vital-terms.ts`, strict
   patterns per language: no symptoms alone, no preparing, no baby or child for the adult CPR card). Other questions give the
   model cards as sources (below). Such an answer keeps "Search my library" under it.
-  When no model is ready and the language lacks the card, the English one answers (`englishVitalCard`), under the
+  When the language lacks the card, the English one answers (`englishVitalCard`), with or without a model, under the
   guide's "these are in English" line. Its terms are in `english-terms.ts`: a new vital card needs a pattern there for each
   language that lacks it (a test fails otherwise), placed before any more general card.
 - **Search** (`guide-core.ts`, pure): BM25 per language over title ×3, keywords ×2, text; a match also

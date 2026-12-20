@@ -341,6 +341,7 @@ U. **UX redesign and country packages** (`docs/UX_SURVIVAL_PLAN.md`, `docs/COUNT
    that need no download; optional Face ID lock for the plan; link the plan's meeting points to maps' Llévame
    guidance and the hub to the Emergencias sheet (both landed on main in parallel).
 
+
 - **Seen while making the 1.1.0 store screenshots** (2026-10-27, iOS 27 simulators with the Spain kit in
   Madrid and the US Northeast kit in New York; build 21). Fixed in c03c0cc / c7cf754: wrong neighbourhood
   on search rows, Home's first aid opening English PDFs for Spanish users, the assistant's greeting,
@@ -444,8 +445,10 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   keywords the model writes, `query_en`). Suggested questions go straight to their card, in English where the language has none.
   Typed ones: 107 of 116 test questions (suggested ones included) get the right card among the two given to the model; 3 of 49
   off-topic ones get one.
-- A vital card that is only in English is never given to the model to translate; with a model ready those questions still get
-  "not in your library" (owner to decide: show the English card, as without a model).
+- A vital card that is only in English is never given to the model to translate; the question gets that card
+  as it is, under the line saying it's in English, also with a model ready (owner, 2026-12-20; until now only without one). Those
+  patterns are looser: 3 of 234 ordinary questions open one that isn't the best card (Turkish "earthquake bag" → earthquake).
+  "Search my library" under it asks the model, when something is downloaded.
 - "Not in your library", "no library yet" and "no health answers" in the other nine languages, machine-translated. An answer that
   opens by saying the library has nothing is cut in all of them.
 - The prompt names the language to answer in: it said "always answer in English", and French questions with "que" got the Spanish one.
@@ -1184,6 +1187,7 @@ check and the release.
   centres), Uruguay (`uy.py`, ASSE: 752 polyclinics) and Ethiopia (`et.py`, the MoH registry on HDX: 8.7k pharmacies,
   312 hospitals, 28k centres, posts and clinics, where OSM has almost none).
 
+
 ### 2026-11-12 — Official points: world research
 
 - Owner asked whether the Spain work can be done worldwide with official sources. Research agents went through
@@ -1192,6 +1196,7 @@ check and the release.
   use, about 60 a partial one, 12 have addresses only, 5 are blocked by the licence (Brazil, Colombia, Belgium, New
   Zealand, Mauritius), and the rest have nothing found (often portals that didn't answer: re-test from a runner).
   Nothing built yet; backlog OP holds the suggested order.
+
 
 ### 2026-11-11 — Official points: Spain's pharmacies, hospitals and health centres where OSM lacks them
 
@@ -2555,6 +2560,7 @@ looked like a grey list filter. Four proposals (artifact "Biblioteca de Nomad Po
 - Not done: seeing the car screen (Xcode 27 replaced Simulator.app by DeviceHub, which opened no window from the
   command line: the owner opens the simulator UI and its CarPlay external display, see `docs/CARPLAY_PLAN.md` testing); hearing the voice on
   a phone.
+
 
 ### 2026-10-30 — Android: closed test 1.1.0 (26) sent to review; Android/Play doc
 

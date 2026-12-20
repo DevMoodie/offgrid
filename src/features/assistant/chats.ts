@@ -388,21 +388,24 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   // In the app's other languages the guide has some cards too: one answers a question that names its emergency.
   // `searched` stays false for it, so "Search my library" is offered under it (and then skips it).
   const extra = canCard && !forceSearch ? extraVitalCard(guideCards(), text, appLang) : null;
-  let vital = extra ?? (canCard && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null);
-  const showCard = async (card: GuideCard, cardIn: GuideLang, intro = '') => {
+  // Where the language lacks the card, the English one as it is, under a line saying so: not "not in your library", nor
+  // the model's translation of it.
+  const english = canCard && !forceSearch && !extra ? englishVitalCard(guideCards(), text, appLang) : null;
+  const vital = extra ?? english ?? (canCard && guessIntent(text, history) === 'search' ? vitalCard(guideIndex(lang), text, history) : null);
+  const showCard = async (card: GuideCard, cardIn: GuideLang) => {
     // The card is found at once, but a whole page appearing in an instant reads as a glitch: a short "searching
     // the guide" first, then the card, shown from its top (`reveal`).
     patchStreaming({ phase: 'searchingGuide' });
     await new Promise((resolve) => setTimeout(resolve, GUIDE_PAUSE_MS));
     if (!cancelled()) {
       const here = emergencyNumber();
-      answerText = intro + cardAnswer(card, cardIn, here.number, here.country);
+      answerText = (english ? `> ${i18n.t('guide:untranslated')}\n\n` : '') + cardAnswer(card, cardIn, here.number, here.country);
       sources = [{ n: 1, itemId: GUIDE_SOURCE, path: card.id, title: cardText(card, cardIn).title }];
-      searched = cardIn === lang;
+      searched = !english && cardIn === lang;
       patchStreaming({ phase: 'generating', text: answerText, sources });
     }
   };
-  if (vital) await showCard(vital, extra ? appLang : lang);
+  if (vital) await showCard(vital, extra ? appLang : english ? 'en' : lang);
 
   try {
     // Stopped while the map was searched: nothing else runs.
@@ -555,16 +558,9 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   } catch (e) {
     // No model ready: vital questions were answered above from the guide; anything else gets a fixed answer
     // pointing at the model banner, not an error.
-    // In the app's other languages the guide may still have the card in English, which beats no answer.
     if (e instanceof EngineUnavailableError) {
-      const english = englishVitalCard(guideCards(), text, appLang);
-      if (english) {
-        vital = english;
-        await showCard(english, 'en', `> ${i18n.t('guide:untranslated')}\n\n`);
-      } else {
-        answerText = appLang === 'es' || appLang === 'en' ? NO_MODEL_ANSWER[lang] : i18n.t('assistant:empty.bodyNoModel');
-        patchStreaming({ phase: 'generating', text: answerText });
-      }
+      answerText = appLang === 'es' || appLang === 'en' ? NO_MODEL_ANSWER[lang] : i18n.t('assistant:empty.bodyNoModel');
+      patchStreaming({ phase: 'generating', text: answerText });
     } else failed = errorFor(e);
   }
 

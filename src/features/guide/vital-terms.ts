@@ -201,8 +201,8 @@ export function extraVitalCard(cards: GuideCard[], question: string, lang: Guide
 }
 
 /**
- * The vital card that answers `question` where the guide has it only in English, not in `lang`: for when no model is
- * ready to answer in the person's language. A child who isn't breathing gets the children's CPR card.
+ * The vital card that answers `question` where the guide has it only in English, not in `lang`: shown in
+ * English, with or without a model. A child who isn't breathing gets the children's CPR card.
  */
 export function englishVitalCard(cards: GuideCard[], question: string, lang: GuideLang): GuideCard | null {
   if (lang === 'es' || lang === 'en' || !TERMS[lang]) return null;

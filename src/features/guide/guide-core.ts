@@ -245,7 +245,7 @@ export function sourceCards(index: GuideIndex, question: string, max = 2): Guide
 
 /**
  * Whether the model may answer from `card` in `lang`: not from a vital one it would have to translate too (small models
- * already garbled those in the card's own language). With no model ready the English card shows as it is (vital-terms.ts).
+ * already garbled those in the card's own language). The English card shows as it is (vital-terms.ts).
  */
 export const mayBeSource = (card: GuideCard, lang: GuideLang) => !card.vital || !!card[lang];
 

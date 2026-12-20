@@ -1,7 +1,7 @@
 // What people type for each vital card the guide has only in English in their language (vital-terms.ts says how the
 // patterns work). Card by card, in the order they are tried: the particular before the general ("no tourniquet"
-// before "tourniquet" before "bleeding"). They are only used while no model is ready, so a question that names an
-// emergency loosely is enough; ordinary talk must not match.
+// before "tourniquet" before "bleeding"). A question that names an emergency loosely is
+// enough ("Search my library" under the card asks the model instead); ordinary talk must not match.
 // Ours, not checked by native speakers. Pure (no `@/` imports).
 import type { GuideExtraLang } from './guide-core.ts';
 
