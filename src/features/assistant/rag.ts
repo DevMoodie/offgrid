@@ -22,6 +22,7 @@ import {
   buildRagUserMessage,
   buildTitleCandidates,
   chunkText,
+  isHealthQuestion,
   mergeRanked,
   normalize,
   planRetrieval,
@@ -217,9 +218,10 @@ function guideRanked(plan: RetrievalPlan, lang: Lang): Gathered {
 /** The same for the app's other languages: their cards, then the English ones (guide-core.ts `extraSourceCards`). */
 function extraGuideRanked(question: string, lang: AnswerLang, query?: string, queryEn?: string): Gathered {
   const suggested = getGuideCard(suggestedCard(question, (key) => i18n.t(`assistant:suggestions.${key}`)) ?? '');
-  // Android's health gate (isHealthQuestion) reads Spanish and English only. Until it reads these languages, a typed
-  // question there gets no card: one about burns finds the extreme heat card, and the model would go on from there.
-  const found = suggested && mayBeSource(suggested, lang) ? [suggested] : HEALTH_FEATURES ? extraSourceCards(guideIndex, lang, question, query, queryEn) : [];
+  // Without health features chats.ts has already stopped the health questions it recognizes. One it missed may still
+  // show in the model's English keywords: no card then, or one on something else would carry the model on.
+  const missed = !HEALTH_FEATURES && !!queryEn && isHealthQuestion(queryEn, 'en');
+  const found = suggested && mayBeSource(suggested, lang) ? [suggested] : missed ? [] : extraSourceCards(guideIndex, lang, question, query, queryEn);
   const keyed = (id: string) => keyOf(GUIDE_SOURCE, id);
   return {
     refs: new Map(found.map((card) => [keyed(card.id), { itemId: GUIDE_SOURCE, path: card.id, title: cardText(card, lang).title }])),
@@ -242,8 +244,7 @@ export async function retrieve(question: string, answerLang: AnswerLang, budgetC
   const guide = answerLang === lang ? guideRanked(own, lang) : extraGuideRanked(question, answerLang, opts.query?.trim(), opts.queryEn?.trim());
   // With an English query for a Spanish question, English archives are searched and ranked with it
   // instead of Spanish words they never contain; the rest take the question's words, as before.
-  // Not for the other languages yet: with Android's health gate as it is (extraGuideRanked), the model would get
-  // medical articles for a question it must not answer.
+  // Not for the other languages yet: not tried there.
   const queryEn = lang === 'es' ? opts.queryEn?.trim() : undefined;
   const english = queryEn ? itemIds.filter((id) => archiveLanguage(getItem(id)?.language) === 'en') : [];
   const rest = english.length ? itemIds.filter((id) => !english.includes(id)) : itemIds;

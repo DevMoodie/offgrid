@@ -333,7 +333,7 @@ async function answer(sessionId: string, text: string, history: Turn[], forceSea
   // The prompts, the map and the model-less fallback speak Spanish or English.
   const lang = promptLang(answerLang);
   const appLang = i18n.language as GuideLang;
-  const health = isHealthQuestion(text);
+  const health = isHealthQuestion(text, answerLang);
   let answerText = '';
   let sources: MessageSource[] = [];
   let searched = false;

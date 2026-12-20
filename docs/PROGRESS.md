@@ -439,6 +439,19 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Android's health gate in the app's other ten languages
+
+- `isHealthQuestion` read Spanish and English only, so on Android a health question in the other ten reached the model. It now reads
+  them too (`features/assistant/health-terms.ts`). On 1,000 questions written blind to the terms: 360 of 400 health ones caught (10
+  before), 27 of 600 ordinary ones refused by mistake. The terms were fixed on those afterwards and all but one pass; they are the
+  test now (`fixtures/health-questions.json`), so measuring again needs new questions.
+- "Pain" (bread) and "enfermé" (locked in) no longer count as health in French: they matched the English and Spanish words.
+- Typed questions on Android search the guide's cards again, except when the model's English keywords are about health.
+- On iOS the same questions now get the "not medical advice" note in the prompt.
+
+**Pending:** not tried on Android or with a model; no native speaker has read the terms. Seen, not fixed: in Spanish, water purification tablets
+("pastillas potabilizadoras") and the gold rush ("fiebre del oro") count as health questions.
+
 ### 2026-12-20 — The assistant reads the guide in the app's other ten languages
 
 - A question that isn't a vital one now searches the guide's cards in the app's language, then the English ones (by the English
@@ -455,8 +468,6 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 - Passages in Chinese, Japanese, Korean, Hindi, Arabic, Urdu and Russian count their real size in the model's window.
 
 **Pending:** not tried with a real model (Apple's was unavailable on the Mac, no `llama-server`) or in the app. Outside es/en, checked and left as it is:
-- **Android's health gate catches 15 of 486 health questions** (0 in Arabic, Korean, Russian and Chinese). Until it reads these
-  languages, typed questions on Android search no guide cards, only suggested ones do (`rag.ts`, `extraGuideRanked`).
 - Map questions: none of 50 typed ones is understood, and a model's map call is dropped too (`intentFromModel` wants es/en words).
 
 ### 2026-12-20 — Guide and assistant: nested bullets on their own indented lines
@@ -491,7 +502,7 @@ in a right-to-left language, in a model's own answer or on Android.
   carry the full attribution it requires (`docs/guide-review/zh.md`, `docs/guide-sources/zh.md`).
 
 **Pending:** a clinician's read of the vital Chinese cards; EPA's terms outside the US (every language). Beyond es/en the assistant doesn't
-read map questions or, on Android, spot health questions.
+read map questions.
 
 ### 2026-12-20 — Simplified Chinese (简体中文), the 12th language
 

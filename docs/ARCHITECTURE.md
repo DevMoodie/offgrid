@@ -1519,8 +1519,8 @@ started on the phone shows in the car and the other way round.
   list, which leads `mergeRanked`, so the model sees them first among the library's passages. In the other ten languages
   (`extraGuideRanked`) a suggested question gives its own card (`suggestedCard`); any other searches the cards of that language,
   indexed by pieces of words (`extra-terms.ts`: pairs of characters in Chinese, Japanese and Korean, five letters in the rest), then the
-  English ones with the model's `query_en` (`extraSourceCards`), never a vital card only in English (`mayBeSource`). On Android only
-  suggested questions do, until `isHealthQuestion` reads those languages. A guide chip
+  English ones with the model's `query_en` (`extraSourceCards`), never a vital card only in English (`mayBeSource`). On Android a
+  question whose `query_en` is about health gets none (`health-terms.ts` reads the question itself first). A guide chip
   (or [n]) opens `/guide/[id]`. `hasLibrary()` counts the guide, so a question is searched even with no archive.
 - **UI.** `/guide` (Home's "Primeros auxilios" on iOS): sections, search, vital badge. `/guide/[id]`: the text,
   Nomad's notes in a card, provenance, URLs and licence, related cards.

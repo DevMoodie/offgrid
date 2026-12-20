@@ -2,6 +2,8 @@
 // tokenizer, light stemming, chunking, BM25 ranking, context packing and prompt
 // construction. No React Native or `@/` imports so `node --test` can load it.
 
+import { isExtraHealthQuestion } from './health-terms.ts';
+
 export type Lang = 'es' | 'en';
 /** The app's languages. The prompts below exist in Spanish and English: the other ten use the English ones, told which language to answer in. */
 export type AnswerLang = Lang | 'fr' | 'de' | 'tr' | 'ru' | 'ar' | 'ur' | 'hi' | 'ja' | 'ko' | 'zh';
@@ -1044,12 +1046,20 @@ const HEALTH_TERMS = [
 /** Words a health term starts but that aren't about health ("paint", "medición", "carne picadilla"). */
 const NOT_HEALTH = ['paint', 'medicion', 'sangria', 'picadill', 'burner', 'quemador'];
 
-/** Whether a question is about health/first aid (adds the "not medical advice" note, or gets noHealthAnswer). */
-export function isHealthQuestion(question: string): boolean {
+/** Terms that begin ordinary words of French, German or Turkish: "pain" is bread, "enfermé" locked in, "Dosen" tins. */
+const ORDINARY_ELSEWHERE = new Set(['pain', 'enferm', 'injur', 'burn', 'pill', 'bite', 'pastill', 'dose']);
+
+/**
+ * Whether a question is about health/first aid (adds the "not medical advice" note, or gets noHealthAnswer). The words
+ * above are Spanish and English; health-terms.ts has the app's other languages, tried whatever `lang` is.
+ */
+export function isHealthQuestion(question: string, lang: AnswerLang = 'es'): boolean {
   const q = normalize(question);
   const ws = words(question).filter((w) => !NOT_HEALTH.some((x) => w.startsWith(x)));
+  const elsewhere = (lang === 'fr' || lang === 'de' || lang === 'tr') && languageEvidence(question) !== 'en';
+  const terms = elsewhere ? HEALTH_TERMS.filter((t) => !ORDINARY_ELSEWHERE.has(t)) : HEALTH_TERMS;
   // Word-prefix match so "interesting" doesn't hit "sting".
-  return HEALTH_TERMS.some((t) => (t.includes(' ') ? q.includes(t) : ws.some((w) => w.startsWith(t))));
+  return terms.some((t) => (t.includes(' ') ? q.includes(t) : ws.some((w) => w.startsWith(t)))) || isExtraHealthQuestion(question);
 }
 
 /**
