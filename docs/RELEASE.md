@@ -1,92 +1,34 @@
 # Release
 
-How Nomad Pocket gets to TestFlight and the App Store. Builds are made and uploaded
-locally with `xcodebuild` (no EAS). Android: signed AABs built locally with Gradle, not on Play yet (section Android).
+How Offgrid gets to the App Store and Google Play. Builds are made and uploaded locally: `xcodebuild` for iOS, a signed AAB
+from Gradle for Android (no EAS). Store texts and form answers: `docs/store/listing-1.0.0.md`.
 
 ## Identity
 
 | | |
 |---|---|
-| App name | Nomad Pocket |
-| Bundle id / package | `com.fjlinde.nomadpocket` |
-| Apple team | `F3VY6C7GKX` |
-| App Store Connect app | 6826502392 (SKU `nomadpocket`, primary locale es-ES) |
-| Categories | Books, Education |
-| Website (landing, privacy, support) | https://nomad-pocket.app (`site/`; the old https://franlindebl.github.io/nomad-pocket/ URLs redirect to it) |
-
-The App Store Connect API key used for uploads lives outside the repo
-(`~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8`); its key id and issuer id are kept
-privately by the maintainer, never in git.
+| App name | Offgrid (store name: Offgrid: Offline Survival Kit) |
+| Bundle id / package | `com.deenod.offgrid` |
+| Apple team | `4LVL647LQT` |
+| Price | $3.99, one time, on both stores |
+| Google Play account | an organization's, so medical content is allowed (`docs/ANDROID_PLAY.md`) |
+| Website (landing, help, privacy) | https://offgrid-58547.web.app (`site/`) |
 
 ## Versions
 
 Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo prebuild`.
 
-- Marketing version: `expo.version` (currently **2.5.1**, Android only so far: the download sheet of countries in regions reachable on Android, the country picker's keyboard, Android Auto; 2.5.0, official alerts push and MeteoAlarm, **submitted to App Review 2026-11-12** (build 52, auto-release; 51 cancelled before upload); 2.4.3 (50), Spain's official health points and the Units setting, submitted to App Review 2026-11-11 and **live** by 2026-11-12; 2.4.2 (49), the "Preparando… 99 %" fix, map search and CarPlay, submitted 2026-11-10 and **approved** by 2026-11-11 (build 48 TestFlight only); 2.4.1 (47), CarPlay like the phone, submitted to App Review 2026-11-09 and **live** by 2026-11-10; 2.4.0 (46), the assistant's map answers, submitted to App Review 2026-11-06 and **approved** by 2026-11-07, live (App Store Connect refused a 2.4.0 build 47: "previously approved version"); 2.3.1 (44) and 2.3.0 (43), official alerts, TestFlight only; 2.2.0 (42), the first with CarPlay, approved and ready for distribution on 2026-11-05; 2.0.1 (40) live since 2026-11-04; 2.1.0 (41) TestFlight only, never submitted). Keep `package.json`'s
-  `version` equal (not used by the build, but it's what people read).
-- iOS build number: `expo.ios.buildNumber` (currently **"52"**) → `CFBundleVersion`. Bump it
-  for every upload: App Store Connect rejects a build number it has already seen.
-- Android: `expo.android.versionCode` (currently **34**, 2.5.1 with Android Auto, sent to Play review 2026-11-16; 33 is 2.5.0, live since 2026-11-15; 23 and 24 went to Play internal testing, 24 to the rejected closed test; 25 is the build without health features, superseded before review; 26 adds the assistant's no-health fixes). Must grow
-  with every Play upload.
-- After changing any of them, run `npx expo prebuild` (it can regenerate `ios/` and
-  `android/` from scratch: then `cd ios && pod install`).
+- Marketing version: `expo.version` (currently **1.0.0**; `package.json`'s `version` equal).
+- iOS build number: `expo.ios.buildNumber` (currently **"1"**). Bump it for every upload.
+- Android: `expo.android.versionCode` (currently **1**). Bump it for every upload.
 
-| Version | Build | State (2026-10-27) |
-|---|---|---|
-| 1.0.0 | — | prepared, superseded by 1.0.1 |
-| 1.0.1 | 3 | submitted to App Review 2026-10-24; reviewed 2026-10-27 as Guideline 2.1(b) Information Needed (business model); never released: its version record became 1.1.0 |
-| 1.0.2 | 4 | uploaded to TestFlight 2026-10-24 (`51fbe2a`) |
-| 1.1.0 | 5 | TestFlight 2026-10-25: map search, Emergencias, offline road routing, Preparedness, conversational assistant |
-| 1.1.0 | 6 | TestFlight 2026-10-25: whole-country routing packs, street search from the packs, compass beam |
-| 1.1.0 | 7 | TestFlight 2026-10-25: stronger compass beam |
-| 1.1.0 | 8 | TestFlight 2026-10-25: navigation view ("Iniciar", map follows the user) |
-| 1.1.0 | 9 | TestFlight 2026-10-25: routes never start in garages or tunnels, mountain trails on foot, thinner service roads |
-| 1.1.0 | 10 | TestFlight 2026-10-25: search finds nearby schools and shops, street addresses ("Calle Alcalá 50") and abbreviations |
-| 1.1.0 | 11 | TestFlight 2026-10-26: survival-kit redesign (country downloads with everything, new onboarding and Home, 4 tabs, bundled world map), every place and house number in the packs |
-| 1.1.0 | 12 | TestFlight 2026-10-26: a country is one download (one row, one notice), the Maps tab shows a country on its way, onboarding buttons off the screen's edge, friendlier download errors, "couldn't check" vs "no navigation" |
-| 1.1.0 | 13 | TestFlight 2026-10-26: pre-release audit fixes (reader without network, Wi-Fi-only enforced, safer downloads and storage, credits & licences screen, data out of the Files app and backups of re-downloadable data, OSM credit, guidance auto-stop, translated permission prompt), multi-pack countries (USA) |
-| 1.1.0 | 14 | TestFlight 2026-10-27: faster downloads (segmented multi-mirror engine, mirrors ranked by throughput, adaptive connection budget, per-piece checks, resume after the app is killed), screen kept on while downloading, steadier download rows |
-| 1.1.0 | 15 | TestFlight 2026-10-27: many downloads at once (up to 6, a kit no longer waits behind a country map), small archives start without re-probing mirrors, the map asks for the location and starts on the user, USA routing packs |
-| 1.1.0 | 16 | TestFlight 2026-10-27: fix for the app being killed while "Preparando" a big download (sha-256 and file copies native, `modules/offgrid-files`), the USA as regional maps |
-| 1.1.0 | 17 | uploaded 2026-10-27 by mistake with another session's unfinished map-search edits in its JS bundle (archived from a shared working tree): don't use, expire it |
-| 1.1.0 | 18 | TestFlight 2026-10-27: downloads tuned on a real iPhone (setup kit 20.7 GB in ~6:30 instead of 13 min, the country's map first, in-process sessions while the app is open, stall watchdog); a country's search and emergency points prepared as the end of its download ("Preparando… %", no freeze or wait when search opens); archived from a clean worktree of the release commit |
-| 1.1.0 | 19 | TestFlight 2026-10-27: document collections (medical, water, knots…) as a native list with search, PDFs open on Android, a legend and switches for the map's emergency dots, a red SOS button |
-| 1.1.0 | 20 | TestFlight 2026-10-27: dictation in the assistant (on-device speech recognition, never sent), a more capable installed model becomes the default, an answer keeps going while you open another chat; navigation view: the route is consumed behind the arrow, the map turns with your last metres, smooth camera, "Norte arriba" button; Canada and Russia as regional maps |
-| 1.1.0 | 21 | TestFlight 2026-10-27: build 20 plus `NSPhotoLibraryUsageDescription` (App Store Connect flagged build 20 with ITMS-90683: expo-image and expo-file-system's legacy module link the Photos framework; the app never asks for the photo library) |
-| 1.1.0 | 22 | TestFlight 2026-10-27: search results name the right neighbourhood (Calle de Alcalá no longer "· Nudo Sur"), first aid opens in the app's language (Wikipedia Médica at "Primeros auxilios"), the assistant goes straight to the answer and finds articles named after the question, no empty image boxes in image-less archives
-| 1.1.0 | 23 | TestFlight 2026-10-28: the assistant finds its sources in English libraries (Apple's router no longer translates queries into Spanish, English noise words dropped, articles looked up by exact title) and keeps small talk out of answers with sources; **submitted to App Review 2026-10-28** (same submission as 1.0.1, after the owner's 2.1(b) reply; new listing `docs/store/listing-1.1.0.md`, auto-release after approval)
-| 1.1.0 | 24 | TestFlight 2026-10-31 (TestFlight only: 1.1.0 build 23 stays in review): spoken turn-by-turn prompts (speaker button to mute them) and guidance that keeps going with the screen locked or the app in the background (`UIBackgroundModes` location + audio, new location purpose string); CarPlay built but switched off (`docs/CARPLAY_PLAN.md`). A store release of it needs a new marketing version and the background-modes review note |
-| 1.1.0 | 25 | TestFlight 2026-10-31 (TestFlight only): build 24 plus any point of the map tapped opens the place card (restaurants, stops, towns; street, number and neighbourhood), a smoother navigation camera (a fix a second, longer glides) and the navigation bar low |
-| 1.1.0 | 26 | TestFlight 2026-10-31 (TestFlight only): build 25 plus every bottom card low (the (i) hides under them), a chime when a reroute changes the way, "Recentrar" straight to the user, and by car/bike the speed with the road's limit sign and a beep over it; archived from a clean worktree (another session's edits were in the checkout) |
-| 1.1.0 | 27 | TestFlight 2026-10-31 (TestFlight only): build 26 plus content updates (newer versions of archives, courses and country maps: weekly Kiwix check, "Actualizaciones" sheet, "Actualizar todo" keeping the old copy until the new one is in, delete-first only on purpose, Home card for old data); archived from a clean worktree |
-| 1.1.0 | 28 | TestFlight 2026-11-01 (TestFlight only): build 27 plus the emergency guide (202 bilingual cards from official sources or labelled own wording, `/guide` screens, Home's first aid opens it, vital questions answered with the card word for word, guide cards as the assistant's first sources); archived from a clean worktree |
-| 1.1.0 | 29 | TestFlight 2026-11-01 (TestFlight only): build 28 plus the assistant without a model (vital questions answered from the guide, a banner recommends the model for the device) and the guide search fix ("mi padre no respira" → adult CPR, not drowning; "mi madre sangra mucho" → bleeding, not childbirth); archived from a clean worktree |
-| 1.1.0 | 30 | TestFlight 2026-11-01 (TestFlight only): build 29 plus rotating suggested questions in the assistant (23, each tested to land on its guide card; vital only without a model) and guide search fixes ("se me ha perdido mi hijo" → lost child, not shock); archived from a clean worktree |
-| 1.1.0 | 31 | TestFlight 2026-11-01 (TestFlight only): build 30 plus suggestions that fill in on arrival and change every 2.5 s; archived from a clean worktree |
-| 1.1.0 | 32 | TestFlight 2026-11-01 (TestFlight only): build 31 plus guide answers that "search" for 2 s and show from their top; archived from a clean worktree |
-| 1.1.0 | 33 | TestFlight 2026-11-01 (TestFlight only): build 32 plus Wikipedia variants already held by an installed bigger one shown as "Incluida" (no duplicate download); archived from a clean worktree |
-| 1.1.0 | 34 | TestFlight 2026-11-02 (TestFlight only): build 33 plus the new look "Precisión" (dark only, black and signal yellow, square panels with corner marks, cut corners on key controls, Chakra Petch + IBM Plex), the compass icon and splash redrawn to match, and an optional paper page in the reader (dark text on cream) |
-| 1.1.0 | 35 | TestFlight 2026-11-02 (TestFlight only): build 34 plus actions in white instead of grey (the map's search bar with a yellow magnifier, search fields, placeholders, the composer's toggle, unselected options) |
-| 1.1.0 | 36 | TestFlight 2026-11-02 (TestFlight only): build 35 plus the Library rethought (search first and bigger, everything grouped by collection with "4/18" counts, the search also finds what can be downloaded from the catalog and in Kiwix) |
-| 1.1.0 | 37 | TestFlight 2026-11-02 (TestFlight only): build 36 plus Library counts that know what a bigger edition holds (Wikipedia "4 de 5" with the complete text-only one), the same work in another language under "Otros idiomas" (out of counts and packs: Educación's essential pack 3.7 GB → 0.2 GB), collections that can reach 100 %, and an offer to delete the smaller editions a new download holds |
-| 1.1.0 | 38 | TestFlight 2026-11-02 (TestFlight only): build 37 plus emergency point names on the map in their category colour, placed around the dot (build 37 already left our emergency kinds out of the basemap's POI icons: `skipOurPois` went into its commit by mistake); no E2E run (owner's call) |
-| 2.0.0 | 39 | TestFlight 2026-11-03 (TestFlight only; first 2.0.0, owner's choice: the 1.1.0 train closed once Apple approved 1.1.0): build 38 plus collections that list every level with what it adds (no tier to select; a level's button downloads only that level), long press on installed rows, and toasts above sheets and modals (kept out of the accessibility tree) |
-| 2.0.1 | 40 | TestFlight 2026-11-04, **submitted to App Review 2026-11-04** (auto-release): 2.0.0 plus the local emergency number where a US source says 911 and Spain's numbers labelled as Spain's, medical notices under health cards and the assistant, corrected emergency numbers, the new privacy policy (nomad-pocket.app), WebRTC off inside archives, checksums for kits' mirrors and AI models, shared routing packs kept when one country is deleted, the update space re-check and the PDF crash guard |
-| 2.1.0 | 41 | TestFlight 2026-11-04 (TestFlight only: not submitted while 2.0.1 is in review, owner's call): 2.0.1 plus "Essential" = the onboarding kit (every collection's essential level, no size caps; Canadian Prepper, CDC, TED gardening out of Essential; Gardenology, Vikidia en, Wikivoyage en new; Computing without one), zimgit post-disaster standing in for the four zimgit archives it carries, and the kit's Wikipedia the top 50 000 articles (1.2 GB) instead of the whole one (13.3 GB) (`docs/ESSENTIAL_CONTENT.md`). Also carries another session's 8cc6446 (no follow-camera eases while the app isn't active), committed after the E2E run; maps E2E on it afterwards: iOS 18/18 (map-13, nightly, needed a second run: the public Overpass servers didn't answer the first time, offline points shown as designed), Android 5/5. What's new: `docs/store/listing-2.1.0.md` |
-| 2.2.0 | 42 | TestFlight 2026-11-04, **submitted to App Review 2026-11-04** (auto-release), approved: ready for distribution 2026-11-05: 2.1.0 (41) plus CarPlay on (`com.apple.developer.carplay-maps`, navigation entitlement granted 2026-11-04, Case-ID 23304795; capability enabled on the App ID). E2E on it: smoke 21/21, full 42/44 then 44/44 (map-10 and map-12 failed while the archive loaded the Mac, passed alone), iPad 1/1; CarPlay simulator screen checked by hand (map, Destinos › Emergencias cerca › Salud, preview, Ir, maneuvers, Terminar). What's new: `docs/store/listing-2.2.0.md` |
-| 2.3.0 | 43 | TestFlight 2026-11-05 (TestFlight only: the owner tries it before any review): 2.2.0 (42) plus official alerts phase 1 (`docs/ALERTS_PLAN.md`: AEMET, NWS, GDACS and USGS/EMSC quakes read by the app, matched on the phone, local notifications, background check with expo-background-task, Time Sensitive for red warnings and tsunamis). E2E on it: smoke 21/21; ALR-01 passed on the same code before the version bump. Draft texts: `docs/store/listing-2.3.0.md` (not reviewed) |
-| 2.3.1 | 44 | TestFlight 2026-11-05 (TestFlight only): 2.3.0 (43) plus the alerts question as its own onboarding step after the kit ("Activar avisos" / "Ahora no"; on 43 it was a card below the fold of the last step, and "Ir a Nomad" counted it as offered) and the disclaimer reworded ("En una emergencia, sigue siempre las alertas de Protección Civil… y llama al 112" instead of "son los que valen"). E2E: ALR-01, ONB-01, ONB-04 and smoke 21/21 |
-| 2.4.0 | 45 | TestFlight 2026-11-05 (TestFlight only: the owner tries it before any review): 2.3.1 (44) plus the assistant's map answers (`docs/ASSISTANT_MAP_PLAN.md`, phases 1, 1b, 2 and 3: nearest X near a place, routes drawn on the map or started, where am I / share / emergency call, saved places and meeting point, lost, before dark, alerts on the route, trip prep; answers from the map data as cards, never written by the model; the model sends missed map questions through the `search_map` tool or Apple's router) and the Android Auto commits on `main` (off on iOS builds). E2E: smoke 24/24 (map-12 on a second run, alone); AI-10…13 passed on the same code before the version bump |
-| 2.4.0 | 46 | TestFlight 2026-11-06, **submitted to App Review 2026-11-06** (auto-release; texts in `docs/store/listing-2.4.0.md`, the first store release with official alerts): 2.4.0 (45) plus New chat hidden on a fresh chat, readable catalog rows (title to the end of the row, button beside the description, language tag on the icon, no icon inside a category), "Limpiar" on recent reading (Library and Home), no top gap on category and course screens, Settings' storage bar as the phone in three parts, and an updated map that draws without restarting the app (MapLibre kept the old file's PMTiles directories). E2E: smoke 23/24 then map-12 alone (fails in the suite while the Mac is loaded, as before) |
-| 2.4.1 | 47 | TestFlight 2026-11-07, **submitted to App Review 2026-11-09**, live by 2026-11-10 (auto-release; "What's new" in `docs/store/listing-2.4.1.md`, everything else as 2.4.0; a new marketing version because 2.4.0 was approved and its train closed): 2.4.0 (46) plus CarPlay like the phone (the phone's map colours, its blue arrow and its gliding navigation camera, `createFollower()` shared with the phone; the jerky car camera fixed), a shorter maneuver card (the street, a roundabout's exit) and the speed with the road's limit sign on the car screen. E2E: CarPlay 5/5; smoke 21/24, then map-12 and ai-10 alone pass; prep-01 fails because the iOS 27 simulator now shows its on-screen keyboard (the flow expects none; the plan screen is unchanged since 2026-10-28) |
-| 2.4.2 | 48 | TestFlight 2026-11-10 (TestFlight only; a new marketing version because 2.4.1 is live): 2.4.1 (47) plus a country no longer sitting at "Preparando… 99 %" for minutes after its download (a side import queued before its file landed weighed 1; now weighed by the file), and the Downloads sheet's preparing percentage on a line of its own (it wrapped as "99 / %") |
-| 2.4.2 | 49 | TestFlight 2026-11-10, **submitted to App Review 2026-11-10**, approved by 2026-11-11 (auto-release; "What's new" in `docs/store/listing-2.4.2.md`, with the owner's CarPlay line word for word, everything else as 2.4.1): 2.4.2 (48) plus map search that weighs the match and the distance (a match a few streets away among the first results; a city still first for its own name), distances said from the person, "Recientes" (places picked in search, up to 100, "Limpiar"), and CarPlay's "Terminar" as a round map button with the trip always getting the navigation camera |
-| 2.4.3 | 50 | TestFlight and **submitted to App Review 2026-11-11** (auto-release; "What's new" in `docs/store/listing-2.4.3.md`, approved by the owner, everything else as 2.4.2): 2.4.2 (49) plus Spain's official health points (pharmacies, botiquines, hospitals, health centres and consultorios from the official registers where OSM lacks them: the app reads the packs' `official` rows; `docs/OFFICIAL_POINTS.md`) and units that follow the country picked in the app, with a Units setting. E2E smoke 23/24 with `--build`, then map-12 alone passes |
-| 2.5.0 | 51 | never uploaded: archive cancelled when the simulator (VPN off) showed MeteoAlarm's issuer cut off in list rows and missing on Home's card |
-| 2.5.0 | 52 | TestFlight and **submitted to App Review 2026-11-12** (auto-release; texts approved by the owner: `docs/store/listing-2.5.0.md` and `listing-next.md`; App Privacy changed to Coarse Location, App Functionality, not linked, no tracking, published the same day): 2.4.3 (50) plus official alerts as push from our server (`server/alerts`: AEMET, NWS, MeteoAlarm for 35 European countries, USGS/EMSC, GDACS; APNs; the app registers its 0.1° cell) and MeteoAlarm warnings in the app through the server, with the issuing service (first in list rows, Home's card, assistant cards and local notifications), time of issue, meteoalarm.org link and delay notice; long lists of places cut to three. E2E smoke 23/24 with `--build` (on 51's code), then map-12 alone passes; with the VPN off the simulator registered in Germany for real and showed Home's card, the list and a DWD warning's detail |
+| Version | iOS build | Android code | State |
+|---|---|---|---|
+| 1.0.0 | 1 | 1 | first release, in preparation (2026-12-20). Nothing is sent to review without the owner's go-ahead |
 
-Check App Store Connect for the current state before assuming the table is still true,
-and update it here after each upload or review result.
+Offgrid starts again at 1.0.0. Nomad Pocket's own version history, up to 2.5.1 (the code Offgrid forked), is in this
+file's git history before 2026-12-20; its tags `v1.x` to `v2.5.1` are in the repo. Offgrid's tags are
+`offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
 
 ## Before uploading
 
@@ -101,19 +43,19 @@ archive from a clean `git worktree` of the commit (`npm ci`, `OFFGRID_STORE_BUIL
    Android tour if shared code changed (`docs/E2E.md`).
 3. Bump `ios.buildNumber` (and `android.versionCode`) always, `version` (+ `package.json`)
    for a new marketing version; then `OFFGRID_STORE_BUILD=1 npx expo prebuild` (+ `pod install` if it
-   regenerated `ios/`; see the store prebuild note below) and check `CFBundleVersion` in `ios/NomadPocket/Info.plist`.
+   regenerated `ios/`; see the store prebuild note below) and check `CFBundleVersion` in `ios/Offgrid/Info.plist`.
 4. Update `docs/PROGRESS.md` (log entry) and the table above.
 5. After the archive, check the generated `Info.plist` of the archived app: the localised
    location string (from `locales/`) is there, and no dev-launcher keys leaked in (`exp+` URL scheme,
    `RCTMetroPort`, `NSAllowsLocalNetworking`, `NSBonjourServices`).
-6. **Tag every store build** (for example `v1.1.0-12`, the version and build number) on the
+6. **Tag every store build** (`offgrid-v1.0.0-ios-1`) on the
    commit it was built from and push the tag, so the corresponding source is identifiable (GPL
    section 6). Do it right after the upload.
 
 **Store prebuild.** The generated `Info.plist` and the main `AndroidManifest.xml` are shared by Debug and
 Release, so a plain prebuild carries the dev client's leftovers. `plugins/with-store-build.js` removes them
-when `OFFGRID_STORE_BUILD=1` (iOS: the `exp+nomad-pocket` URL scheme, `RCTMetroPort`, `NSAllowsLocalNetworking`,
-`NSBonjourServices`, `NSLocalNetworkUsageDescription`; Android: the `exp+nomad-pocket` intent-filter scheme;
+when `OFFGRID_STORE_BUILD=1` (iOS: the `exp+offgrid` URL scheme, `RCTMetroPort`, `NSAllowsLocalNetworking`,
+`NSBonjourServices`, `NSLocalNetworkUsageDescription`; Android: the `exp+offgrid` intent-filter scheme;
 the `src/debug` manifest only applies to debug builds). Use it for every archive that goes to a store, and
 **never** for dev builds or `npm run e2e`: the E2E Release builds read their manifests over plain http from
 localhost (`scripts/e2e.sh`), which needs `NSAllowsLocalNetworking`. Switching between the two needs
@@ -122,13 +64,12 @@ localhost (`scripts/e2e.sh`), which needs `NSAllowsLocalNetworking`. Switching b
 ## Upload to App Store Connect (iOS)
 
 ```bash
-KEY_ID=…; ISSUER_ID=…; KEY=~/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8
-AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+AUTH=(-allowProvisioningUpdates)   # the Apple account signed in to Xcode; there is no API key
 
-xcodebuild archive -workspace ios/NomadPocket.xcworkspace -scheme NomadPocket \
+xcodebuild archive -workspace ios/Offgrid.xcworkspace -scheme Offgrid \
   -configuration Release -destination 'generic/platform=iOS' \
-  -archivePath ios/build/NomadPocket.xcarchive -packageAuthorizationProvider netrc \
-  DEVELOPMENT_TEAM=F3VY6C7GKX CODE_SIGN_STYLE=Automatic "${AUTH[@]}"
+  -archivePath ios/build/Offgrid.xcarchive -packageAuthorizationProvider netrc \
+  DEVELOPMENT_TEAM=4LVL647LQT CODE_SIGN_STYLE=Automatic "${AUTH[@]}"
 
 cat > ios/build/ExportOptions.plist <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -136,20 +77,20 @@ cat > ios/build/ExportOptions.plist <<'EOF'
 <plist version="1.0"><dict>
   <key>method</key><string>app-store-connect</string>
   <key>destination</key><string>upload</string>
-  <key>teamID</key><string>F3VY6C7GKX</string>
+  <key>teamID</key><string>4LVL647LQT</string>
   <key>signingStyle</key><string>automatic</string>
   <key>uploadSymbols</key><true/>
   <key>manageAppVersionAndBuildNumber</key><false/>
 </dict></plist>
 EOF
 
-xcodebuild -exportArchive -archivePath ios/build/NomadPocket.xcarchive \
+xcodebuild -exportArchive -archivePath ios/build/Offgrid.xcarchive \
   -exportOptionsPlist ios/build/ExportOptions.plist -exportPath ios/build/export "${AUTH[@]}"
 ```
 
 `signingStyle automatic` matters: there is no distribution certificate in the keychain,
 and without it the export fails with `No "iOS Distribution" signing certificate`; with it
-the API key gets a cloud-managed one. Everything goes under `ios/build/` (gitignored with `ios/`). After processing (~10–30 min) the build
+the signed-in account gets a cloud-managed one. Everything goes under `ios/build/` (gitignored with `ios/`). After processing (~10–30 min) the build
 appears in TestFlight. Export compliance is answered by `ITSAppUsesNonExemptEncryption =
 false` in `app.json`.
 
@@ -160,13 +101,9 @@ testing so far.
 
 ## App Store listing
 
-- Locales: es-ES, es-MX, en-US, en-GB. Free in 175 territories. Auto-release after
-  approval. Age rating 12+ (medical information: infrequent). Privacy label: no data
-  collected. Review contact: the owner's.
-- **Listing changes are reviewed by the maintainer before they are sent to review.** Prepare
-  them, show them, then submit.
-- The App Store Connect API cannot create apps or edit privacy labels: those need the
-  web UI, in the owner's own browser session.
+- Texts, privacy label, age rating and review notes: `docs/store/listing-1.0.0.md`.
+- **The owner looks at the page and says when it is sent to review.**
+- The App Store Connect API cannot create apps or edit privacy labels: those need the web page.
 - In-app requirements already met: Settings links to the privacy policy
   (`PRIVACY_URL` in `src/app/settings/index.tsx`) and to Credits & licenses; the assistant
   shows an AI / health disclaimer; medical archives show "information, not medical advice" (also
@@ -319,27 +256,15 @@ hour and fails (GitHub emails the owner) when the last poll is over 5 minutes ol
 Policies, current state of the tracks, the health gate and the step-by-step release with Play Console's
 gotchas: **`docs/ANDROID_PLAY.md`** (start there). This section keeps the build and signing details.
 
-Play Console: personal developer account; Nomad Pocket was created there on 2026-10-29. **1.1.0 (versionCode 23)
-on internal testing since 2026-10-29** (tag `v1.1.0-android-23` on fc268d6, the commit it was built from;
-testers: email list "Nomad Pocket interno", the owner's two accounts; join link in Play Console).
-**1.1.0 (24) on closed testing**
-(track "Prueba cerrada - Alpha", the account's "Friends and family" list;
-all countries), sent to Google's review on 2026-10-29 with the listings and App content forms (tag
-`v1.1.0-android-24` on 10a265b) and **rejected** the same day: health apps need an organization account.
-**1.1.0 (26)** (no health features; tag `v1.1.0-android-26` on e25bef1) replaced it and was sent to review on
-2026-10-30.
-Android builds have no health features since then (`src/lib/health.ts`; what changed and why in
-`docs/store/play-listing.md`, "Health features on Android"). A new app in this
-account needs a **closed test with at least 12 opted-in testers for 14 days in a row** before it can
-apply for production. Listing texts, graphics and every form's answers: `docs/store/play-listing.md`.
+Nomad Pocket's history on Google Play (personal account, closed tests, the rejection over medical content) is in
+`docs/ANDROID_PLAY.md`, sections 2 and 3.
 
-**Signing.** Play App Signing holds the app signing key; we sign uploads with the **upload key**,
-`~/.android-upload/nomadpocket-upload.jks` (PKCS12, alias `upload`, created 2026-10-29; its certificate
-is `nomadpocket-upload-cert.pem` next to it, SHA-256 `FE:91:1E:57:…:08:58`). Its password and path are in
-`~/.gradle/gradle.properties` (`OFFGRID_UPLOAD_STORE_FILE`, `OFFGRID_UPLOAD_STORE_PASSWORD`,
-`OFFGRID_UPLOAD_KEY_ALIAS`, `OFFGRID_UPLOAD_KEY_PASSWORD`). Neither is ever committed; keep a copy of both
-in the owner's password manager. A lost upload key can be reset from Play Console (Setup › App
-integrity), which takes days. `plugins/with-store-build.js` signs release builds with it when
+**Signing.** Play App Signing holds the app signing key; we sign uploads with the **upload key** (PKCS12, alias `upload`,
+certificate SHA-256 `BD:4E:69:60:…:E5:C9:41`). The key and its password are outside the repo, kept privately by the
+owner with a copy elsewhere; the build reads them from the Gradle properties `OFFGRID_UPLOAD_STORE_FILE`,
+`OFFGRID_UPLOAD_STORE_PASSWORD`, `OFFGRID_UPLOAD_KEY_ALIAS` and `OFFGRID_UPLOAD_KEY_PASSWORD`, given as
+`ORG_GRADLE_PROJECT_…` environment variables. Never committed. A lost upload key can be reset from Play Console
+(Setup › App integrity), which takes days. `plugins/with-store-build.js` signs release builds with it when
 `OFFGRID_STORE_BUILD=1`, and a store release build without those properties fails. Builds without the
 variable (dev, E2E) stay signed with the debug key, so a store build and an E2E build can't replace
 each other on a device without `adb uninstall`.

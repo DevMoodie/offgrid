@@ -12,12 +12,16 @@ Details that already live elsewhere are linked, not repeated:
 | `docs/PROGRESS.md`, log of 2026-10-29/30 | What was done day by day |
 | `docs/E2E.md` | Android tour (`npm run e2e:android`, 4 flows) |
 
+> **Offgrid (2026-12-20):** package `com.deenod.offgrid`, its own app in an organization account. What follows about
+> tracks, reviews and rejections (sections 2, 3 and 7) is the history of Nomad Pocket, the app Offgrid forks: useful for
+> what Play asks, not the state of Offgrid.
+
 ## 1. Hard rules (read before touching Android or Play Console)
 
-1. **No health features on Android.** The Play account is personal. Google Play only lets organization
-   accounts publish apps with health features, and the owner won't create one. Anything about health, medicine
-   or first aid is gated on `HEALTH_FEATURES`
-   (`src/lib/health.ts`, false on Android). New code that touches health **must** be gated on it (section 4).
+1. **Health features are on, and declared.** Offgrid is published by an organization account, the only kind Play lets
+   publish medical apps (owner's decision, 2026-12-20). `HEALTH_FEATURES` (`src/lib/health.ts`) is true on Android too.
+   The Health apps declaration ("Emergency and First Aid", "Medical Reference and Education"), the content rating and
+   the listing must say so. Section 4 keeps how a build without them works, for the day one is needed.
 2. **`HEALTH_FEATURES` is fixed at build time, never remote.** Play forbids turning on, after review, features
    the declarations don't list. No server flag, no catalog field, no kv switch may bring health back on Android.
 3. **No Google Play services, Firebase or other proprietary code in the APK.** libkiwix is GPL; the owner chose
@@ -105,7 +109,8 @@ Next steps, in order:
 
 ## 4. Health gate (`HEALTH_FEATURES`)
 
-`src/lib/health.ts`: `export const HEALTH_FEATURES = Platform.OS !== 'android';` — iOS keeps everything.
+`src/lib/health.ts`: `HEALTH_FEATURES`. True on both platforms since Offgrid 1.0.0. The rest of this section describes a
+build with it false, as Nomad Pocket's Android builds were.
 
 ### What is off on Android, and where
 

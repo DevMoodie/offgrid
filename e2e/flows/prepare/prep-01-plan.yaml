@@ -24,23 +24,16 @@ tags: [smoke, prepare]
 - inputText: "A las 18:00"
 - tapOn: { id: "meeting-save" }
 - assertVisible: ".*Puerta del colegio · A las 18:00.*"
-# Each person's allergies and medication are health data: iOS only (Android has no health features).
-- runFlow:
-    when: { platform: iOS }
-    commands:
-      - scrollUntilVisible:
-          element: { id: "add-person" }
-      - tapOn: { id: "add-person" }
-      - inputText: "Lucas"
-      - tapOn: { id: "entry-allergies" }
-      - inputText: "Penicilina"
-      - tapOn: { id: "entry-save" }
-      - assertVisible: "Lucas.*"
-      - assertVisible: ".*Penicilina.*"
-- runFlow:
-    when: { platform: Android }
-    commands:
-      - assertNotVisible: { id: "add-person" }
+# Each person's allergies and medication.
+- scrollUntilVisible:
+    element: { id: "add-person" }
+- tapOn: { id: "add-person" }
+- inputText: "Lucas"
+- tapOn: { id: "entry-allergies" }
+- inputText: "Penicilina"
+- tapOn: { id: "entry-save" }
+- assertVisible: "Lucas.*"
+- assertVisible: ".*Penicilina.*"
 - scrollUntilVisible:
     element: { id: "home-notes" }
 - tapOn: { id: "home-notes" }

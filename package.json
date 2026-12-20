@@ -1,6 +1,6 @@
 {
   "name": "offgrid",
-  "version": "2.5.1",
+  "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
     "@maplibre/maplibre-react-native": "^11.5.0",

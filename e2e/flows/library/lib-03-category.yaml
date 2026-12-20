@@ -4,15 +4,9 @@ tags: [full, library]
 ---
 - runFlow: ../../subflows/launch.yaml
 - runFlow: ../../subflows/tab-library.yaml
-# Medicine on iOS; Android has no health collections (src/lib/health.ts), so Survival there, laid out the same way.
-- evalScript: "${output.collection = maestro.platform === 'android' ? 'survival' : 'medicine'}"
-- runFlow:
-    when: { platform: Android }
-    commands:
-      - assertNotVisible: { id: "collection-medicine" }
-- tapOn: { id: "collection-${output.collection}" }
+- tapOn: { id: "collection-medicine" }
 - assertVisible: "Nivel 1 · Esencial|NIVEL 1 · ESENCIAL"
-- tapOn: { id: "pack-download-${output.collection}-essential" }
+- tapOn: { id: "pack-download-medicine-essential" }
 - assertVisible: "¿Descargar .*"
 - takeScreenshot: 01-pack-confirm
 - tapOn: "Cancelar"

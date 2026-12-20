@@ -5,15 +5,7 @@ tags: [smoke, home, seeded]
 ---
 - runFlow: ../../subflows/launch.yaml
 - assertVisible: { id: "home-emergency" }
-# First aid is a health feature: none on Android (src/lib/health.ts, docs/ANDROID_PLAY.md).
-- runFlow:
-    when: { platform: iOS }
-    commands:
-      - assertVisible: { id: "home-first-aid" }
-- runFlow:
-    when: { platform: Android }
-    commands:
-      - assertNotVisible: { id: "home-first-aid" }
+- assertVisible: { id: "home-first-aid" }
 - assertVisible: { id: "home-plan" }
 - assertVisible: "Llamar al 112"
 - takeScreenshot: 01-home-seeded

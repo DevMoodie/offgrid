@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Offgrid 1.0.0: first release prepared
+
+- Version 1.0.0, iOS build 1, Android versionCode 1. English is the fallback language of the system's own texts.
+- First aid, medical archives and health answers are on for Android too (`src/lib/health.ts`): the Play account is an
+  organization's. Rules in `docs/ANDROID_PLAY.md`; the E2E flows that expected Android without them changed.
+- Store pages: `docs/store/listing-1.0.0.md`. CarPlay isn't claimed: our team has no entitlement for it.
+- `docs/RELEASE.md` is about Offgrid now (team, names, signing, tags).
+
 ### 2026-12-20 — Store artwork A and B, and the iPad's Home upright
 
 - App Store images in two sets: A "Paper" for the launch, B "Night" to test against it. `scripts/store-artwork.py` makes

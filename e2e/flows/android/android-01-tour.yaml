@@ -14,7 +14,7 @@ tags: [android, network, routing-live, maps-live]
 
 # Collection level: its download button confirms first.
 - tapOn: { id: "books.vertical" }   # Biblioteca
-- assertNotVisible: "Medicina.*"   # no health features on Android (src/lib/health.ts)
+- assertVisible: { id: "collection-medicine" }   # first aid is on (src/lib/health.ts)
 - tapOn: "Supervivencia.*"
 - tapOn: { id: "pack-download-survival-essential" }
 - assertVisible: "¿Descargar .*"

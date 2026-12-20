@@ -569,7 +569,7 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `country-<id>` | a country in the picker (onboarding, maps, settings), e.g. `country-ad` |
   | `country-download`, `country-size` | country sheet: download button, total size |
   | `region-all`, `region-<id>`, `region-delete-<id>` | country sheet and onboarding kit of a country in regions (the USA: `region-us-west`…; Canada, Russia: `region-ca-ontario`…): whole-country shortcut, tick a region, delete a region on the phone |
-  | `home-emergency`, `home-first-aid` (`home-guides` on Android: no health features), `home-plan`, `home-call` | Home: "En una emergencia" actions (`home-first-aid`, and `home-guides` on Android, open the emergency guide) |
+  | `home-emergency`, `home-first-aid`, `home-plan`, `home-call` | Home: "En una emergencia" actions (`home-first-aid` opens the emergency guide) |
   | `guide-search`, `guide-card-<id>` (e.g. `guide-card-cpr-adult`), `guide-notes`, `guide-more-library` | Emergency guide: search field, a card's row, the card's Offgrid notes, the link to the Library's survival archives at the end |
   | `home-readiness`, `ready-<map\|guides\|wikipedia\|assistant\|plan\|kit>`, `home-downloads`, `home-network`, `home-map`, `home-ask` | Home: the readiness ring tile and the "Tu preparación" rows, downloads card (also while a country is being prepared), connection line, the map tile, the assistant tile |
   | `downloads-summary` | Downloads: the overall progress card (while something is downloading) |
