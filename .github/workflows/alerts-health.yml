@@ -12,8 +12,6 @@ permissions: {}
 
 jobs:
   health:
-    # Off until the deploy is set up (the same repo variable alerts-deploy.yml waits for): no server, nothing to watch.
-    if: vars.GCP_DEPLOY_SA != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
