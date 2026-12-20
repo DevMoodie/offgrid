@@ -868,7 +868,8 @@ distance is from the person (last fix) unless the map shows somewhere else, then
 rows say distances from the person. Ranked by `rankKey`, `nameKey` without apostrophes, and deduplicated by it with
 `dedupeHits`, which stops at the limit: pairwise keys over thousands of rows froze "farmacia") → nearest
 locality as context. A word ending in s also matches its possessive ("mcdonalds" → McDonald's, which FTS
-holds as `mcdonald` + `s`). Tile rows keep their name variants in slots of `names` separated by `NAME_SEP`
+holds as `mcdonald` + `s`), and "ss" and "ß" match each other ("leopoldstrasse" → Leopoldstraße): the
+index keeps names as written, so `ftsQuery` asks for each spelling and `rankKey` compares with "ss". Tile rows keep their name variants in slots of `names` separated by `NAME_SEP`
 (U+001F, a space to the tokenizer): native, name:es, name:en, the rest (`INDEX_VERSION` 2); the search rows
 and the place card show `localizedName` (the app language's name, the native one as subtitle; Spanish
 falls back to English only for a non-Latin native name). Pack rows get the same slots when their side files carry
@@ -882,7 +883,10 @@ brings the streets matching its street part, after the full-text hits, and befor
 the door itself on the best 8 of those streets (`doorHits`: the pack's house numbers of
 that street name within 3 km; `locateHouseNumber`: the door, else between the nearest
 numbers on the same side, else the nearest number ≤ 10 away; kind `address` /
-`address_approx`). Japan has no streets in its addresses (blocks inside a chōme):
+`address_approx`). A town at the end ("Leopoldstraße 50, 80802 München") is in no street's name: when the
+plain reading finds no door, `splitTown` tries the last words as a town (longest first, up to five) and
+`hitsInTown` looks for the street around the place of exactly that name (25 km for a city, 8 km for the rest);
+without a house number, only when nothing else matched. Japan has no streets in its addresses (blocks inside a chōme):
 `parseJapaneseAddress` reads "台東2丁目5-1", "台東2-5-1", "台東二丁目5番1号" (also after the
 prefecture and city) as the street "台東2丁目" + number "5-1" that places.py writes from
 `addr:quarter` + `addr:neighbourhood` + `addr:block_number` + `addr:housenumber`, and

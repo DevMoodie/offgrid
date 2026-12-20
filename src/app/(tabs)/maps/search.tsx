@@ -9,7 +9,7 @@ import { useItems } from '@/features/content/items';
 import { distanceMeters, formatLatLon, formatUtm, parseCoordinates, toUtm, type LatLon } from '@/features/maps/geo';
 import { distanceWithDirection, kindColor, kindIcon, kindLabel } from '@/features/maps/labels';
 import { useMarkers } from '@/features/maps/markers';
-import { localizedName, normalizeName } from '@/features/maps/places-core';
+import { foldEszett, localizedName, normalizeName } from '@/features/maps/places-core';
 import { usePreparingCountries } from '@/features/maps/countries';
 import { hasSearchIndex, indexDetailAroundView, searchPlaces, usePlaceIndex, type SearchResult } from '@/features/maps/places';
 import { confirmClearSearchHistory, recentSearches, recordSearchChoice } from '@/features/maps/search-history';
@@ -87,8 +87,9 @@ export default function SearchSheet() {
   const searching = deferred.length >= 2 && (found.query !== typed || typed !== deferred);
   const savedHits = useMemo(() => {
     if (deferred.length < 2) return [];
-    const q = normalizeName(deferred);
-    return markers.filter((m) => normalizeName(m.name).includes(q)).slice(0, 5);
+    const key = (s: string) => foldEszett(normalizeName(s));
+    const q = key(deferred);
+    return markers.filter((m) => key(m.name).includes(q)).slice(0, 5);
   }, [deferred, markers]);
 
   // Name in the app language (native one as a subtitle); an unnamed point shows its kind.

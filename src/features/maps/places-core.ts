@@ -333,9 +333,26 @@ const ABBREVIATIONS: Record<string, string[]> = {
   ln: ['lane'],
 };
 
+/** "ß" as "ss", as it is typed without a German keyboard (and written in Switzerland). */
+export const foldEszett = (s: string) => s.replace(/[ßẞ]/g, 'ss');
+
+/**
+ * The other spellings of a word with "ss" or "ß": "Schlossstrasse" is also "Schloßstrasse",
+ * "Schlossstraße" and "Schloßstraße". The index keeps names as written, so the query asks for each.
+ */
+function eszettSpellings(word: string): string[] {
+  const parts = foldEszett(word).split(/ss/i);
+  // More than three in one word is no name: don't multiply the query.
+  if (parts.length < 2 || parts.length > 4) return [];
+  const all = parts.slice(1).reduce((out, p) => out.flatMap((s) => [`${s}ss${p}`, `${s}ß${p}`]), [parts[0]]);
+  const typed = word.toLowerCase();
+  return all.filter((s) => s.toLowerCase() !== typed);
+}
+
 /**
  * FTS5 MATCH expression: every word as a prefix, all required; an abbreviation also
- * matches its full word, and Chinese or Japanese also matches inside a word (cjkTerm).
+ * matches its full word, "ss" also "ß" and the other way round (eszettSpellings), and
+ * Chinese or Japanese also matches inside a word (cjkTerm).
  * Null when nothing searchable.
  */
 export function ftsQuery(text: string): string | null {
@@ -353,7 +370,7 @@ export function ftsQuery(text: string): string | null {
       const full = ABBREVIATIONS[normalizeName(w)];
       // "mcdonalds" also finds McDonald's, which the index holds as the words "mcdonald" and "s".
       const possessive = /^\p{L}{3,}s$/u.test(w) ? [`"${w.slice(0, -1)} s"`] : [];
-      const alts = [...(full ?? []).map((f) => `"${f}"*`), ...possessive];
+      const alts = [...[...(full ?? []), ...eszettSpellings(w)].map((f) => `"${f}"*`), ...possessive];
       return alts.length ? `(${[term, ...alts].join(' OR ')})` : term;
     })
     .join(' AND ');
@@ -436,6 +453,25 @@ export function parseAddress(text: string): { street: string; number: string } |
   return { street, number: number.replace(/ /g, '').toUpperCase() };
 }
 
+/** Words a town's name is tried with at most ("Las Palmas de Gran Canaria"). */
+const TOWN_WORDS = 5;
+
+/**
+ * Ways to read a query as something in a town named at its end, longest town first:
+ * "Leopoldstraße 50, 80802 München" → "Leopoldstraße 50" in "München" (a postcode before the
+ * town is left out). Only a split whose `town` is a real place means anything: the caller looks it up.
+ */
+export function splitTown(text: string): { rest: string; town: string }[] {
+  const words = text.split(/[\s,]+/).filter(Boolean);
+  const out: { rest: string; town: string }[] = [];
+  for (let k = 1; k <= TOWN_WORDS && k < words.length; k++) {
+    if (!/^\p{L}/u.test(words[words.length - k])) break;
+    const rest = words.slice(0, -k).join(' ').replace(/(\d.*) \d{4,6}$/, '$1');
+    if (/\p{L}{2}/u.test(rest)) out.unshift({ rest, town: words.slice(-k).join(' ') });
+  }
+  return out;
+}
+
 const KANJI_DIGITS = '〇一二三四五六七八九';
 
 /** '十二' → 12 (chōme numbers: up to 99). */
@@ -497,9 +533,10 @@ export const nameKey = (s: string) =>
 
 /**
  * A name as ranked: nameKey without apostrophes, so "mcdonalds" is "McDonald's" and
- * "queens medical" "Queen's Medical" (nameKey itself keys stored street names: don't change it).
+ * "queens medical" "Queen's Medical", and with "ß" as "ss" (nameKey itself keys stored street
+ * names: don't change it).
  */
-export const rankKey = (s: string) => nameKey(s.replace(/['\u2019\u02bc`]/g, ''));
+export const rankKey = (s: string) => foldEszett(nameKey(s.replace(/['\u2019\u02bc`]/g, '')));
 
 /** The name variants of a hit: split slots of a tile row, else its name (a pack row's words stay one string). */
 function variantsOf(h: Pick<PlaceRow, 'name' | 'names'>): string[] {
@@ -525,6 +562,9 @@ function textMatch(h: Pick<PlaceRow, 'name' | 'names' | 'layer'>, q: string): { 
   }
   return { text, cover };
 }
+
+/** Whether a hit goes by this name, in any of its languages ("Munich" and "München"). */
+export const isNamed = (h: Pick<PlaceRow, 'name' | 'names' | 'layer'>, name: string) => textMatch(h, rankKey(name)).text < 1;
 
 /** The name in the app language and the native one (null when they are the same or there is no other). */
 export function localizedName(h: Pick<PlaceRow, 'name' | 'names'>, lang: string): { name: string; native: string | null } {

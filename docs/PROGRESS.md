@@ -439,6 +439,14 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — Map search: "strasse" finds "straße", and an address with its town
+
+- Found testing Germany from our own packages (3-part map and routing pack: joined files match the published sha-256,
+  app memory ≤ 410 MB, Berlin–Munich routes by car). "Leopoldstrasse" found nothing and neither did "Leopoldstraße 50 München".
+- `ftsQuery` asks for the "ss" and "ß" spellings of each word and `rankKey` compares with "ss"; `splitTown` +
+  `hitsInTown` read a town at the end of an address, in any country. Query side only: no re-indexing, no new packs.
+- Not read yet: a postcode or a country after the town ("…, Madrid 28014", "…, München, Germany").
+
 ### 2026-12-19 — Emergency guide in nine more languages, from official sources only
 
 248 cards in ko 44, ar 38, ru 38, fr 37, ja 36, hi 24, de 20, ur 7 and tr 4 (of 202; 53 of them vital), copied or

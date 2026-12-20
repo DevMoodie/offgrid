@@ -25,6 +25,7 @@ import {
   matchCap,
   nearestLocality,
   houseNumberKey,
+  isNamed,
   namesWithNumber,
   locateHouseNumber,
   nameKey,
@@ -32,6 +33,7 @@ import {
   parseJapaneseAddress,
   pickIndexZoom,
   rankKey,
+  splitTown,
   rankHits,
   tileRows,
   type AddressRow,
@@ -647,7 +649,8 @@ type HitRow = { id: number; name: string; names: string; layer: PlaceLayer; kind
 /**
  * Places, POIs and streets matching what the user typed, best first. An address
  * ("Calle Alcalá 50") also brings the streets matching its street part, and the door
- * on them when a country's house numbers are installed. Runs off the JS thread; stops
+ * on them when a country's house numbers are installed, also in a town named after it
+ * ("Calle Alcalá 50, Madrid"). Runs off the JS thread; stops
  * early (with no results) once `current` says a newer search replaced this one.
  */
 export async function searchPlaces(text: string, near: LatLon | null, limit = 40, current = () => true): Promise<SearchResult[]> {
@@ -661,6 +664,12 @@ export async function searchPlaces(text: string, near: LatLon | null, limit = 40
     const seen = new Set(hits.map((h) => h.id));
     // The door on the best streets of that name (from a pack's house numbers), first.
     hits = [...(await doorHits(streets.slice(0, 8), address.number)), ...hits, ...streets.filter((h) => !seen.has(h.id))];
+  }
+  // "Leopoldstraße 50 München": no name holds the town too. Not when the plain reading found the door.
+  if (current() && !hits.some((h) => h.kind.startsWith('address'))) {
+    const inTown = await hitsInTown(text, near, limit, hits.length > 0, current);
+    const seen = new Set(inTown.map((h) => h.id));
+    hits = [...inTown, ...hits.filter((h) => !seen.has(h.id))];
   }
   const japanese = parseJapaneseAddress(text);
   if (japanese.length && current()) hits = [...(await japaneseDoorHits(japanese, near)), ...hits];
@@ -726,6 +735,29 @@ async function nearestOfKinds(kinds: string[], near: LatLon, limit: number): Pro
     if (out.length >= limit) break;
   }
   return out;
+}
+
+/** How far from its centre a town's streets are looked for: a city (map importance up to 6), and the rest. */
+const townRadius = (town: Hit) => (town.rank <= 6 ? 25_000 : 8_000);
+
+/**
+ * The streets and doors of a query that ends in a town ("Leopoldstraße 50 München"), wherever the
+ * user is. With `addressOnly`, only a query with a house number: "San Juan" already found places and
+ * isn't the street "San" of a town called Juan.
+ */
+async function hitsInTown(text: string, near: LatLon | null, limit: number, addressOnly: boolean, current: () => boolean): Promise<Hit[]> {
+  for (const { rest, town } of splitTown(text)) {
+    const address = parseAddress(rest);
+    if (addressOnly && !address) continue;
+    const towns = (await matchPlaces(town, near, 40, 'place')).filter((h) => isNamed(h, town)).slice(0, 3);
+    for (const at of towns) {
+      if (!current()) return [];
+      const found = await matchPlaces(address?.street ?? rest, at, limit, 'road');
+      const streets = found.filter((h) => distanceMeters(at, h) <= townRadius(at));
+      if (streets.length) return [...(address ? await doorHits(streets.slice(0, 8), address.number) : []), ...streets];
+    }
+  }
+  return [];
 }
 
 /** "Calle de Alcalá, 52" on each street hit that has doors (exact or approximate). */

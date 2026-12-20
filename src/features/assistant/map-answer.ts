@@ -26,7 +26,7 @@ import { openState, type OpenState } from '@/features/maps/hours-core';
 import { kindLabel } from '@/features/maps/labels';
 import { useMarkers } from '@/features/maps/markers';
 import { addressNear, hasSearchIndex, nearestLocalityPoint, searchPlaces, type SearchResult } from '@/features/maps/places';
-import { NAME_SEP, nameKey } from '@/features/maps/places-core';
+import { NAME_SEP, nameKey, rankKey } from '@/features/maps/places-core';
 import { usePreparing, whenPrepared } from '@/features/maps/prepare';
 import { REGIONS, regionName } from '@/features/maps/regions';
 import { useRoutePreview } from '@/features/maps/route-preview';
@@ -233,11 +233,11 @@ function savedPlace(text: string): MapResult | null {
   return null;
 }
 
-/** Index hits that are this name exactly (accents, case and "de/la" aside). */
+/** Index hits that are this name exactly (accents, case, "ß" and "de/la" aside). */
 function exactHits(hits: SearchResult[], text: string): SearchResult[] {
-  const key = nameKey(text);
+  const key = rankKey(text);
   // `names` holds the variants (native, es, en, others) separated by NAME_SEP.
-  return hits.filter((h) => nameKey(h.name) === key || h.names.split(NAME_SEP).some((n) => n && nameKey(n) === key));
+  return hits.filter((h) => rankKey(h.name) === key || h.names.split(NAME_SEP).some((n) => n && rankKey(n) === key));
 }
 
 /** Two towns of one name this far apart are different places: ask which. */

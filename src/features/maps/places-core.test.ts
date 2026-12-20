@@ -14,6 +14,7 @@ import {
   ftsQuery,
   INDEX_LAYERS,
   indexText,
+  isNamed,
   localizedName,
   NAME_SEP,
   packNames,
@@ -30,6 +31,7 @@ import {
   parseStreetsTsv,
   pickIndexZoom,
   rankHits,
+  splitTown,
   tileRows,
   type Hit,
   type PlaceRow,
@@ -295,6 +297,50 @@ test('a name typed without its apostrophe matches (query side)', () => {
   assert.deepEqual(find("mcdonald's"), ["McDonald's"]);
   assert.deepEqual(find('queens medical'), ["The Queen's Medical Center"]);
   assert.deepEqual(find('mayor'), ['Calle Mayor']);
+});
+
+test('"ss" and "ß" find each other', () => {
+  const d = new DatabaseSync(':memory:');
+  d.exec("CREATE VIRTUAL TABLE t USING fts5(names, tokenize = 'unicode61 remove_diacritics 2')");
+  const add = d.prepare('INSERT INTO t (names) VALUES (?)');
+  for (const n of ['Leopoldstraße', 'Bahnhofstrasse', 'Schloßstraße', 'Schlossstraße', 'Gießen', 'Passeig de Gràcia']) add.run(n);
+  const find = (q: string) => d.prepare('SELECT names FROM t WHERE t MATCH ? ORDER BY rowid').all(ftsQuery(q)!).map((r) => String((r as { names: string }).names));
+  assert.deepEqual(find('leopoldstrasse'), ['Leopoldstraße']);
+  assert.deepEqual(find('LEOPOLDSTRASSE'), ['Leopoldstraße']);
+  assert.deepEqual(find('Leopoldstraße'), ['Leopoldstraße']);
+  assert.deepEqual(find('Bahnhofstraße'), ['Bahnhofstrasse']);
+  assert.deepEqual(find('schlossstrasse'), ['Schloßstraße', 'Schlossstraße']);
+  assert.deepEqual(find('giessen'), ['Gießen']);
+  assert.deepEqual(find('passeig gracia'), ['Passeig de Gràcia']);
+  // And it ranks as the exact name it is.
+  const street = { layer: 'road' as const, kind: 'street', rank: 14, lat: 48.1, lon: 11.5 };
+  const hits: Hit[] = [
+    { id: 1, name: 'Leopoldstraße Nord', names: 'Leopoldstraße Nord', ...street },
+    { id: 2, name: 'Leopoldstraße', names: 'Leopoldstraße', ...street, lat: 48.3 },
+  ];
+  assert.equal(rankHits(hits, 'leopoldstrasse', null)[0].id, 2);
+});
+
+test('splitTown reads a town at the end, longest first', () => {
+  const de = [{ rest: 'Leopoldstraße 50', town: 'München' }];
+  assert.deepEqual(splitTown('Leopoldstraße 50 München'), de);
+  assert.deepEqual(splitTown('Leopoldstraße 50, 80802 München'), de);
+  assert.deepEqual(parseAddress(de[0].rest), { street: 'Leopoldstraße', number: '50' });
+  assert.deepEqual(splitTown('Zeil 5 Frankfurt am Main')[0], { rest: 'Zeil 5', town: 'Frankfurt am Main' });
+  // The number first: which words are the town is for the place index to say.
+  assert.deepEqual(splitTown('10 Main Street York'), [
+    { rest: '10 Main', town: 'Street York' },
+    { rest: '10 Main Street', town: 'York' },
+  ]);
+  assert.deepEqual(splitTown('Leopoldstraße 50'), []);
+  assert.deepEqual(splitTown('München'), []);
+});
+
+test('isNamed: a town by its name in any language, not by the start of it', () => {
+  const munich = { layer: 'place' as const, name: 'München', names: `München${NAME_SEP}Múnich${NAME_SEP}Munich` };
+  for (const n of ['munchen', 'Munich', 'Múnich']) assert.ok(isNamed(munich, n), n);
+  assert.ok(!isNamed(munich, 'mun'));
+  assert.ok(isNamed({ layer: 'place', name: 'Gießen', names: 'Gießen' }, 'giessen'));
 });
 
 test('rankHits ranks a name without apostrophe as exact, and a city by its alternative names first', () => {
