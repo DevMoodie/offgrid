@@ -441,11 +441,12 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ### 2026-12-20 — Assistant: the guide's English card where a language has none
 
-With no model ready, "wie geht wiederbelebung" got an English "I need a model". Now the 13 suggested emergencies, strokes,
-heart attacks, and CPR and choking for babies are answered in all nine languages: the language's own card if there is one, else
-the English one under a line saying so (`englishVitalCard`, `guide/vital-terms.ts`). Any other question gets the "needs a model"
-reply in the app's language. With a model ready nothing changes: it answers in the person's language. The patterns are ours;
-no native speaker has checked them. Seen on the simulator in German and Arabic.
+With no model ready, "wie geht wiederbelebung" got an English "I need a model". Now every vital card is answered in all nine
+languages: the language's own card if there is one, else the English one under a line saying so (`englishVitalCard`; the terms
+are in `guide/english-terms.ts`, card by card, the particular before the general). Any other question gets the "needs a model"
+reply in the app's language. With a model ready nothing changes: it answers in the person's language. A test asks for every
+card in every language that lacks it, and ordinary questions that must open none. A question about what something costs opens
+no card either. The patterns are ours; no native speaker has checked them. Seen on the simulator: CPR in German, burns in Arabic, a snake bite in Turkish and an electric shock in Russian.
 
 ### 2026-12-20 — Map search: "strasse" finds "straße", and an address with its town
 
