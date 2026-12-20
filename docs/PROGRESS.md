@@ -446,10 +446,11 @@ the push server, in English or French as published (`docs/ALERTS_PLAN.md`, "Cana
 and limits). The phone asks ECCC for its ~10 km square; alerts without an ECCC colour are listed without one. Along
 the way: a French phone's pushes are written in French, and the detail says so when a service doesn't publish in the
 app's language (it only did for Spanish and English). Checked: unit tests on a real sample (phone and server), and the
-server's fetch against the live feed (440 regions, 262 KB stored, 3 KB when nothing changed). **Not seen in the app or
-on a phone, and not deployed.** Before the app build that has it goes out, `site/privacy.html` (es + en) must say that
-in Canada ECCC gets that square (it still says the position leaves the phone in two cases and that only the NWS gets
-one); the store listing can name ECCC too.
+server's fetch against the live feed (440 regions, 262 KB stored, 3 KB when nothing changed). Seen on an
+iPhone 17 simulator (Release, English) placed in Newfoundland: Home, the list and a detail, with three live alerts.
+**Not seen on a phone, as a notification, in French or on Android, and not deployed.** `site/privacy.html` (es + en)
+already says that ECCC gets that square: publish it before the app build that has this. The store listing can name
+ECCC too.
 
 ### 2026-12-20 — Setup stays put when a language reloads the app
 
