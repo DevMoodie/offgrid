@@ -1191,7 +1191,7 @@ a voice for the language). Speaker button in the navigation bar (`guidance-voice
 `navVoice`, on by default).
 The directions' language is Valhalla's where it has the app's; Urdu gets English. Valhalla has no Chinese, so
 `directions-zh.ts` writes those sentences from the maneuver's type, street and signs (`parseRoute`'s `language`), and
-`directionsLocale` gives the voice zh-CN.
+`directionsLocale` gives the voice zh-CN. Valhalla's Arabic is two thirds English, so `directions-ar.ts` does the same.
 **Lifecycle**: `startGuidance()` is the single "take me there" entry (place card, saved places,
 Emergencias, search); when location is denied it shows an alert with "Open Settings" instead of
 doing nothing. Guidance ends by itself 60 s after arrival and the screen only stays awake while

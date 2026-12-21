@@ -2,6 +2,7 @@
 // (modules/offgrid-route) takes, reading its answers, choosing a routing pack, and
 // following a route from GPS fixes. Pure TypeScript (no `@/` aliases) so node's test
 // runner loads it.
+import { arabicDirections } from './directions-ar.ts';
 import { chineseDirections, type DirectionsInput } from './directions-zh.ts';
 import { bboxHas, bearingDegrees, distanceMeters, fitBox, wrapLon, type LatLon } from './geo.ts';
 
@@ -20,7 +21,7 @@ export function valhallaConfig(defaults: Json, tileExtract: string): string {
   return JSON.stringify(config);
 }
 
-/** Valhalla's narrative locale per app language; Urdu and Chinese (no Valhalla locale) get English, and Chinese is then written by directions-zh. */
+/** Valhalla's narrative locale per app language; Urdu and Chinese (no Valhalla locale) get English, and Chinese is then written by directions-zh. Arabic's is mostly English: directions-ar writes it. */
 const VALHALLA_LOCALES: Record<string, string> = {
   en: 'en-US',
   es: 'es-ES',
@@ -269,11 +270,13 @@ export function parseRoute(json: string, costing: Costing, language?: string): R
         type: m.type,
         ...(language === 'zh'
           ? chineseDirections(leg.maneuvers, i, costing === 'pedestrian')
-          : {
-              instruction: m.instruction,
-              verbal: m.verbal_pre_transition_instruction ?? null,
-              alert: m.verbal_transition_alert_instruction ?? null,
-            }),
+          : language === 'ar'
+            ? arabicDirections(leg.maneuvers, i)
+            : {
+                instruction: m.instruction,
+                verbal: m.verbal_pre_transition_instruction ?? null,
+                alert: m.verbal_transition_alert_instruction ?? null,
+              }),
         multiCue: !!m.verbal_multi_cue,
         streets: m.street_names ?? [],
         distanceM: m.length * perUnit,

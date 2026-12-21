@@ -30,7 +30,8 @@ To fix a string, edit `src/i18n/locales/<lang>/<namespace>.json` (the key is `<n
   `assistant:map.missing.*` and the suggestions won't trigger anything in the other languages yet.
 - Country and region names (Spanish or English), official alert texts (as the issuing agency publishes them).
 - Turn-by-turn directions in Urdu (Valhalla has no Urdu locale): they come in English, spoken by an English voice.
-  Valhalla has no Chinese either: those directions are our own (`src/features/maps/directions-zh.ts`).
+  Valhalla has no Chinese either: those directions are our own (`src/features/maps/directions-zh.ts`),
+  and so are the Arabic ones (`directions-ar.ts`), because Valhalla's are two thirds English.
 
 ## Source-side issues the translators found
 

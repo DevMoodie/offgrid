@@ -61,3 +61,8 @@ Digits are Western (0–9). Quotation marks are «». Arabic punctuation is ، �
 | library:packConfirmBody_few | {{count}} resources will be downloaded … | ستُنزَّل {{count}} موارد … | Plural check: verb agreement (feminine before broken plural). |
 | updates:blocked_other | {{count}} updates don't fit unless … | {{count}} تحديث لا تتسع إلا … | Plural check: agreement after 100+ with a singular noun. |
 | maps:voice.unit.yd_many | {{value}} yards | {{value}} ياردة | Plural check (11–99 takes the singular accusative; ياردة has no tanween shown). |
+
+- **Route directions, shown and spoken**: `src/features/maps/directions-ar.ts`. Valhalla's Arabic is two thirds English,
+  so these sentences are ours: **safety-critical, please confirm**, above all انعطف يمينًا قليلًا / التزم اليمين (bear
+  right / keep right), اسلك المخرج 12B على اليمين (motorway exit), ادخل الدوّار واسلك المخرج الثالث (roundabout),
+  اسلك المنحدر (ramp) and اندمج في حركة السير (merge).

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { arabicDirections } from './directions-ar.ts';
 import { chineseDirections } from './directions-zh.ts';
 import {
   directionsLocale,
@@ -100,6 +101,25 @@ test('Chinese directions, which Valhalla has no words for', () => {
   };
   assert.equal(chineseDirections([motorway], 0, false).instruction, '从右侧 12B 号出口驶出，往机场方向。');
   assert.equal(chineseDirections([{ type: 35, instruction: 'Take the bus.' }], 0, true).instruction, 'Take the bus。');
+});
+
+test('Arabic directions, which Valhalla writes half in English', () => {
+  const said = parseRoute(MADRID, 'auto', 'ar').maneuvers;
+  assert.equal(said[0].instruction, 'انطلق نحو الشمال الشرقي على Calle de Tetuán.');
+  assert.equal(said[0].alert, null);
+  assert.equal(said[1].verbal, 'انعطف يسارًا إلى Plaza del Carmen، ثم انعطف يمينًا إلى Calle de la Salud.');
+  assert.equal(said[2].alert, 'انعطف يمينًا إلى Calle de la Salud.');
+  assert.ok(said.some((m) => m.type === 26 && m.instruction.startsWith('ادخل الدوّار واسلك المخرج الأول')));
+  assert.equal(said[said.length - 1].instruction, 'لقد وصلت إلى وجهتك.');
+  const motorway = {
+    type: 20,
+    instruction: 'x',
+    sign: { exit_number_elements: [{ text: '12B' }], exit_toward_elements: [{ text: 'المطار' }] },
+  };
+  assert.equal(arabicDirections([motorway], 0).instruction, 'اسلك المخرج 12B على اليمين باتجاه المطار.');
+  // No type leaves an English word when nothing has a name.
+  for (let type = 1; type <= 29; type++)
+    assert.doesNotMatch(arabicDirections([{ type, instruction: 'أ' }], 0).verbal, /[A-Za-z]|undefined/);
 });
 
 test('routeRequest', () => {
