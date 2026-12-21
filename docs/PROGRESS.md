@@ -143,7 +143,8 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   They need Node 22.12+ (ES modules through `require`). At the next Expo update, try removing each one:
   `@expo/cli` 58.1.26 no longer uses `zod`.
 - Alerts server: `websocket-driver` (critical; through firebase-admin's Realtime Database client, which it doesn't use) and
-  `fast-xml-parser`. **Not deployed yet.**
+  `fast-xml-parser`. Deployed 2026-12-21 03:06 UTC with the rate-limit fix (functions only): healthy, no failed sources; no
+  test push sent since.
 - Checked against a copy with the old packages: in the iOS and Android JS bundles only `semver` changed (used by Reanimated and
   Worklets, +18 KB before minifying); same native fingerprint and `expo prebuild` output (random Xcode ids aside); tsc, lint, unit tests, i18n; the server's typecheck, tests and build.
 
