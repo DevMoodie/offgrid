@@ -134,6 +134,19 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — npm vulnerabilities: 21 in the app and 2 in the alerts server, now 0
+
+- App: `cross-spawn` (critical, Windows only), `node-forge`, `ws`, `terser`, `semver` and typescript-eslint updated within
+  their ranges. Not `npm audit fix`: it also moves Expo and its native modules (expo-file-system, expo-modules-core).
+- What's left had no fix in range, so `package.json` has `overrides`: `zod` 4 for `@expo/cli`, `glob` 15 and `minimatch`
+  11 for Expo's build tools, `css-what` 8 for `css-select` (react-native-svg's CSS support, which the app doesn't use).
+  They need Node 22.12+ (ES modules through `require`). At the next Expo update, try removing each one:
+  `@expo/cli` 58.1.26 no longer uses `zod`.
+- Alerts server: `websocket-driver` (critical; through firebase-admin's Realtime Database client, which it doesn't use) and
+  `fast-xml-parser`. **Not deployed yet.**
+- Checked against a copy with the old packages: in the iOS and Android JS bundles only `semver` changed (used by Reanimated and
+  Worklets, +18 KB before minifying); same native fingerprint and `expo prebuild` output (random Xcode ids aside); tsc, lint, unit tests, i18n; the server's typecheck, tests and build.
+
 ### 2026-12-20 — CarPlay and Android Auto in the Trail look, day and night
 
 - The car screens still had Nomad Pocket's dark look (black panels, signal yellow route, destination and maneuver

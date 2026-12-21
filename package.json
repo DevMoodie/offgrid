@@ -84,6 +84,18 @@
     "check:i18n": "node scripts/check-i18n.mjs .",
     "check:catalog": "node scripts/validate-catalog.mjs"
   },
+  "overrides": {
+    "@expo/cli": {
+      "zod": "^4.6.6"
+    },
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.20"
+    },
+    "css-select": {
+      "css-what": "^8.1.0"
+    },
+    "glob": "^15.0.9"
+  },
   "private": true,
   "license": "GPL-3.0-or-later",
   "expo": {
