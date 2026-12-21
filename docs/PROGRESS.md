@@ -134,6 +134,24 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-20 — CarPlay and Android Auto in the Trail look, day and night
+
+- The car screens still had Nomad Pocket's dark look (black panels, signal yellow route, destination and maneuver
+  symbols; Android Auto a blue route and a red destination). Now the phone's: by day the Maps tab's light map on
+  `mapBg`, the route blaze orange on a `surface` casing, the destination an orange dot in an orange ring, the user
+  `#2563EB`; the maneuver panel is the ink block, each symbol white on an orange tile, as the phone's banner beside
+  the map. At night (the car's own day/night) the dark flavor on `ink`, an ink casing and a brighter orange
+  (`#EA580C`, 4.1:1 on ink; the day orange has 2.8:1). The speed badge follows too.
+- `carplay.ts` sends a light and a dark style (it sent the dark one for both). The app is light only in Info.plist,
+  which the car's window could inherit: the window now takes its style from `CPSessionConfiguration.contentStyle`.
+- Checked: tsc, lint, unit tests; on the CarPlay simulator (Xcode 26.5, iOS 26.5, Andorra) the trip preview and
+  turn-by-turn in both looks. The simulator's car always reports dark (it has no vehicle record to keep an Appearance
+  choice in, and CarPlay's Settings opens blank), so the day shots came from a build forced to light, and the live switch was
+  checked by calling `sessionConfiguration(_:contentStyleChanged:)` from lldb: the map went to day and back to night. CarPlay
+  sending that call itself is still to see on a real car. Kotlin not compiled (no Android prebuild here). Both are off in
+  1.0.0 (`with-carplay` `entitlement: false`, `with-android-auto` `enabled: false`): for a later release.
+- `e2e/flows/carplay/car-00-prepare.yaml` fails: the onboarding subflow waits for "Continuar sin descargar", which is gone.
+
 ### 2026-12-20 — Store pages in 12 languages; Android Auto waits
 
 - Store texts for ar, de, es, fr, hi, ja, ko, ru, tr, ur, zh in `docs/store/locales/` (`python3 scripts/store-locales.py`

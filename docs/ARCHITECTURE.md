@@ -1262,10 +1262,16 @@ started on the phone shows in the car and the other way round.
   controller later.
 - **Map** (`CarMapViewController.swift`): MapLibre Native (`MLNMapView`, the same SPM package and
   version maplibre-react-native links, via `spm_dependency` in the podspec) with the style JSON
-  `buildMapStyle` makes, **dark like the app** (JS sends the dark style for both appearances), and the phone's
-  look (`CarColors`, kept in step with `src/theme/tokens.ts` and the Maps tab's layers): the route yellow on a dark
-  casing (9 / 5.5 pt), the destination a yellow dot in a yellow ring, the user the blue location colour, the
-  maneuver panel the app's dark surface with yellow symbols. (MapLibre's default style, a demo map from the
+  `buildMapStyle` makes, **day and night as the car says**: JS sends the phone's light map (light flavor on the
+  `mapBg` ground) and a dark one (dark flavor on `ink`); the car's content style (`CPSessionConfiguration`, its
+  headlights or its setting) sets the car window's style, because the app is light only in Info.plist and the window
+  could inherit that. The look is the phone's "Trail" (`CarColors`, kept in step with `src/theme/tokens.ts` and the
+  Maps tab's layers): the route blaze orange on a `surface` casing (9 / 5.5 pt), the destination an orange dot in an
+  orange ring, the user the blue `location` colour (white-edged arrow, grey with a weak fix), the maneuver panel the
+  ink block with each symbol white on a rounded orange tile, as the phone's banner beside the map. At night the
+  casing is ink and the orange one step brighter (`#EA580C`, 4.1:1 on ink; the day orange has 2.8:1); the speed
+  badge is the phone's tile by day, ink at night. Android Auto's `CarMap.kt` draws the same marks in the same colours
+  (its `CarColors`, day and night from `CarContext.isDarkMode`). (MapLibre's default style, a demo map from the
   internet, never loads: a plain local one until JS sends ours.) The position is ours (`CarLocationManager`, a
   background-capable `CLLocationManager`): MapLibre's user tracking never started there, its map view counts as
   dormant while the phone app isn't in front.

@@ -21,6 +21,7 @@ import i18n from '@/i18n';
 import { formatDistance, measurementSystem } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import * as Location from '@/lib/location';
+import { palette } from '@/theme/tokens';
 
 import OffgridCarPlay from '../../../modules/offgrid-carplay';
 import { carCamera, carGuidance, type CarCamera, type CarItem, type CarStrings } from './carplay-core';
@@ -70,9 +71,11 @@ async function pushStyles() {
     const assets = await ensureMapAssets();
     const { all } = sortMapItems(useContent.getState().items.filter((i) => i.kind === 'map') as MapItem[]);
     const sources = all.map((i) => ({ id: i.id, fileUri: i.fileUri, version: mapFileVersion(i) }));
-    // The app is dark only (src/theme/tokens.ts), and so is the car: the same map as the phone, day or night.
-    const dark = JSON.stringify(buildMapStyle({ scheme: 'dark', lang: i18n.language, assets, sources }));
-    await OffgridCarPlay.setStyles(dark, dark);
+    // By day the phone's map (light flavor on the paper ground); at night, as the car says, the dark flavor on ink green.
+    const { mapBg, ink } = palette.light;
+    const light = JSON.stringify(buildMapStyle({ scheme: 'light', ground: mapBg, lang: i18n.language, assets, sources }));
+    const dark = JSON.stringify(buildMapStyle({ scheme: 'dark', ground: ink, lang: i18n.language, assets, sources }));
+    await OffgridCarPlay.setStyles(light, dark);
   } catch (e) {
     console.warn('[carplay] styles', e);
   }
