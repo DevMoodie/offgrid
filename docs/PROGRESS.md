@@ -449,10 +449,13 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   (`#EA580C`, 4.1:1 on ink; the day orange has 2.8:1). The speed badge follows too.
 - `carplay.ts` sends a light and a dark style (it sent the dark one for both). The app is light only in Info.plist,
   which the car's window could inherit: the window now takes its style from `CPSessionConfiguration.contentStyle`.
-- Checked: tsc, lint, unit tests; the changed Swift typechecks against the iOS SDK (stubbed MapLibre). **Not seen on a
-  car screen**: this Mac has no Xcode 26.x / iOS 26.5 simulator, which the CarPlay screen needs
-  (`scripts/carplay/carplay-sim.sh`); Kotlin not compiled (no Android prebuild here). Both are off in 1.0.0
-  (`with-carplay` `entitlement: false`, `with-android-auto` `enabled: false`): for a later release.
+- Checked: tsc, lint, unit tests; on the CarPlay simulator (Xcode 26.5, iOS 26.5, Andorra) the trip preview and
+  turn-by-turn in both looks. The simulator's car always reports dark (it has no vehicle record to keep an Appearance
+  choice in, and CarPlay's Settings opens blank), so the day shots came from a build forced to light, and the live switch was
+  checked by calling `sessionConfiguration(_:contentStyleChanged:)` from lldb: the map went to day and back to night. CarPlay
+  sending that call itself is still to see on a real car. Kotlin not compiled (no Android prebuild here). Both are off in
+  1.0.0 (`with-carplay` `entitlement: false`, `with-android-auto` `enabled: false`): for a later release.
+- `e2e/flows/carplay/car-00-prepare.yaml` fails: the onboarding subflow waits for "Continuar sin descargar", which is gone.
 
 ### 2026-12-20 — Store pages in 12 languages; Android Auto waits
 
