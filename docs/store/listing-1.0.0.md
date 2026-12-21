@@ -36,46 +36,16 @@ Blackouts, storms, cyberattacks: when the network goes down, your phone still kn
 **Description (4000):**
 
 ```
-What if the internet goes down tomorrow?
+Your phone is a genius right up until the signal dies. Then it's a very expensive flashlight.
 
-A blackout, a cyberattack, a storm or a massive IT failure, and your phone goes silent: no maps, no search, no answers. Right when you need them most.
+Offgrid fixes that. Download your kit once, on Wi-Fi, in your socks. After that, maps, first aid, Wikipedia and an AI work with no internet at all. All it asks for is battery.
 
-Offgrid is your offline survival kit: it keeps working when everything else fails. Set it up today while you're online. Tomorrow, with no network, your phone still knows where you are, how to get where you need to go, where the nearest hospital or drinking water is, and what to do about a wound. All it needs is battery.
+Your whole country fits in your pocket, down to the footpaths, with spoken directions by car, on foot or by bike. Offgrid also finds the nearest hospital, pharmacy or drinking water, and never once says "searching for network".
 
-SET UP ONCE
-• Pick your country and download your kit: one proposal sized for your country and your phone's storage
-• Leave it on Wi-Fi; from then on, everything works offline
-• Home tells you how prepared you are and what's missing, so you can finish while the network is still up
-• It tells you when your maps, archives and courses have newer versions, and keeps the old copy until the new one is ready
+When things get serious, so does Offgrid. More than 200 step-by-step cards based on official sources cover CPR, bleeding, burns, fires and floods, and they're in the app from the first minute. The local emergency number is one tap away, and the family plan settles where to meet without a 47-message group chat.
 
-WHEN THE EMERGENCY COMES
-• Emergency guide: 200+ step-by-step cards based on official sources (CPR, bleeding, burns, choking, fires, floods…), in the app from the first minute
-• Hospitals, health centres, pharmacies, defibrillators, police, fire stations, drinking water and fuel near you, one tap to be guided there
-• Call the emergency number of the country you're in and share your exact position (coordinates and UTM) by message
-• Official alerts (optional): severe weather warnings for the US, Canada and most of Europe, and strong earthquakes near you, as soon as they're issued. They don't replace your authorities' alerts or 911/112
-• Family plan: meeting points, contacts and everyone's medical details, also as a PDF
-• Emergency bag sized to your household, with expiry reminders
+More bored than endangered? Bring Wikipedia in English or Spanish, 80 archives and 14 courses. Or ask the AI that lives on your phone: it answers from your library and shows its sources, unlike your uncle.
 
-MAPS THAT DON'T SWITCH OFF
-• Your whole country on your phone: streets, paths and buildings
-• Offline routes by car, on foot and by bike, across borders too, with spoken directions that keep guiding you with the screen locked
-• By car, the road's speed limit and a warning when you go over it
-• Tap any point of the map to see what it is; search streets, house numbers and places with no internet
-• Maps for 241 countries and territories, plus a world map built in
-
-ALL THE KNOWLEDGE, NO NETWORK
-• Wikipedia in English or Spanish, whole or its best articles, to fit your storage
-• 80 archives: medicine and first aid, survival, water and food, farming, repairs, PDF guides… plus thousands more from the Kiwix catalog
-• Full-text search, bookmarks and a paper reading mode
-• 14 courses to learn whatever you need
-
-AN AI THAT DOESN'T NEED THE INTERNET
-• Ask "how do I make water safe to drink?" in the middle of nowhere: it answers from your library and shows its sources
-• Ask it about the map: the nearest pharmacy, how to get somewhere or where you are
-• Runs on your phone, with an open model you download or Apple Intelligence; urgent questions are answered from the guide even with no model
-• Dictate your questions; your voice is processed on the device itself
-
-YOURS AND NOBODY ELSE'S
 No accounts. One-time purchase. No ads, no subscriptions, no tracking. Your plan and your questions stay on your phone: they only leave it if you share the plan's PDF, or in your backup. Only instant official alerts, if you turn them on, use a small server of ours that doesn't know who you are: of your position, it only gets the grid square of about 10 km you're in.
 
 In 12 languages. Open source (GPL-3.0), based on Nomad Pocket by Fran Linde Blázquez. Data from OpenStreetMap, Wikipedia, Kiwix, Protomaps, official health registers and weather services; Offgrid is not affiliated with them.
@@ -108,11 +78,9 @@ Organization account. Category Books & Reference. Contains ads: no.
 
 **Short description (80):** `Offline maps, first aid, Wikipedia and an AI that work with no internet.`
 
-**Full description:** the App Store's, with "Runs on your phone, with an open model you download; urgent questions are
-answered from the guide even with no model" (no Apple Intelligence) and one more line in the AI section:
-`• An inappropriate answer? Report it from the answer itself`.
+**Full description:** the App Store's, word for word.
 
-**Release notes:** `First release: offline maps and routes, emergency help near you, first aid and survival guides, Wikipedia, a family plan and an AI assistant that runs on your phone.`
+**Release notes:** `Version one. Everything is new, which makes this the easiest release note we'll ever write: maps, first aid, Wikipedia, a family plan and an AI, all working with no internet.`
 
 | Form | Answer |
 |---|---|
