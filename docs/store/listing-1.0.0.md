@@ -11,7 +11,7 @@ Not claimed, because our builds don't have it: CarPlay (our team has no CarPlay 
 | Field | Value |
 |---|---|
 | Name | Offgrid: Offline Survival Kit |
-| Price | $3.99, one time; no in-app purchases |
+| Price | One time; no in-app purchases. By World Bank income group (2026-12-21): high $3.99, upper-middle $1.99, lower-middle $0.99, low $0.49, each store converting to local currency |
 | Version | 1.0.0 (iOS build 2, Android versionCode 2) |
 | Support | https://offgrid-58547.web.app/help, support@deenod.com |
 | Website | https://offgrid-58547.web.app |
