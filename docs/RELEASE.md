@@ -19,12 +19,13 @@ from Gradle for Android (no EAS). Store texts and form answers: `docs/store/list
 Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo prebuild`.
 
 - Marketing version: `expo.version` (currently **1.0.0**; `package.json`'s `version` equal).
-- iOS build number: `expo.ios.buildNumber` (currently **"1"**). Bump it for every upload.
-- Android: `expo.android.versionCode` (currently **1**). Bump it for every upload.
+- iOS build number: `expo.ios.buildNumber` (currently **"2"**). Bump it for every upload.
+- Android: `expo.android.versionCode` (currently **2**). Bump it for every upload.
 
 | Version | iOS build | Android code | State |
 |---|---|---|---|
-| 1.0.0 | 1 | 1 | first release, in preparation (2026-12-20). Nothing is sent to review without the owner's go-ahead |
+| 1.0.0 | 1 | 1 | uploaded 2026-12-20, replaced by build 2 before review |
+| 1.0.0 | 2 | 2 | first release, in preparation: hides leaked reasoning in the assistant, turn directions fully in Arabic. Nothing is sent to review without the owner's go-ahead |
 
 Tags: `offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
 

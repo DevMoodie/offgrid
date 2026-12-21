@@ -12,7 +12,7 @@ Not claimed, because our builds don't have it: CarPlay (our team has no CarPlay 
 |---|---|
 | Name | Offgrid: Offline Survival Kit |
 | Price | $3.99, one time; no in-app purchases |
-| Version | 1.0.0 (iOS build 1, Android versionCode 1) |
+| Version | 1.0.0 (iOS build 2, Android versionCode 2) |
 | Support | https://offgrid-58547.web.app/help, support@deenod.com |
 | Website | https://offgrid-58547.web.app |
 | Privacy policy | https://offgrid-58547.web.app/privacy |
