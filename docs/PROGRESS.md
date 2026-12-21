@@ -143,6 +143,13 @@ its button was cut off on the left and at the bottom (its frame was smaller than
 Deployed to Firebase Hosting and checked live. Both READMEs link the listing, with their Google Play button and hero pill
 redrawn (`scripts/brand/make-readme.py`). Not done: a native speaker's read of the twelve translated lines.
 
+### 2026-12-21 — Android release builds drop unused resources
+
+`app.json` (expo-build-properties) now sets `enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds`:
+Play asks for both, and the plugin refuses the second without the first (minify was already on by default). Checked on an
+arm64 release build on an Android 15 emulator, offline: all 22 images the JS asks for are in the APK, and setup, Home and
+the map open without a crash. Not checked: downloads, navigation, the assistant with a model. No version bump, nothing sent.
+
 ### 2026-12-20 — npm vulnerabilities: 21 in the app and 2 in the alerts server, now 0
 
 - App: `cross-spawn` (critical, Windows only), `node-forge`, `ws`, `terser`, `semver` and typescript-eslint updated within
