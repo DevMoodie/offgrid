@@ -26,14 +26,12 @@ Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo preb
 |---|---|---|---|
 | 1.0.0 | 1 | 1 | first release, in preparation (2026-12-20). Nothing is sent to review without the owner's go-ahead |
 
-Offgrid starts again at 1.0.0. Nomad Pocket's own version history, up to 2.5.1 (the code Offgrid forked), is in this
-file's git history before 2026-12-20; its tags `v1.x` to `v2.5.1` are in the repo. Offgrid's tags are
-`offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
+Tags: `offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
 
 ## Before uploading
 
 Archive from a tree that holds exactly the commit: Metro bundles whatever is in the working tree,
-so another session's uncommitted edits ship too (build 17). With other work in the checkout,
+so another session's uncommitted edits ship too. With other work in the checkout,
 archive from a clean `git worktree` of the commit (`npm ci`, `OFFGRID_STORE_BUILD=1 npx expo prebuild --platform ios`).
 
 1. `npx tsc --noEmit && npx expo lint && npm test && npm run check:i18n` and
@@ -112,51 +110,10 @@ testing so far.
 
 ### Screenshots
 
-Offgrid's own App Store images (two sets, A and B, with their icons) are in `docs/store/artwork/`: see its README. The
-rest of this section describes Nomad Pocket's older pictures.
-
-Raw simulator captures go to `docs/store/screenshots/<lang>/<iphone|ipad>/NN-name.png`
-(gitignored). `python3 scripts/store-screenshots.py` adds the headline (captions in the
-script, es + en) and writes `docs/store/marketing/<lang>/<device>/` at App Store sizes:
-iPhone 1320×2868 (iPhone 17 Pro Max simulator), iPad 2064×2752 (iPad Pro 13-inch).
-
-Google Play (Android): `android` captures from an emulator (pixel_6 AVD `Nomad_Shots`, 1080×2400, SystemUI demo
-mode for the status bar) composed at 1080 × 1920 (Play refuses a long side over twice the short one); same
-eight screens and kits as iOS (2026-10-29), assistant with the downloaded Qwen3.5 2B. The script also writes
-Play's 512 px icon and the 1024 × 500 feature graphics (`docs/store/play/`).
-
-Current set (2026-11-03, for 2.0.0; texts in `docs/store/listing-2.0.0.md`): home, emergency, navigation,
-emergency guide (`04-firstaid`: the guide's index), assistant, family plan, library, kit (iPhone only). Frame
-"D", the owner's pick: the whole frame signal yellow, black Chakra Petch headline, black phone; the header keeps
-the room of a two-line headline so every phone sits at the same size, and the iPad takes smaller type. Spanish
-shots use the Spain kit in Madrid, English ones the US Northeast kit in New York, each on an iOS 27 simulator in
-that language and region (iPhone 17 Pro Max, iPad Pro 13-inch M5), without the complete Wikipedia (a small
-edition instead, to keep the downloads short). Fictional family plan and a full emergency bag are written straight
-into the kv-store (key `prepare`, app closed). Navigation: a route started from a fixed point and
-`simctl location start --speed=…` along it (Madrid: Castellana to La Paz, 50 km/h with the limit sign; New York:
-1st Avenue), with the status bar clock set to match the arrival time. The assistant answer is a non-guide
-question with "Usar mi biblioteca" on (the suggested questions land on guide cards by design); the iPads reuse it
-from the history. Screens with the map (`navigation`, `emergency`) get "© OpenStreetMap contributors" under the
-phone from the script. How they were made: a store Release build for the simulator with the real catalogs (no
-`EXPO_PUBLIC_*_MANIFEST_URL`), the kit downloaded once per language and cloned into the iPad's app container
-(`cp -c` of Documents and Library/Application Support into a fresh install), `simctl status_bar` at 9:41, `axe`
-taps and pasted text (`simctl pbcopy` + Cmd-V: `axe type` can't type accents). Android captures (2026-11-03, same
-yellow frame, `python3 scripts/store-screenshots.py android`): the same 8 screens on the `Nomad_Shots` emulator with
-the store APK, without health content (`docs/ANDROID_PLAY.md`, section 8).
-
-CarPlay shot (`09-carplay`, made 2026-11-04 for the next version after 2.2.0; not uploaded yet): the car screen
-above and the phone on the same trip below, no overlap (the phone hid the car's estimates wherever it went). Raw
-inputs per language and device: `09-carplay.png` (phone) and `09-carplay.car.png` (the car screen,
-`xcrun simctl io <udid> screenshot --display=external`, 1600×960). Made on the CarPlay simulator (`NP-carplay-26`,
-`scripts/carplay/carplay-sim.sh setup`) with a Release simulator build without `EXPO_PUBLIC_*_MANIFEST_URL`, the
-country's map and routing pack fetched with curl from the catalogs and copied loose into `Documents/content/{maps,routing}`
-(registered at startup), the trip started on the phone with Maestro (coordinates search, "Iniciar") and the app opened
-on the car: Madrid, Príncipe de Vergara at O'Donnell towards the Gregorio Marañón ("Gire a la derecha hacia Calle de
-Alcalá"); New York, 1st Avenue at E 16th St towards the Flatiron ("Turn left onto East 23rd Street", the device in
-en-US). Pick a trip whose next maneuver is followed by a long stretch: when another maneuver comes close behind,
-CarPlay's second row hides under the estimates at 800×480. `simctl status_bar … override --time` with the real time,
-so the clock and the arrival agree. Only the Xcode 26.5 Simulator may be running: with Xcode 27's open too, the
-External Displays menu can reach the wrong one.
+Offgrid's App Store and Google Play images (two sets, A and B, with their icons) are drawn by `scripts/store-artwork.py`
+from raw captures in `docs/store/screenshots/<lang>/` (gitignored): sizes, the test plan and what each image says are
+in `docs/store/artwork/README.md`. Store texts in the other 11 languages: `docs/store/locales/`
+(`python3 scripts/store-locales.py` checks the store limits).
 
 ## Website (landing, privacy, support)
 
@@ -194,10 +151,6 @@ self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages)
   and cache headers; `site/.firebaserc` names the project. Nothing deploys on push: after rebuilding, run
   `cd site && firebase deploy --only hosting --project offgrid-58547` (logged in with `firebase login`). Try it first with
   `cd site && firebase emulators:start --only hosting --project demo-offgrid`.
-- **Google Search Console**: domain property `nomad-pocket.app` (owner's Google account), verified by a `TXT @`
-  `google-site-verification=…` record at GoDaddy: keep it or the property loses verification. Sitemap
-  `https://nomad-pocket.app/sitemap.xml` submitted 2026-11-03 (read OK, 3 pages). After a big change to the
-  landing, URL inspection › Request indexing speeds up the refresh.
 - Keep the privacy policy in line with what the app does (no accounts, no analytics, no data leaves the device
   except content download requests and the catalog checks). Update its "Last updated" date whenever the policy
   changes, in both languages, and re-check the host list against `docs/ARCHITECTURE.md` (External services).
@@ -253,11 +206,8 @@ hour and fails (GitHub emails the owner) when the last poll is over 5 minutes ol
 
 ## Android (Google Play)
 
-Policies, current state of the tracks, the health gate and the step-by-step release with Play Console's
-gotchas: **`docs/ANDROID_PLAY.md`** (start there). This section keeps the build and signing details.
-
-Nomad Pocket's history on Google Play (personal account, closed tests, the rejection over medical content) is in
-`docs/ANDROID_PLAY.md`, sections 2 and 3.
+Policies, the health gate and the step-by-step release with Play Console's gotchas: **`docs/ANDROID_PLAY.md`**
+(start there). This section keeps the build and signing details.
 
 **Signing.** Play App Signing holds the app signing key; we sign uploads with the **upload key** (PKCS12, alias `upload`,
 certificate SHA-256 `BD:4E:69:60:…:E5:C9:41`). The key and its password are outside the repo, kept privately by the
@@ -284,17 +234,16 @@ Then check it: `keytool -printcert -jarfile <aab>` shows the upload certificate'
 `bundletool dump manifest --bundle=<aab>` lists only the permissions the app uses (location, network,
 notifications and boot for the kit reminders, microphone, vibrate: no `SYSTEM_ALERT_WINDOW` and no
 storage permissions, which `android.blockedPermissions` in `app.json` removes); `bundletool build-apks`
-+ `bundletool get-size total --dimensions=ABI` gives the download size (1.1.0: arm64 ~90 MB, x86_64
++ `bundletool get-size total --dimensions=ABI` gives the download size (arm64 ~90 MB, x86_64
 ~66 MB; Play's limit is 200 MB). Upload the AAB in Play Console (internal test first), then tag the
-commit as for iOS (`v1.1.0-23` is shared when the iOS and Android builds come from the same commit;
-otherwise tag `v<version>-android-<versionCode>`).
+commit as for iOS (`offgrid-v<version>-android-<versionCode>`).
 
 **ABIs.** Only `arm64-v8a` and `x86_64` (`expo-build-properties` `android.buildArchs`): llama.rn
 ships no 32-bit libraries, so a 32-bit phone would install an app whose assistant can't load. Play then
 doesn't offer the app to 32-bit-only devices.
 
 **Native libraries and 16 KB pages.** Play requires 16 KB page support (Android 15+ targets). Every
-`.so` of the 1.1.0 build has 16 KB-aligned LOAD segments and the APK passes `zipalign -c -P 16`;
+`.so` has 16 KB-aligned LOAD segments and the APK passes `zipalign -c -P 16`;
 re-check after updating libkiwix, valhalla-mobile, llama.rn or MapLibre:
 `llvm-objdump -p <lib>.so | grep LOAD` (alignment `2**14` or more).
 
@@ -318,4 +267,4 @@ location is `modules/offgrid-location` and expo-location is out of Android autol
 referrer classes from code that never runs (expo-notifications' push token, expo-application's referrer):
 R8 `-dontwarn`s them; check `./gradlew :app:dependencies --configuration releaseRuntimeClasspath | grep -i
 'gms\|installreferrer'` is empty after an Expo update. The Data safety answers that match
-`site/privacy.html` are in `docs/store/play-listing.md`.
+`site/privacy.html` are in `docs/store/listing-1.0.0.md`.

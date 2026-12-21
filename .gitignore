@@ -65,7 +65,7 @@ modules/offgrid-zim/ios/Frameworks/
 modules/offgrid-route/ios/Frameworks/
 modules/*/android/build/
 
-# raw simulator captures (inputs of scripts/store-screenshots.py)
+# raw simulator captures (inputs of scripts/store-artwork.py and scripts/site/images.py)
 docs/store/screenshots/
 # localized store images (python3 scripts/store-artwork.py --lang all): rebuilt from the captures, too big to keep
 docs/store/artwork/??/

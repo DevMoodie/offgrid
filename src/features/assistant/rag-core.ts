@@ -1152,8 +1152,14 @@ export function trimHistory(turns: Turn[], budgetChars: number): Turn[] {
   return out;
 }
 
-/** Removes reasoning blocks some models emit (<think>…</think>), also unterminated ones. */
+/**
+ * Removes reasoning blocks some models emit (<think>…</think>), also unterminated ones, and reasoning that
+ * ends in a lone </think>: when the chat template opens the block itself, the output starts mid-reasoning.
+ */
 export function stripThinking(text: string): string {
+  const close = text.indexOf('</think>');
+  const open = text.indexOf('<think>');
+  if (close !== -1 && (open === -1 || open > close)) text = text.slice(close + '</think>'.length);
   return text.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/^\s+/, '');
 }
 

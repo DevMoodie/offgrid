@@ -1,5 +1,5 @@
 // What people type about health and first aid in the app's other ten languages. Android must not answer those questions
-// (docs/ANDROID_PLAY.md, section 4), so this leans towards catching them: `isHealthQuestion` (rag-core.ts) keeps the
+// (docs/ANDROID_PLAY.md, section 2), so this leans towards catching them: `isHealthQuestion` (rag-core.ts) keeps the
 // Spanish and English words. Every question is tried in all ten, whatever the app's language.
 // Ours, not checked by native speakers. Pure (no `@/` imports) so `node --test` can load it.
 import type { GuideExtraLang } from '../guide/guide-core.ts';

@@ -352,8 +352,7 @@ compilar desde un clon limpio, las comprobaciones). Problemas de seguridad:
 ## Estado
 
 Aún no está en las tiendas: muy pronto en el App Store (iPhone y iPad) y en Google Play (Android),
-por 3,99 $ en compra única. Offgrid parte de la versión publicada de Nomad Pocket (2.5); avance,
-pendientes y limitaciones conocidas: [docs/PROGRESS.md](docs/PROGRESS.md).
+por 3,99 $ en compra única. Avance, pendientes y limitaciones conocidas: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Para desarrolladores
 

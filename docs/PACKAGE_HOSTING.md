@@ -13,7 +13,7 @@ Where the country packages (maps, routing packs, their side files) live, and whe
 - Order on a fresh repo: `official-points.yml` and `admin-boundaries.yml` first (else packs build without official
   points, and every pack asks Overpass for its boundaries), then `country-packages.yml`.
 
-## Volume (measured on Nomad Pocket's December 2026 catalogs)
+## Volume (measured on the December 2026 catalogs)
 
 | | Entries | One month | Largest entry | Largest file |
 |---|---|---|---|---|

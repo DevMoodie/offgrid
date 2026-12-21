@@ -9,7 +9,6 @@ import { test } from 'node:test';
 
 import {
   ADOPT_INDEX_STATE,
-  adoptOldName,
   applyLadder,
   cleanRetiredIndex,
   copyUserTables,
@@ -301,22 +300,6 @@ test('split: index state written while the split could not run is kept', () => {
   ]);
   assert.equal(index.prepare('SELECT * FROM map_pois').all().length, 3);
   index.close();
-});
-
-test('the old nomad.db becomes the user database, with its rows, and never replaces one', () => {
-  const p = sandbox();
-  const old = path.join(path.dirname(p.user), 'nomad.db');
-  fs.mkdirSync(path.dirname(old), { recursive: true });
-  makeLegacy(p.legacy).close();
-  splitDatabase(env, p, MIGRATIONS);
-  fs.renameSync(p.user, old);
-  adoptOldName(env, old, p.user);
-  assert.ok(!fs.existsSync(old));
-  assert.equal(rows(p.user, 'SELECT * FROM bookmarks').length, 1);
-  fs.writeFileSync(old, 'other');
-  adoptOldName(env, old, p.user);
-  assert.equal(rows(p.user, 'SELECT * FROM bookmarks').length, 1);
-  assert.ok(fs.existsSync(old));
 });
 
 test('split: reads rows still in the write-ahead log', () => {

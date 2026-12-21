@@ -309,6 +309,8 @@ describe('answers and history', () => {
   test('stripThinking removes reasoning blocks, closed or not', () => {
     assert.equal(stripThinking('<think>hmm</think>\nHola'), 'Hola');
     assert.equal(stripThinking('<think>todavía pensando'), '');
+    assert.equal(stripThinking('The user is asking about a campfire. </think>\n\nPour allumer'), 'Pour allumer');
+    assert.equal(stripThinking('Antwort ohne Tags'), 'Antwort ohne Tags');
   });
 
   test('stripToolCalls removes a tool call written as text, closed or not', () => {

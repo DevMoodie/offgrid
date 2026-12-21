@@ -6,7 +6,7 @@ Offgrid is an offline-first iOS + Android app (Expo / React Native), a fork of
 download knowledge (Kiwix ZIM archives: Wikipedia, medicine, survival, DIY, books,
 courses), offline maps and a local AI model while online, then use it all with no
 connection. GPL-3.0-or-later, repo `github.com/DevMoodie/offgrid`, bundle id and Android package
-`com.deenod.offgrid`. Docs below still describe Nomad Pocket's store history where they mention releases.
+`com.deenod.offgrid`.
 
 The owner writes in Spanish: answer in Spanish. Code, comments, commits and docs are in
 English. User-facing strings are Spanish + English (i18n).
@@ -21,7 +21,7 @@ English. User-facing strings are Spanish + English (i18n).
 | `docs/STYLE_GUIDE.md` | Design tokens, components, copy and accessibility rules |
 | `docs/E2E.md` | Maestro functional suite: how to run, read and write flows |
 | `docs/RELEASE.md` | Versioning, TestFlight/App Store upload, store listing, privacy site |
-| `docs/ANDROID_PLAY.md` | **Android + Google Play**: hard rules (no health features, no Play services), state of the tracks, health gate map, release steps, Play Console gotchas. Read before any Android or Play work |
+| `docs/ANDROID_PLAY.md` | **Android + Google Play**: hard rules (health declared, no Play services), health gate map, release steps, Play Console gotchas. Read before any Android or Play work |
 | `docs/MAPS_NAVIGATION_PLAN.md` | Approved plan for map search, Emergencias and routing/navigation (phases, decisions, measurements) |
 | `docs/NAVIGATION_VIEW_PLAN.md` | Navigation view like Google Maps' (route consumed, bearing from the last metres, gliding camera, north up): diagnosis and what was built |
 | `docs/CONTENT_UPDATES_PLAN.md` | Telling the person their content is old and updating it safely (download then swap; delete first only on purpose) |
@@ -93,7 +93,7 @@ src/stores/         settings (persisted)       src/data/catalog.json  bundled co
 modules/            offgrid-zim, offgrid-llm, offgrid-route, offgrid-files, offgrid-location, offgrid-fold (Swift/Obj-C++/Kotlin Expo modules)
 plugins/            config plugins (Android backup rules, no Firebase)   locales/  localised InfoPlist strings (es, en)
 scripts/            check-i18n, validate-catalog, licenses.mjs (+ licenses/), e2e*, maps/ (asset generators),
-                    routing/ (pack builds), store-screenshots
+                    routing/ (pack builds), store-artwork, store-locales
 e2e/                Maestro flows, subflows, fixtures     site/  privacy/support site (Firebase Hosting)
 assets/             fonts (Space Grotesk, IBM Plex Mono), icons, splash, maps/basemap-assets.zip
 docs/               the docs above + screenshots/ + store/
@@ -197,11 +197,11 @@ docs/               the docs above + screenshots/ + store/
   host and queues the rest (0 bytes, then our stall watchdog fails them). `modules/offgrid-files`
   `raiseDownloadConcurrency()` lifts it at startup and the manager stays under what it returns; re-check after an
   expo-file-system update (a warning "can't raise the download client's connections per host" in logcat).
-- Google Play only lets organization accounts publish health apps, and ours is personal: Android has **no health
-  features** (`HEALTH_FEATURES` in `src/lib/health.ts`, false on Android, fixed at build time): no medical or
-  first-aid archives (catalog and Explore), no first-aid shortcut, no health answers from the assistant, no health
-  card in the plan. Gate anything new about health, medicine or first aid on it; never make it a remote switch
-  (`docs/ANDROID_PLAY.md`, section 4: what's gated where, and the checklist for new health code).
+- Google Play only lets organization accounts publish health apps; Offgrid's is one, so health features are on for
+  both platforms (`HEALTH_FEATURES` in `src/lib/health.ts`, fixed at build time). False takes out the medical and
+  first-aid archives (catalog and Explore), the first-aid shortcut, health answers from the assistant and the plan's
+  health card. Gate anything new about health, medicine or first aid on it; never make it a remote switch
+  (`docs/ANDROID_PLAY.md`, section 2: what's gated where, and the checklist for new health code).
 - kv-store: a zustand `persist` store uses `kvStorage()` (`src/lib/kv.ts`), never
   `createJSONStorage(() => Storage)`. Mixing its async and sync APIs on the first open
   breaks the migration transaction: on a fresh install the settings never hydrated and
@@ -216,6 +216,6 @@ docs/               the docs above + screenshots/ + store/
   `adb shell uiautomator dump` + `input tap` on Android.
 - When you finish a block: update `docs/PROGRESS.md` (status, log entry, next steps),
   and ARCHITECTURE.md / E2E.md / STYLE_GUIDE.md if contracts, flows or UI rules changed.
-- Releases: follow `docs/RELEASE.md` (tag every store build, e.g. `v1.1.0-12`); the owner
+- Releases: follow `docs/RELEASE.md` (tag every store build, e.g. `offgrid-v1.0.0-ios-1`); the owner
   reviews store listing changes before they're submitted to review. The privacy policy
   (`site/privacy.html`, es + en) must stay exactly true to what the app connects to.
