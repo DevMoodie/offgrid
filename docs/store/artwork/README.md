@@ -7,6 +7,7 @@ Two complete sets. **A (`a-paper`) is the launch version; B (`b-night`) is teste
 | `icon-1024.png` | preview only: both icons are inside the app (`assets/expo.icon` is A, `assets/night.icon` is B, added by `plugins/with-alternate-icon.js`) | 1024 × 1024 |
 | `iphone/*.png` | iPhone screenshots | 1206 × 2622 |
 | `ipad/*.png` | iPad 13" screenshots | 2064 × 2752 |
+| `android/*.png` | Google Play phone screenshots (Pixel 8 emulator captures) | 1080 × 1920 |
 | `header.png` | product page header | 3840 × 1646 |
 | `search.png` | search results image | 3840 × 2560 |
 

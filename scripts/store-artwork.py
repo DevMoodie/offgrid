@@ -4,11 +4,11 @@
   a-paper   calm, shows the app
   b-night   rugged, one night trail that runs on from screenshot to screenshot
 
-Each set gets screenshots for iPhone (1206 x 2622) and iPad (2064 x 2752), search.png (3840 x 2560) and header.png
-(3840 x 1646). Reads the raw captures docs/store/screenshots/en/<iphone|ipad>/NN-name.png (gitignored). The icons come
+Each set gets screenshots for iPhone (1206 x 2622), iPad (2064 x 2752) and Android phones (1080 x 1920), search.png (3840 x 2560) and header.png
+(3840 x 1646). Reads the raw captures docs/store/screenshots/en/<iphone|ipad|android>/NN-name.png (gitignored). The icons come
 from scripts/brand/make-icons.py. Needs Google Chrome and Pillow.
 
-The other languages get set A, in docs/store/artwork/<lang>/ (gitignored: 14 images each), with the texts of
+The other languages get set A, in docs/store/artwork/<lang>/ (gitignored: 20 images each), with the texts of
 docs/store/locales/<lang>.json and the captures of docs/store/screenshots/<lang>/.
 Usage: python3 scripts/store-artwork.py [--lang xx|all] [word in the output's path ...]
 """
@@ -49,6 +49,8 @@ LINE = {'ar': 1.25, 'ur': 1.9, 'hi': 1.25, 'ja': 1.2, 'ko': 1.18, 'zh': 1.2}
 DEVICES = {
     'iphone': dict(w=603, h=1311, margin=40, head=76, top=64, start=330, end=850, ground=1200, tent=163, radius=56, foot=56),
     'ipad': dict(w=1032, h=1376, margin=96, head=84, top=86, start=300, end=1010, ground=1262, tent=206, radius=36, foot=60),
+    # Google Play's phone screenshots: 9:16, from an emulated Pixel 8's 1080 x 2400 captures.
+    'android': dict(w=540, h=960, margin=36, head=58, top=44, start=236, end=600, ground=870, tent=120, radius=40, foot=40),
 }
 
 
@@ -213,6 +215,8 @@ def language(lang):
 def draw(design, folder, only):
     jobs = [(f'{folder}/search.png', lambda: search(design), 1920, 1280, 2, 1.6), (f'{folder}/header.png', lambda: header(design), 1920, 823, 2, 1.6)]
     for device, d in DEVICES.items():
+        if not (SHOTS / device).is_dir():
+            continue
         for i, (name, *_) in enumerate(SCREENS):
             jobs.append((f'{folder}/{device}/{name}.png', lambda b=device, c=i: screenshot(design, b, c), d['w'], d['h'], 2, 1))
     for path, make, w, h, ratio, zoom in jobs:
