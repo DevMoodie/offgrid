@@ -120,7 +120,7 @@ in `docs/store/artwork/README.md`. Store texts in the other 11 languages: `docs/
 
 `site/` is a static site on Firebase Hosting (below), deployed by hand. It holds the landing page in 13 languages (`index.html` in English at the root, `<lang>/index.html` for es, fr, de, ar,
 ru, ja, zh-Hans, hi, ur, ko, tr, id; ar and ur right to left),
-`privacy.html` (both languages, English first, also the support/privacy URL of both stores), `help.html`, `terms.html` and
+`privacy.html` (text in `scripts/site/copy/privacy/<lang>.html`; the English one is also the privacy URL of both stores), `help.html`, `terms.html` and
 `copyright.html` (modelled on deenod.com's; text in `scripts/site/copy/docs/<lang>.mjs`, translations at
 `<lang>/help.html` etc., where Terms says the English text prevails), `404.html`, `sitemap.xml`,
 `robots.txt` and `site.webmanifest`. "Trail" look (paper, ink green, blaze orange, contour lines): `style.css` (tokens,

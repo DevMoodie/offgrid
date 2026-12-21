@@ -209,9 +209,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/"/>
   </url>
   <url>
-    <loc>https://offgrid-58547.web.app/privacy</loc>
-  </url>
-  <url>
     <loc>https://offgrid-58547.web.app/help</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/help"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/help"/>
@@ -418,6 +415,214 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/help"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/help"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/help"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/fr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ru/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ja/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/zh-Hans/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/hi/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ur/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/ko/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/tr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
+  </url>
+  <url>
+    <loc>https://offgrid-58547.web.app/id/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://offgrid-58547.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://offgrid-58547.web.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://offgrid-58547.web.app/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://offgrid-58547.web.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://offgrid-58547.web.app/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://offgrid-58547.web.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://offgrid-58547.web.app/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://offgrid-58547.web.app/zh-Hans/privacy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://offgrid-58547.web.app/hi/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://offgrid-58547.web.app/ur/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://offgrid-58547.web.app/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://offgrid-58547.web.app/tr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://offgrid-58547.web.app/id/privacy"/>
   </url>
   <url>
     <loc>https://offgrid-58547.web.app/terms</loc>

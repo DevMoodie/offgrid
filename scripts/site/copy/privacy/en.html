@@ -1,0 +1,163 @@
+<!-- Privacy policy of Offgrid: no accounts, analytics or tracking, and the minimum the optional alerts server keeps. -->
+  <h1>Privacy policy</h1>
+  <p class="muted">Last updated: December 20, 2026</p>
+
+  <div class="card">
+    <strong>In short:</strong> Offgrid does not sell or share any personal data, and collects none except the minimum the
+    alerts server keeps if you turn on official alerts. There are no accounts, ads, analytics or tracking. What you do in the app stays on your device. The app only goes online to download
+    content and catalogs (and, if you turn them on, official alerts) from public third-party services, which see your IP address as with any internet connection,
+    and, only if you turn on official alerts, to our alerts server, which alerts you at once and only knows a grid square of about 10 km
+    (we explain which ones and when below).
+  </div>
+
+  <h2>Who is responsible</h2>
+  <p>Offgrid is an open-source app (GPL‑3.0-or-later) run by Deenod. It is based on
+    <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a> by Fran Linde Blázquez and contributors, but it is a separate
+    project: the controller of Offgrid's data and of its alerts server is Deenod, not the authors of Nomad Pocket.
+    Contact: <a href="mailto:support@deenod.com">support@deenod.com</a>.
+    This policy covers the app on iPhone, iPad and Android, and this website.</p>
+
+  <h2>Data we don't collect</h2>
+  <p>The app has no accounts. Apart from the minimum the alerts server needs if you turn alerts on (see below), we don't collect your name,
+    email, device identifiers, location, usage history, diagnostics or any other data. We use no third-party analytics, advertising or crash-reporting SDKs.</p>
+
+  <h2>Data that stays on your device</h2>
+  <p>To work, the app stores locally on your device:</p>
+  <ul>
+    <li>The content you download (ZIM books and encyclopedias, maps, navigation packs and AI models) and a search index of your maps,
+      which the app builds from them.</li>
+    <li>Your reading history, bookmarks, course progress, saved map places and settings.</li>
+    <li>Your conversations with the assistant.</li>
+    <li>Your emergency plan and kit (contacts, meeting points, important numbers, health details and notes). They only leave the device if you export the PDF and share it, or inside your system backups if you have them turned on (see below). Expiry reminders are local notifications.</li>
+    <li>If you turn on “Official alerts”: the last alerts downloaded, your last approximate position (see below) and a log of the latest checks. They are deleted when you turn alerts off. Alerts are also shown as notifications, local or push (see below).</li>
+  </ul>
+  <p>This data is never sent to us.</p>
+  <p><strong>Where it lives.</strong> On iPhone and iPad, your data (settings, history, bookmarks, conversations, places, plan and kit)
+    is in the app's Application Support folder, which does not show up in the Files app. Downloaded content, the search index and the emergency points are in the
+    app's “content” folder, which does show up in Files. You can copy your own ZIM files into its “zim” folder (or maps into “maps”)
+    and the app adds them the next time it opens; you can also import a ZIM from Library › “Import a ZIM file”.
+    On Android, everything is in the app's private storage.</p>
+  <p><strong>How to delete it.</strong> In Settings you can delete each downloaded map, country, book or model and clear your reading history.
+    The rest is deleted where it is shown: conversations in the conversations list, saved places on the map, bookmarks in the reader,
+    and the plan and kit on their screens. Uninstalling the app deletes everything.</p>
+  <p><strong>Backups.</strong> Your data (settings, plan and kit, history, bookmarks, conversations and saved places) may be included in
+    backups: on iPhone and iPad, iCloud or computer backups depending on your settings; on Android, Google's cloud backup and the transfer to a new
+    device, if you have them on. Downloaded content (books, maps, navigation packs and models), the search index and the emergency points are excluded
+    on both platforms, because they can be downloaded again. When you restore a backup on another device, your data comes back but the content
+    does not: when the app opens, anything whose file is gone is removed from the list and you can download it again.</p>
+
+  <h2>Location</h2>
+  <p>If you allow it, the app uses your location only while you use it: to show where you are on offline maps, measure distances to
+    places and emergency points, and guide you to them. Once you start navigating to a destination, the app keeps using it with the
+    screen locked or in the background until the trip ends, to give you directions (on Android a notification shows meanwhile).
+    Location is processed on the device and only leaves it if you share it (“Share my position”, or the SMS the assistant prepares for you),
+    with whoever you choose, or, with official alerts on, as explained next.
+    Spoken directions are read by a voice installed on the device, offline.</p>
+  <p><strong>Official alerts</strong> (off unless you turn them on): the app keeps on the device the last position it got while you were
+    using it, rounded to about 100 m, and checks on the phone itself which alerts cover it. For this it never asks for your location
+    “always” nor reads it in the background: it uses that last saved position. That position leaves the device in three cases, never exact: in the
+    United States, to ask for the alerts for your area, the app sends it rounded to about 5 km to the National Weather Service (NWS); in
+    Canada, for the same reason, the app sends Environment and Climate Change Canada (ECCC) the grid square of about 10 km it falls in; and,
+    for instant alerts, our server receives the grid square it falls in, never the position (next).</p>
+  <p><strong>Instant alerts</strong> (only with official alerts on): so that a notification reaches you as soon as an alert is published,
+    even if you don't open the app, the app registers with Offgrid's alerts server (once you have allowed notifications and the app
+    knows your position). The server keeps only: the notification identifier the
+    system gives the app (on iPhone, from Apple; on Android, from Google's Firebase Cloud Messaging), the 0.1° grid square (about 11 × 8 km in
+    Spain) your last position falls in, never the position itself, your country, the app's language, your time zone, your preferences (from
+    which level to notify and whether you want earthquakes), which alerts it has already sent you, the platform (iPhone or Android) and the
+    dates it registered, was renewed and last changed. From the grid square it also works out
+    and keeps the official warning zones that contain it: MeteoAlarm's regions in the 35 European countries it covers (in Spain, AEMET) and, in the United States, the NWS zones and counties,
+    which it asks <code>api.weather.gov</code> for by sending only the square's corners. The server reads the official sources (AEMET,
+    MeteoAlarm, NWS, ECCC, USGS, EMSC and GDACS) on its own, with none of your data; in MeteoAlarm's countries, the list of MeteoAlarm warnings
+    for your square comes from this server. It keeps no name and no account; it holds your IP address only in memory, for an hour at most,
+    to limit the number of requests, and never writes it down, apart from the technical logs Google keeps for a few days. It is deleted when you turn alerts off, when Apple or Google report that
+    the app is no longer on the device, or after 90 days without the app renewing it. The server runs on Firebase (Google Cloud) in the
+    European Union (Belgium) and is run by the controller named in this policy; the basis for processing this data is your consent when you
+    turn alerts on, which you can withdraw by turning them off, or ask us to delete it by writing to the contact above. To deliver each
+    notification, Apple (APNs) or Google (FCM) receive its text and your device's identifier, as with any push notification. The app keeps
+    checking AEMET, the NWS, ECCC, GDACS and earthquakes by itself; if the server stops answering (about two hours), it goes back to notifying
+    those alerts itself. MeteoAlarm's only come through the server.</p>
+
+  <h2>AI assistant</h2>
+  <p>The assistant runs entirely on your device. On iPhone and iPad it uses the system's built-in model (Apple Intelligence, when available)
+    or a model you download that runs locally; on Android it uses downloadable models only, which run locally. Your questions, the answers
+    and the library passages it reads are never sent to any server. On Android, if you use “Report answer”, the app opens your mail app with a
+    message to us that includes that answer, the app version and the system; it is only sent if you send it.</p>
+
+  <h2>Microphone and dictation</h2>
+  <p>If you tap the assistant's microphone to dictate a question, the app uses your device's speech recognition in offline mode:
+    the audio is turned into text on the phone itself, is not stored and is not sent to any server (ours, Apple's or Google's).
+    The button only appears if your device can recognise your language offline. The microphone is used only while you dictate,
+    and you can withdraw the permission at any time in the system settings. On Android, if your language's voice pack is missing,
+    the app offers to download it: the system itself downloads it from Google's servers.</p>
+
+  <h2>Book reader</h2>
+  <p>The pages of the archives you read are shown with no network access: they cannot load images, scripts or other resources from the
+    internet. Links to websites open only if you tap them and confirm, in your browser; that site's policy applies from there.</p>
+
+  <h2>Connections to third-party services</h2>
+  <p>The app has no accounts. It connects directly to the public servers of whoever publishes each thing and, only with official alerts on,
+    to Offgrid's alerts server:</p>
+  <ul>
+    <li><strong>When it opens online</strong>, and when you open the country screens, the app checks <a href="https://github.com/DevMoodie/offgrid/releases">GitHub</a>
+      (owned by Microsoft) for this project's map and navigation-pack catalogs: small files, with nothing of yours sent by the app.
+      Even if you haven't downloaded anything, GitHub sees your IP address and how often you open the app. It also serves the country maps,
+      navigation packs and their emergency points, streets and addresses (built by this project from OpenStreetMap and, in some countries,
+      official health registers) when you choose to download them.</li>
+    <li><a href="https://kiwix.org">Kiwix</a>: the catalog (<code>opds.library.kiwix.org</code>), which receives the text you type when
+      searching in “Explore”, serves the thumbnails and tells the newest version of each ZIM file (also once a week, when online, to tell you about new versions of the files you have: the app only sends their names); and the ZIM files (Wikipedia, guides, books, courses)
+      from <code>download.kiwix.org</code>, which spreads downloads over a network of third-party mirror servers. To download faster, the app reads
+      the mirror list, measures each mirror's speed with a small request and downloads every file in parts from several of them at once; each mirror
+      used sees your IP address.</li>
+    <li><a href="https://protomaps.com">Protomaps</a> (<code>build.protomaps.com</code> and <code>build-metadata.protomaps.dev</code>): only to cut, on the device, the map of a country
+      that has no prebuilt map on GitHub yet.</li>
+    <li>Public <a href="https://wiki.openstreetmap.org/wiki/Overpass_API">Overpass API</a> servers
+      (<code>overpass-api.de</code>, <code>overpass.private.coffee</code> and <code>overpass.kumi.systems</code>, all run in Europe, tried in that order if one doesn't answer):
+      only to get OpenStreetMap emergency places for a map that doesn't bring them, when you install it or open Emergency online.
+      The request contains only the region's bounds, not your location.</li>
+    <li><a href="https://huggingface.co">Hugging Face</a>: downloadable AI models.</li>
+    <li><strong>Only if you turn on “Official alerts”</strong>: when the app opens and, when the system allows it, in the background (on
+      Android roughly every half hour; on iPhone, when the system decides), the app downloads the alerts published by
+      <a href="https://www.aemet.es">AEMET</a> (<code>www.aemet.es</code>, in Spain), the <a href="https://www.weather.gov">NWS</a>
+      (<code>api.weather.gov</code>, in the United States: it receives your position rounded to about 5 km),
+      <a href="https://weather.gc.ca">ECCC</a> (<code>api.weather.gc.ca</code>, in Canada: it receives the grid square of about 10 km you are in), <a href="https://www.gdacs.org">GDACS</a>
+      (<code>www.gdacs.org</code>, in other countries) and, for earthquakes, <a href="https://earthquake.usgs.gov">USGS</a>
+      (<code>earthquake.usgs.gov</code>) and <a href="https://www.emsc-csem.org">EMSC</a> (<code>www.seismicportal.eu</code>). Except for the NWS and ECCC,
+      the request is the same for everyone and contains no location: which alerts affect you is worked out on the phone.</li>
+    <li><strong>Only if you turn on “Official alerts”</strong>: Offgrid's alerts server (<code>europe-west1-offgrid-58547.cloudfunctions.net</code>,
+      on Google's Firebase, in the European Union), with the data explained above; in Europe, the app also asks it for the MeteoAlarm warnings for your square. On Android, to get the notification identifier, the app asks
+      the phone's own Google Play services and Google's Firebase Installations (<code>firebaseinstallations.googleapis.com</code>); the app
+      includes no Google library.</li>
+  </ul>
+  <p>As with any internet connection, those servers receive your IP address and the request, and are governed by their own
+    privacy policies. Apart from what is described above (the approximate position the NWS or ECCC receives and, on Android, the random installation
+    identifier Firebase Installations needs to issue the notification identifier), the app sends them no identifiers or personal data about
+    you. If “Wi‑Fi only” is on, content downloads wait for a
+    Wi‑Fi network or for you to allow mobile data.</p>
+
+  <h2>Emails you send us</h2>
+  <p>If you write to us, including through “Report answer”, we use your address and what you send only to reply and to improve the app.
+    We don't share it with anyone and we delete it when you ask.</p>
+
+  <h2>This website</h2>
+  <p>This website (<code>offgrid-58547.web.app</code>) is hosted on Google's Firebase Hosting. It uses no cookies, analytics or tracking and loads nothing from
+    other sites: fonts and images are served from the site itself. Like any web server, Google receives your IP address when it serves the pages,
+    under <a href="https://firebase.google.com/support/privacy">Firebase's privacy policy</a>.
+    The site only stores in your browser whether you have closed the language notice, and that never leaves it.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us for access to, correction or deletion of any data of yours we hold (in practice, the emails you have sent us and, if you
+    have official alerts on, your phone's registration on the alerts server, which turning alerts off also deletes) by writing
+    to the contact address. You can also complain to your country's data protection
+    authority (in Spain, the <a href="https://www.aepd.es/en">Agencia Española de Protección de Datos</a>).</p>
+
+  <h2>External links</h2>
+  <p>Links to external websites open in your browser; that site's policy applies from there.</p>
+
+  <h2>Children</h2>
+  <p>The app asks no one for their age or identity. If you turn on official alerts, the server keeps the same minimal data for everyone
+    (above), without knowing who you are.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we'll publish the new version on this page with its date. The app's source code is public on
+    <a href="https://github.com/DevMoodie/offgrid">GitHub</a>, so anyone can verify what it does.</p>

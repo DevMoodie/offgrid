@@ -218,4 +218,4 @@ docs/               the docs above + screenshots/ + store/
   and ARCHITECTURE.md / E2E.md / STYLE_GUIDE.md if contracts, flows or UI rules changed.
 - Releases: follow `docs/RELEASE.md` (tag every store build, e.g. `offgrid-v1.0.0-ios-1`); the owner
   reviews store listing changes before they're submitted to review. The privacy policy
-  (`site/privacy.html`, es + en) must stay exactly true to what the app connects to.
+  (`scripts/site/copy/privacy/<lang>.html`, 13 languages: change them all) must stay exactly true to what the app connects to.

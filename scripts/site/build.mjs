@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the landing page in every language from one template: site/index.html (en, the root) and
 // site/<lang>/index.html (copy in scripts/site/copy/<lang>.mjs), the help and legal pages (site/help.html, terms.html, copyright.html, English only),
-// plus site/sitemap.xml. site/privacy.html is written by hand. The copy lives here, side by side, so the two pages never
+// plus site/sitemap.xml. the privacy policy is copy/privacy/<lang>.html. The copy lives here, side by side, so the two pages never
 // drift apart. Phone screens come from site/img/screens/<lang>/<key>.webp (scripts/site/images.py);
 // a missing screen is replaced by a contour plate, so rerun this after new captures.
 // Run from the repo root: node scripts/site/build.mjs [--check]   (--check fails if the output is stale)
@@ -106,7 +106,7 @@ function page(lang) {
   const t = COPY[lang];
   const base = lang === 'en' ? '' : '../';
   const url = ORIGIN + pathOf(lang);
-  const priv = lang === 'es' ? '/privacy#es' : '/privacy';
+  const priv = docPath(lang, 'privacy');
   const others = Object.keys(COPY).filter((l) => l !== lang);
   const screenPath = (key) => `img/screens/${lang}/${key}.webp`;
   const hasScreen = (key) => existsSync(join(SITE, screenPath(key)));
@@ -467,14 +467,23 @@ for (const l of Object.keys(COPY)) {
   if (existsSync(file)) DOCS[l] = (await import(file)).default({ GITHUB, UPSTREAM, OPERATOR, EMAIL });
 }
 const docPath = (lang, slug) => `${lang === 'en' ? '' : `/${lang}`}/${slug}`;
-const privacyOf = (lang) => (lang === 'es' ? '/privacy#es' : '/privacy');
+
+// The privacy policy: copy/privacy/<lang>.html, whose first line is the page's description. Every language must carry the
+// English one's links, hosts and headings, so a change to the policy that misses a translation fails here.
+const PRIVACY = {};
+const facts = (html) => [...html.matchAll(/href="[^"]*"|<code>[^<]*<\/code>|<(?:h2|li|p|ul)\b/g)].map((m) => m[0].replace('aepd.es/en', 'aepd.es')).sort().join('\n');
+for (const l of Object.keys(DOCS)) {
+  const [, description, h1, updated, rest] = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'copy', 'privacy', `${l}.html`), 'utf8').match(/^<!-- (.*) -->\s*<h1>(.*)<\/h1>\s*<p class="muted">(.*)<\/p>\n([^]*)$/);
+  PRIVACY[l] = { title: h1, h1, updated, description, body: rest.trimEnd() };
+  if (facts(rest) !== facts(PRIVACY.en?.body ?? rest)) throw new Error(`copy/privacy/${l}.html doesn't have the same links, hosts and paragraphs as en.html`);
+}
 
 function doc(lang, slug) {
   const ui = DOCS[lang].ui;
-  const d = DOCS[lang][slug];
+  const d = slug === 'privacy' ? PRIVACY[lang] : DOCS[lang][slug];
+  const notice = (slug === 'terms' || (slug === 'privacy' && lang !== 'es')) && ui.notice ? `  <div class="card"><p>${ui.notice} <a href="${docPath('en', slug)}" hreflang="en" lang="en">English</a></p></div>\n` : '';
   const links = (html) =>
-    html.replaceAll('{home}#faq', `${pathOf(lang)}#${COPY[lang].ids.faq}`).replaceAll('{home}', pathOf(lang)).replaceAll('{privacy}', privacyOf(lang));
-  const href = (s) => (s === 'privacy' ? privacyOf(lang) : docPath(lang, s));
+    html.replaceAll('{home}#faq', `${pathOf(lang)}#${COPY[lang].ids.faq}`).replaceAll('{home}', pathOf(lang)).replaceAll('{privacy}', docPath(lang, 'privacy'));
   const langs = Object.keys(DOCS);
   return `<!doctype html>
 <html lang="${lang}" dir="${RTL.includes(lang) ? 'rtl' : 'ltr'}">
@@ -492,12 +501,11 @@ function doc(lang, slug) {
 <body>
 <main>
   <header class="brand">
-    <div><a href="${pathOf(lang)}" class="wordmark">offgrid<b>.</b></a><div class="tag">${d.title}</div></div>
-    <nav class="lang" aria-label="${ui.navLabel}">${ui.nav.map(([s, l]) => `<a href="${href(s)}"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+    <div><a href="${pathOf(lang)}" class="wordmark">offgrid<b>.</b></a><div class="tag">${ui.nav.find(([s]) => s === slug)[1]}</div></div>
+    <nav class="lang" aria-label="${ui.navLabel}">${ui.nav.map(([s, l]) => `<a href="${docPath(lang, s)}"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   </header>
   <h1>${d.h1}</h1>
-  ${d.updated ? `<p class="muted">${d.updated}</p>\n  ` : ''}<p class="lead">${links(d.intro)}</p>
-${slug === 'terms' && ui.notice ? `  <div class="card"><p>${ui.notice} <a href="${docPath('en', slug)}" hreflang="en" lang="en">English</a></p></div>\n` : ''}${links(d.body)}
+  ${d.updated ? `<p class="muted">${d.updated}</p>\n  ` : ''}${d.intro ? `<p class="lead">${links(d.intro)}</p>\n` : ''}${notice}${links(d.body)}
 
   <footer>© 2026 ${OPERATOR} · <a href="${pathOf(lang)}">Offgrid</a> · ${ui.basedOn} · GPL‑3.0-or-later
     <p class="doc-langs">${langs.map((l) => (l === lang ? `<b>${COPY[l].name}</b>` : `<a href="${docPath(l, slug)}" hreflang="${l}" lang="${l}">${COPY[l].name}</a>`)).join(' · ')}</p></footer>
@@ -516,18 +524,17 @@ function sitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${Object.keys(COPY).map((l) => entry(ORIGIN + pathOf(l), true)).join('\n')}
-${entry(`${ORIGIN}/privacy`, false)}
-${['help', 'terms', 'copyright'].flatMap((p) => Object.keys(DOCS).map((l) => entry(ORIGIN + docPath(l, p), Object.keys(DOCS).map((a) => [a, ORIGIN + docPath(a, p)])))).join('\n')}
+${['help', 'privacy', 'terms', 'copyright'].flatMap((p) => Object.keys(DOCS).map((l) => entry(ORIGIN + docPath(l, p), Object.keys(DOCS).map((a) => [a, ORIGIN + docPath(a, p)])))).join('\n')}
 </urlset>
 `;
 }
 
 const outputs = {
   ...Object.fromEntries(Object.keys(COPY).map((l) => [`${pathOf(l).slice(1)}index.html`, page(l)])),
-  ...Object.fromEntries(Object.keys(DOCS).flatMap((l) => ['help', 'terms', 'copyright'].map((p) => [`${docPath(l, p).slice(1)}.html`, doc(l, p)]))),
+  ...Object.fromEntries(Object.keys(DOCS).flatMap((l) => ['help', 'privacy', 'terms', 'copyright'].map((p) => [`${docPath(l, p).slice(1)}.html`, doc(l, p)]))),
   'sitemap.xml': sitemap(),
-  // Hand-written pages: only their stylesheet hash is kept current.
-  ...Object.fromEntries(['privacy.html', '404.html'].map((f) => [f, readFileSync(join(SITE, f), 'utf8').replace(/style\.css\?v=[0-9a-f]+/, css('style.css'))])),
+  // Hand-written: only its stylesheet hash is kept current.
+  ...Object.fromEntries(['404.html'].map((f) => [f, readFileSync(join(SITE, f), 'utf8').replace(/style\.css\?v=[0-9a-f]+/, css('style.css'))])),
 };
 const check = process.argv.includes('--check');
 let stale = 0;
