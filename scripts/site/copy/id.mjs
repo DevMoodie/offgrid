@@ -16,6 +16,7 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
   appStore: ['Download di', 'App Store'],
   googlePlay: ['Tersedia di', 'Google Play'],
   soon: 'Segera hadir di toko aplikasi',
+  soonAppStore: 'Segera hadir di App Store',
   hero: {
     status: ['Offline', 'semua tetap berfungsi'],
     h1: 'Navigasi GPS dan panduan bertahan hidup di ponsel Anda, <em>bahkan saat listrik padam.</em>',
@@ -166,8 +167,8 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
     ['Apakah bisa dipakai dengan CarPlay?', 'Ya. Sambungkan iPhone Anda ke mobil dan Offgrid muncul di CarPlay dengan peta negara Anda: cari tujuan, temukan layanan darurat terdekat, dan dapatkan petunjuk suara, semuanya offline. Belum tersedia di Android Auto.'],
     ['Apakah berfungsi di negara saya?', 'Ada peta untuk 241 negara dan wilayah, serta rute, pencarian jalan, dan titik darurat untuk 233; peta dunia sudah tersedia sejak detik pertama. Amerika Serikat, Kanada, dan Rusia diunduh per wilayah. Di lebih dari 25 negara, apotek, rumah sakit, dan pusat kesehatan dilengkapi dengan daftar resmi. Aplikasi dan perpustakaannya berbahasa Inggris dan Spanyol (file ZIM milik Anda sendiri bisa dalam bahasa apa pun).'],
     ['Berapa harganya?', '$3.99 sekali bayar (atau padanannya di toko dalam mata uang Anda). Tanpa iklan, tanpa langganan, tanpa pelacakan: Offgrid tidak hidup dari data Anda. Tetap open source (GPL‑3.0): Anda bisa membaca kodenya atau membangunnya sendiri.'],
-    ['Perangkat apa saja yang didukung?', 'iPhone dan iPad dengan iOS 16.4 atau lebih baru. Android 8.0 atau lebih baru, segera hadir di Google Play. Asisten memakai model terbuka yang Anda unduh di aplikasi (mulai 533 MB; model yang lebih besar butuh memori lebih banyak) atau, di iPhone dan iPad yang memilikinya, Apple Intelligence.'],
-    ['Bagaimana dengan Android?', 'Saat ini dalam uji tertutup di Google Play dan akan terbuka untuk semua orang setelah Google menyetujuinya, dengan peta, rute, layanan darurat, perpustakaan, rencana, dan asisten. Pertolongan pertama dan informasi medis hanya ada di iPhone dan iPad.'],
+    ['Perangkat apa saja yang didukung?', 'iPhone dan iPad dengan iOS 16.4 atau lebih baru. Android 8.0 atau lebih baru. Asisten memakai model terbuka yang Anda unduh di aplikasi (mulai 533 MB; model yang lebih besar butuh memori lebih banyak) atau, di iPhone dan iPad yang memilikinya, Apple Intelligence.'],
+    ['Bagaimana dengan Android?', 'Sudah tersedia di Google Play, dengan peta, rute, layanan darurat, perpustakaan, rencana, dan asisten. Pertolongan pertama dan informasi medis hanya ada di iPhone dan iPad.'],
     ['Apakah Anda mengumpulkan data saya?', 'Tanpa akun, tanpa analitik, tanpa iklan, tanpa pelacakan: apa yang Anda lakukan di aplikasi tetap di perangkat Anda. Satu-satunya yang kami simpan adalah untuk peringatan resmi instan, jika Anda menyalakannya: ID notifikasi ponsel Anda dan kotak grid sekitar 10 km tempat Anda berada (tidak pernah posisi Anda), yang dihapus saat Anda mematikannya. Detailnya ada di <a href="{privacy}">kebijakan privasi</a>.'],
     ['Apakah ini menggantikan layanan darurat?', 'Tidak. Aplikasi ini membantu saat tidak ada jaringan, tetapi AI bisa keliru dan informasi medis bukan pengganti tenaga profesional. Peringatan resmi tidak menggantikan peringatan dari pihak berwenang di ponsel Anda. Jika bisa, selalu hubungi nomor darurat.'],
   ],

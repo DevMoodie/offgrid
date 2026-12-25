@@ -16,6 +16,7 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
   appStore: ['下载于', 'App Store'],
   googlePlay: ['下载应用，请到', 'Google Play'],
   soon: '即将上架应用商店',
+  soonAppStore: '即将上架 App Store',
   hero: {
     status: ['离线', '一切照常'],
     h1: '手机上的 GPS 导航和求生指南，<em>停电时也能用。</em>',
@@ -166,8 +167,8 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
     ['支持 CarPlay 吗？', '支持。把 iPhone 连接到汽车，Offgrid 就会带着你所在国家的地图出现在 CarPlay 中：搜索目的地、查找附近的紧急服务、获得语音导航，全部离线完成。暂不支持 Android Auto。'],
     ['在我的国家能用吗？', '提供 241 个国家和地区的地图，以及 233 个国家和地区的路线、街道搜索和紧急地点；世界地图从一开始就内置。美国、加拿大和俄罗斯按地区下载。在 25 个以上国家，药店、医院和卫生中心用官方名录补充。App 及其资料库提供英语和西班牙语（你自己的 ZIM 文件可以是任何语言）。'],
     ['多少钱？', '一次性 $3.99（或商店中以你所在货币计的等值价格）。无广告、无订阅、无追踪：Offgrid 不靠你的数据赚钱。它依然是开源的（GPL‑3.0）：你可以阅读代码，或者自己编译。'],
-    ['支持哪些设备？', '运行 iOS 16.4 或更高版本的 iPhone 和 iPad。Android 8.0 或更高版本，即将上架 Google Play。助手使用你在 App 内下载的开放模型（533 MB 起；更大的模型需要更多内存），或者在支持的 iPhone 和 iPad 上使用 Apple Intelligence。'],
-    ['Android 版呢？', '目前正在 Google Play 上进行封闭测试，Google 审核通过后将向所有人开放，提供地图、路线、紧急服务、资料库、计划和助手。急救和医疗信息仅限 iPhone 和 iPad。'],
+    ['支持哪些设备？', '运行 iOS 16.4 或更高版本的 iPhone 和 iPad。Android 8.0 或更高版本。助手使用你在 App 内下载的开放模型（533 MB 起；更大的模型需要更多内存），或者在支持的 iPhone 和 iPad 上使用 Apple Intelligence。'],
+    ['Android 版呢？', '已在 Google Play 上架，提供地图、路线、紧急服务、资料库、计划和助手。急救和医疗信息仅限 iPhone 和 iPad。'],
     ['你们会收集我的数据吗？', '没有账户、没有分析、没有广告、没有追踪：你在 App 里做的一切都留在你的设备上。我们唯一保存的，是你开启即时官方预警时所需的信息：手机的通知标识符和你所在的约 10 公里网格（绝不是你的位置），关闭预警后即删除。详情请见<a href="{privacy}">隐私政策</a>。'],
     ['它能代替紧急服务吗？', '不能。它能在没有网络时帮上忙，但 AI 可能出错，医疗信息也不能代替专业人士。官方预警不能代替手机上收到的当地政府预警。如果可以，请务必拨打紧急电话。'],
   ],

@@ -76,11 +76,11 @@ def hero(lang):
         'en': dict(eyebrow='OFFLINE SURVIVAL KIT', head=['Works when', 'nothing else', 'does.'],
                    body=['Maps with turn-by-turn navigation, emergency', 'services nearby, survival guides, Wikipedia and an',
                          'AI that lives on your phone. No signal needed.'],
-                   chips=['iOS 16.4+', 'ANDROID 8+', 'GPL-3.0', '100% OFFLINE', 'NO TRACKING'], soon='COMING SOON'),
+                   chips=['iOS 16.4+', 'ANDROID 8+', 'GPL-3.0', '100% OFFLINE', 'NO TRACKING'], soon='NOW ON GOOGLE PLAY'),
         'es': dict(eyebrow='KIT DE SUPERVIVENCIA SIN CONEXIÓN', head=['Funciona cuando', 'nada más', 'funciona.'],
                    body=['Mapas con navegación giro a giro, servicios de', 'emergencia cercanos, guías, Wikipedia y una IA',
                          'que vive en tu móvil. Sin cobertura.'],
-                   chips=['iOS 16.4+', 'ANDROID 8+', 'GPL-3.0', 'SIN CONEXIÓN', 'SIN RASTREO'], soon='PRÓXIMAMENTE'),
+                   chips=['iOS 16.4+', 'ANDROID 8+', 'GPL-3.0', 'SIN CONEXIÓN', 'SIN RASTREO'], soon='YA EN GOOGLE PLAY'),
     }[lang]
     W, H = 2000, 1000
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -170,7 +170,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 for lang, suffix in (('en', ''), ('es', '-es')):
     hero(lang).save(OUT / f'hero{suffix}.png', optimize=True)
     screens(lang).save(OUT / f'screens{suffix}.png', optimize=True)
-    top = 'COMING SOON TO' if lang == 'en' else 'PRÓXIMAMENTE EN'
-    button(top, 'App Store').save(OUT / f'button-app-store{suffix}.png', optimize=True)
-    button(top, 'Google Play').save(OUT / f'button-google-play{suffix}.png', optimize=True)
+    soon, live = ('COMING SOON TO', 'GET IT ON') if lang == 'en' else ('PRÓXIMAMENTE EN', 'DISPONIBLE EN')
+    button(soon, 'App Store').save(OUT / f'button-app-store{suffix}.png', optimize=True)
+    button(live, 'Google Play').save(OUT / f'button-google-play{suffix}.png', optimize=True)
 print('ok')

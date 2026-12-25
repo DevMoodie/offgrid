@@ -6,7 +6,7 @@ can pick up without re-deriving anything.
 
 ## Current state (2026-12-20)
 
-- **Release**: Offgrid 1.0.0 (iOS build 1, Android versionCode 1) prepared, not yet sent to review: nothing goes to a
+- **Release**: Offgrid 1.0.0 is public on Google Play since 2026-12-24; iOS isn't on the App Store yet. Nothing goes to a
   store without the owner's go-ahead. Versions and how to ship: `docs/RELEASE.md`; Android and Play: `docs/ANDROID_PLAY.md`.
 - **Store pages**: `docs/store/listing-1.0.0.md` (both stores) and `docs/store/locales/` (11 more languages, not yet read
   by native speakers); App Store artwork A "Paper" and B "Night" in `docs/store/artwork/`; Play graphics in
@@ -133,6 +133,15 @@ can pick up without re-deriving anything.
 Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
+
+### 2026-12-24 — Google Play is live: the site and the README say so
+
+The Play listing is public (`com.deenod.offgrid`). On the landing page the Google Play button is now a link in all 13
+languages (`GOOGLE_PLAY` in `scripts/site/build.mjs`), the line above the buttons names only the App Store (`soonAppStore`
+in every copy file), and the two Android FAQ answers no longer say "coming soon" or "closed test". The App Store logo on
+its button was cut off on the left and at the bottom (its frame was smaller than the drawing): it shows whole now.
+Deployed to Firebase Hosting and checked live. Both READMEs link the listing, with their Google Play button and hero pill
+redrawn (`scripts/brand/make-readme.py`). Not done: a native speaker's read of the twelve translated lines.
 
 ### 2026-12-20 — npm vulnerabilities: 21 in the app and 2 in the alerts server, now 0
 

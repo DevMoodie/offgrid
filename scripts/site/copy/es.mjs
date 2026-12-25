@@ -16,6 +16,7 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
   appStore: ['Descárgalo en el', 'App Store'],
   googlePlay: ['Disponible en', 'Google Play'],
   soon: 'Próximamente en las tiendas',
+  soonAppStore: 'Próximamente en el App Store',
   hero: {
     status: ['Sin conexión', 'todo funciona'],
     h1: 'Navegador GPS y guías de supervivencia en tu móvil, <em>aunque haya un apagón.</em>',
@@ -166,8 +167,8 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
     ['¿Funciona con CarPlay?', 'Sí. Al conectar el iPhone al coche, Offgrid aparece en CarPlay con el mapa de tu país: busca destinos, encuentra emergencias cercanas y te guía por voz, todo sin conexión. Android Auto todavía no.'],
     ['¿Funciona en mi país?', 'Hay mapas de 241 países y territorios, y rutas, búsqueda de calles y puntos de emergencia en 233; un mapa mundial viene incluido desde el primer segundo. Estados Unidos, Canadá y Rusia se descargan por regiones. En más de 25 países, las farmacias, hospitales y centros de salud se completan con registros oficiales. La app y su biblioteca están en español e inglés (tus propios archivos ZIM pueden estar en cualquier idioma).'],
     ['¿Cuánto cuesta?', '3,99 $ una sola vez (o lo que equivalga en tu moneda en la tienda). Sin anuncios, sin suscripciones, sin rastreo: Offgrid no vive de tus datos. Sigue siendo de código abierto (GPL‑3.0): puedes leer el código o compilarla tú.'],
-    ['¿Qué dispositivos son compatibles?', 'iPhone y iPad con iOS 16.4 o posterior. Android 8.0 o posterior, muy pronto en Google Play. El asistente usa un modelo abierto que descargas desde la app (desde 533 MB; los más grandes necesitan más memoria) o, en los iPhone y iPad que lo tienen, Apple Intelligence.'],
-    ['¿Y en Android?', 'Está en prueba cerrada en Google Play y se abrirá a todo el mundo cuando Google la apruebe, con mapas, rutas, emergencias, biblioteca, plan y asistente. Los primeros auxilios y la información médica solo están en iPhone y iPad.'],
+    ['¿Qué dispositivos son compatibles?', 'iPhone y iPad con iOS 16.4 o posterior. Android 8.0 o posterior. El asistente usa un modelo abierto que descargas desde la app (desde 533 MB; los más grandes necesitan más memoria) o, en los iPhone y iPad que lo tienen, Apple Intelligence.'],
+    ['¿Y en Android?', 'Ya está en Google Play, con mapas, rutas, emergencias, biblioteca, plan y asistente. Los primeros auxilios y la información médica solo están en iPhone y iPad.'],
     ['¿Recogéis mis datos?', 'No hay cuentas, ni analítica, ni publicidad, ni rastreo: lo que haces en la app se queda en tu dispositivo. Lo único que guardamos es para los avisos oficiales al momento, si los activas: el identificador de notificaciones del móvil y la cuadrícula de unos 10 km en la que estás (nunca tu posición), que se borran al desactivarlos. Los detalles, en la <a href="{privacy}">política de privacidad</a>.'],
     ['¿Sustituye a los servicios de emergencia?', 'No. Te ayuda cuando no hay red, pero la IA puede equivocarse y la información médica no sustituye a un profesional. Los avisos oficiales no sustituyen a las alertas de tus autoridades en el móvil. Si puedes, llama siempre al número de emergencias.'],
   ],

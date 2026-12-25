@@ -16,6 +16,7 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
   appStore: ['Hemen indirin', 'App Store'],
   googlePlay: ['Buradan edinin', 'Google Play'],
   soon: 'Yakında mağazalarda',
+  soonAppStore: 'Yakında App Store’da',
   hero: {
     status: ['Çevrimdışı', 'her şey çalışıyor'],
     h1: 'Telefonunda GPS navigasyon ve hayatta kalma rehberleri, <em>elektrik kesilse bile.</em>',
@@ -166,8 +167,8 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
     ['CarPlay ile çalışır mı?', 'Evet. iPhone’unu arabaya bağla, Offgrid ülkenin haritasıyla CarPlay’de belirir: hedef ara, yakındaki acil servisleri bul ve sesli yönlendirme al, hepsi çevrimdışı. Android Auto’da henüz yok.'],
     ['Benim ülkemde çalışır mı?', '241 ülke ve bölge için harita, 233 için rota, sokak arama ve acil durum noktaları var; ilk saniyeden yerleşik bir dünya haritası bulunur. ABD, Kanada ve Rusya bölgeler hâlinde indirilir. 25’ten fazla ülkede eczaneler, hastaneler ve sağlık merkezleri resmî kayıtlarla tamamlanır. Uygulama ve kütüphanesi İngilizce ve İspanyolcadır (kendi ZIM dosyaların herhangi bir dilde olabilir).'],
     ['Ne kadar?', 'Tek seferlik $3.99 (ya da mağazada senin para biriminle karşılığı). Reklam yok, abonelik yok, takip yok: Offgrid senin verilerinle geçinmez. Yine de açık kaynaktır (GPL‑3.0): kodu okuyabilir ya da kendin derleyebilirsin.'],
-    ['Hangi cihazlar destekleniyor?', 'iOS 16.4 veya sonrası yüklü iPhone ve iPad. Android 8.0 veya sonrası, yakında Google Play’de. Asistan, uygulamada indirdiğin açık bir modeli (533 MB’tan başlayarak; büyük olanlar daha fazla bellek ister) ya da destekleyen iPhone ve iPad’lerde Apple Intelligence’ı kullanır.'],
-    ['Peki ya Android?', 'Google Play’de kapalı testte; Google onayladığında haritalar, rotalar, acil servisler, kütüphane, plan ve asistanla herkese açılacak. İlk yardım ve tıbbi bilgiler yalnızca iPhone ve iPad’de.'],
+    ['Hangi cihazlar destekleniyor?', 'iOS 16.4 veya sonrası yüklü iPhone ve iPad. Android 8.0 veya sonrası. Asistan, uygulamada indirdiğin açık bir modeli (533 MB’tan başlayarak; büyük olanlar daha fazla bellek ister) ya da destekleyen iPhone ve iPad’lerde Apple Intelligence’ı kullanır.'],
+    ['Peki ya Android?', 'Google Play’de yayında: haritalar, rotalar, acil servisler, kütüphane, plan ve asistanla. İlk yardım ve tıbbi bilgiler yalnızca iPhone ve iPad’de.'],
     ['Verilerimi topluyor musunuz?', 'Hesap yok, analiz yok, reklam yok, takip yok: uygulamada yaptıkların cihazında kalır. Sakladığımız tek şey, açarsan anlık resmî uyarılar içindir: telefonunun bildirim kimliği ve içinde bulunduğun yaklaşık 10 km’lik kare (asla konumun değil); uyarıları kapattığında silinir. Ayrıntılar <a href="{privacy}">gizlilik politikasında</a>.'],
     ['Acil servislerin yerini tutar mı?', 'Hayır. Şebeke olmadığında yardımcı olur, ama yapay zekâ hata yapabilir ve tıbbi bilgiler bir uzmanın yerini tutmaz. Resmî uyarılar, telefonundaki yetkili uyarılarının yerini tutmaz. Yapabiliyorsan her zaman acil durum numarasını ara.'],
   ],

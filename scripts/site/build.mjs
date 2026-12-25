@@ -19,7 +19,7 @@ const EMAIL = 'support@deenod.com';
 const OPERATOR = 'Deenod';
 // Flip to the store URLs once the listings are public: the "coming soon" badges become links.
 const APP_STORE = null;
-const GOOGLE_PLAY = null;
+const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.deenod.offgrid';
 const GITHUB = 'https://github.com/DevMoodie/offgrid';
 // Offgrid is a fork of Nomad Pocket (GPL-3.0-or-later): the credit stays on every page.
 const UPSTREAM = 'https://github.com/franlindebl/nomad-pocket';
@@ -63,7 +63,7 @@ const ICONS = {
 };
 // Store logos for the Trail-style store buttons: Apple's from its official badge, Google Play's from Simple Icons (CC0).
 const STORE_LOGOS = {
-  apple: '<svg viewBox="14.4 8.6 13.4 16.8" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg>',
+  apple: '<svg viewBox="9.9 8.6 17.9 22" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>',
 };
 const icon = (name, extra = '') =>
@@ -129,7 +129,7 @@ function page(lang) {
       const inner = `${STORE_LOGOS[logo]}<span><small>${small}</small><b>${big}</b></span>`;
       return href ? `<a class="store" href="${href}">${inner}</a>` : `<span class="store off" aria-disabled="true">${inner}</span>`;
     };
-    return `<div class="stores">${APP_STORE && GOOGLE_PLAY ? '' : `<p class="soon">${t.soon}</p>`}<div class="badges">${button(APP_STORE, 'apple', t.appStore)}${button(GOOGLE_PLAY, 'play', t.googlePlay)}</div></div>`;
+    return `<div class="stores">${APP_STORE ? '' : `<p class="soon">${GOOGLE_PLAY ? t.soonAppStore : t.soon}</p>`}<div class="badges">${button(APP_STORE, 'apple', t.appStore)}${button(GOOGLE_PLAY, 'play', t.googlePlay)}</div></div>`;
   };
 
   const overline = ([n, label]) => `<p class="overline"><b>${n}</b><span>${label}</span></p>`;

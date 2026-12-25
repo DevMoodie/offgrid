@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-app-store-es.png" width="260" alt="Próximamente en el App Store"></a>
   &nbsp;&nbsp;
-  <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-google-play-es.png" width="260" alt="Próximamente en Google Play"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.deenod.offgrid"><img src="docs/readme/button-google-play-es.png" width="260" alt="Disponible en Google Play"></a>
 </p>
 
 <p align="center">
@@ -286,8 +286,8 @@ Auto todavía no.
 <details>
 <summary><b>¿Qué dispositivos son compatibles? ¿Y Android?</b></summary>
 
-iPhone y iPad con iOS 16.4 o posterior, y Android 8.0 o posterior (los dos, muy pronto en las
-tiendas), con mapas, rutas,
+iPhone y iPad con iOS 16.4 o posterior (muy pronto en el App Store), y Android 8.0 o posterior
+(ya en Google Play), con mapas, rutas,
 emergencias, biblioteca, plan y asistente. Los primeros auxilios y la información médica solo están
 en iPhone y iPad, así que Android tiene 103 fichas de la guía, 79 archivos y 12 cursos. El
 asistente usa un modelo abierto que descargas desde la app (desde 533 MB; los más grandes necesitan
@@ -351,8 +351,8 @@ compilar desde un clon limpio, las comprobaciones). Problemas de seguridad:
 
 ## Estado
 
-Aún no está en las tiendas: muy pronto en el App Store (iPhone y iPad) y en Google Play (Android),
-por 3,99 $ en compra única. Avance, pendientes y limitaciones conocidas: [docs/PROGRESS.md](docs/PROGRESS.md).
+Ya está en [Google Play](https://play.google.com/store/apps/details?id=com.deenod.offgrid) (Android) y muy pronto en el
+App Store (iPhone y iPad), por 3,99 $ en compra única. Avance, pendientes y limitaciones conocidas: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Para desarrolladores
 

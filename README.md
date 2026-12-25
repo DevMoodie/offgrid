@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-app-store.png" width="260" alt="Coming soon to the App Store"></a>
   &nbsp;&nbsp;
-  <a href="https://offgrid-58547.web.app"><img src="docs/readme/button-google-play.png" width="260" alt="Coming soon to Google Play"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.deenod.offgrid"><img src="docs/readme/button-google-play.png" width="260" alt="Get it on Google Play"></a>
 </p>
 
 <p align="center">
@@ -276,8 +276,8 @@ offline. Android Auto isn't supported yet.
 <details>
 <summary><b>Which devices are supported? What about Android?</b></summary>
 
-iPhone and iPad with iOS 16.4 or later, and Android 8.0 or later (both coming soon to the
-stores), with maps, routes, emergency services, the library, the plan and the
+iPhone and iPad with iOS 16.4 or later (coming soon to the App Store), and Android 8.0 or later
+(on Google Play now), with maps, routes, emergency services, the library, the plan and the
 assistant. First aid and medical information are only on
 iPhone and iPad, so Android has 103 guide cards, 79 archives and 12 courses. The assistant uses an
 open model you download in the app (from 533 MB; larger ones need more memory) or, on iPhones and
@@ -342,8 +342,8 @@ Security problems: [SECURITY.md](SECURITY.md). Good places to start:
 
 ## Status
 
-Not in the stores yet: coming soon to the App Store (iPhone and iPad) and Google Play (Android), at
-$3.99 as a one-time purchase. Progress, backlog and known limits: [docs/PROGRESS.md](docs/PROGRESS.md).
+On [Google Play](https://play.google.com/store/apps/details?id=com.deenod.offgrid) (Android) now, and coming soon to the
+App Store (iPhone and iPad), at $3.99 as a one-time purchase. Progress, backlog and known limits: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## For developers
 

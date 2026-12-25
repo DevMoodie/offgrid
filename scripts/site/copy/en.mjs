@@ -16,6 +16,7 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
   appStore: ['Download on the', 'App Store'],
   googlePlay: ['Get it on', 'Google Play'],
   soon: 'Coming soon to the stores',
+  soonAppStore: 'Coming soon to the App Store',
   hero: {
     status: ['Offline', 'everything works'],
     h1: 'GPS navigation and survival guides on your phone, <em>even in a blackout.</em>',
@@ -166,8 +167,8 @@ export default ({ GITHUB, UPSTREAM, NOMAD, OPERATOR, EMAIL, HUE }) => ({
     ['Does it work with CarPlay?', 'Yes. Connect your iPhone to the car and Offgrid shows up in CarPlay with your country’s map: search for destinations, find emergency services nearby and get spoken directions, all offline. Not on Android Auto yet.'],
     ['Does it work in my country?', 'There are maps for 241 countries and territories, and routes, street search and emergency points for 233; a world map is built in from the first second. The United States, Canada and Russia download by regions. In more than 25 countries, pharmacies, hospitals and health centres are completed with official registers. The app and its library are in English and Spanish (your own ZIM files can be in any language).'],
     ['How much does it cost?', '$3.99 once (or the store’s equivalent in your currency). No ads, no subscriptions, no tracking: Offgrid doesn’t live off your data. It’s still open source (GPL‑3.0): you can read the code or build it yourself.'],
-    ['Which devices are supported?', 'iPhone and iPad with iOS 16.4 or later. Android 8.0 or later, coming soon to Google Play. The assistant uses an open model you download in the app (from 533 MB; larger ones need more memory) or, on iPhones and iPads that have it, Apple Intelligence.'],
-    ['What about Android?', 'It’s in a closed test on Google Play and opens to everyone once Google approves it, with maps, routes, emergency services, the library, the plan and the assistant. First aid and medical information are only on iPhone and iPad.'],
+    ['Which devices are supported?', 'iPhone and iPad with iOS 16.4 or later. Android 8.0 or later. The assistant uses an open model you download in the app (from 533 MB; larger ones need more memory) or, on iPhones and iPads that have it, Apple Intelligence.'],
+    ['What about Android?', 'It’s on Google Play, with maps, routes, emergency services, the library, the plan and the assistant. First aid and medical information are only on iPhone and iPad.'],
     ['Do you collect my data?', 'No accounts, no analytics, no ads, no tracking: what you do in the app stays on your device. The only thing we keep is for instant official alerts, if you turn them on: your phone’s notification identifier and the grid square of about 10 km you’re in (never your position), deleted when you turn them off. The details are in the <a href="{privacy}">privacy policy</a>.'],
     ['Does it replace the emergency services?', 'No. It helps when there’s no network, but the AI can make mistakes and medical information is no substitute for a professional. Official alerts don’t replace your authorities’ alerts on your phone. If you can, always call the emergency number.'],
   ],
