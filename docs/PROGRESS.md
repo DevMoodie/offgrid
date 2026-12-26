@@ -4,9 +4,10 @@ Living document: current status, backlog, known issues and a dated log. Update i
 the end of every work block (status table, a log entry, next steps) so the next session
 can pick up without re-deriving anything.
 
-## Current state (2026-12-20)
+## Current state (2026-12-26)
 
-- **Release**: Offgrid 1.0.0 is public on Google Play since 2026-12-24; iOS isn't on the App Store yet. Nothing goes to a
+- **Release**: Offgrid 1.0.0 is public on Google Play since 2026-12-24; 1.1.0 is in review on both
+  stores (the first iOS release). Nothing goes to a
   store without the owner's go-ahead. Versions and how to ship: `docs/RELEASE.md`; Android and Play: `docs/ANDROID_PLAY.md`.
 - **Store pages**: `docs/store/listing-1.0.0.md` (both stores) and `docs/store/locales/` (11 more languages, not yet read
   by native speakers); App Store artwork A "Paper" and B "Night" in `docs/store/artwork/`; Play graphics in
@@ -148,7 +149,11 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   icon redrawn; `scripts/store-artwork.py` draws A in Chart and B in Night.
 - **Not redone**: the store screenshots (and `a-paper/search.png`) and the README art still show the green app. They need
   new captures of the app (`docs/store/artwork/README.md`), then `python3 scripts/store-artwork.py [--lang all]`.
-- Released as 1.1.0 (build 3 on both). **Nobody has looked at it running**: checked by types, lint, unit tests, contrast
+- **Stores** (2026-12-26): iOS 1.1.0 (3) replaced 1.0.0, which was still waiting, in App Review; it releases by itself
+  once approved. App Store headers swapped in the 12 languages. Android 1.1.0 (3) sent to Play review for production. The
+  new Play icon and feature graphics are saved as a draft of the default listing: they wait for the owner to say whether
+  they get Play's "AI-generated" label (every 1.0.0 screenshot has it). Tags `offgrid-v1.1.0-ios-3` and `offgrid-v1.1.0-android-3`.
+- Built as 1.1.0 (build 3 on both). **Nobody has looked at it running**: checked by types, lint, unit tests, contrast
   figures and the release builds only (owner's call: no simulators). Look at both themes on a phone first.
 - The new texts in the ten languages besides English and Spanish are machine-translated.
 

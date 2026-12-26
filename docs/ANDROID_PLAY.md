@@ -124,7 +124,7 @@ encyclopedia, like the Kiwix and Wikipedia apps); the reader's "not medical advi
    `cd android && ./gradlew :app:bundleRelease` with `JAVA_HOME` set to Android Studio's jbr. (`npm run e2e:android --
    --build` prebuilds with `OFFGRID_E2E=1`, which lets the APK use plain http to localhost for the updates flow;
    the store prebuild takes that out: check `bundletool dump manifest` has no `networkSecurityConfig`.)
-4. **Verify the AAB**: versionCode; upload certificate SHA-256 `FE:91:1E:57:…:08:58` with
+4. **Verify the AAB**: versionCode; upload certificate SHA-256 `BD:4E:69:60:…:E5:C9:41` with
    `"$JAVA_HOME/bin/keytool" -printcert -jarfile <aab>` (the system `keytool` fails: ivm config); permissions
    unchanged (`bundletool dump manifest`). Copy it to `~/Downloads/offgrid-<version>-<versionCode>.aab`.
 5. **Tag** `v<version>-android-<versionCode>` (local; push only when the owner says).
