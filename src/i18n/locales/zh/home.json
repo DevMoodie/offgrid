@@ -1,14 +1,21 @@
 {
   "continue": "继续",
   "onboarding": {
-    "welcomeTitle": "断网时的随身生存包",
-    "welcomeBody": "就算网络中断几天甚至几个月，手机依然能告诉你身在何处、如何处理伤口、去哪里找水。趁现在有网，今天就准备好。",
-    "welcomeBodyNoHealth": "就算网络中断几天甚至几个月，手机依然能告诉你身在何处、怎么走、去哪里找水。趁现在有网，今天就准备好。",
-    "pointMaps": "你所在国家或地区的地图，含路线、医院、药店和饮用水",
-    "pointGuides": "急救、医疗和生存指南，还有维基百科",
-    "pointGuidesNoHealth": "生存、动手修理和种植指南，还有维基百科",
-    "pointAi": "不联网也能回答问题的助手",
-    "pointPlan": "你的家庭应急计划和应急包",
+    "welcomeTitle": "没有网络，依然有答案。",
+    "q": {
+      "map": "最近的医院在哪里？",
+      "burn": "烧伤了怎么处理？",
+      "water": "这水能喝吗？",
+      "family": "家人在哪里会合？"
+    },
+    "burn1": "用清水冲 20 分钟降温",
+    "burn2": "取下戒指和紧身物品",
+    "burn3": "用干净的布松松盖住",
+    "waterAsk": "河水可以喝吗？",
+    "waterAnswer": "不能直接喝。煮沸 1 分钟，高山上煮 3 分钟。",
+    "plan1": "在学校门口会合",
+    "plan2": "三天的饮用水",
+    "plan3": "手电筒和收音机",
     "appLanguage": "语言",
     "start": "开始",
     "countryTitle": "你住在哪里？",
@@ -52,8 +59,7 @@
     "planBody": "集合地点、联系人和健康信息，没有网络也随手可查。",
     "planBodyNoHealth": "集合地点、联系人和重要号码，没有网络也随手可查。",
     "finish": "进入 Offgrid",
-    "stepOf": "第 {{n}} 步，共 {{total}} 步",
-    "tagline": "离线生存包"
+    "stepOf": "第 {{n}} 步，共 {{total}} 步"
   },
   "network": {
     "online": "已联网",

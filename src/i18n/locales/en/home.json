@@ -1,14 +1,21 @@
 {
   "continue": "Continue",
   "onboarding": {
-    "welcomeTitle": "Your kit for when the internet is gone",
-    "welcomeBody": "If the network goes down for days or months, your phone will still know where you are, how to treat a wound and where to find water. Get it ready today, while you're online.",
-    "welcomeBodyNoHealth": "If the network goes down for days or months, your phone will still know where you are, how to get there and where to find water. Get it ready today, while you're online.",
-    "pointMaps": "Your country's map, with routes, hospitals, pharmacies and drinking water",
-    "pointGuides": "First aid, medicine and survival guides, and Wikipedia",
-    "pointGuidesNoHealth": "Survival, DIY and growing guides, and Wikipedia",
-    "pointAi": "An assistant that answers without internet",
-    "pointPlan": "Your family plan and your emergency bag",
+    "welcomeTitle": "No internet. You still get answers.",
+    "q": {
+      "map": "Where is the nearest hospital?",
+      "burn": "How do I treat a burn?",
+      "water": "Is this water safe to drink?",
+      "family": "Where does my family meet?"
+    },
+    "burn1": "Cool it with water for 20 minutes",
+    "burn2": "Take off rings and anything tight",
+    "burn3": "Cover it loosely with a clean cloth",
+    "waterAsk": "Can I drink river water?",
+    "waterAnswer": "Not as it is. Boil it for 1 minute, or 3 high in the mountains.",
+    "plan1": "Meet at the school gate",
+    "plan2": "Water for three days",
+    "plan3": "Flashlight and radio",
     "appLanguage": "Language",
     "start": "Get started",
     "countryTitle": "Where do you live?",
@@ -53,8 +60,7 @@
     "planBody": "Meeting point, contacts and medical details, at hand even with no network.",
     "planBodyNoHealth": "Meeting point, contacts and important numbers, at hand even with no network.",
     "finish": "Go to Offgrid",
-    "stepOf": "Step {{n}} of {{total}}",
-    "tagline": "Offline survival kit"
+    "stepOf": "Step {{n}} of {{total}}"
   },
   "network": {
     "online": "Online",

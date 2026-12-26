@@ -1,5 +1,4 @@
-// User preferences, persisted in SQLite's key-value store (sync reads at startup). The app is dark
-// only (2026-11-02): an old stored `theme` key is ignored.
+// User preferences, persisted in SQLite's key-value store (sync reads at startup).
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -12,8 +11,12 @@ import type { UnitsPreference } from '@/lib/units';
 /** Languages the content catalog has archives in (src/data/catalog.json); the other app languages read English. */
 export type CatalogLanguage = 'es' | 'en';
 
+/** 'auto' follows the phone's light or dark setting. (An old stored `theme` key, from before, is ignored.) */
+export type Appearance = 'auto' | 'light' | 'dark';
+
 type SettingsState = {
   language: AppLanguage;
+  appearance: Appearance;
   /** Languages to show in the content catalog. */
   contentLanguages: CatalogLanguage[];
   wifiOnly: boolean;
@@ -35,6 +38,7 @@ type SettingsState = {
   /** Navigation speaks its prompts (the speaker button in the navigation view). */
   navVoice: boolean;
   setLanguage: (l: AppLanguage) => void;
+  setAppearance: (a: Appearance) => void;
   setContentLanguages: (l: CatalogLanguage[]) => void;
   setWifiOnly: (v: boolean) => void;
   setReaderTextScale: (v: number) => void;
@@ -53,6 +57,7 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       language: deviceLanguage(),
+      appearance: 'auto',
       contentLanguages: deviceLanguage() === 'es' ? ['es', 'en'] : ['en'],
       wifiOnly: true,
       readerTextScale: 1,
@@ -72,6 +77,7 @@ export const useSettings = create<SettingsState>()(
         // connection: a read behind it resolves once it has landed, so the app comes back in the new language.
         if (reload) void Storage.getItem('settings').then(() => reloadWhenIdle('Language changed'));
       },
+      setAppearance: (appearance) => set({ appearance }),
       setContentLanguages: (contentLanguages) => set({ contentLanguages }),
       setWifiOnly: (wifiOnly) => set({ wifiOnly }),
       setReaderTextScale: (readerTextScale) => set({ readerTextScale }),
@@ -95,6 +101,7 @@ export const useSettings = create<SettingsState>()(
       storage: kvStorage(),
       partialize: ({
         language,
+        appearance,
         contentLanguages,
         wifiOnly,
         readerTextScale,
@@ -109,6 +116,7 @@ export const useSettings = create<SettingsState>()(
         navVoice,
       }) => ({
         language,
+        appearance,
         contentLanguages,
         wifiOnly,
         readerTextScale,

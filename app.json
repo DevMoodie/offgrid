@@ -2,12 +2,12 @@
   "expo": {
     "name": "Offgrid",
     "slug": "offgrid",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "offgrid",
-    "userInterfaceStyle": "light",
-    "backgroundColor": "#EEEFE8",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F2F5F8",
     "locales": {
       "en": "./locales/en.json",
       "es": "./locales/es.json",
@@ -29,7 +29,7 @@
         "com.apple.developer.usernotifications.time-sensitive": true
       },
       "bundleIdentifier": "com.deenod.offgrid",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "supportsTablet": true,
       "infoPlist": {
         "CFBundleDevelopmentRegion": "en",
@@ -49,14 +49,14 @@
     },
     "android": {
       "package": "com.deenod.offgrid",
-      "versionCode": 2,
+      "versionCode": 3,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#EEEFE8",
+        "backgroundColor": "#F2F5F8",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -68,9 +68,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#EEEFE8",
+          "backgroundColor": "#F2F5F8",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 120
+          "imageWidth": 120,
+          "dark": {
+            "backgroundColor": "#10191E",
+            "image": "./assets/images/splash-icon-dark.png"
+          }
         }
       ],
       [
@@ -238,7 +242,7 @@
         {
           "enableRemoteNotifications": true,
           "icon": "./assets/images/notification-icon.png",
-          "color": "#C2410C"
+          "color": "#A3155F"
         }
       ],
       "./plugins/with-android-backup-rules",

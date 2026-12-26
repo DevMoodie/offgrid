@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { hues, radius, useTheme, type Hue } from '@/theme';
+import { radius, useTheme, type Hue } from '@/theme';
 
 type Props = {
   icon: LucideIcon;
@@ -14,8 +14,8 @@ type Props = {
 
 /** Category icon on a small rounded paper tile (40×40 by default): the hue colours the stroke only. */
 export function IconBadge({ icon: Icon, hue = 'neutral', color, size = 40, style }: Props) {
-  const { colors } = useTheme();
-  const fg = color ?? hues[hue];
+  const { colors, hue: hueOf } = useTheme();
+  const fg = color ?? hueOf(hue).fg;
   return (
     <View
       style={[

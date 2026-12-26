@@ -1,89 +1,168 @@
-// Design tokens ("Trail": light only, topographic field kit: paper ground, ink green, one blaze-orange accent).
-// See docs/STYLE_GUIDE.md — never hard-code these values in screens.
+// Design tokens: two palettes on the same shapes. Light is "Chart" (a nautical chart: pale ground, navy ink, magenta
+// accent, sand map); dark is "Night" (near-black ground, ice-blue accent). See docs/STYLE_GUIDE.md: never hard-code
+// these values in screens.
 import { Platform, type TextStyle } from 'react-native';
 
 import { bootLanguage, scriptOf, type Script } from '@/i18n';
 
-/** The app has one scheme: light (app.json `userInterfaceStyle`). */
-export const palette = {
+const light = {
+  /** The ground of every screen. */
+  bg: '#F2F5F8',
+  /** Tiles, cards and grouped lists. */
+  surface: '#DFE7EF',
+  /** Inputs and raised fills on a tile: a step lighter than the ground. */
+  surfaceAlt: '#FFFFFF',
+  surfacePressed: '#CFDAE5',
+  /** Hairlines, dividers. */
+  border: '#C5D1DD',
+  /** Outlines of controls (inputs, chips, secondary buttons). */
+  outline: '#A9B8C7',
+  tick: '#A9B8C7',
+  text: '#14284B',
+  /** Greys are for secondary text only (subtitles, metadata, placeholders, chevrons). Titles, labels of
+   *  actions and anything someone taps to act use `text` (or the accent): never grey. */
+  textSecondary: '#42536F',
+  textTertiary: '#506079',
+  /** Decorative marks only (a separator, an "off" dot), never text someone has to read. */
+  faint: '#9AA8B8',
+  /** The small strong blocks (send, selected toggle, the user's message): navy by day, near-white at night. */
+  ink: '#14284B',
+  onInk: '#F2F5F8',
+  /** The large strong blocks (a guide step, the navigation banner, download totals): dark in both themes, so
+   *  half a screen never glares at night. */
+  panel: '#14284B',
+  onPanel: '#F2F5F8',
+  /** The accent where it sits on a panel (progress, a warning). */
+  accentOnPanel: '#F08CBF',
+  /** The one primary action, active tab, progress, the route. Works as fill (`onAccent` on it) and as text. */
+  accent: '#A3155F',
+  accentSoft: '#F3D6E5',
+  onAccent: '#FFFFFF',
+  /** Calling emergency services, and nothing else: never the accent. */
+  call: '#B42318',
+  onCall: '#FFFFFF',
+  /** Ok / ready. */
+  success: '#236B69',
+  successSoft: '#CFE4E2',
+  warning: '#8A4F06',
+  warningSoft: '#F3E3C4',
+  danger: '#B42318',
+  dangerSoft: '#F6D8D3',
+  /** Official warning levels (alerts): the meteorological yellow / orange / red. Fill a level mark or chip with the
+   *  colour and write on it in `onLevel`; the soft ones tint a row. */
+  levelYellow: '#F5C518',
+  levelYellowSoft: '#F5EBC4',
+  levelOrange: '#F08A1C',
+  levelOrangeSoft: '#F6DFC4',
+  levelRed: '#EF5350',
+  levelRedSoft: '#F6D6D2',
+  onLevel: '#1D2B22',
+  /** The user's position on the map (puck + compass beam: scripts/maps/make-beam.py) and its white edge. */
+  location: '#1D4ED8',
+  onLocation: '#FFFFFF',
+  /** The map's ground behind the tiles, and the roads and water of the drawn previews. */
+  mapBg: '#F3ECD2',
+  mapLine: '#C9BE97',
+  mapRoad: '#FFFFFF',
+  mapWater: '#A9CCE3',
+  /** The reader's optional paper page (dark text on cream); the same cream is in ZimWebView's paper CSS. */
+  paper: '#F2E6CE',
+  /** A speed limit sign: white, red ring, black figures, like the real one. */
+  signFace: '#FFFFFF',
+  signRing: '#D93D42',
+  signText: '#18171B',
+  overlay: 'rgba(20,40,75,0.45)',
+  shadow: 'rgba(20,40,75,0.18)',
+};
+
+export type ColorToken = keyof typeof light;
+export type Colors = Record<ColorToken, string>;
+
+const dark: Colors = {
+  bg: '#10191E',
+  surface: '#1C292F',
+  surfaceAlt: '#26363D',
+  surfacePressed: '#2F424A',
+  border: '#33464E',
+  outline: '#48606A',
+  tick: '#48606A',
+  text: '#EAF1F2',
+  textSecondary: '#A9BBC0',
+  textTertiary: '#9AADB3',
+  faint: '#5C7078',
+  ink: '#EAF1F2',
+  onInk: '#10191E',
+  panel: '#26363D',
+  onPanel: '#EAF1F2',
+  accentOnPanel: '#8ED8E8',
+  accent: '#8ED8E8',
+  accentSoft: '#1F4450',
+  onAccent: '#0C2229',
+  call: '#D9362B',
+  onCall: '#FFFFFF',
+  success: '#7CC79A',
+  successSoft: '#1E3B30',
+  warning: '#E9B45C',
+  warningSoft: '#40311A',
+  danger: '#FF8A7D',
+  dangerSoft: '#4A211E',
+  levelYellow: '#F5C518',
+  levelYellowSoft: '#3D3515',
+  levelOrange: '#F08A1C',
+  levelOrangeSoft: '#42301A',
+  levelRed: '#EF5350',
+  levelRedSoft: '#452322',
+  onLevel: '#1D2B22',
+  location: '#5B9BFF',
+  onLocation: '#FFFFFF',
+  mapBg: '#18262B',
+  mapLine: '#33474E',
+  mapRoad: '#50666E',
+  mapWater: '#1F4654',
+  paper: '#F2E6CE',
+  signFace: '#FFFFFF',
+  signRing: '#D93D42',
+  signText: '#18171B',
+  overlay: 'rgba(0,0,0,0.6)',
+  shadow: 'rgba(0,0,0,0.45)',
+};
+
+/** Which one shows: the phone's setting, or the one chosen in Settings (`appearance`, applied in app/_layout.tsx). */
+export const palette = { light, dark };
+
+export type ColorScheme = keyof typeof palette;
+
+/** Category hues: icon strokes, map dots and subtle tints only, never large fills. Tuned to read on each ground. */
+export const hues = {
   light: {
-    /** Paper: the ground of every screen. */
-    bg: '#EEEFE8',
-    /** Tiles, cards and grouped lists. */
-    surface: '#E1E4D9',
-    /** Inputs and raised fills on a tile: a step lighter than the paper. */
-    surfaceAlt: '#F6F7F2',
-    surfacePressed: '#D5D9CC',
-    /** Hairlines, dividers. */
-    border: '#CDD1C4',
-    /** Outlines of controls (inputs, chips, secondary buttons). */
-    outline: '#B9BEB0',
-    tick: '#B9BEB0',
-    text: '#1D2B22',
-    /** Greys are for secondary text only (subtitles, metadata, placeholders, chevrons). Titles, labels of
-     *  actions and anything someone taps to act use `text` (or the accent): never grey. */
-    textSecondary: '#3F4D43',
-    textTertiary: '#56635A',
-    /** Decorative marks only (a separator, an "off" dot), never text someone has to read. */
-    faint: '#A9AF9F',
-    /** Ink green: the dark blocks (emergency card, send, selected chip). Paper on it. */
-    ink: '#1D2B22',
-    onInk: '#EEEFE8',
-    /** Blaze orange: the one primary action, active tab, progress. Works as fill (white text) and as text on paper. */
-    accent: '#C2410C',
-    accentSoft: '#F4D9C2',
-    onAccent: '#FFFFFF',
-    /** Sage: ok / ready. */
-    success: '#5E7A5A',
-    successSoft: '#DCE4D5',
-    warning: '#A15C07',
-    warningSoft: '#F3E3C4',
-    danger: '#B42318',
-    dangerSoft: '#F4D5CF',
-    /** Official warning levels (alerts): the meteorological yellow / orange / red. Fill a level mark or chip with the
-     *  colour and write on it in `onLevel`; the soft ones tint a row. */
-    levelYellow: '#F5C518',
-    levelYellowSoft: '#F5EBC4',
-    levelOrange: '#F08A1C',
-    levelOrangeSoft: '#F6DFC4',
-    levelRed: '#EF5350',
-    levelRedSoft: '#F6D6D2',
-    onLevel: '#1D2B22',
-    /** The user's position on the map (puck + compass beam: scripts/maps/make-beam.py). */
-    location: '#2563EB',
-    /** The map's ground behind the tiles. */
-    mapBg: '#E4E7DC',
-    /** The reader's optional paper page (dark text on cream); the same cream is in ZimWebView's paper CSS. */
-    paper: '#F2E6CE',
-    /** A speed limit sign: white, red ring, black figures, like the real one. */
-    signFace: '#FFFFFF',
-    signRing: '#D93D42',
-    signText: '#18171B',
-    overlay: 'rgba(29,43,34,0.45)',
-    shadow: 'rgba(29,43,34,0.18)',
+    medicine: '#B42318',
+    survival: '#8F5206',
+    education: '#3B5BDB',
+    diy: '#0F766E',
+    agriculture: '#46720E',
+    computing: '#6D3FD6',
+    reference: '#1D6FB8',
+    maps: '#2B7355',
+    ai: '#14284B',
+    courses: '#3B5BDB',
+    neutral: '#506079',
+  },
+  dark: {
+    medicine: '#FF8A7D',
+    survival: '#E9B45C',
+    education: '#9DB0FF',
+    diy: '#5FD0C5',
+    agriculture: '#A9D46A',
+    computing: '#BFA3FF',
+    reference: '#7DBDF5',
+    maps: '#7CC79A',
+    ai: '#EAF1F2',
+    courses: '#9DB0FF',
+    neutral: '#A9BBC0',
   },
 } as const;
 
-export type ColorScheme = keyof typeof palette;
-export type ColorToken = keyof (typeof palette)['light'];
-export type Colors = { [K in ColorToken]: string };
-
-/** Category hues: icon strokes and subtle tints only, never large fills. Tuned to read on paper. */
-export const hues = {
-  medicine: '#B42318',
-  survival: '#A15C07',
-  education: '#3B5BDB',
-  diy: '#0F766E',
-  agriculture: '#4D7C0F',
-  computing: '#6D3FD6',
-  reference: '#1D6FB8',
-  maps: '#2F7D5B',
-  ai: '#1D2B22',
-  courses: '#3B5BDB',
-  neutral: '#56635A',
-} as const;
-
-export type Hue = keyof typeof hues;
+export type Hue = keyof (typeof hues)['light'];
 
 /** Hue at 16% opacity, for tint backgrounds. */
 export function tint(hex: string): string {

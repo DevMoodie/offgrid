@@ -5,7 +5,7 @@ tags: [smoke, onboarding]
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: "Tu kit para cuando no haya internet"
+    visible: "Sin internet. Y aun así, respuestas."
     timeout: 20000
 - takeScreenshot: 01-welcome
 - tapOn: { id: "onboarding-start" }

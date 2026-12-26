@@ -66,7 +66,6 @@ Key terms: download "Laden" (short form; "Herunterladen" is too long for buttons
 | common:status.queued | Queued | In Warteschlange | Long status chip. "Wartet" is shorter. |
 | common:tabs.home | Home | Start | Tab label. "Übersicht" is an alternative. |
 | common:tabs.assistant | Assistant | Assistent | Tab label. Probably fits, but please confirm. |
-| home:onboarding.welcomeTitle | Your kit for when the internet is gone | Dein Kit für die Zeit ohne Internet | Is "Kit" natural German here? |
 | home:ready.kitAttention_one | {{count}} item expires soon | {{count}} Artikel läuft bald ab | "Artikel" for kit items. "Gegenstand" is the alternative. |
 | updates:blocked_one | One update doesn't fit unless the version you have is deleted first… | Ein Update passt nur, wenn du vorher deine aktuelle Version löschst… | A meaning-preserving rephrase. Please check that it reads clearly. |
 | library:starters.shelter | Shelter | Unterschlupf | A search starter for survival content, so "Unterschlupf" rather than "Notunterkunft". |

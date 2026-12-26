@@ -14,7 +14,7 @@ can pick up without re-deriving anything.
 - **Alerts server**: Offgrid's own Firebase project `offgrid-58547` (`europe-west1`), deployed 2026-12-19, healthy;
   iPhone push confirmed end to end. Android push (FCM) untested.
 - **Country packages**: built and hosted on `DevMoodie/offgrid`'s releases (237 routing packs, 258 maps).
-- **Look and languages**: the Trail look (`docs/STYLE_GUIDE.md`); interface in 12 languages.
+- **Look and languages**: light "Chart" and dark "Night" themes (`docs/STYLE_GUIDE.md`); interface in 12 languages.
 - Checks: `npm test`, `tsc` and lint clean, i18n keys complete; the pre-commit hook runs them.
 
 | Area | Plan / doc |
@@ -36,7 +36,7 @@ can pick up without re-deriving anything.
 - GPL-3.0-or-later (libkiwix). Public repo `DevMoodie/offgrid`.
 - Name "Offgrid" (store name "Offgrid: Offline Survival Kit"), bundle id and package `com.deenod.offgrid`,
   iOS 16.4+ / Android 8+. $3.99 one time on both stores; no accounts, ads or analytics.
-- Light-only "Trail" look (`docs/STYLE_GUIDE.md`).
+- Light and dark themes, following the phone or fixed in Settings (`docs/STYLE_GUIDE.md`).
 - Maps: prebuilt country packages, in-app extraction from the Protomaps daily build as fallback.
 - AI: Apple Foundation Models (iOS) + downloadable GGUF via llama.rn (both platforms).
 - Health features on for both platforms: the Play account is an organization's (`docs/ANDROID_PLAY.md`).
@@ -133,6 +133,24 @@ can pick up without re-deriving anything.
 Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
+
+### 2026-12-25 — Light and dark themes, and a welcome step that answers questions
+
+- **Themes** (owner's pick from three palettes): light "Chart" and dark "Night" replace the light-only Trail. The phone's
+  setting picks one; Settings › Appearance (Automatic, Light, Dark) fixes it. Calling emergency services has its own red
+  (`call`), no longer the accent. New tokens: `panel`, `call`, `mapRoad`/`mapWater`/`mapLine`, `onLocation`. Hues come
+  by name, one set per theme. Splash in both; CarPlay and Android Auto take the same colours by day and night.
+- **Welcome step**: four questions (hospital, burn, water, family) that open one after another every 4.5 s, each with a
+  glimpse of the answer, looping until someone taps one; no movement with Reduce Motion or a screen reader. The burn and
+  water advice matches the guide's cards. The language chips moved behind a button at the top.
+- **App icons** in the new colours: the main one in Chart, the alternate (`assets/night.icon`) in Night.
+- **Website** in the light palette, with the tent as its favicon. **Store headers** and the Play feature graphics and
+  icon redrawn; `scripts/store-artwork.py` draws A in Chart and B in Night.
+- **Not redone**: the store screenshots (and `a-paper/search.png`) and the README art still show the green app. They need
+  new captures of the app (`docs/store/artwork/README.md`), then `python3 scripts/store-artwork.py [--lang all]`.
+- Released as 1.1.0 (build 3 on both). **Nobody has looked at it running**: checked by types, lint, unit tests, contrast
+  figures and the release builds only (owner's call: no simulators). Look at both themes on a phone first.
+- The new texts in the ten languages besides English and Spanish are machine-translated.
 
 ### 2026-12-24 — Google Play is live: the site and the README say so
 

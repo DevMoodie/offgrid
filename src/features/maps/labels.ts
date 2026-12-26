@@ -48,18 +48,18 @@ import {
 
 import { formatDistance } from '@/lib/format';
 import type { MeasurementSystem } from '@/lib/units';
-import { hues } from '@/theme';
+import type { Hue } from '@/theme';
 
 import { EMERGENCY_KINDS, type EmergencyCategory, type EmergencyKind } from './emergency-core';
 import { bearingDegrees, compassSector, type LatLon } from './geo';
 
-export const CATEGORY_COLORS: Record<EmergencyCategory, string> = {
-  health: hues.medicine,
+export const CATEGORY_HUES: Record<EmergencyCategory, Hue> = {
+  health: 'medicine',
   // Not blue: next to water's blue (and the user's blue dot) the two were one colour on the map.
-  security: hues.computing,
-  water: hues.reference,
-  supplies: hues.agriculture,
-  official: hues.neutral,
+  security: 'computing',
+  water: 'reference',
+  supplies: 'agriculture',
+  official: 'neutral',
 };
 
 export const CATEGORY_ICONS: Record<EmergencyCategory, LucideIcon> = {
@@ -149,8 +149,8 @@ export function kindIcon(kind: string | null | undefined, layer?: string): Lucid
   return (kind && POI_ICONS[kind]) || MapPin;
 }
 
-export function kindColor(kind: string | null | undefined): string {
-  return isEmergencyKind(kind) ? CATEGORY_COLORS[EMERGENCY_KINDS[kind]] : hues.maps;
+export function kindHue(kind: string | null | undefined): Hue {
+  return isEmergencyKind(kind) ? CATEGORY_HUES[EMERGENCY_KINDS[kind]] : 'maps';
 }
 
 /** maps:kind.<kind>, or a generic "Place" for the hundreds of POI kinds without a label. */

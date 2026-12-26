@@ -24,7 +24,7 @@ import { formatLatLon, formatUtm, toUtm, type LatLon } from './geo';
 import { startGuidance } from './guidance';
 import { usePlaceIndex } from './places';
 import { getRegion, regionName } from './regions';
-import { CATEGORY_COLORS, CATEGORY_ICONS, distanceWithDirection, kindIcon, kindLabel } from './labels';
+import { CATEGORY_HUES, CATEGORY_ICONS, distanceWithDirection, kindIcon, kindLabel } from './labels';
 import { shareLocation } from './share-location';
 import { showPlace, useMapUi } from './store';
 import { useMapItems } from './useMapSources';
@@ -270,7 +270,7 @@ export function EmergencyList({ beside, located = true }: { beside?: boolean; lo
                   key={p.osmId}
                   testID="emergency-place"
                   style={p.osmId === selectedId ? { backgroundColor: colors.accentSoft } : undefined}
-                  leading={<IconBadge icon={kindIcon(p.kind, 'poi')} color={CATEGORY_COLORS[p.category]} />}
+                  leading={<IconBadge icon={kindIcon(p.kind, 'poi')} hue={CATEGORY_HUES[p.category]} />}
                   title={p.name ?? kindLabel(t, p.kind)}
                   subtitle={subtitle(p)}
                   onPress={() => open(p)}

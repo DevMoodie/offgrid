@@ -166,11 +166,11 @@ function MapTile({ title, detail, style }: { title: string; detail: string; styl
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         <Svg width="100%" height="100%" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice">
           {MAP_LINES.map((d) => (
-            <Path key={d} d={d} fill="none" stroke={colors.outline} strokeWidth={1.2} />
+            <Path key={d} d={d} fill="none" stroke={colors.mapLine} strokeWidth={1.2} />
           ))}
-          <Path d="M-10 118 C80 96 140 128 220 92 S330 60 380 70" fill="none" stroke={colors.paper} strokeWidth={7} strokeLinecap="round" />
+          <Path d="M-10 118 C80 96 140 128 220 92 S330 60 380 70" fill="none" stroke={colors.mapRoad} strokeWidth={7} strokeLinecap="round" />
           <Circle cx={212} cy={95} r={11} fill={colors.location} fillOpacity={0.18} />
-          <Circle cx={212} cy={95} r={6} fill={colors.location} stroke={colors.paper} strokeWidth={2.5} />
+          <Circle cx={212} cy={95} r={6} fill={colors.location} stroke={colors.onLocation} strokeWidth={2.5} />
         </Svg>
       </View>
       <View style={{ gap: 2, maxWidth: '72%' }}>
@@ -302,29 +302,29 @@ export default function HomeScreen() {
 
   const map = (style?: StyleProp<ViewStyle>) => <MapTile title={mapItem?.title ?? t('ready.mapAny')} detail={mapItem?.detail ?? ''} style={style} />;
   const call = (
-    <Tile testID="home-call" accessibilityLabel={callA11y} onPress={() => callPhones(number)} background={colors.accent} style={styles.call}>
-      <Text variant="overline" tint={colors.onAccent} style={{ opacity: 0.85 }} numberOfLines={2}>
+    <Tile testID="home-call" accessibilityLabel={callA11y} onPress={() => callPhones(number)} background={colors.call} style={styles.call}>
+      <Text variant="overline" tint={colors.onCall} style={{ opacity: 0.85 }} numberOfLines={2}>
         {onPad ? t('crisis.number') : callLabel}
       </Text>
       <View style={{ gap: space.sm }}>
-        <Text tint={colors.onAccent} style={styles.callNumber} numberOfLines={1} adjustsFontSizeToFit>
+        <Text tint={colors.onCall} style={styles.callNumber} numberOfLines={1} adjustsFontSizeToFit>
           {number}
         </Text>
         {onPad ? (
           <View>
-            <Text variant="footnote" color="onAccent">
+            <Text variant="footnote" color="onCall">
               {t(here ? 'crisis.fromPhonePosition' : 'crisis.fromPhone')}
             </Text>
             {here ? (
-              <Text variant="headline" color="onAccent" tabular numberOfLines={1} adjustsFontSizeToFit testID="home-position">
+              <Text variant="headline" color="onCall" tabular numberOfLines={1} adjustsFontSizeToFit testID="home-position">
                 {formatLatLon(here.lat, here.lon)}
               </Text>
             ) : null}
           </View>
         ) : (
           <Row gap={6}>
-            <Phone size={16} color={colors.onAccent} strokeWidth={2.2} />
-            <Text variant="headline" color="onAccent">
+            <Phone size={16} color={colors.onCall} strokeWidth={2.2} />
+            <Text variant="headline" color="onCall">
               {t('crisis.callPill')}
             </Text>
           </Row>

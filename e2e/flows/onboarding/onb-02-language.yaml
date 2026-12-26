@@ -7,15 +7,17 @@ tags: [full, onboarding]
 - extendedWaitUntil:
     visible: { id: "onboarding-start" }
     timeout: 20000
-- tapOn: "English"
-- assertVisible: "Your kit for when the internet is gone"
+- tapOn: { id: "onboarding-language" }
+- tapOn: { id: "language-en" }
+- assertVisible: "No internet. You still get answers."
 - assertVisible: "Get started"
 - takeScreenshot: 01-english
-- tapOn: "Español"
-- assertVisible: "Tu kit para cuando no haya internet"
+- tapOn: { id: "onboarding-language" }
+- tapOn: { id: "language-es" }
+- assertVisible: "Sin internet. Y aun así, respuestas."
 - runFlow: ../../subflows/finish-onboarding.yaml
 - tapOn: { id: "open-settings" }
 - scrollUntilVisible:
     element: "Revisar descargas recomendadas"
 - tapOn: "Revisar descargas recomendadas"
-- assertVisible: "Tu kit para cuando no haya internet"
+- assertVisible: "Sin internet. Y aun así, respuestas."

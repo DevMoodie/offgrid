@@ -21,9 +21,8 @@ import MapLibre
 import UIKit
 
 /**
- * The phone's map colours ("Trail", src/theme/tokens.ts and the Maps tab's layers): keep them in step. By day they
- * are the phone's; at night (the car's dark mode) the same marks on the dark map, the orange one step brighter
- * (Tailwind's orange-600): 4.1:1 against the ink ground, where the day orange has 2.8:1.
+ * The phone's map colours (src/theme/tokens.ts and the Maps tab's layers): keep them in step. By day the light
+ * palette ("Chart"), at night (the car's dark mode) the dark one ("Night").
  */
 enum CarColors {
   static func hex(_ rgb: UInt32, _ alpha: CGFloat = 1) -> UIColor {
@@ -32,20 +31,20 @@ enum CarColors {
   static func dayNight(_ day: UInt32, _ night: UInt32) -> UIColor {
     UIColor { $0.userInterfaceStyle == .dark ? hex(night) : hex(day) }
   }
-  /** Blaze orange (`accent`): the route, the destination, the maneuver symbol's tile. */
-  static let accent = dayNight(0xC2410C, 0xEA580C)
-  /** The casing around what is drawn on the map: the phone's `surface` by day, `ink` at night. */
-  static let casing = dayNight(0xE1E4D9, 0x1D2B22)
-  /** Ink green (`ink`): the maneuver panel, day and night, like the phone's banner beside the map. */
-  static let ink = hex(0x1D2B22)
+  /** `accent`: the route, the destination, the maneuver symbol's tile. */
+  static let accent = dayNight(0xA3155F, 0x8ED8E8)
+  /** The casing around what is drawn on the map: the phone's `surface`. */
+  static let casing = dayNight(0xDFE7EF, 0x1C292F)
+  /** Navy (the light palette's `panel`): the maneuver panel, day and night, like the phone's banner beside the map. */
+  static let ink = hex(0x14284B)
   /** `onAccent`: the maneuver symbol on its tile, the arrow's edge. */
   static let onAccent = hex(0xFFFFFF)
   /** The user's position (`location`: puck and arrow). */
-  static let location = hex(0x2563EB)
+  static let location = hex(0x1D4ED8)
   /** The arrow with a rough or lost fix (`textTertiary`, as FollowArrow draws it). */
-  static let weak = hex(0x56635A)
-  /** The map's ground until JS sends the style: the phone's `mapBg` by day, `ink` at night (carplay.ts). */
-  static func mapBackground(_ traits: UITraitCollection) -> String { traits.userInterfaceStyle == .dark ? "#1D2B22" : "#E4E7DC" }
+  static let weak = hex(0x506079)
+  /** The map's ground until JS sends the style: the phone's `mapBg` (carplay.ts). */
+  static func mapBackground(_ traits: UITraitCollection) -> String { traits.userInterfaceStyle == .dark ? "#18262B" : "#F3ECD2" }
 }
 
 final class CarMapViewController: UIViewController, MLNMapViewDelegate {

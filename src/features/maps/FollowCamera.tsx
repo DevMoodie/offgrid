@@ -126,7 +126,7 @@ export function FollowArrow({ x, y, rotation }: { x: number; y: number; rotation
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[styles.arrow, { left: x - ARROW / 2, top: y - ARROW / 2, shadowColor: colors.shadow }, turning]}>
-      <Navigation2 size={ARROW} color={colors.onAccent} fill={weak ? colors.textTertiary : colors.location} strokeWidth={1.6} />
+      <Navigation2 size={ARROW} color={colors.onLocation} fill={weak ? colors.textTertiary : colors.location} strokeWidth={1.6} />
     </Animated.View>
   );
 }

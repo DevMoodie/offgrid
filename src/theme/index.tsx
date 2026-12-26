@@ -1,3 +1,5 @@
+import { useColorScheme } from 'react-native';
+
 import { hues, palette, tint, type ColorScheme, type Colors, type Hue } from './tokens';
 
 export * from './tokens';
@@ -8,13 +10,15 @@ export type Theme = {
   hue: (h: Hue) => { fg: string; bg: string };
 };
 
-const THEME: Theme = {
-  scheme: 'light',
-  colors: palette.light,
-  hue: (h) => ({ fg: hues[h], bg: tint(hues[h]) }),
-};
+const themeFor = (scheme: ColorScheme): Theme => ({
+  scheme,
+  colors: palette[scheme],
+  hue: (h) => ({ fg: hues[scheme][h], bg: tint(hues[scheme][h]) }),
+});
 
-/** The app is light only: one fixed theme (kept as a hook so screens don't care). */
+const THEMES = { light: themeFor('light'), dark: themeFor('dark') };
+
+/** The theme on screen: the phone's, or the one chosen in Settings (React Native's override, app/_layout.tsx). */
 export function useTheme(): Theme {
-  return THEME;
+  return THEMES[useColorScheme() === 'dark' ? 'dark' : 'light'];
 }

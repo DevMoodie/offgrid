@@ -33,7 +33,7 @@ import { GuidancePanel } from '@/features/maps/GuidancePanel';
 import { HeadingBeam } from '@/features/maps/HeadingBeam';
 import { fitBox } from '@/features/maps/geo';
 import { useGuidance } from '@/features/maps/guidance';
-import { CATEGORY_COLORS } from '@/features/maps/labels';
+import { CATEGORY_HUES } from '@/features/maps/labels';
 import { CREDIT_MS, MapCredit } from '@/features/maps/MapCredit';
 import { MapFab } from '@/features/maps/MapFab';
 import { markersGeoJSON, useMarkers } from '@/features/maps/markers';
@@ -50,7 +50,7 @@ import { nearestStreet, tappedPlace, type TapFeature } from '@/features/maps/tap
 import { mapFileVersion, useMapItems } from '@/features/maps/useMapSources';
 import { useWindowLayout } from '@/lib/window';
 import { useSettings } from '@/stores/settings';
-import { hues, radius, space, useTheme } from '@/theme';
+import { radius, space, useTheme, type Theme } from '@/theme';
 
 /** Emergency points are drawn from this zoom on (fewer would be a cloud of dots). */
 const POI_MIN_ZOOM = 11;
@@ -64,18 +64,18 @@ const FLY_MS = 1200;
 /** Navigating, the map looked around by hand goes back to following the user after this long untouched. */
 const RECENTER_MS = 12_000;
 /** An emergency point's category colour: its dot and its name, so the name says what it is. */
-const CATEGORY_COLOR: NonNullable<CircleLayerSpecification['paint']>['circle-color'] = [
+const categoryColors = (hue: Theme['hue']): NonNullable<CircleLayerSpecification['paint']>['circle-color'] => [
   'match',
   ['get', 'category'],
   'health',
-  CATEGORY_COLORS.health,
+  hue(CATEGORY_HUES.health).fg,
   'security',
-  CATEGORY_COLORS.security,
+  hue(CATEGORY_HUES.security).fg,
   'water',
-  CATEGORY_COLORS.water,
+  hue(CATEGORY_HUES.water).fg,
   'supplies',
-  CATEGORY_COLORS.supplies,
-  CATEGORY_COLORS.official,
+  hue(CATEGORY_HUES.supplies).fg,
+  hue(CATEGORY_HUES.official).fg,
 ];
 
 /** The basemap's style layers a tap reads, by kind (style.ts names them "<source>:<protomaps layer>"). */
@@ -103,7 +103,8 @@ function safe<A extends unknown[]>(fn: (...args: A) => void) {
 
 export default function MapScreen() {
   const { t, i18n } = useTranslation('maps');
-  const { scheme, colors } = useTheme();
+  const { scheme, colors, hue } = useTheme();
+  const categoryColor = categoryColors(hue);
   const insets = useSafeAreaInsets();
   const { rail, columns, pane, tableTop } = useWindowLayout();
   const { all, regions } = useMapItems();
@@ -708,7 +709,7 @@ export default function MapScreen() {
               id="emergency-dot"
               paint={{
                 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 15, 7],
-                'circle-color': CATEGORY_COLOR,
+                'circle-color': categoryColor,
                 'circle-stroke-color': colors.surface,
                 'circle-stroke-width': 2,
               }}
@@ -728,7 +729,7 @@ export default function MapScreen() {
                 'text-justify': 'auto',
                 'text-optional': true,
               }}
-              paint={{ 'text-color': CATEGORY_COLOR, 'text-halo-color': colors.surface, 'text-halo-width': 1.4 }}
+              paint={{ 'text-color': categoryColor, 'text-halo-color': colors.surface, 'text-halo-width': 1.4 }}
             />
           </GeoJSONSource>
           <GeoJSONSource id="route" data={routeData}>
@@ -810,8 +811,8 @@ export default function MapScreen() {
               testID="map-emergency"
               accessibilityLabel={t('controls.emergency')}
               onPress={() => router.push('/maps/emergency')}
-              style={{ backgroundColor: colors.danger, borderColor: colors.danger }}>
-              <Text variant="footnote" weight="800" color="onAccent" style={styles.sos}>
+              style={{ backgroundColor: colors.call, borderColor: colors.call }}>
+              <Text variant="footnote" weight="800" color="onCall" style={styles.sos}>
                 SOS
               </Text>
             </MapFab>
@@ -830,7 +831,7 @@ export default function MapScreen() {
               accessibilityLabel={t('controls.north')}
               onPress={north}>
               <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-                <Navigation2 size={21} color={hues.medicine} fill={hues.medicine} strokeWidth={1.5} />
+                <Navigation2 size={21} color={hue('medicine').fg} fill={hue('medicine').fg} strokeWidth={1.5} />
               </View>
             </MapFab>
           ) : null}
@@ -843,7 +844,7 @@ export default function MapScreen() {
               onPress={() => setNorthUp(!northUp)}
               style={northUp ? { borderColor: colors.accent, borderWidth: 2 } : undefined}>
               <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-                <Navigation2 size={21} color={hues.medicine} fill={hues.medicine} strokeWidth={1.5} />
+                <Navigation2 size={21} color={hue('medicine').fg} fill={hue('medicine').fg} strokeWidth={1.5} />
               </View>
             </MapFab>
           ) : null}

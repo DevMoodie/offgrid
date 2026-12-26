@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ListGroup, ListRow, Screen, SectionHeader, Switch, Text } from '@/components/ui';
 import { EMERGENCY_CATEGORIES } from '@/features/maps/emergency-core';
-import { CATEGORY_COLORS } from '@/features/maps/labels';
+import { CATEGORY_HUES } from '@/features/maps/labels';
 import { PointDot } from '@/features/maps/PointDot';
 import { useSettings } from '@/stores/settings';
 import { space } from '@/theme';
@@ -35,7 +35,7 @@ export default function PointsSheet() {
             <ListRow
               key={c}
               testID={`points-${c}`}
-              leading={<PointDot color={CATEGORY_COLORS[c]} size={18} />}
+              leading={<PointDot hue={CATEGORY_HUES[c]} size={18} />}
               title={t(`emergency.category.${c}`)}
               subtitle={t(`points.kinds.${c}`)}
               subtitleLines={3}

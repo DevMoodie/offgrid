@@ -1,14 +1,21 @@
 {
   "continue": "Devam et",
   "onboarding": {
-    "welcomeTitle": "İnternet kesildiğinde yanınızdaki kit",
-    "welcomeBody": "Ağ günlerce veya aylarca çökse bile telefonunuz nerede olduğunuzu, bir yarayı nasıl tedavi edeceğinizi ve nerede su bulacağınızı bilmeye devam eder. Çevrimiçiyken bugün hazırlayın.",
-    "welcomeBodyNoHealth": "Ağ günlerce veya aylarca çökse bile telefonunuz nerede olduğunuzu, bir yere nasıl gideceğinizi ve nerede su bulacağınızı bilmeye devam eder. Çevrimiçiyken bugün hazırlayın.",
-    "pointMaps": "Ülkenizin haritası; rotalar, hastaneler, eczaneler ve içme suyu noktalarıyla",
-    "pointGuides": "İlk yardım, ilaç ve hayatta kalma rehberleri ile Wikipedia",
-    "pointGuidesNoHealth": "Hayatta kalma, kendin yap ve yetiştiricilik rehberleri ile Wikipedia",
-    "pointAi": "İnternetsiz yanıt veren bir asistan",
-    "pointPlan": "Aile planınız ve acil durum çantanız",
+    "welcomeTitle": "İnternet yok. Yanıtlar yine var.",
+    "q": {
+      "map": "En yakın hastane nerede?",
+      "burn": "Yanığa ne yapmalıyım?",
+      "water": "Bu su içilir mi?",
+      "family": "Ailem nerede buluşacak?"
+    },
+    "burn1": "20 dakika suyla soğutun",
+    "burn2": "Yüzükleri ve sıkan her şeyi çıkarın",
+    "burn3": "Temiz bir bezle sıkmadan örtün",
+    "waterAsk": "Nehir suyu içebilir miyim?",
+    "waterAnswer": "Bu hâliyle hayır. 1 dakika, yüksek dağlarda 3 dakika kaynatın.",
+    "plan1": "Okul kapısında buluşma",
+    "plan2": "Üç günlük su",
+    "plan3": "El feneri ve radyo",
     "appLanguage": "Dil",
     "start": "Başla",
     "countryTitle": "Nerede yaşıyorsunuz?",
@@ -53,8 +60,7 @@
     "planBody": "Buluşma noktası, kişiler ve sağlık bilgileri; şebeke olmasa bile elinizin altında.",
     "planBodyNoHealth": "Buluşma noktası, kişiler ve önemli numaralar; şebeke olmasa bile elinizin altında.",
     "finish": "Offgrid'e git",
-    "stepOf": "Adım {{n}} / {{total}}",
-    "tagline": "Çevrimdışı hayatta kalma kiti"
+    "stepOf": "Adım {{n}} / {{total}}"
   },
   "network": {
     "online": "Çevrimiçi",

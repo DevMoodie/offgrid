@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { IconBadge, ListGroup, ListRow, Screen, SearchField, SectionHeader, Text } from '@/components/ui';
 import { useItems } from '@/features/content/items';
 import { distanceMeters, formatLatLon, formatUtm, parseCoordinates, toUtm, type LatLon } from '@/features/maps/geo';
-import { distanceWithDirection, kindColor, kindIcon, kindLabel } from '@/features/maps/labels';
+import { distanceWithDirection, kindHue, kindIcon, kindLabel } from '@/features/maps/labels';
 import { useMarkers } from '@/features/maps/markers';
 import { foldEszett, localizedName, normalizeName } from '@/features/maps/places-core';
 import { usePreparingCountries } from '@/features/maps/countries';
@@ -172,7 +172,7 @@ export default function SearchSheet() {
                 <ListRow
                   key={r.id}
                   testID="search-result"
-                  leading={<IconBadge icon={kindIcon(r.kind, r.layer)} color={kindColor(r.kind)} />}
+                  leading={<IconBadge icon={kindIcon(r.kind, r.layer)} hue={kindHue(r.kind)} />}
                   title={name}
                   subtitle={[kindLabel(t, r.kind), native, r.context, away(r)].filter(Boolean).join(' · ')}
                   onPress={() =>
@@ -199,7 +199,7 @@ export default function SearchSheet() {
               <ListRow
                 key={r.id}
                 testID="search-recent"
-                leading={<IconBadge icon={kindIcon(r.kind, r.layer ?? undefined)} color={kindColor(r.kind)} />}
+                leading={<IconBadge icon={kindIcon(r.kind, r.layer ?? undefined)} hue={kindHue(r.kind)} />}
                 title={r.name}
                 subtitle={[r.kind ? kindLabel(t, r.kind) : null, r.context, away(r)].filter(Boolean).join(' · ')}
                 onPress={() => go({ name: r.name, nativeName: r.nativeName, lat: r.lat, lon: r.lon, kind: r.kind, layer: r.layer, context: r.context })}

@@ -180,7 +180,7 @@ export default function CourseScreen() {
                       accessibilityLabel={done ? t('markUndone') : t('markDone')}>
                       {done ? (
                         <View style={[styles.check, { backgroundColor: h.fg }]}>
-                          <Check size={14} color="#fff" strokeWidth={3} />
+                          <Check size={14} color={colors.bg} strokeWidth={3} />
                         </View>
                       ) : (
                         <Circle size={24} color={colors.border} strokeWidth={2} />

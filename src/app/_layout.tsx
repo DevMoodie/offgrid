@@ -1,12 +1,13 @@
 import { directionReload } from '@/i18n';
 
-import { DefaultTheme, router, Stack, ThemeProvider, useNavigationContainerRef, type ErrorBoundaryProps } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, useNavigationContainerRef, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { AlertTriangle } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Appearance, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { setNavigatorReadyCheck, whenNavigatorReady } from '@/components/navigation';
@@ -50,7 +51,8 @@ export default function RootLayout() {
 }
 
 function App() {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
+  const appearance = useSettings((s) => s.appearance);
   const { t } = useTranslation();
   const navigation = useNavigationContainerRef();
   // First run: setup opens under a plain cover, so Home never shows before it. The splash screen alone doesn't do it:
@@ -76,7 +78,14 @@ function App() {
     });
   }, [navigation]);
 
-  const base = DefaultTheme;
+  // React Native's override reaches the native parts too (keyboard, alerts, sheets), and useTheme() reads it back.
+  useEffect(() => Appearance.setColorScheme(appearance), [appearance]);
+  // The window behind the app (seen while it rotates or resizes): app.json can only give it the light one.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(colors.bg).catch(() => {});
+  }, [colors.bg]);
+
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const navTheme = {
     ...base,
     colors: { ...base.colors, background: colors.bg, card: colors.bg, text: colors.text, border: colors.border, primary: colors.accent },
@@ -126,7 +135,7 @@ function App() {
         {covered ? <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} /> : null}
         <FoldProbe />
         <ToastHost />
-        <StatusBar style="dark" />
+        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       </ThemeProvider>
     </GestureHandlerRootView>
   );

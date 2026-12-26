@@ -113,8 +113,9 @@ docs/               the docs above + screenshots/ + store/
   content only through `features/content/items.ts` (one exception: ZIM id migration in
   `library/register.ts` rewrites rows directly). Details in ARCHITECTURE.md.
 - **UI.** Use `src/components/ui` and theme tokens; never hard-code colors, sizes or radii.
-  The app is **light only** with one palette (the "Trail" look: paper ground, ink green, one blaze-orange accent,
-  rounded tiles, Space Grotesk + uppercase IBM Plex Mono labels; `docs/STYLE_GUIDE.md`). Don't add dark-mode branches.
+  Two palettes on the same shapes: light "Chart" and dark "Night" (rounded tiles, Space Grotesk + uppercase IBM Plex
+  Mono labels; `docs/STYLE_GUIDE.md`). The phone's setting picks one unless Settings › Appearance does. Colours come from
+  `useTheme()`, so a screen needs no branch on `scheme`; add a token to both palettes instead.
   Tab roots draw their title with `<Screen title=…>` + `largeTitle()` and clear the status bar themselves (the
   tab screens start at the window top and end above the floating tab bar). Screens with their own `ScrollView`/`FlatList`
   spread `layout.column` into the content style (720 pt centred column on iPad). Side bar, two columns and folding phones:

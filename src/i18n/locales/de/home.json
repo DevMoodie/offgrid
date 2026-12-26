@@ -1,14 +1,21 @@
 {
   "continue": "Weiter",
   "onboarding": {
-    "welcomeTitle": "Dein Kit für die Zeit ohne Internet",
-    "welcomeBody": "Fällt das Netz für Tage oder Monate aus, weiß dein Telefon trotzdem, wo du bist, wie man eine Wunde versorgt und wo es Wasser gibt. Mach es heute bereit, solange du online bist.",
-    "welcomeBodyNoHealth": "Fällt das Netz für Tage oder Monate aus, weiß dein Telefon trotzdem, wo du bist, wie du hinkommst und wo es Wasser gibt. Mach es heute bereit, solange du online bist.",
-    "pointMaps": "Die Karte deines Landes mit Routen, Krankenhäusern, Apotheken und Trinkwasser",
-    "pointGuides": "Ratgeber zu Erster Hilfe, Medizin und Überleben, dazu Wikipedia",
-    "pointGuidesNoHealth": "Ratgeber zu Überleben, Heimwerken und Anbau, dazu Wikipedia",
-    "pointAi": "Ein Assistent, der ohne Internet antwortet",
-    "pointPlan": "Dein Familienplan und dein Notfallrucksack",
+    "welcomeTitle": "Kein Internet. Trotzdem Antworten.",
+    "q": {
+      "map": "Wo ist das nächste Krankenhaus?",
+      "burn": "Wie behandle ich eine Verbrennung?",
+      "water": "Kann man dieses Wasser trinken?",
+      "family": "Wo trifft sich meine Familie?"
+    },
+    "burn1": "20 Minuten mit Wasser kühlen",
+    "burn2": "Ringe und alles Enge abnehmen",
+    "burn3": "Locker mit einem sauberen Tuch abdecken",
+    "waterAsk": "Kann ich Flusswasser trinken?",
+    "waterAnswer": "Nicht so, wie es ist. Koche es 1 Minute ab, im Hochgebirge 3.",
+    "plan1": "Treffpunkt am Schultor",
+    "plan2": "Wasser für drei Tage",
+    "plan3": "Taschenlampe und Radio",
     "appLanguage": "Sprache",
     "start": "Los geht’s",
     "countryTitle": "Wo lebst du?",
@@ -53,8 +60,7 @@
     "planBody": "Treffpunkt, Kontakte und medizinische Daten, griffbereit auch ohne Netz.",
     "planBodyNoHealth": "Treffpunkt, Kontakte und wichtige Nummern, griffbereit auch ohne Netz.",
     "finish": "Zu Offgrid",
-    "stepOf": "Schritt {{n}} von {{total}}",
-    "tagline": "Offline-Überlebenskit"
+    "stepOf": "Schritt {{n}} von {{total}}"
   },
   "network": {
     "online": "Online",

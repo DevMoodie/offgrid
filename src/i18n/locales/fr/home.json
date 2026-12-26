@@ -1,14 +1,21 @@
 {
   "continue": "Continuer",
   "onboarding": {
-    "welcomeTitle": "Votre kit pour quand Internet ne marche plus",
-    "welcomeBody": "Si le réseau tombe pendant des jours ou des mois, votre téléphone saura toujours où vous êtes, comment soigner une plaie et où trouver de l’eau. Préparez-le aujourd’hui, pendant que vous êtes en ligne.",
-    "welcomeBodyNoHealth": "Si le réseau tombe pendant des jours ou des mois, votre téléphone saura toujours où vous êtes, comment vous rendre quelque part et où trouver de l’eau. Préparez-le aujourd’hui, pendant que vous êtes en ligne.",
-    "pointMaps": "La carte de votre pays, avec itinéraires, hôpitaux, pharmacies et eau potable",
-    "pointGuides": "Des guides de premiers secours, de médecine et de survie, et Wikipédia",
-    "pointGuidesNoHealth": "Des guides de survie, de bricolage et de jardinage, et Wikipédia",
-    "pointAi": "Un assistant qui répond sans Internet",
-    "pointPlan": "Votre plan familial et votre sac d’urgence",
+    "welcomeTitle": "Pas d’Internet. Des réponses quand même.",
+    "q": {
+      "map": "Où est l’hôpital le plus proche ?",
+      "burn": "Comment soigner une brûlure ?",
+      "water": "Cette eau est-elle potable ?",
+      "family": "Où ma famille se retrouve-t-elle ?"
+    },
+    "burn1": "Refroidissez-la à l’eau pendant 20 minutes",
+    "burn2": "Retirez les bagues et tout ce qui serre",
+    "burn3": "Couvrez-la sans serrer avec un linge propre",
+    "waterAsk": "Puis-je boire l’eau de la rivière ?",
+    "waterAnswer": "Pas telle quelle. Faites-la bouillir 1 minute, ou 3 en haute montagne.",
+    "plan1": "Rendez-vous devant l’école",
+    "plan2": "De l’eau pour trois jours",
+    "plan3": "Lampe torche et radio",
     "appLanguage": "Langue",
     "start": "Commencer",
     "countryTitle": "Où vivez-vous ?",
@@ -54,8 +61,7 @@
     "planBody": "Point de rendez-vous, contacts et informations médicales, à portée de main même sans réseau.",
     "planBodyNoHealth": "Point de rendez-vous, contacts et numéros importants, à portée de main même sans réseau.",
     "finish": "Accéder à Offgrid",
-    "stepOf": "Étape {{n}} sur {{total}}",
-    "tagline": "Kit de survie hors ligne"
+    "stepOf": "Étape {{n}} sur {{total}}"
   },
   "network": {
     "online": "En ligne",

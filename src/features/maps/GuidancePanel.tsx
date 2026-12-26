@@ -135,9 +135,9 @@ export function GuidancePanel({ beside, bottom, top, mapBearing, onHeight, onBan
     />
   );
 
-  // Beside the map the banner is the ink block, read from further away.
+  // Beside the map the banner is the dark panel, read from further away.
   const ink = beside && navigating;
-  const fg = ink ? 'onInk' : undefined;
+  const fg = ink ? 'onPanel' : undefined;
   const arrowBox = ink ? { backgroundColor: colors.accent, borderRadius: radius.lg } : { backgroundColor: colors.accentSoft };
   const arrowColor = ink ? colors.onAccent : colors.accent;
 
@@ -209,7 +209,7 @@ export function GuidancePanel({ beside, bottom, top, mapBearing, onHeight, onBan
 
   if (navigating) {
     const banner = (
-      <Card background={ink ? colors.ink : undefined} style={{ gap: space.sm }} testID="guidance-banner">
+      <Card background={ink ? colors.panel : undefined} style={{ gap: space.sm }} testID="guidance-banner">
         {now}
         {note}
       </Card>

@@ -574,6 +574,8 @@ tags: [full, reader, seeded]     # suite, area, needs (seeded / network)
   | `home-readiness`, `ready-<map\|guides\|wikipedia\|assistant\|plan\|kit>`, `home-downloads`, `home-network`, `home-map`, `home-ask` | Home: the readiness ring tile and the "Tu preparación" rows, downloads card (also while a country is being prepared), connection line, the map tile, the assistant tile |
   | `downloads-summary` | Downloads: the overall progress card (while something is downloading) |
   | `onboarding-start`, `onboarding-next`, `onboarding-download`, `onboarding-finish`, `onboarding-plan`, `onboarding-close` | setup wizard buttons (`onboarding-close` only on a second run) |
+  | `onboarding-language`, `language-<code>` | the welcome step's language button, and the choices it opens (also in Settings) |
+  | `onboarding-q-map`, `-burn`, `-water`, `-family` | the welcome step's questions; tapping one opens it and stops them opening by themselves |
   | `download-allow-cellular`, `downloads-waiting-wifi`, `downloads-allow-cellular-all` | download row: "use mobile data" for this download; Downloads sheet: the "waiting for Wi-Fi" card and its "use mobile data for all" button |
   | `home-updates`, `downloads-updates`, `updates-check`, `updates-checked`, `update-row`, `updates-all`, `updates-blocked` | Content updates: Home's card (urgent ones, online), the Downloads sheet's row to `/updates`; in `/updates`: "Buscar ahora", the last-check line, each update's row, "Actualizar todo", the "doesn't fit" note |
   | `downloads-keep-awake` | Downloads sheet: the "the screen stays on while downloading" note (while something runs or installs; DL-02) |

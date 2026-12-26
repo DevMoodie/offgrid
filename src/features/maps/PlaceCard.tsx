@@ -18,7 +18,7 @@ import { openState } from './hours-core';
 import { policeForce } from './emergency-core';
 import { distanceMeters, formatLatLon, formatUtm, isFreshFix, toUtm, type LatLon } from './geo';
 import { startGuidance } from './guidance';
-import { distanceWithDirection, isEmergencyKind, kindColor, kindIcon, kindLabel } from './labels';
+import { distanceWithDirection, isEmergencyKind, kindHue, kindIcon, kindLabel } from './labels';
 import { addMarker } from './markers';
 import { addressNear } from './places';
 import { parsePhones } from './phone';
@@ -103,7 +103,7 @@ export function PlaceCard({ place, bottom }: { place: SelectedPlace; bottom: num
     <View style={[styles.wrap, { bottom }]} pointerEvents="box-none">
       <Card style={{ gap: space.md }} testID="place-card">
         <Row gap={space.md} align="flex-start">
-          <IconBadge icon={kindIcon(kind, place.layer ?? undefined)} color={kindColor(kind)} />
+          <IconBadge icon={kindIcon(kind, place.layer ?? undefined)} hue={kindHue(kind)} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="headline" numberOfLines={2}>
               {place.name}

@@ -1,6 +1,6 @@
 import * as Device from 'expo-device';
 import { router } from 'expo-router';
-import { BellRing, BookOpen, Check, Map, ShieldCheck, MessageSquareText, Stethoscope, Tent, Users, X, type LucideIcon } from 'lucide-react-native';
+import { BellRing, BookOpen, Check, Globe, Map, ShieldCheck, MessageSquareText, Stethoscope, Tent, Users, X, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -27,13 +27,14 @@ import { countryRegionName } from '@/features/maps/country-maps';
 import { CountryList, deviceCountry } from '@/features/maps/CountryList';
 import { RegionList } from '@/features/maps/RegionList';
 import { guideResources, pickModel, pickWikipedia } from '@/features/onboarding/kit';
+import { Questions } from '@/features/onboarding/Questions';
 import { AlertsDisclaimer } from '@/features/alerts/components';
 import { declineAlerts, enableAlerts, markAlertsOffered } from '@/features/alerts/enable';
 import { useAlertsState } from '@/features/alerts/state';
 import { showToast } from '@/components/Toast';
 import { TentMark } from '@/components/TentMark';
 import { useItems } from '@/features/content/items';
-import type { AppLanguage } from '@/i18n';
+import { LANGUAGE_NAMES, type AppLanguage } from '@/i18n';
 import { formatBytes } from '@/lib/format';
 import { HEALTH_FEATURES } from '@/lib/health';
 import { freeBytes, STORAGE_HEADROOM } from '@/lib/storage';
@@ -123,6 +124,7 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const s = useSettings();
   const [step, setStep] = useState(0);
+  const [pickingLanguage, setPickingLanguage] = useState(false);
   const [country, setCountry] = useState<string | null>(() => s.country ?? deviceCountry());
   const [on, setOn] = useState<Record<Piece, boolean>>({ country: true, guides: true, wikipedia: true, assistant: true });
   const [starting, setStarting] = useState(false);
@@ -161,6 +163,7 @@ export default function OnboardingScreen() {
   }, [refreshSystem]);
 
   const setLanguage = (l: AppLanguage) => {
+    setPickingLanguage(false);
     if (l === s.language) return;
     s.setLanguage(l);
     // Only the first run derives them; later the user's own choice (Settings) stays.
@@ -353,42 +356,30 @@ export default function OnboardingScreen() {
       {step === 0 ? (
         <Animated.View key="s0" entering={FadeInDown.duration(320)} exiting={FadeOutUp.duration(200)} style={styles.flex}>
           <ScrollView contentContainerStyle={styles.content}>
-            <View style={[styles.hero, { backgroundColor: colors.ink }]}>
-              <TentMark size={88} body={colors.onInk} />
-              <Text style={[styles.wordmark, { color: colors.onInk }]} accessibilityLabel={tc('appName')}>
-                offgrid<Text style={[styles.wordmark, { color: colors.accent }]}>.</Text>
-              </Text>
-              <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.7 }}>
-                {t('onboarding.tagline')}
-              </Text>
-            </View>
-            <Text variant="title1">{t('onboarding.welcomeTitle')}</Text>
-            <Text variant="body" color="textSecondary">
-              {HEALTH_FEATURES ? t('onboarding.welcomeBody') : t('onboarding.welcomeBodyNoHealth')}
-            </Text>
-            <View style={styles.points}>
-              {[
-                { icon: Map, hue: 'maps' as Hue, key: 'pointMaps' },
-                HEALTH_FEATURES
-                  ? { icon: Stethoscope, hue: 'medicine' as Hue, key: 'pointGuides' }
-                  : { icon: Tent, hue: 'survival' as Hue, key: 'pointGuidesNoHealth' },
-                { icon: MessageSquareText, hue: 'ai' as Hue, key: 'pointAi' },
-                { icon: Users, hue: 'survival' as Hue, key: 'pointPlan' },
-              ].map((p) => (
-                <View key={p.key} style={[styles.point, { backgroundColor: colors.surface }]}>
-                  <IconBadge icon={p.icon} hue={p.hue} size={36} />
-                  <Text variant="footnote" weight="600">
-                    {t(`onboarding.${p.key}`)}
-                  </Text>
-                </View>
-              ))}
-            </View>
-            <View style={{ gap: space.sm, marginTop: space.md }}>
-              <Text variant="overline" color="textSecondary">
-                {t('onboarding.appLanguage')}
-              </Text>
-              <LanguagePicker value={s.language} onChange={setLanguage} />
-            </View>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <Row gap={space.sm}>
+                <TentMark size={36} />
+                <Text variant="title2" accessibilityLabel={tc('appName')}>
+                  offgrid<Text variant="title2" color="accent">.</Text>
+                </Text>
+              </Row>
+              <PressableScale
+                testID="onboarding-language"
+                haptic="selection"
+                accessibilityRole="button"
+                accessibilityState={{ expanded: pickingLanguage }}
+                accessibilityLabel={`${t('onboarding.appLanguage')}, ${LANGUAGE_NAMES[s.language]}`}
+                onPress={() => setPickingLanguage((v) => !v)}
+                style={[styles.language, { backgroundColor: colors.surface }]}>
+                <Globe size={16} color={colors.text} strokeWidth={2} />
+                <Text variant="footnote" weight="600">
+                  {LANGUAGE_NAMES[s.language]}
+                </Text>
+              </PressableScale>
+            </Row>
+            {pickingLanguage ? <LanguagePicker value={s.language} onChange={setLanguage} /> : null}
+            <Text variant="display">{t('onboarding.welcomeTitle')}</Text>
+            <Questions />
           </ScrollView>
           <Button testID="onboarding-start" title={t('onboarding.start')} size="lg" fullWidth onPress={() => setStep(1)} />
         </Animated.View>
@@ -512,24 +503,24 @@ export default function OnboardingScreen() {
                 badge={kit.modelInstalled ? installedBadge : kit.modelDownloading ? downloadingBadge : undefined}
               />
             </View>
-            <Card style={{ gap: space.xs }} background={colors.ink}>
+            <Card style={{ gap: space.xs }} background={colors.panel}>
               <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.75 }}>
+                <Text variant="overline" tint={colors.onPanel} style={{ opacity: 0.75 }}>
                   {t('onboarding.kit.total')}
                 </Text>
                 {countryPending ? (
-                  <ActivityIndicator color={colors.onInk} />
+                  <ActivityIndicator color={colors.onPanel} />
                 ) : (
-                  <Text tint={colors.onInk} style={styles.total} tabular>
+                  <Text tint={colors.onPanel} style={styles.total} tabular>
                     {formatBytes(kit.total)}
                   </Text>
                 )}
               </Row>
-              <Text variant="footnote" tint={fits ? colors.onInk : colors.accentSoft} style={{ opacity: fits ? 0.75 : 1 }} tabular>
+              <Text variant="footnote" tint={fits ? colors.onPanel : colors.accentOnPanel} style={{ opacity: fits ? 0.75 : 1 }} tabular>
                 {fits ? t('onboarding.free', { size: formatBytes(Math.max(0, kit.free)) }) : t('onboarding.tooBig')}
               </Text>
               {countryFailed ? (
-                <Text variant="footnote" tint={colors.accentSoft}>
+                <Text variant="footnote" tint={colors.accentOnPanel}>
                   {countrySize.status === 'offline' ? t('onboarding.kit.offline') : t('onboarding.kit.sizeFailed')}
                 </Text>
               ) : null}
@@ -642,10 +633,7 @@ const styles = StyleSheet.create({
   close: { marginLeft: 'auto' },
   seg: { flex: 1, height: 4, borderRadius: 2 },
   content: { gap: space.lg, paddingBottom: space.xl },
-  hero: { borderRadius: radius.xl, borderCurve: 'continuous', alignItems: 'center', paddingVertical: space.xxl, gap: space.sm },
-  wordmark: { fontFamily: displayFamily, fontWeight: '700', fontSize: 34, lineHeight: 38, letterSpacing: -1.2 },
-  points: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  point: { flexBasis: '48%', flexGrow: 1, gap: space.sm, padding: space.md, borderRadius: radius.lg, borderCurve: 'continuous' },
+  language: { flexDirection: 'row', alignItems: 'center', gap: space.sm, height: 44, paddingHorizontal: space.md, borderRadius: radius.md, borderCurve: 'continuous' },
   badge: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   total: { fontFamily: displayFamily, fontWeight: '700', fontSize: 30, lineHeight: 34, letterSpacing: -0.8 },
   tick: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },

@@ -1,14 +1,21 @@
 {
   "continue": "Continuar",
   "onboarding": {
-    "welcomeTitle": "Tu kit para cuando no haya internet",
-    "welcomeBody": "Si la red cae durante días o meses, tu móvil seguirá sabiendo dónde estás, cómo curar una herida y dónde encontrar agua. Prepáralo hoy, mientras tienes conexión.",
-    "welcomeBodyNoHealth": "Si la red cae durante días o meses, tu móvil seguirá sabiendo dónde estás, cómo llegar y dónde encontrar agua. Prepáralo hoy, mientras tienes conexión.",
-    "pointMaps": "El mapa de tu país, con rutas y hospitales, farmacias y agua potable",
-    "pointGuides": "Primeros auxilios, medicina y supervivencia, y Wikipedia",
-    "pointGuidesNoHealth": "Guías de supervivencia, bricolaje y cultivo, y Wikipedia",
-    "pointAi": "Un asistente que responde sin internet",
-    "pointPlan": "Tu plan familiar y tu mochila de emergencia",
+    "welcomeTitle": "Sin internet. Y aun así, respuestas.",
+    "q": {
+      "map": "¿Dónde está el hospital más cercano?",
+      "burn": "¿Cómo trato una quemadura?",
+      "water": "¿Se puede beber esta agua?",
+      "family": "¿Dónde nos reunimos en familia?"
+    },
+    "burn1": "Enfríala con agua durante 20 minutos",
+    "burn2": "Quita anillos y todo lo que apriete",
+    "burn3": "Cúbrela sin apretar con un paño limpio",
+    "waterAsk": "¿Puedo beber agua del río?",
+    "waterAnswer": "Tal cual, no. Hiérvela 1 minuto, o 3 en alta montaña.",
+    "plan1": "Nos vemos en la puerta del colegio",
+    "plan2": "Agua para tres días",
+    "plan3": "Linterna y radio",
     "appLanguage": "Idioma",
     "start": "Empezar",
     "countryTitle": "¿Dónde vives?",
@@ -54,8 +61,7 @@
     "planBody": "Punto de encuentro, contactos y datos médicos, para tenerlos a mano aunque no haya red.",
     "planBodyNoHealth": "Punto de encuentro, contactos y números importantes, para tenerlos a mano aunque no haya red.",
     "finish": "Ir a Offgrid",
-    "stepOf": "Paso {{n}} de {{total}}",
-    "tagline": "Kit de supervivencia sin conexión"
+    "stepOf": "Paso {{n}} de {{total}}"
   },
   "network": {
     "online": "Con conexión",

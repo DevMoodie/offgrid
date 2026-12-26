@@ -15,7 +15,7 @@ import { getRegion, regionName } from '@/features/maps/regions';
 import { formatBytes, useMeasurementSystem } from '@/lib/format';
 import type { UnitsPreference } from '@/lib/units';
 import { freeBytes, totalBytes } from '@/lib/storage';
-import { useSettings, type CatalogLanguage } from '@/stores/settings';
+import { useSettings, type Appearance, type CatalogLanguage } from '@/stores/settings';
 import { space, useTheme } from '@/theme';
 
 const PRIVACY_URL = 'https://offgrid-58547.web.app/privacy.html';
@@ -62,6 +62,18 @@ export default function SettingsScreen() {
         <View style={{ padding: space.lg, gap: space.md }}>
           <Text variant="headline">{t('language')}</Text>
           <LanguagePicker value={s.language} onChange={s.setLanguage} />
+        </View>
+        <View style={{ padding: space.lg, gap: space.md }}>
+          <Text variant="headline">{t('appearance')}</Text>
+          <Segmented<Appearance>
+            value={s.appearance}
+            onChange={s.setAppearance}
+            options={[
+              { value: 'auto', label: t('appearanceAuto') },
+              { value: 'light', label: t('appearanceLight') },
+              { value: 'dark', label: t('appearanceDark') },
+            ]}
+          />
         </View>
         <View style={{ padding: space.lg, gap: space.md }}>
           <Text variant="headline">{t('units')}</Text>

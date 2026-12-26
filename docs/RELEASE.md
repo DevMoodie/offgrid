@@ -18,14 +18,15 @@ from Gradle for Android (no EAS). Store texts and form answers: `docs/store/list
 
 Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo prebuild`.
 
-- Marketing version: `expo.version` (currently **1.0.0**; `package.json`'s `version` equal).
-- iOS build number: `expo.ios.buildNumber` (currently **"2"**). Bump it for every upload.
-- Android: `expo.android.versionCode` (currently **2**). Bump it for every upload.
+- Marketing version: `expo.version` (currently **1.1.0**; `package.json`'s `version` equal).
+- iOS build number: `expo.ios.buildNumber` (currently **"3"**). Bump it for every upload.
+- Android: `expo.android.versionCode` (currently **3**). Bump it for every upload.
 
 | Version | iOS build | Android code | State |
 |---|---|---|---|
 | 1.0.0 | 1 | 1 | uploaded 2026-12-20, replaced by build 2 before review |
 | 1.0.0 | 2 | 2 | first release, in preparation: hides leaked reasoning in the assistant, turn directions fully in Arabic. Nothing is sent to review without the owner's go-ahead |
+| 1.1.0 | 3 | 3 | light and dark themes, new welcome step, new icon |
 
 Tags: `offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
 
@@ -123,7 +124,7 @@ ru, ja, zh-Hans, hi, ur, ko, tr, id; ar and ur right to left),
 `privacy.html` (text in `scripts/site/copy/privacy/<lang>.html`; the English one is also the privacy URL of both stores), `help.html`, `terms.html` and
 `copyright.html` (modelled on deenod.com's; text in `scripts/site/copy/docs/<lang>.mjs`, translations at
 `<lang>/help.html` etc., where Terms says the English text prevails), `404.html`, `sitemap.xml`,
-`robots.txt` and `site.webmanifest`. "Trail" look (paper, ink green, blaze orange, contour lines): `style.css` (tokens,
+`robots.txt` and `site.webmanifest`. The app's light palette (pale ground, navy ink, magenta accent, contour lines): `style.css` (tokens,
 self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages) and `landing.css`. No analytics and no third-party requests.
 
 - **The landing page is generated:** edit the copy in `scripts/site/copy/<lang>.mjs` (en.mjs is the source; every file
@@ -144,7 +145,7 @@ self-hosted Space Grotesk and IBM Plex Mono in `site/fonts`, the document pages)
   the dimmed store button becomes a link (`APP_STORE` likewise). In both READMEs, swap the
   "Google Play: coming soon" line under the App Store badge for that badge, and update Status and the FAQ. Also drop
   "Próximamente / coming soon" from the Android FAQ answers.
-- **Store buttons** are drawn in the Trail style (ink pills with the Apple and Google Play logos, wording from each
+- **Store buttons** are drawn in the app's style (ink pills with the Apple and Google Play logos, wording from each
   store's localized badge) instead of the official badge artwork; Apple's and Google's badge guidelines ask for the
   official badges, so swap them back if a review or a store objects. Keep the trademark lines in the footer.
 - **Hosting: Firebase Hosting**, project `offgrid-58547`, at `https://offgrid-58547.web.app` (no custom domain).

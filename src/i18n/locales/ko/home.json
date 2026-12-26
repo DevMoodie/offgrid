@@ -1,14 +1,21 @@
 {
   "continue": "계속",
   "onboarding": {
-    "welcomeTitle": "인터넷이 끊겼을 때를 위한 키트",
-    "welcomeBody": "네트워크가 며칠 또는 몇 달 동안 끊겨도 휴대폰은 내 위치, 상처 치료법, 물을 찾을 곳을 알려줄 수 있어요. 온라인일 때 오늘 미리 준비하세요.",
-    "welcomeBodyNoHealth": "네트워크가 며칠 또는 몇 달 동안 끊겨도 휴대폰은 내 위치, 가는 길, 물을 찾을 곳을 알려줄 수 있어요. 온라인일 때 오늘 미리 준비하세요.",
-    "pointMaps": "경로, 병원, 약국, 식수 정보가 담긴 우리나라 지도",
-    "pointGuides": "응급처치, 의약품, 생존 가이드와 Wikipedia",
-    "pointGuidesNoHealth": "생존, DIY, 재배 가이드와 Wikipedia",
-    "pointAi": "인터넷 없이 답하는 어시스턴트",
-    "pointPlan": "가족 비상 계획과 비상 가방",
+    "welcomeTitle": "인터넷이 없어도 답은 있습니다.",
+    "q": {
+      "map": "가장 가까운 병원은 어디인가요?",
+      "burn": "화상은 어떻게 처치하나요?",
+      "water": "이 물을 마셔도 되나요?",
+      "family": "우리 가족은 어디서 만나나요?"
+    },
+    "burn1": "물로 20분 동안 식히기",
+    "burn2": "반지와 조이는 것 빼기",
+    "burn3": "깨끗한 천으로 느슨하게 덮기",
+    "waterAsk": "강물을 마셔도 되나요?",
+    "waterAnswer": "그대로는 안 됩니다. 1분간, 높은 산에서는 3분간 끓이세요.",
+    "plan1": "학교 정문에서 만나기",
+    "plan2": "3일분의 물",
+    "plan3": "손전등과 라디오",
     "appLanguage": "언어",
     "start": "시작하기",
     "countryTitle": "어디에 사세요?",
@@ -52,8 +59,7 @@
     "planBody": "만날 장소, 연락처, 의료 정보를 네트워크가 없어도 바로 확인할 수 있어요.",
     "planBodyNoHealth": "만날 장소, 연락처, 중요한 번호를 네트워크가 없어도 바로 확인할 수 있어요.",
     "finish": "Offgrid 시작",
-    "stepOf": "{{total}}단계 중 {{n}}단계",
-    "tagline": "오프라인 생존 키트"
+    "stepOf": "{{total}}단계 중 {{n}}단계"
   },
   "network": {
     "online": "온라인",

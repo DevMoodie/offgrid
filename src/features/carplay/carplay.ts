@@ -71,10 +71,9 @@ async function pushStyles() {
     const assets = await ensureMapAssets();
     const { all } = sortMapItems(useContent.getState().items.filter((i) => i.kind === 'map') as MapItem[]);
     const sources = all.map((i) => ({ id: i.id, fileUri: i.fileUri, version: mapFileVersion(i) }));
-    // By day the phone's map (light flavor on the paper ground); at night, as the car says, the dark flavor on ink green.
-    const { mapBg, ink } = palette.light;
-    const light = JSON.stringify(buildMapStyle({ scheme: 'light', ground: mapBg, lang: i18n.language, assets, sources }));
-    const dark = JSON.stringify(buildMapStyle({ scheme: 'dark', ground: ink, lang: i18n.language, assets, sources }));
+    // By day the phone's map (light flavor on its sand ground); at night, as the car says, its dark one, whatever theme the phone is in.
+    const light = JSON.stringify(buildMapStyle({ scheme: 'light', ground: palette.light.mapBg, lang: i18n.language, assets, sources }));
+    const dark = JSON.stringify(buildMapStyle({ scheme: 'dark', ground: palette.dark.mapBg, lang: i18n.language, assets, sources }));
     await OffgridCarPlay.setStyles(light, dark);
   } catch (e) {
     console.warn('[carplay] styles', e);

@@ -16,7 +16,7 @@ import { addMarker } from '@/features/maps/markers';
 import { openFromTab } from '@/features/maps/open-sheet';
 import { TowardArrow } from '@/features/maps/TowardArrow';
 import { startGuidance, useGuidance } from '@/features/maps/guidance';
-import { distanceWithDirection, kindColor, kindIcon, kindLabel } from '@/features/maps/labels';
+import { distanceWithDirection, kindHue, kindIcon, kindLabel } from '@/features/maps/labels';
 import type { Costing } from '@/features/maps/routing-core';
 import { ringPairs } from '@/features/maps/along-core';
 import { previewRoute } from '@/features/maps/route-preview';
@@ -119,7 +119,7 @@ function ResultRow({ r, anchor, call, costing, testID }: { r: MapResult; anchor:
   return (
     <ListRow
       testID={testID}
-      leading={<IconBadge icon={kindIcon(r.kind, 'poi')} color={kindColor(r.kind)} />}
+      leading={<IconBadge icon={kindIcon(r.kind, 'poi')} hue={kindHue(r.kind)} />}
       title={name}
       subtitle={lines.join('\n')}
       subtitleLines={5}
@@ -382,7 +382,7 @@ export function MapAnswerCard({ card, messageId }: { card: MapCard; messageId?: 
                 <ListRow
                   key={`${r.osmId ?? i}`}
                   testID="map-answer-row"
-                  leading={<IconBadge icon={kindIcon(r.kind, 'poi')} color={kindColor(r.kind)} />}
+                  leading={<IconBadge icon={kindIcon(r.kind, 'poi')} hue={kindHue(r.kind)} />}
                   title={r.name || kindLabel(t, r.kind)}
                   subtitle={[
                     t('map.alongAt', { distance: formatDistance(r.alongM, undefined, system) }),

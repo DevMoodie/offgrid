@@ -1,8 +1,8 @@
 """Draws the Offgrid icons and splash: a tent with a door (the shapes of src/components/TentMark.tsx). Two icons,
 both in the iOS binary so the App Store can test one against the other (docs/store/artwork/README.md):
 
-  paper   ink tent on a short ground line, on paper: the app's icon
-  night   paper tent under a moon, ridges behind, on ink: the alternate
+  paper   navy tent on a short ground line, on Chart's pale ground: the app's icon
+  night   white tent under a moon, ridges behind, on Night's ground: the alternate
 
 Writes:
   assets/expo.icon, assets/night.icon         iOS 26 Icon Composer layers and fill (paper, night)
@@ -10,9 +10,9 @@ Writes:
   docs/store/artwork/{a-paper,b-night}/icon-1024.png   both, for the stores
   assets/images/android-icon-{foreground,background,monochrome}.png   paper, adaptive icon layers
   assets/images/notification-icon.png         96 px white silhouette, door cut out
-  assets/images/splash-icon.png               the ink tent on transparent (the splash is paper)
+  assets/images/splash-icon{,-dark}.png       the tent on transparent, in each theme's colours
 
-Colours: ink, paper and accent of src/theme/tokens.ts. Rerun after changing them or the shapes. Needs Pillow only.
+Colours: `ink`, `bg` and `accent` of each palette in src/theme/tokens.ts. Rerun after changing them or the shapes. Needs Pillow only.
 Usage: python3 scripts/brand/make-icons.py
 """
 import json
@@ -22,7 +22,9 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 IMG = ROOT / 'assets/images'
 ART = ROOT / 'docs/store/artwork'
-INK, PAPER, BLAZE, RIDGE, NIGHT_GROUND = '#1D2B22', '#EEEFE8', '#C2410C', '#2E4236', '#14201A'
+# Chart (light): ink, ground, accent. Night (dark): ground, ink, accent, and two steps for the landscape.
+INK, PAPER, ACCENT = '#14284B', '#F2F5F8', '#A3155F'
+NIGHT, NIGHT_INK, NIGHT_ACCENT, RIDGE, NIGHT_GROUND = '#10191E', '#EAF1F2', '#8ED8E8', '#2F424A', '#1C292F'
 CLEAR = (0, 0, 0, 0)
 
 # TentMark's shapes, in its 512 box.
@@ -37,25 +39,25 @@ def tent(pts, width, base):
     return [(512 + (x - 256) * s, base + (y - 362) * s) for x, y in pts]
 
 
-def paper(width, base):
-    return [('ground', tent(GROUND, width, base), INK), ('tent', tent(BODY, width, base), INK), ('door', tent(DOOR, width, base), BLAZE)]
+def paper(width, base, body=INK, door=ACCENT):
+    return [('ground', tent(GROUND, width, base), body), ('tent', tent(BODY, width, base), body), ('door', tent(DOOR, width, base), door)]
 
 
 # Layers back to front: (name, polygon or (cx, cy, r), colour).
 ICONS = {
     'paper': (PAPER, paper(711, 738)),
     'night': (
-        INK,
+        NIGHT,
         [
-            ('moon', (752, 262, 62), PAPER),
+            ('moon', (752, 262, 62), NIGHT_INK),
             ('ridge', [(0, 1024), (0, 690), (150, 596), (300, 676), (512, 520), (742, 690), (880, 604), (1024, 696), (1024, 1024)], RIDGE),
             ('ground', [(0, 846), (1024, 846), (1024, 1024), (0, 1024)], NIGHT_GROUND),
-            ('tent', tent(BODY, 622, 846), PAPER),
-            ('door', tent(DOOR, 622, 846), BLAZE),
+            ('tent', tent(BODY, 622, 846), NIGHT_INK),
+            ('door', tent(DOOR, 622, 846), NIGHT_ACCENT),
         ],
     ),
 }
-MARK = paper(635, 716)  # splash and notification
+MARK = paper(635, 716)  # Android layers and notification
 
 
 def draw(size, bg, layers, box=1.0, silhouette=False):
@@ -84,8 +86,9 @@ draw(1024, *ICONS['paper']).convert('RGB').save(IMG / 'icon.png')
 Image.new('RGB', (512, 512), PAPER).save(IMG / 'android-icon-background.png')
 draw(512, CLEAR, MARK, box=0.62).save(IMG / 'android-icon-foreground.png')
 draw(432, CLEAR, MARK, box=0.62, silhouette=True).save(IMG / 'android-icon-monochrome.png')
-# Splash on paper.
-draw(456, CLEAR, MARK, box=0.9).save(IMG / 'splash-icon.png')
+# Splash: `ink` and `accent` of each palette.
+draw(456, CLEAR, paper(635, 716), box=0.9).save(IMG / 'splash-icon.png')
+draw(456, CLEAR, paper(635, 716, NIGHT_INK, NIGHT_ACCENT), box=0.9).save(IMG / 'splash-icon-dark.png')
 # Android status-bar notification icon: white silhouette, a little larger so it reads at 24 dp.
 draw(96, CLEAR, MARK, box=1.25, silhouette=True).save(IMG / 'notification-icon.png')
 

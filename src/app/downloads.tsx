@@ -78,17 +78,17 @@ export default function DownloadsScreen() {
       ) : downloads.length ? (
         <View style={{ gap: space.sm }}>
           {pending.length && total > 0 ? (
-            <View style={[styles.summary, { backgroundColor: colors.ink }]} testID="downloads-summary">
+            <View style={[styles.summary, { backgroundColor: colors.panel }]} testID="downloads-summary">
               <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                <Text tint={colors.onInk} style={styles.pct} tabular>
+                <Text tint={colors.onPanel} style={styles.pct} tabular>
                   {Math.floor((written / total) * 100)}%
                 </Text>
-                <Text variant="footnote" tint={colors.onInk} style={{ opacity: 0.75 }} tabular>
+                <Text variant="footnote" tint={colors.onPanel} style={{ opacity: 0.75 }} tabular>
                   {formatBytes(written)} / {formatBytes(total)}
                 </Text>
               </Row>
-              <ProgressBar value={written / total} color={colors.accent} trackColor={colors.onInk + '33'} />
-              <Text variant="overline" tint={colors.onInk} style={{ opacity: 0.75 }}>
+              <ProgressBar value={written / total} color={colors.accentOnPanel} trackColor={colors.onPanel + '33'} />
+              <Text variant="overline" tint={colors.onPanel} style={{ opacity: 0.75 }}>
                 {t('downloads.active', { count: pending.length })}
               </Text>
             </View>

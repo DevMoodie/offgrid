@@ -44,29 +44,29 @@ export function GuideSteps({ id, fold, onWhole }: { id: string; /** Where the lo
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <StatusBar style="light" />
-      <View style={[styles.top, { height: fold, backgroundColor: colors.ink, paddingTop: insets.top + space.lg }]}>
+      <View style={[styles.top, { height: fold, backgroundColor: colors.panel, paddingTop: insets.top + space.lg }]}>
         <Row gap={space.md}>
-          <Text variant="overline" color="onInk" numberOfLines={1} style={{ flex: 1 }}>
+          <Text variant="overline" color="onPanel" numberOfLines={1} style={{ flex: 1 }}>
             {cardText(card, lang).title}
           </Text>
-          <Text variant="overline" color="onInk" testID="guide-step-count">
+          <Text variant="overline" color="onPanel" testID="guide-step-count">
             {tc('home:onboarding.stepOf', { n: at + 1, total: steps.length })}
           </Text>
         </Row>
         <ScrollView key={at} style={{ flex: 1 }} contentContainerStyle={styles.step} showsVerticalScrollIndicator={false}>
           <View accessibilityLiveRegion="polite" style={{ gap: space.md }}>
             {step.lead.map((l, i) => (
-              <Text key={i} variant="headline" color="onInk" style={{ opacity: 0.8 }}>
+              <Text key={i} variant="headline" color="onPanel" style={{ opacity: 0.8 }}>
                 <InlineNodes nodes={l} />
               </Text>
             ))}
-            <Text variant="display" color="onInk" testID="guide-step" style={{ fontSize: size, lineHeight: size * 1.18 }}>
+            <Text variant="display" color="onPanel" testID="guide-step" style={{ fontSize: size, lineHeight: size * 1.18 }}>
               <InlineNodes nodes={step.text} />
             </Text>
           </View>
         </ScrollView>
         <View style={[styles.progress, { backgroundColor: colors.textSecondary }]}>
-          <View style={{ flex: at + 1, backgroundColor: colors.accent }} />
+          <View style={{ flex: at + 1, backgroundColor: colors.accentOnPanel }} />
           <View style={{ flex: steps.length - at - 1 }} />
         </View>
       </View>

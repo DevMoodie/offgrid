@@ -408,15 +408,15 @@ class CarMap(private val car: CarContext) : SurfaceCallback {
 }
 
 /**
- * The phone's map colours ("Trail", src/theme/tokens.ts and the Maps tab's layers), CarColors in CarMapViewController.swift's
- * twin: keep them in step. By day the phone's; at night the orange one step brighter (4.1:1 on the ink ground, 2.8:1 before).
+ * The phone's map colours (src/theme/tokens.ts and the Maps tab's layers), CarColors in CarMapViewController.swift's
+ * twin: keep them in step. By day the light palette, at night the dark one.
  */
 private object CarColors {
-  fun accent(night: Boolean) = if (night) "#EA580C" else "#C2410C"
-  /** Around what is drawn on the map: the phone's surface by day, ink at night. */
-  fun casing(night: Boolean) = if (night) "#1D2B22" else "#E1E4D9"
-  /** The map's ground until JS sends the style: mapBg by day, ink at night (carplay.ts). */
-  fun ground(night: Boolean) = if (night) "#1D2B22" else "#E4E7DC"
-  const val LOCATION = "#2563EB"
-  const val LOCATION_HALO = "#332563EB"
+  fun accent(night: Boolean) = if (night) "#8ED8E8" else "#A3155F"
+  /** Around what is drawn on the map: the phone's surface. */
+  fun casing(night: Boolean) = if (night) "#1C292F" else "#DFE7EF"
+  /** The map's ground until JS sends the style: the phone's mapBg (carplay.ts). */
+  fun ground(night: Boolean) = if (night) "#18262B" else "#F3ECD2"
+  const val LOCATION = "#1D4ED8"
+  const val LOCATION_HALO = "#331D4ED8"
 }

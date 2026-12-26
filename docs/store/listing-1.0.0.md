@@ -80,7 +80,7 @@ Organization account. Category Books & Reference. Contains ads: no.
 
 **Full description:** the App Store's, word for word.
 
-**Release notes:** `Version one. Everything is new, which makes this the easiest release note we'll ever write: maps, first aid, Wikipedia, a family plan and an AI, all working with no internet.`
+**Release notes (1.1.0):** `Offgrid now has a dark mode, since blackouts tend to be dark. It follows your phone, or you can choose in Settings, under Appearance. There are new colors for day and night, an icon to match, and a welcome screen that answers four questions before you ask any.`
 
 | Form | Answer |
 |---|---|

@@ -3,29 +3,28 @@
 // so the button looks like the dots it explains.
 import { StyleSheet, View } from 'react-native';
 
-import { useTheme } from '@/theme';
+import { useTheme, type Hue } from '@/theme';
 
-import { CATEGORY_COLORS } from './labels';
+import { CATEGORY_HUES } from './labels';
 
-export function PointDot({ color, size = 14 }: { color: string; size?: number }) {
-  const { colors } = useTheme();
+export function PointDot({ hue, off, size = 14 }: { hue: Hue; off?: boolean; size?: number }) {
+  const { colors, hue: hueOf } = useTheme();
   return (
     <View
-      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, borderWidth: 2, borderColor: colors.surface }}
+      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: off ? colors.faint : hueOf(hue).fg, borderWidth: 2, borderColor: colors.surface }}
     />
   );
 }
 
 /** Three category dots; greyed out while the points are hidden. */
 export function PointsGlyph({ off }: { off?: boolean }) {
-  const { colors } = useTheme();
-  const dot = (color: string) => <PointDot color={off ? colors.faint : color} size={11} />;
+  const dot = (hue: Hue) => <PointDot hue={hue} off={off} size={11} />;
   return (
     <View style={styles.glyph}>
-      {dot(CATEGORY_COLORS.health)}
+      {dot(CATEGORY_HUES.health)}
       <View style={styles.row}>
-        {dot(CATEGORY_COLORS.water)}
-        {dot(CATEGORY_COLORS.supplies)}
+        {dot(CATEGORY_HUES.water)}
+        {dot(CATEGORY_HUES.supplies)}
       </View>
     </View>
   );

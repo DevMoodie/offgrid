@@ -8,17 +8,17 @@
 import CoreText
 import UIKit
 
-/** The phone's sign and panel colours (src/theme/tokens.ts): keep them in step. Night: ink with paper figures. */
+/** The phone's sign and panel colours (src/theme/tokens.ts): keep them in step. Night: the dark palette. */
 private enum SpeedColors {
   static let signFace = CarColors.hex(0xFFFFFF)
   static let signRing = CarColors.hex(0xD93D42)
   static let signText = CarColors.hex(0x18171B)
-  static let panel = CarColors.dayNight(0xE1E4D9, 0x1D2B22)
-  static let text = CarColors.dayNight(0x1D2B22, 0xEEEFE8)
-  static let textSecondary = CarColors.dayNight(0x3F4D43, 0xA9AF9F)
-  static let border = CarColors.dayNight(0xCDD1C4, 0x3F4D43)
-  static let danger = CarColors.dayNight(0xB42318, 0xFF6B5E)
-  static let dangerSoft = CarColors.dayNight(0xF4D5CF, 0x3A1513)
+  static let panel = CarColors.dayNight(0xDFE7EF, 0x1C292F)
+  static let text = CarColors.dayNight(0x14284B, 0xEAF1F2)
+  static let textSecondary = CarColors.dayNight(0x42536F, 0xA9BBC0)
+  static let border = CarColors.dayNight(0xC5D1DD, 0x33464E)
+  static let danger = CarColors.dayNight(0xB42318, 0xFF8A7D)
+  static let dangerSoft = CarColors.dayNight(0xF6D8D3, 0x4A211E)
 }
 
 final class CarSpeedView: UIView {

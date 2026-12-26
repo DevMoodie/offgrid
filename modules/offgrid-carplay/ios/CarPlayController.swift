@@ -451,7 +451,7 @@ final class CarPlayController: NSObject, CPMapTemplateDelegate, CPSearchTemplate
     let image = UIImage(systemName: names[icon] ?? "arrow.up", withConfiguration: config) ?? UIImage(systemName: "arrow.up", withConfiguration: config)
     guard let tinted = image?.withTintColor(CarColors.onAccent, renderingMode: .alwaysOriginal) else { return nil }
     // Always drawn into a bitmap: CarPlay tinted some symbol images blue and left others as they were.
-    // A square tile, so a turned symbol isn't clipped. The panel is ink day and night: the day orange (5.2:1 under white).
+    // A square tile, so a turned symbol isn't clipped. The panel is navy day and night: the day accent (7:1 under white).
     let side = max(tinted.size.width, tinted.size.height) + 20
     let size = CGSize(width: side, height: side)
     let format = UIGraphicsImageRendererFormat()
