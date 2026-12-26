@@ -4,8 +4,8 @@
   "description": "Offline maps, emergency help, guides, Wikipedia and AI on your phone.",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#EEEFE8",
-  "theme_color": "#EEEFE8",
+  "background_color": "#F2F5F8",
+  "theme_color": "#F2F5F8",
   "icons": [
     { "src": "img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
     { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }

@@ -7,10 +7,10 @@ only the page and the README show, such as an official alert: kept out of the st
 store screenshots), and writes:
   site/img/screens/<lang>/<key>.webp   phone screens, 600 px wide (shown at ~300 pt, 2x)
   site/img/screens/<lang>/carplay-car.webp  the CarPlay screen (NN-carplay.car.png, 800 x 480 as captured)
-  site/img/apple-touch-icon.png        180 px, site/img/icon-512.png (manifest, JSON-LD)
+  site/img/apple-touch-icon.png        180 px, site/img/icon-512.png (manifest, JSON-LD), site/favicon.png, site/icon.png
   docs/readme/<lang>/<key>.jpg         README screens, 480 px wide (shown at 240 px, 2x), 1 px panel border
   docs/readme/<lang>/carplay-car.jpg   README CarPlay screen, 800 px wide, same border
-  docs/readme/hero-<lang>.jpg          README banner: five phones on the app's paper
+  docs/readme/hero-<lang>.jpg          README banner: five phones on the app's ground
 A screen missing in one language falls back to the other one, so the page never shows a hole;
 rerun after a new round of captures. Extra source folders (laid out like docs/store/screenshots)
 can be passed with --extra DIR; they are searched after the store captures.
@@ -46,11 +46,12 @@ SCREENS = {
 # The car's screen of a CarPlay capture: NN-carplay.car.png next to the phone's NN-carplay.png.
 CAR = ('carplay',)
 
-# The app's Trail palette (src/theme/tokens.ts).
-BG = (238, 239, 232)
-BORDER = (205, 209, 196)
-
-
+# The README banner's phones, left to right.
+HERO = ('kit', 'home', 'navigation', 'emergency', 'assistant')
+# The app's light palette (src/theme/tokens.ts).
+BG = (242, 245, 248)
+BORDER = (197, 209, 221)
+INK = (20, 40, 75)
 
 def find_capture(lang: str, words, roots, car=False):
     order = [lang] + [l for l in LANGS if l != lang]
@@ -99,7 +100,7 @@ def readme_hero(shots, dst: Path):
         if not src:
             continue
         shot = Image.open(src).convert('RGB').resize((pw, ph), Image.LANCZOS)
-        frame = rounded(Image.new('RGB', (pw + 20, ph + 20), (29, 43, 34)), 56)
+        frame = rounded(Image.new('RGB', (pw + 20, ph + 20), INK), 56)
         frame.alpha_composite(rounded(shot, 46), (10, 10))
         # Phones step down from the middle one, which sits highest.
         y = margin + round(lift * abs(i - mid) / max(mid, 1))
@@ -147,6 +148,9 @@ def main(argv):
     icon = Image.open(ICON).convert('RGB')
     icon.resize((180, 180), Image.LANCZOS).save(OUT / 'apple-touch-icon.png', optimize=True)
     icon.resize((512, 512), Image.LANCZOS).save(OUT / 'icon-512.png', optimize=True)
+    # The browser tab's icon (site/favicon.svg is the same mark).
+    for name, size in (('favicon', 48), ('icon', 128)):
+        rounded(icon.resize((size * 4, size * 4), Image.LANCZOS), size * 7 // 8).resize((size, size), Image.LANCZOS).save(ROOT / f'site/{name}.png', optimize=True)
     print('done')
 
 

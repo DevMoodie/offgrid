@@ -25,7 +25,9 @@ OUT = ROOT / 'docs/store/artwork'
 LOCALES = ROOT / 'docs/store/locales'
 SHOTS = ROOT / 'docs/store/screenshots/en'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-INK, PAPER, BLAZE = '#1D2B22', '#EEEFE8', '#C2410C'
+# The app's two palettes (src/theme/tokens.ts): A is light, B is night.
+INK, PAPER, ACCENT = '#14284B', '#F2F5F8', '#A3155F'
+NIGHT, NIGHT_INK, NIGHT_ACCENT = '#10191E', '#EAF1F2', '#8ED8E8'
 CREDIT = 'Map © OpenStreetMap contributors'
 ISLAND = (461, 42, 284, 110)  # on a 1206 px wide capture
 
@@ -77,10 +79,10 @@ def ridges(w, h, ground, rise):
     far = [(0, 0.45), (0.1, 0.8), (0.2, 0.44), (0.34, 1), (0.47, 0.4), (0.6, 0.76), (0.71, 0.4), (0.84, 0.94)]
     near = [(0, 0.14), (0.14, 0.4), (0.27, 0.08), (0.42, 0.28), (0.57, 0.06), (0.74, 0.44), (0.9, 0.12)]
     out = ''
-    for pts, color in ((far, '#26382E'), (near, '#2E4236')):
+    for pts, color in ((far, '#22323A'), (near, '#2F424A')):
         line = ' '.join(f'{(i + x) * u:.0f},{ground - y * rise:.0f}' for i in range(n) for x, y in pts)
         out += f'<polygon points="0,{h} {line} {w},{ground - pts[0][1] * rise:.0f} {w},{h}" fill="{color}"/>'
-    return out + f'<rect x="0" y="{ground}" width="{w}" height="{h - ground}" fill="#14201A"/>'
+    return out + f'<rect x="0" y="{ground}" width="{w}" height="{h - ground}" fill="#1C292F"/>'
 
 
 def topo(name, x, y, width, opacity=1):
@@ -100,7 +102,7 @@ def capture(device, name, width, style, radius):
     return f'<div style="position:absolute;width:{width}px;border-radius:{radius}px;overflow:hidden;{style}"><img src="{file.as_uri()}" style="display:block;width:100%">{island}</div>'
 
 
-SHADOW = 'box-shadow:0 18px 50px rgba(29,43,34,.24)'
+SHADOW = 'box-shadow:0 18px 50px rgba(20,40,75,.24)'
 
 
 def screenshot(design, device, i):
@@ -113,20 +115,20 @@ def screenshot(design, device, i):
         body = topo('paper', -i * w * 0.6 - 120, -60, w * 4.4)
         body += headline(heads[0], d['head'], INK, f'position:absolute;left:{m}px;top:{d["top"]}px;width:{inner}px', f'{inner}x{d["start"] - d["top"] - 18}')
         body += capture(device, name, inner, f'left:{m}px;top:{d["start"]}px;{SHADOW}', d['radius'])
-        return PAPER, body + credit('#3F4D43', f'left:{m}px;top:28px')
+        return PAPER, body + credit('#42536F', f'left:{m}px;top:28px')
     strip = w * len(SCREENS)
     g = d['ground']
     camp = w * 0.82  # right of the headline
     trail = f'M{camp:.0f} {g + 34}' + ''.join(f' S{w * (k + 0.6):.0f} {g + (70 if k % 2 else 24)} {w * (k + 1):.0f} {g + 48}' for k in range(1, len(SCREENS)))
-    land = ridges(strip, h, g, h * 0.17) + tent(camp, g, d['tent'], PAPER, BLAZE)
-    land += f'<path d="{trail}" fill="none" stroke="{BLAZE}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 20"/>'
+    land = ridges(strip, h, g, h * 0.17) + tent(camp, g, d['tent'], NIGHT_INK, NIGHT_ACCENT)
+    land += f'<path d="{trail}" fill="none" stroke="{NIGHT_ACCENT}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 20"/>'
     shot = Image.open(SHOTS / device / f'{name}.png')
     top = d['end'] - inner * shot.height / shot.width
     body = svg(strip, h, land, -i * w)
-    body += capture(device, name, inner, f'left:{m}px;top:{top:.0f}px;box-shadow:0 0 0 3px #5A7565', d['foot'])
+    body += capture(device, name, inner, f'left:{m}px;top:{top:.0f}px;box-shadow:0 0 0 3px #4A6470', d['foot'])
     text = heads[1].replace('phone', 'iPad') if device == 'ipad' else heads[1]
-    body += headline(text, d['head'], PAPER, f'position:absolute;left:{m}px;top:{d["end"] + 40}px;width:{inner}px')
-    return INK, body + credit('#A9B59C', 'left:0;right:0;bottom:12px;text-align:center')
+    body += headline(text, d['head'], NIGHT_INK, f'position:absolute;left:{m}px;top:{d["end"] + 40}px;width:{inner}px')
+    return NIGHT, body + credit('#A9BCC2', 'left:0;right:0;bottom:12px;text-align:center')
 
 
 CENTER = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center'
@@ -135,27 +137,27 @@ CENTER = 'position:absolute;inset:0;display:flex;flex-direction:column;align-ite
 def search(design):
     """1200 x 800; the middle 677 x 322 is always shown."""
     if design == 'a-paper':
-        mark = f'<svg width="112" height="95" viewBox="0 0 112 95">{tent(56, 83, 112, INK, BLAZE, INK)}</svg>'
+        mark = f'<svg width="112" height="95" viewBox="0 0 112 95">{tent(56, 83, 112, INK, ACCENT, INK)}</svg>'
         return PAPER, (
             topo('paper', -200, -240, 1920)
             + capture('iphone', '01-home', 310, f'left:-70px;top:140px;{SHADOW}', 34)
             + capture('iphone', '03-guide', 310, f'left:960px;top:90px;{SHADOW}', 34)
             + f'<div style="{CENTER};gap:26px">{mark}{headline(SEARCH, 68, INK, "width:677px", "677x200")}</div>'
         )
-    moon = f'<circle cx="905" cy="180" r="44" fill="{PAPER}"/>'
-    land = moon + ridges(1200, 800, 590, 210) + tent(600, 590, 190, PAPER, BLAZE)
-    return INK, svg(1200, 800, land) + headline('When the internet is gone', 54, PAPER, 'position:absolute;left:0;right:0;top:262px;text-align:center')
+    moon = f'<circle cx="905" cy="180" r="44" fill="{NIGHT_INK}"/>'
+    land = moon + ridges(1200, 800, 590, 210) + tent(600, 590, 190, NIGHT_INK, NIGHT_ACCENT)
+    return NIGHT, svg(1200, 800, land) + headline('When the internet is gone', 54, NIGHT_INK, 'position:absolute;left:0;right:0;top:262px;text-align:center')
 
 
 def header(design):
     """1200 x 514; the middle 514 x 206 is always shown."""
     if design == 'a-paper':
-        route = f'<path d="M-20 420C120 400 190 330 300 322S470 400 600 396 800 250 930 238 1100 160 1230 90" fill="none" stroke="{BLAZE}" stroke-width="7"/>'
-        route += '<circle cx="930" cy="238" r="26" fill="#2563EB" fill-opacity=".22"/><circle cx="930" cy="238" r="12" fill="#2563EB" stroke="#fff" stroke-width="4"/>'
-        word = f'<div class="word">offgrid<span style="color:{BLAZE}">.</span></div><div class="sub" dir="auto">{TAGLINE}</div>'
+        route = f'<path d="M-20 420C120 400 190 330 300 322S470 400 600 396 800 250 930 238 1100 160 1230 90" fill="none" stroke="{ACCENT}" stroke-width="7"/>'
+        route += '<circle cx="930" cy="238" r="26" fill="#1D4ED8" fill-opacity=".22"/><circle cx="930" cy="238" r="12" fill="#1D4ED8" stroke="#fff" stroke-width="4"/>'
+        word = f'<div class="word">offgrid<span style="color:{ACCENT}">.</span></div><div class="sub" dir="auto">{TAGLINE}</div>'
         return PAPER, topo('paper', -260, -420, 1920) + svg(1200, 515, route) + f'<div style="position:absolute;left:0;right:0;top:168px;text-align:center">{word}</div>'
-    moon = f'<circle cx="836" cy="122" r="34" fill="{PAPER}"/>'
-    return INK, topo('night', -300, -180, 1920, 0.55) + svg(1200, 515, moon + ridges(1200, 515, 372, 135) + tent(600, 372, 236, PAPER, BLAZE))
+    moon = f'<circle cx="836" cy="122" r="34" fill="{NIGHT_INK}"/>'
+    return NIGHT, topo('night', -300, -180, 1920, 0.55) + svg(1200, 515, moon + ridges(1200, 515, 372, 135) + tent(600, 372, 236, NIGHT_INK, NIGHT_ACCENT))
 
 
 def face(family, file, weight):
@@ -182,7 +184,7 @@ CSS = (
     + face('PM', 'IBMPlexMono-Medium.ttf', 500)
     + 'body{margin:0}h1{margin:0;font:700 10px/1.04 SG;letter-spacing:-.035em;text-wrap:balance}'
     + '.credit{position:absolute;font:500 13px SG}'
-    + f'.word{{font:700 120px/1 SG;letter-spacing:-.045em;color:{INK}}}.sub{{margin-top:16px;font:500 20px PM;letter-spacing:.14em;color:#3F4D43}}'
+    + f'.word{{font:700 120px/1 SG;letter-spacing:-.045em;color:{INK}}}.sub{{margin-top:16px;font:500 20px PM;letter-spacing:.14em;color:#42536F}}'
 )
 
 
