@@ -18,15 +18,16 @@ from Gradle for Android (no EAS). Store texts and form answers: `docs/store/list
 
 Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo prebuild`.
 
-- Marketing version: `expo.version` (currently **1.1.0**; `package.json`'s `version` equal).
-- iOS build number: `expo.ios.buildNumber` (currently **"3"**). Bump it for every upload.
-- Android: `expo.android.versionCode` (currently **3**). Bump it for every upload.
+- Marketing version: `expo.version` (currently **1.2.0**; `package.json`'s `version` equal).
+- iOS build number: `expo.ios.buildNumber` (currently **"4"**). Bump it for every upload.
+- Android: `expo.android.versionCode` (currently **4**). Bump it for every upload.
 
 | Version | iOS build | Android code | State |
 |---|---|---|---|
 | 1.0.0 | 1 | 1 | uploaded 2026-12-20, replaced by build 2 before review |
 | 1.0.0 | 2 | 2 | public on Google Play since 2026-12-24; on iOS withdrawn from review for 1.1.0. Hides leaked reasoning in the assistant, turn directions fully in Arabic |
-| 1.1.0 | 3 | 3 | light and dark themes, new welcome step, new icon. In review on both stores since 2026-12-26; first iOS release |
+| 1.1.0 | 3 | 3 | light and dark themes, new welcome step, new icon. Public on Google Play; sent to App Review 2026-12-26 as the first iOS release |
+| 1.2.0 | 4 | 4 | Help and feedback in Settings. Built 2026-12-29 |
 
 Tags: `offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
 

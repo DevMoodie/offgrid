@@ -12,7 +12,7 @@ Not claimed, because our builds don't have it: CarPlay (our team has no CarPlay 
 |---|---|
 | Name | Offgrid: Offline Survival Kit |
 | Price | One time; no in-app purchases. By World Bank income group (2026-12-21): high $3.99, upper-middle $1.99, lower-middle $0.99, low $0.49, each store converting to local currency |
-| Version | 1.1.0 (iOS build 3, Android versionCode 3) |
+| Version | 1.2.0 (iOS build 4, Android versionCode 4) |
 | Support | https://offgrid-58547.web.app/help, support@deenod.com |
 | Website | https://offgrid-58547.web.app |
 | Privacy policy | https://offgrid-58547.web.app/privacy |
@@ -80,7 +80,7 @@ Organization account. Category Books & Reference. Contains ads: no.
 
 **Full description:** the App Store's, word for word.
 
-**Release notes (1.1.0):** `Offgrid now has a dark mode, since blackouts tend to be dark. It follows your phone, or you can choose in Settings, under Appearance. There are new colors for day and night, an icon to match, and a welcome screen that answers four questions before you ask any.`
+**Release notes (1.2.0):** `Settings now has Help and feedback, so you can tell us what broke or what's missing. It needs the internet, which we know is a bit rich coming from us.`
 
 | Form | Answer |
 |---|---|
