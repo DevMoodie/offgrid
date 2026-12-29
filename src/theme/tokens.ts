@@ -72,6 +72,9 @@ const light = {
   signRing: '#D93D42',
   signText: '#18171B',
   overlay: 'rgba(20,40,75,0.45)',
+  /** `bg` and `text` as they look under `overlay`: for a native header, which nothing can be drawn over. */
+  overlaidBg: '#8E99AA',
+  overlaidText: '#14284B',
   shadow: 'rgba(20,40,75,0.18)',
 };
 
@@ -124,6 +127,8 @@ const dark: Colors = {
   signRing: '#D93D42',
   signText: '#18171B',
   overlay: 'rgba(0,0,0,0.6)',
+  overlaidBg: '#060A0C',
+  overlaidText: '#5E6061',
   shadow: 'rgba(0,0,0,0.45)',
 };
 

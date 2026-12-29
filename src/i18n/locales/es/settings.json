@@ -69,5 +69,21 @@
   "country": "Tu país",
   "countryNone": "Sin elegir",
   "advanced": "Avanzado",
-  "countryKind": "Mapa, navegación y puntos"
+  "countryKind": "Mapa, navegación y puntos",
+  "support": {
+    "title": "Ayuda y comentarios",
+    "hint": "¿Algo falla, o tienes una idea? Escríbenos aquí. Leemos todos los mensajes.",
+    "problem": "Un problema",
+    "idea": "Una idea",
+    "message": "Tu mensaje",
+    "email": "Correo, si quieres respuesta",
+    "note": "También se envían la versión de la app, el modelo del móvil y la versión del sistema. Nunca tu ubicación ni nada guardado en la app.",
+    "send": "Enviar",
+    "notNow": "Ahora no",
+    "offline": "Para enviar hace falta internet y no tienes conexión. Tu texto sigue aquí mientras no cierres esto.",
+    "failed": "No se ha enviado. Tu texto sigue aquí: inténtalo de nuevo en un momento.",
+    "badEmail": "Ese correo no parece correcto. Corrígelo o déjalo vacío.",
+    "sentTitle": "Gracias",
+    "sentBody": "Hemos recibido tu mensaje. Si has dejado un correo, puede que te respondamos."
+  }
 }

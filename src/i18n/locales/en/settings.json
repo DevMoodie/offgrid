@@ -67,5 +67,21 @@
   "country": "Your country",
   "countryNone": "Not chosen",
   "advanced": "Advanced",
-  "countryKind": "Map, navigation and points"
+  "countryKind": "Map, navigation and points",
+  "support": {
+    "title": "Help and feedback",
+    "hint": "Something broken, or an idea? Write to us here. We read every message.",
+    "problem": "A problem",
+    "idea": "An idea",
+    "message": "Your message",
+    "email": "Email, if you want a reply",
+    "note": "Your app version, phone model and system version are sent too. Never your location or anything saved in the app.",
+    "send": "Send",
+    "notNow": "Not now",
+    "offline": "Sending needs the internet, and you are offline. Your text stays here while this is open.",
+    "failed": "It didn't go. Your text is still here: try again in a moment.",
+    "badEmail": "That email doesn't look right. Fix it, or leave it empty.",
+    "sentTitle": "Thank you",
+    "sentBody": "Your message reached us. If you left an email, we may write back."
+  }
 }

@@ -67,5 +67,21 @@
   "country": "Ülkeniz",
   "countryNone": "Seçilmedi",
   "advanced": "Gelişmiş",
-  "countryKind": "Harita, navigasyon ve noktalar"
+  "countryKind": "Harita, navigasyon ve noktalar",
+  "support": {
+    "title": "Yardım ve geri bildirim",
+    "hint": "Bozuk bir şey mi var, yoksa bir fikrin mi? Bize buradan yaz. Her mesajı okuyoruz.",
+    "problem": "Bir sorun",
+    "idea": "Bir fikir",
+    "message": "Mesajın",
+    "email": "E-posta, yanıt istersen",
+    "note": "Uygulama sürümü, telefon modeli ve sistem sürümü de gönderilir. Konumun ve uygulamada kayıtlı olanlar asla gönderilmez.",
+    "send": "Gönder",
+    "notNow": "Şimdi değil",
+    "offline": "Göndermek için internet gerekir ve şu an çevrimdışısın. Bu pencere açık kaldıkça metnin burada durur.",
+    "failed": "Gönderilemedi. Metnin hâlâ burada: birazdan tekrar dene.",
+    "badEmail": "Bu e-posta doğru görünmüyor. Düzelt ya da boş bırak.",
+    "sentTitle": "Teşekkürler",
+    "sentBody": "Mesajın bize ulaştı. E-posta bıraktıysan sana yazabiliriz."
+  }
 }

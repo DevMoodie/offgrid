@@ -25,7 +25,7 @@ Not claimed, because our builds don't have it: CarPlay (our team has no CarPlay 
 | Categories | Reference, Navigation |
 | Keywords (100) | `emergency,preparedness,prepper,gps,navigation,blackout,bugout,earthquake,hurricane,hiking,camping,ai` |
 | Copyright | 2026 Deenod |
-| App Privacy | Collected, not linked to the person, no tracking, App Functionality: **Coarse Location** (the 0.1° square the alerts server keeps) and **Device ID** (the notification token). Only with official alerts on |
+| App Privacy | Collected, not linked to the person, no tracking, App Functionality: **Coarse Location** (the 0.1° square the alerts server keeps) and **Device ID** (the notification token), only with official alerts on. **From the first version with Help and feedback, add** (App Functionality, no tracking, **linked to the person**, because an email can come with it): **Email Address**, **Customer Support** (the message) and **Other Diagnostic Data** (app version, phone model, system version) |
 
 **Promotional text (170):**
 
@@ -89,6 +89,6 @@ Organization account. Category Books & Reference. Contains ads: no.
 | Health apps | **Emergency and First Aid**, **Medical Reference and Education** |
 | Content rating | Answered for what the app carries with first aid in: medical archives with photographs of injuries (real, medical context), articles that mention drugs and quote strong language, an on-device AI. |
 | Target audience | 18 and over while the rating is 18 |
-| Data safety | Phone number (the family plan's contacts leave the phone in the shared PDF and in Auto Backup), approximate location (the 0.1° cell the alerts server keeps while official alerts are on: `site/privacy.html`), device IDs (the FCM token that delivers alerts); collected, optional, not shared, app functionality, encrypted in transit |
+| Data safety | Phone number (the family plan's contacts leave the phone in the shared PDF and in Auto Backup), approximate location (the 0.1° cell the alerts server keeps while official alerts are on: `site/privacy.html`), device IDs (the FCM token that delivers alerts); collected, optional, not shared, app functionality, encrypted in transit. **From the first version with Help and feedback, add** on the same terms: **Email address**, **Other user-generated content** (the message) and **Diagnostics** (app version, phone model, system version); people can ask for deletion by email |
 | Foreground service | Location: turn-by-turn navigation the person starts; needs a short video |
 | News, government, financial, COVID | No |

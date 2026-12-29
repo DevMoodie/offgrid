@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Database, GraduationCap, Map, Scale, ShieldCheck, MessageSquareText, Trash2, Wand2 } from 'lucide-react-native';
+import { Database, GraduationCap, LifeBuoy, Map, Scale, ShieldCheck, MessageSquareText, Trash2, Wand2 } from 'lucide-react-native';
 import { Alert, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -12,11 +12,12 @@ import { removeItem, useItems, type InstalledItem } from '@/features/content/ite
 import { clearHistory } from '@/features/library/history';
 import { removeCountry, useCountries, type CountryState } from '@/features/maps/countries';
 import { getRegion, regionName } from '@/features/maps/regions';
+import { SupportHint, useSupportHint } from '@/features/support/SupportHint';
 import { formatBytes, useMeasurementSystem } from '@/lib/format';
 import type { UnitsPreference } from '@/lib/units';
 import { freeBytes, totalBytes } from '@/lib/storage';
 import { useSettings, type Appearance, type CatalogLanguage } from '@/stores/settings';
-import { space, useTheme } from '@/theme';
+import { displayFamily, space, useTheme } from '@/theme';
 
 const PRIVACY_URL = 'https://offgrid-58547.web.app/privacy.html';
 
@@ -55,8 +56,10 @@ export default function SettingsScreen() {
   const deleteCountry = (c: CountryState) => confirm(c.title, c.sizeBytes, () => void removeCountry(c));
   const trash = <Trash2 size={18} color={colors.textTertiary} />;
 
-  return (
-    <Screen>
+  const { frame, scroll, row: supportRow, spot, refresh, close: closeHint } = useSupportHint();
+
+  const screen = (
+    <Screen ref={scroll} onContentSizeChange={refresh}>
       <SectionHeader title={t('general')} style={{ marginTop: space.sm }} />
       <ListGroup>
         <View style={{ padding: space.lg, gap: space.md }}>
@@ -190,6 +193,15 @@ export default function SettingsScreen() {
       <SectionHeader title={t('about')} />
       <ListGroup>
         <ListRow title={t('setupAgain')} leading={<IconBadge icon={Wand2} hue="survival" size={36} />} chevron onPress={() => router.push('/onboarding')} />
+        <View ref={supportRow} collapsable={false}>
+          <ListRow
+            testID="settings-support"
+            title={t('support.title')}
+            leading={<IconBadge icon={LifeBuoy} hue="reference" size={36} />}
+            chevron
+            onPress={() => router.push('/settings/support')}
+          />
+        </View>
         <ListRow
           title={t('privacy')}
           leading={<IconBadge icon={ShieldCheck} hue="reference" size={36} />}
@@ -217,6 +229,38 @@ export default function SettingsScreen() {
         </View>
       </ListGroup>
     </Screen>
+  );
+  return (
+    <View ref={frame} collapsable={false} style={{ flex: 1 }} onLayout={refresh}>
+      {/* The header is native: it can't go under the dark layer, so it takes the colours it would have there. */}
+      <Stack.Screen
+        options={
+          spot
+            ? {
+                headerStyle: { backgroundColor: colors.overlaidBg },
+                headerTintColor: colors.overlaidText,
+                headerTitleStyle: { fontFamily: displayFamily, fontWeight: '600', color: colors.overlaidText },
+              }
+            : {}
+        }
+      />
+      <View
+        style={{ flex: 1 }}
+        accessibilityElementsHidden={!!spot}
+        importantForAccessibility={spot ? 'no-hide-descendants' : 'auto'}>
+        {screen}
+      </View>
+      {spot ? (
+        <SupportHint
+          spot={spot}
+          onClose={closeHint}
+          onOpen={() => {
+            closeHint();
+            router.push('/settings/support');
+          }}
+        />
+      ) : null}
+    </View>
   );
 }
 

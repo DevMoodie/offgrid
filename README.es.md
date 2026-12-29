@@ -214,7 +214,8 @@ raro mapa que no viene hecho, y Overpass solo ve los límites de una región), y
 actualizaciones: al abrirla con conexión consulta en GitHub los catálogos de países, así que GitHub
 ve tu dirección IP, y una vez por semana pregunta a Kiwix por versiones nuevas de tus archivos,
 enviando solo sus nombres. Las búsquedas en «Explorar» van a Kiwix. Las páginas de los libros que
-lees no pueden acceder a la red.
+lees no pueden acceder a la red. Si nos escribes desde Ajustes › Ayuda y comentarios, tu mensaje va a
+deenod.com con la versión de la app, el modelo del móvil y la versión del sistema, y tu correo si lo añades.
 
 **Con los avisos oficiales activados** (tú decides), el móvil descarga los avisos de AEMET,
 GDACS, USGS y EMSC, que no reciben tu ubicación, y en Estados Unidos pide al Servicio

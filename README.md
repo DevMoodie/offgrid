@@ -206,7 +206,8 @@ Hugging Face; Protomaps and public Overpass servers only for the rare map that i
 Overpass only sees a region's bounds), and to look for updates: when it opens online it checks
 GitHub for the country catalogs, so GitHub sees your IP address, and once a week it asks Kiwix for
 newer versions of your archives, sending only their names. Searches in "Explore" go to Kiwix. Pages
-of the books you read can't reach the network.
+of the books you read can't reach the network. If you write to us from Settings › Help and feedback, your
+message goes to deenod.com with the app version, phone model and system version, and your email if you add it.
 
 **With official alerts on** (opt-in), the phone downloads the warnings of AEMET, GDACS, USGS and
 EMSC, which get no location, and in the US asks the National Weather Service for its area's

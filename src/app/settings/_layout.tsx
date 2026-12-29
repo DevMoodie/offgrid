@@ -14,6 +14,10 @@ export default function Layout() {
       <Stack.Screen name="credits" options={{ title: t('credits') }} />
       <Stack.Screen name="packages" options={{ title: t('creditsJs') }} />
       <Stack.Screen name="license" options={{ title: '' }} />
+      <Stack.Screen
+        name="support"
+        options={{ headerShown: false, presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } }}
+      />
     </Stack>
   );
 }

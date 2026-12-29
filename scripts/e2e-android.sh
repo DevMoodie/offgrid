@@ -77,6 +77,10 @@ export EXPO_PUBLIC_ALERTS_URL="http://localhost:$ROUTING_PORT/alerts"
 # The push server too, at a path the stand-in doesn't serve: an E2E build never registers with the real alerts server,
 # and its checks keep notifying by themselves as the flows expect.
 export EXPO_PUBLIC_ALERTS_API="http://localhost:$ROUTING_PORT/no-alerts-server"
+# Settings' first-visit highlight stays out of the flows and their screenshots; EXPO_PUBLIC_SUPPORT_HINT=on asks for it. Its
+# pop-up posts to a path the stand-in doesn't serve, never to the real inbox.
+export EXPO_PUBLIC_SUPPORT_HINT="${EXPO_PUBLIC_SUPPORT_HINT:-off}"
+export EXPO_PUBLIC_SUPPORT_URL="http://localhost:$ROUTING_PORT/no-support-inbox"
 
 if [[ $BUILD -eq 1 || ! -f "$APK" ]]; then
   echo "Building ${APK}…"

@@ -1,16 +1,17 @@
 <!-- Offgrid 的隐私政策：没有账户、分析或追踪；可选的预警服务器只保存最少量的信息。 -->
   <h1>隐私政策</h1>
-  <p class="muted">最后更新于2026年12月20日</p>
+  <p class="muted">最后更新于2026年12月29日</p>
 
   <div class="card">
     <strong>简而言之：</strong>Offgrid 不出售也不共享任何个人数据，并且除了你开启官方预警时预警服务器所保存的最少量信息之外，不收集任何个人数据。没有账户、广告、分析或追踪。你在 App 里做的一切都留在你的设备上。App 只在以下情况下联网：从公开的第三方服务下载内容和目录（以及官方预警，如果你开启了的话），与任何互联网连接一样，这些服务会看到你的 IP 地址；以及仅在你开启官方预警时，连接我们的预警服务器，它会立即提醒你，并且只知道一个约 10 公里见方的网格（具体是哪些服务、何时连接，见下文说明）。
+    除此之外，我们只会收到你主动从“设置”›“帮助与反馈”发送的消息。
   </div>
 
   <h2>谁负责</h2>
   <p>Offgrid 是由 Deenod 运营的开源 App（GPL‑3.0-or-later）。它基于 Fran Linde Blázquez 及贡献者的 <a href="https://github.com/franlindebl/nomad-pocket">Nomad Pocket</a>，但它是一个独立的项目：Offgrid 的数据及其预警服务器的控制者是 Deenod，而不是 Nomad Pocket 的作者。联系方式：<a href="mailto:support@deenod.com">support@deenod.com</a>。本政策适用于 iPhone、iPad 和 Android 上的 App，以及本网站。</p>
 
   <h2>我们不收集的数据</h2>
-  <p>App 没有账户。除了你开启预警时预警服务器所需的最少量信息（见下文）之外，我们不收集你的姓名、电子邮件地址、设备标识符、位置、使用记录、诊断信息或任何其他数据。我们不使用任何第三方的分析、广告或崩溃报告 SDK。</p>
+  <p>App 没有账户。除了你开启预警时预警服务器所需的最少量信息（见下文）之外，我们不收集你的姓名、电子邮件地址、设备标识符、位置、使用记录、诊断信息或任何其他数据。我们不使用任何第三方的分析、广告或崩溃报告 SDK。除此之外，我们只会收到你主动从“设置”›“帮助与反馈”发送的消息。</p>
 
   <h2>留在你设备上的数据</h2>
   <p>为了正常运行，App 会在你的设备本地存储：</p>
@@ -50,17 +51,21 @@
     <li><a href="https://huggingface.co">Hugging Face</a>：可下载的 AI 模型。</li>
     <li><strong>仅当你开启“官方预警”时</strong>：App 打开时，以及在系统允许时于后台（在 Android 上大约每半小时一次；在 iPhone 上由系统决定时间），App 会下载以下机构发布的预警：<a href="https://www.aemet.es">AEMET</a>（<code>www.aemet.es</code>，在西班牙）、<a href="https://www.weather.gov">NWS</a>（<code>api.weather.gov</code>，在美国：它会收到你取整到约 5 公里的位置）、<a href="https://weather.gc.ca">ECCC</a>（<code>api.weather.gc.ca</code>，在加拿大：它会收到你所在的约 10 公里见方的网格）、<a href="https://www.gdacs.org">GDACS</a>（<code>www.gdacs.org</code>，在其他国家），以及用于地震信息的 <a href="https://earthquake.usgs.gov">USGS</a>（<code>earthquake.usgs.gov</code>）和 <a href="https://www.emsc-csem.org">EMSC</a>（<code>www.seismicportal.eu</code>）。除 NWS 和 ECCC 外，请求对每个人都相同，且不包含位置：哪些预警与你有关，是在手机上判断的。</li>
     <li><strong>仅当你开启“官方预警”时</strong>：Offgrid 的预警服务器（<code>europe-west1-offgrid-58547.cloudfunctions.net</code>，位于欧盟的 Google Firebase 上），涉及上文说明的数据；在欧洲，App 还会向它查询针对你所在网格的 MeteoAlarm 预警。在 Android 上，为了获取通知标识符，App 会向手机自带的 Google Play 服务和 Google 的 Firebase Installations（<code>firebaseinstallations.googleapis.com</code>）发出请求；App 不包含任何 Google 库。</li>
+    <li><strong>仅在你从“帮助与反馈”向我们发送消息时</strong>：我们自己的网站 <code>deenod.com</code>，它会收到下文所述的内容。</li>
   </ul>
   <p>与任何互联网连接一样，这些服务器会收到你的 IP 地址和请求，并受其各自的隐私政策约束。除上文所述内容（NWS 或 ECCC 收到的大致位置，以及在 Android 上，Firebase Installations 签发通知标识符所需的随机安装标识符）外，App 不会向它们发送任何关于你的标识符或个人数据。如果开启了“仅用 Wi‑Fi”，内容下载会等到有 Wi‑Fi 网络，或等到你允许使用移动数据。</p>
 
   <h2>你发给我们的邮件</h2>
   <p>如果你写信给我们，包括通过“举报回答”，我们仅将你的地址和你发送的内容用于回复和改进 App。我们不会与任何人共享，并会在你要求时将其删除。</p>
 
+  <h2>来自“帮助与反馈”的消息</h2>
+  <p>如果你从“设置”›“帮助与反馈”写信给我们，App 会向 <code>deenod.com</code> 发送你选择的主题、你的消息、你的电子邮件地址（如果你填写了）、App 版本、手机的品牌和型号、系统及其版本，以及表单打开的时长（用于拦截自动提交）。绝不会发送你的位置或 App 中保存的任何内容。在你点按“发送”之前，不会发送任何内容。我们将其保存在 Google 的 Firebase 上我们自己的数据库中，仅用于回复你和改进 App；不会与任何人共享，并会在你要求时将其删除。为限制消息数量，网站会保存你的 IP 地址的编码形式，绝不保存地址本身。</p>
+
   <h2>本网站</h2>
   <p>本网站（<code>offgrid-58547.web.app</code>）托管在 Google 的 Firebase Hosting 上。它不使用 Cookie、分析或追踪，也不从其他网站加载任何内容：字体和图片均由本网站自身提供。与任何网络服务器一样，Google 在提供页面时会收到你的 IP 地址，并适用 <a href="https://firebase.google.com/support/privacy">Firebase 的隐私政策</a>。本网站只在你的浏览器中存储你是否已关闭语言提示，该信息绝不会离开浏览器。</p>
 
   <h2>你的权利</h2>
-  <p>你可以写信至联系地址，要求访问、更正或删除我们持有的你的任何数据（实际上就是你发给我们的邮件，以及在你开启官方预警时，你的手机在预警服务器上的注册信息，关闭预警也会将其删除）。你也可以向你所在国家的数据保护机构投诉（在西班牙为 <a href="https://www.aepd.es/en">Agencia Española de Protección de Datos</a>）。</p>
+  <p>你可以写信至联系地址，要求访问、更正或删除我们持有的你的任何数据（实际上就是你发给我们的邮件和消息，以及在你开启官方预警时，你的手机在预警服务器上的注册信息，关闭预警也会将其删除）。你也可以向你所在国家的数据保护机构投诉（在西班牙为 <a href="https://www.aepd.es/en">Agencia Española de Protección de Datos</a>）。</p>
 
   <h2>外部链接</h2>
   <p>指向外部网站的链接会在你的浏览器中打开；从那时起，适用该网站的政策。</p>

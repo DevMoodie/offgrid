@@ -67,5 +67,21 @@
   "country": "Dein Land",
   "countryNone": "Nicht gewählt",
   "advanced": "Erweitert",
-  "countryKind": "Karte, Navigation und Punkte"
+  "countryKind": "Karte, Navigation und Punkte",
+  "support": {
+    "title": "Hilfe und Feedback",
+    "hint": "Etwas funktioniert nicht, oder du hast eine Idee? Schreib uns hier. Wir lesen jede Nachricht.",
+    "problem": "Ein Problem",
+    "idea": "Eine Idee",
+    "message": "Deine Nachricht",
+    "email": "E-Mail, falls du eine Antwort möchtest",
+    "note": "App-Version, Handymodell und Systemversion werden mitgeschickt. Nie dein Standort oder etwas, das in der App gespeichert ist.",
+    "send": "Senden",
+    "notNow": "Nicht jetzt",
+    "offline": "Zum Senden brauchst du Internet, und du bist offline. Dein Text bleibt hier, solange dieses Fenster offen ist.",
+    "failed": "Die Nachricht ging nicht raus. Dein Text ist noch da: Versuch es gleich noch einmal.",
+    "badEmail": "Diese E-Mail-Adresse scheint nicht zu stimmen. Korrigiere sie oder lass das Feld leer.",
+    "sentTitle": "Danke",
+    "sentBody": "Deine Nachricht ist angekommen. Wenn du eine E-Mail-Adresse angegeben hast, antworten wir dir vielleicht."
+  }
 }

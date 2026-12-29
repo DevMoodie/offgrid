@@ -58,6 +58,7 @@ a screen — use the theme.
 | `mapLine` / `mapRoad` / `mapWater` | `#C9BE97` / `#FFFFFF` / `#A9CCE3` | `#33474E` / `#50666E` / `#1F4654` | The drawn map previews (Home, onboarding) |
 | `signFace` / `signRing` / `signText` | `#FFFFFF` / `#D93D42` / `#18171B` | `#FFFFFF` / `#D93D42` / `#18171B` | The speed limit sign while navigating |
 | `overlay` / `shadow` | navy at 45 % / 18 % | black at 60 % / 45 % | Scrims; floating elements |
+| `overlaidBg` / `overlaidText` | `#8E99AA` / `#14284B` | `#060A0C` / `#5E6061` | `bg` and `text` as they look under `overlay`, for a native header while a scrim is up |
 
 Text tokens and the accent keep at least 4.5:1 on `bg`, `surface` and `surfaceAlt` in both palettes: check it when changing one.
 

@@ -69,5 +69,21 @@
   "country": "Votre pays",
   "countryNone": "Non choisi",
   "advanced": "Avancé",
-  "countryKind": "Carte, navigation et points"
+  "countryKind": "Carte, navigation et points",
+  "support": {
+    "title": "Aide et commentaires",
+    "hint": "Un problème, une idée ? Écrivez-nous ici. Nous lisons tous les messages.",
+    "problem": "Un problème",
+    "idea": "Une idée",
+    "message": "Votre message",
+    "email": "E-mail, si vous voulez une réponse",
+    "note": "La version de l’appli, le modèle du téléphone et la version du système sont aussi envoyés. Jamais votre position ni ce qui est enregistré dans l’appli.",
+    "send": "Envoyer",
+    "notNow": "Pas maintenant",
+    "offline": "L’envoi nécessite Internet et vous êtes hors ligne. Votre texte reste ici tant que cette fenêtre est ouverte.",
+    "failed": "Le message n’est pas parti. Votre texte est toujours là : réessayez dans un instant.",
+    "badEmail": "Cet e-mail semble incorrect. Corrigez-le ou laissez le champ vide.",
+    "sentTitle": "Merci",
+    "sentBody": "Nous avons bien reçu votre message. Si vous avez laissé un e-mail, nous vous répondrons peut-être."
+  }
 }

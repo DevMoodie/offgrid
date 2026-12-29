@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Platform, ScrollView, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import type { ReactNode, Ref } from 'react';
+import { Platform, ScrollView, View, type ScrollViewInstance, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { layout, space, useTheme } from '@/theme';
@@ -7,6 +7,8 @@ import { layout, space, useTheme } from '@/theme';
 import { Text } from './Text';
 
 type Props = ScrollViewProps & {
+  /** The scroll view, to scroll it from code. */
+  ref?: Ref<ScrollViewInstance>;
   children: ReactNode;
   /** Disable scrolling (e.g. full-screen content). */
   static?: boolean;

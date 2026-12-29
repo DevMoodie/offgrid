@@ -80,7 +80,7 @@ src/
     reader/[itemId]          ZIM reader (?path=)
     search                   Library search (?q=): inside installed archives, then catalog matches, then Kiwix (online)
     downloads                downloads sheet
-    settings/                settings (modal stack), country (picker), credits, packages, license (Credits)
+    settings/                settings (modal stack), country (picker), credits, packages, license (Credits), support (Help and feedback pop-up)
     onboarding               setup wizard (full-screen modal)
   components/ui/             design system (docs/STYLE_GUIDE.md)
   components/navigation.ts   useStackOptions(), largeTitle(), whenNavigatorReady() (a push before the root navigator exists is dropped)
@@ -106,6 +106,8 @@ src/
                              bundled world map, extraction fallback, style, assets/glyphs, markers, map UI state
     assistant/               models, engines, RAG, chats, markdown, chat UI
     home/                    readiness checklist (readiness.ts), ContinueCarousel
+    support/                 Help and feedback: the message body (support-core.ts, pure), posting it to deenod.com/api/feedback
+                             (send.ts, no queue), the first-visit highlight in Settings (SupportHint.tsx)
     prepare/                 emergency plan + kit: store, kit maths, reminders, PDF
     credits/                 data behind Settings › Credits & licenses (credits-core.ts pure, licenses.ts)
 modules/
@@ -220,7 +222,7 @@ Preparedness), `assistant` (`chats.ts`: persists `useLibrary`), `maps.viewport`,
 `maps.routingManifest` and `maps.countryManifest` (cached catalogs), `maps.detailIndex` (centre
 of the detail index), `maps.sideImports` (side files still to import),
 `maps.pendingIndexDrops` (index rows of removed maps still to delete) and
-`reader.disclaimerDismissed.<itemId>`. Persisted stores use `kvStorage()`
+`reader.disclaimerDismissed.<itemId>` and `settings.supportHintSeen`. Persisted stores use `kvStorage()`
 (`src/lib/kv.ts`): reads use the sync API, so the stores are hydrated when they are created and
 the root layout doesn't wait for hydration (with expo-sqlite's own kv-store, an async first open
 racing a sync read once left the settings hydration hanging and the setup wizard never showed);

@@ -410,6 +410,15 @@ Learned on the way (in the script's comments too):
 Results in `e2e/artifacts/androidauto-<timestamp>/` (each car screen as `NN.png` with its text in `NN.txt`). It
 leaves `android/` prebuilt for Automotive: the phone suite's `--build` (or its missing APK) prebuilds it again.
 
+### Help and feedback in Settings
+
+The first visit to Settings darkens everything but the "Help and feedback" row, which would block every flow that opens
+Settings and spoil screenshots: `scripts/e2e.sh` and `scripts/e2e-android.sh` build with `EXPO_PUBLIC_SUPPORT_HINT=off`.
+Build with `EXPO_PUBLIC_SUPPORT_HINT=on` to see it. They also bake `EXPO_PUBLIC_SUPPORT_URL` to a path the stand-in doesn't
+serve, so a test never writes to the real inbox. testIDs: `settings-support` (the row), `support-hint`,
+`support-hint-row`, `support-hint-close`, `support-popup`, `support-message`, `support-email`, `support-problem` (the error
+line), `support-send`, `support-close`, `support-done`. No flow covers it yet.
+
 ### Official alerts (ALR)
 
 `scripts/e2e.sh` and `scripts/e2e-android.sh` bake `EXPO_PUBLIC_ALERTS_URL=http://localhost:<port>/alerts` in, and

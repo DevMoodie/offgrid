@@ -135,6 +135,20 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 
 ## Log
 
+### 2026-12-29 — Help and feedback in Settings
+
+- Settings › About has a **Help and feedback** row that opens a pop-up (`app/settings/support.tsx`): a topic (a problem or
+  an idea; Offgrid has no in-app purchases or accounts, so neither is a topic), a message, an optional email. It posts to the
+  inbox the owner's apps share (`https://deenod.com/api/feedback`, read at deenod.com/admin) with the app version, phone
+  model and system version, never the location or saved data. No queue: offline it says it needs the internet, and a
+  message that fails stays in the pop-up.
+- The first visit to Settings scrolls that row into view and darkens the rest (`features/support/SupportHint.tsx`), once
+  per phone. E2E builds turn it off (`EXPO_PUBLIC_SUPPORT_HINT`, `docs/E2E.md`).
+- Privacy policy (13 languages), the landing page's data answer and READMEs say so. **Before the release with this**:
+  deploy the site, and update the store privacy answers (`docs/store/listing-1.0.0.md`).
+- Checked: types, lint, unit tests, i18n. Not seen running on a phone or simulator; the texts in the ten languages
+  other than Spanish and English are machine-translated.
+
 ### 2026-12-25 — Light and dark themes, and a welcome step that answers questions
 
 - **Themes** (owner's pick from three palettes): light "Chart" and dark "Night" replace the light-only Trail. The phone's
