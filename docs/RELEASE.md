@@ -26,8 +26,8 @@ Everything lives in `app.json`; `ios/` and `android/` get it from `npx expo preb
 |---|---|---|---|
 | 1.0.0 | 1 | 1 | uploaded 2026-12-20, replaced by build 2 before review |
 | 1.0.0 | 2 | 2 | public on Google Play since 2026-12-24; on iOS withdrawn from review for 1.1.0. Hides leaked reasoning in the assistant, turn directions fully in Arabic |
-| 1.1.0 | 3 | 3 | light and dark themes, new welcome step, new icon. Public on Google Play; sent to App Review 2026-12-26 as the first iOS release |
-| 1.2.0 | 4 | 4 | Help and feedback in Settings. Built 2026-12-29 |
+| 1.1.0 | 3 | 3 | light and dark themes, new welcome step, new icon. Public on Google Play; waiting for App Review since 2026-12-26 (first iOS release) |
+| 1.2.0 | 4 | 4 | Help and feedback in Settings. Not built or uploaded yet |
 
 Tags: `offgrid-v<version>-ios-<build>` and `offgrid-v<version>-android-<versionCode>`.
 
