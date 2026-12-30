@@ -150,7 +150,8 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
   waited. Play's Data safety went to review with it; App Privacy is published.
 - A checkout without `modules/offgrid-{zim,route}/ios/Frameworks` fails the iOS build ("'zim/archive.h' file not
   found"): run `node scripts/postinstall.mjs` before the prebuild.
-- To do: the store description says only the alerts use a server of ours; Help and feedback now does too.
+- **Store description** (12 languages) now says what Help and feedback sends. On the App Store since 2026-12-30, with 1.2.0
+  in the queue. On Play it is saved in Publishing overview, not sent: sending it while a review runs restarts that review.
 - Checked: types, lint, unit tests, i18n. Not seen running on a phone or simulator; the texts in the ten languages
   other than Spanish and English are machine-translated.
 
