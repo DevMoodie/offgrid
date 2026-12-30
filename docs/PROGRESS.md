@@ -6,7 +6,7 @@ can pick up without re-deriving anything.
 
 ## Current state (2026-12-26)
 
-- **Release**: Offgrid 1.0.0 is public on Google Play since 2026-12-24; 1.1.0 is in review on both
+- **Release**: Offgrid is public on Google Play since 2026-12-24 (now 1.1.0); 1.2.0 is in review on both
   stores (the first iOS release). Nothing goes to a
   store without the owner's go-ahead. Versions and how to ship: `docs/RELEASE.md`; Android and Play: `docs/ANDROID_PLAY.md`.
 - **Store pages**: `docs/store/listing-1.0.0.md` (both stores) and `docs/store/locales/` (11 more languages, not yet read
