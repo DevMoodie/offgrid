@@ -145,11 +145,12 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 - The first visit to Settings scrolls that row into view and darkens the rest (`features/support/SupportHint.tsx`), once
   per phone. E2E builds turn it off (`EXPO_PUBLIC_SUPPORT_HINT`, `docs/E2E.md`).
 - Privacy policy (13 languages), the landing page's data answer and READMEs say so. Site deployed 2026-12-29.
-- **Release 1.2.0 (build 4 on both)**, state on 2026-12-30: version and release notes in the 12 store languages are in
-  the repo. **No store build exists yet**: the Android one was stopped while signing (its AAB is cut short, don't use it) and
-  the iOS one never started. Play's Data safety answers are saved as a draft, not sent. App Privacy in App Store Connect is
-  not touched. iOS 1.1.0 (3) is still waiting for review, and Apple takes no new build for review until it is
-  approved or withdrawn.
+- **Release 1.2.0 (build 4 on both)**: in review on both stores since 2026-12-30, tags `offgrid-v1.2.0-android-4` and
+  `offgrid-v1.2.0-ios-4`; each goes live by itself once approved. On iOS it replaced 1.1.0 (3), withdrawn while it
+  waited. Play's Data safety went to review with it; App Privacy is published.
+- A checkout without `modules/offgrid-{zim,route}/ios/Frameworks` fails the iOS build ("'zim/archive.h' file not
+  found"): run `node scripts/postinstall.mjs` before the prebuild.
+- To do: the store description says only the alerts use a server of ours; Help and feedback now does too.
 - Checked: types, lint, unit tests, i18n. Not seen running on a phone or simulator; the texts in the ten languages
   other than Spanish and English are machine-translated.
 
