@@ -6,8 +6,8 @@ can pick up without re-deriving anything.
 
 ## Current state (2026-12-26)
 
-- **Release**: Offgrid is public on Google Play since 2026-12-24 (now 1.1.0); 1.2.0 is in review on both
-  stores (the first iOS release). Nothing goes to a
+- **Release**: Offgrid is public on Google Play since 2026-12-24 (now 1.2.0); on iOS 1.2.0 is in review, on the App
+  Store for the first time. Nothing goes to a
   store without the owner's go-ahead. Versions and how to ship: `docs/RELEASE.md`; Android and Play: `docs/ANDROID_PLAY.md`.
 - **Store pages**: `docs/store/listing-1.0.0.md` (both stores) and `docs/store/locales/` (11 more languages, not yet read
   by native speakers); App Store artwork A "Paper" and B "Night" in `docs/store/artwork/`; Play graphics in
@@ -145,13 +145,13 @@ Build gotchas moved to `docs/DEVELOPMENT.md`.
 - The first visit to Settings scrolls that row into view and darkens the rest (`features/support/SupportHint.tsx`), once
   per phone. E2E builds turn it off (`EXPO_PUBLIC_SUPPORT_HINT`, `docs/E2E.md`).
 - Privacy policy (13 languages), the landing page's data answer and READMEs say so. Site deployed 2026-12-29.
-- **Release 1.2.0 (build 4 on both)**: in review on both stores since 2026-12-30, tags `offgrid-v1.2.0-android-4` and
-  `offgrid-v1.2.0-ios-4`; each goes live by itself once approved. On iOS it replaced 1.1.0 (3), withdrawn while it
+- **Release 1.2.0 (build 4 on both)**: public on Google Play since 2026-12-30, in App Review since the same day; tags `offgrid-v1.2.0-android-4` and
+  `offgrid-v1.2.0-ios-4`; iOS goes live by itself once approved. On iOS it replaced 1.1.0 (3), withdrawn while it
   waited. Play's Data safety went to review with it; App Privacy is published.
 - A checkout without `modules/offgrid-{zim,route}/ios/Frameworks` fails the iOS build ("'zim/archive.h' file not
   found"): run `node scripts/postinstall.mjs` before the prebuild.
 - **Store description** (12 languages) now says what Help and feedback sends. On the App Store since 2026-12-30, with 1.2.0
-  in the queue. On Play it is saved in Publishing overview, not sent: sending it while a review runs restarts that review.
+  in the queue. On Play it went to review on 2026-12-30, after 1.2.0 was approved (sending changes while a review runs restarts it).
 - Checked: types, lint, unit tests, i18n. Not seen running on a phone or simulator; the texts in the ten languages
   other than Spanish and English are machine-translated.
 
