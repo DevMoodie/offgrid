@@ -46,7 +46,7 @@ When things get serious, so does Offgrid. More than 200 step-by-step cards based
 
 More bored than endangered? Bring Wikipedia in English or Spanish, 80 archives and 14 courses. Or ask the AI that lives on your phone: it answers from your library and shows its sources, unlike your uncle.
 
-No accounts. One-time purchase. No ads, no subscriptions, no tracking. Your plan and your questions stay on your phone: they only leave it if you share the plan's PDF, or in your backup. Only instant official alerts, if you turn them on, use a small server of ours that doesn't know who you are: of your position, it only gets the grid square of about 10 km you're in.
+No accounts. One-time purchase. No ads, no subscriptions, no tracking. Your plan and your questions stay on your phone: they only leave it if you share the plan's PDF, or in your backup. Instant official alerts, if you turn them on, use a small server of ours that doesn't know who you are: of your position, it only gets the grid square of about 10 km you're in. If you write to us from Help and feedback, we get your message, the app version, your phone's model and system, and your email only if you add it.
 
 In 12 languages. Open source (GPL-3.0), based on Nomad Pocket by Fran Linde Blázquez. Data from OpenStreetMap, Wikipedia, Kiwix, Protomaps, official health registers and weather services; Offgrid is not affiliated with them.
 
